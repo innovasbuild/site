@@ -27,7 +27,8 @@ function walk(dir, exts, out = []) {
 }
 
 const files = [
-  ...walk(join(ROOT, "content"), [".ts"]).filter((f) => !/\/en\.ts$/.test(f)),
+  // Las presentaciones por cuenta se escriben en el registro de su destinatario (ver content/cuentas/index.ts).
+  ...walk(join(ROOT, "content"), [".ts"]).filter((f) => !/\/en\.ts$/.test(f) && !f.includes("/content/cuentas/")),
   ...walk(join(ROOT, "components"), [".tsx"]),
   ...walk(join(ROOT, "app"), [".tsx"]),
   join(ROOT, "lib/markdown.ts"),

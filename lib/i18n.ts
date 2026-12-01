@@ -59,7 +59,16 @@ export function resolvePath(
   }
 
   const byEs = routes.find((r) => r.es === path)
-  return byEs ? { locale: "es", key: byEs.key } : null
+  if (byEs) return { locale: "es", key: byEs.key }
+  return esPresentacionCuenta(path) ? { locale: "es", key: path } : null
+}
+
+/**
+ * Presentaciones por cuenta (/central-ia/presentacion/<slug>): una sola versión, en el idioma de la cuenta, bajo la
+ * ruta en español. No tienen par en inglés y nunca se redirigen por idioma.
+ */
+export function esPresentacionCuenta(path: string): boolean {
+  return /^\/central-ia\/presentacion\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path)
 }
 
 export function pathFor(key: string, locale: Locale): string {
@@ -139,7 +148,7 @@ export function localeRedirect(
 ): string | null {
   if (!(input.enLive ?? EN_LIVE)) return null
   const resolved = resolvePath(pathname)
-  if (!resolved || !("key" in resolved)) return null
+  if (!resolved || !("key" in resolved) || esPresentacionCuenta(resolved.key)) return null
   const detected = detectLocale(input)
   return detected && detected !== resolved.locale ? counterpart(pathname, detected) : null
 }
