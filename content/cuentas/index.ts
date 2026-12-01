@@ -1,5 +1,6 @@
 import type { PresentacionCuenta } from "./types"
 import { demo } from "./demo"
+import { grupoOmint } from "./grupo-omint"
 import { iaeAlumni } from "./iae-alumni"
 
 /**
@@ -8,4 +9,4 @@ import { iaeAlumni } from "./iae-alumni"
  * Cada cuenta se escribe en el registro de su destinatario (voseo, tuteo o inglés): esta carpeta queda fuera del
  * test de español neutro del sitio.
  */
-export const cuentas: Record<string, PresentacionCuenta> = Object.fromEntries([demo, iaeAlumni].map((c) => [c.slug, c]))
+export const cuentas: Record<string, PresentacionCuenta> = Object.fromEntries([demo, iaeAlumni, grupoOmint].map((c) => [c.slug, c]))
