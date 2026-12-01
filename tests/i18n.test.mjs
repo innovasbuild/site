@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { routes, resolvePath, pathFor, counterpart, publicPath, detectLocale, localeRedirect, hreflangFor, EN_LIVE, LOCALE_COOKIE } from "../lib/i18n.ts"
+import { routes, resolvePath, esPresentacionCuenta, pathFor, counterpart, publicPath, detectLocale, localeRedirect, hreflangFor, EN_LIVE, LOCALE_COOKIE } from "../lib/i18n.ts"
 
 test("resolvePath: URLs públicas a ruta interna", () => {
   assert.deepEqual(resolvePath("/servicios"), { locale: "es", key: "/servicios" })
@@ -141,4 +141,16 @@ test("hreflangFor: sin EN_LIVE no hay alternates; con EN_LIVE es/en/x-default (e
     "x-default": "/servicios",
   })
   assert.deepEqual(hreflangFor("/", true), { es: "/", en: "/en", "x-default": "/" })
+})
+
+test("presentaciones por cuenta: resuelven en español, sin par ni redirección por idioma", () => {
+  assert.deepEqual(resolvePath("/central-ia/presentacion/demo"), { locale: "es", key: "/central-ia/presentacion/demo" })
+  assert.deepEqual(resolvePath("/central-ia/presentacion/iae-alumni/"), { locale: "es", key: "/central-ia/presentacion/iae-alumni" })
+  assert.deepEqual(resolvePath("/es/central-ia/presentacion/demo"), { redirect: "/central-ia/presentacion/demo" })
+  for (const p of ["/central-ia/presentacion/Demo", "/central-ia/presentacion/a/b", "/central-ia/presentacion/-x", "/en/ai-central/overview/demo"]) {
+    assert.equal(resolvePath(p), null, p)
+  }
+  assert.equal(esPresentacionCuenta("/central-ia/presentacion"), false)
+  const ua = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15"
+  assert.equal(localeRedirect("/central-ia/presentacion/demo", { acceptLanguage: "en-US", userAgent: ua, enLive: true }), null)
 })
