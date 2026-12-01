@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { lang } from "next/root-params"
 import { Historia } from "@/components/cerebro-historia/historia"
 import { cuentas } from "@/content/cuentas"
 
@@ -10,11 +9,12 @@ import { cuentas } from "@/content/cuentas"
  */
 export const dynamicParams = false
 
-export async function generateStaticParams() {
-  return (await lang()) === "es" ? Object.keys(cuentas).map((cuenta) => ({ cuenta })) : []
+// Se generan para los dos idiomas: el proxy solo enruta la versión en español y la otra responde 404.
+export function generateStaticParams() {
+  return Object.keys(cuentas).map((cuenta) => ({ cuenta }))
 }
 
-type Props = { params: Promise<{ cuenta: string }> }
+type Props = { params: Promise<{ lang: string; cuenta: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = cuentas[(await params).cuenta]
@@ -30,8 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PresentacionCuentaPage({ params }: Props) {
-  const p = cuentas[(await params).cuenta]
-  if (!p) notFound()
+  const { lang, cuenta } = await params
+  const p = cuentas[cuenta]
+  if (!p || lang !== "es") notFound()
   return (
     <main lang={p.idioma}>
       <Historia p={p} />
