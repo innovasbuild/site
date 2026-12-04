@@ -1,21 +1,25 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import type { Demo, ParteDemo } from "@/content/cuentas/types"
+import type { ParteDemo, PresentacionCuenta } from "@/content/cuentas/types"
+
+type ConsolaCuenta = PresentacionCuenta["consola"]
 
 /**
- * Consola de ejemplo: una pregunta por pestaña, que se escribe sola, y la respuesta del cerebro que llega por
- * partes. Arranca cuando entra en pantalla. Los botones de confirmación responden en el momento; nada sale.
+ * Consola de skills en marcha: una skill por pestaña. Arranca por su disparador, completa sus pasos de a uno, deja el
+ * resultado listo para que una persona lo apruebe y muestra cuánto llevaba antes y cuánto lleva ahora. Arranca cuando
+ * entra en pantalla. Los botones de confirmación responden en el momento; nada sale.
  */
-export function Consola({ sistema, rotulo, demos, colores }: { sistema: string; rotulo: string; demos: Demo[]; colores: string[] }) {
+export function Consola({ sistema, consola, colores }: { sistema: string; consola: ConsolaCuenta; colores: string[] }) {
+  const { rotulo, rotulos, skills } = consola
   const ref = useRef<HTMLDivElement>(null)
   const [tab, setTab] = useState(0)
   const [activa, setActiva] = useState(false)
-  const [escrito, setEscrito] = useState(0)
-  const [pensando, setPensando] = useState(false)
-  const [mostradas, setMostradas] = useState(0)
+  const [pasos, setPasos] = useState(0)
+  const [partes, setPartes] = useState(0)
+  const [medido, setMedido] = useState(false)
   const [decision, setDecision] = useState<Record<number, "si" | "no">>({})
-  const demo = demos[tab]
+  const skill = skills[tab]
 
   useEffect(() => {
     const el = ref.current
@@ -29,18 +33,17 @@ export function Consola({ sistema, rotulo, demos, colores }: { sistema: string; 
     if (!activa) return
     setDecision({})
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setEscrito(demo.pregunta.length); setPensando(false); setMostradas(demo.respuesta.length)
+      setPasos(skill.pasos.length); setPartes(skill.resultado.length); setMedido(true)
       return
     }
-    setEscrito(0); setPensando(false); setMostradas(0)
+    setPasos(0); setPartes(0); setMedido(false)
     const timers: ReturnType<typeof setTimeout>[] = []
-    let t = 0
-    for (let k = 1; k <= demo.pregunta.length; k++) timers.push(setTimeout(() => setEscrito(k), (t += 18)))
-    timers.push(setTimeout(() => setPensando(true), (t += 350)))
-    timers.push(setTimeout(() => setPensando(false), (t += 900)))
-    demo.respuesta.forEach((_, k) => timers.push(setTimeout(() => setMostradas(k + 1), (t += k ? 480 : 0))))
+    let t = 300
+    skill.pasos.forEach((_, k) => timers.push(setTimeout(() => setPasos(k + 1), (t += 650))))
+    skill.resultado.forEach((_, k) => timers.push(setTimeout(() => setPartes(k + 1), (t += k ? 420 : 500))))
+    timers.push(setTimeout(() => setMedido(true), (t += 500)))
     return () => timers.forEach(clearTimeout)
-  }, [activa, tab, demo])
+  }, [activa, tab, skill])
 
   const parte = (p: ParteDemo, k: number) => {
     if ("texto" in p) return <div key={k}>{p.texto}</div>
@@ -76,7 +79,9 @@ export function Consola({ sistema, rotulo, demos, colores }: { sistema: string; 
     return <div key={k} className="ch-fuente">{p.fuente}</div>
   }
 
-  const listo = escrito >= demo.pregunta.length
+  const n = activa ? pasos : skill.pasos.length
+  const m = activa ? partes : skill.resultado.length
+  const fin = !activa || medido
 
   return (
     <div ref={ref} className="ch-consola" data-rv>
@@ -85,21 +90,30 @@ export function Consola({ sistema, rotulo, demos, colores }: { sistema: string; 
         <span className="ch-tag">{rotulo}</span>
       </header>
       <div className="ch-tabs" role="tablist" aria-label={sistema}>
-        {demos.map((d, i) => (
-          <button key={d.pestana} type="button" role="tab" aria-selected={i === tab} onClick={() => { setActiva(true); setTab(i) }}>
-            {d.pestana}
+        {skills.map((s, i) => (
+          <button key={s.pestana} type="button" role="tab" aria-selected={i === tab} onClick={() => { setActiva(true); setTab(i) }}>
+            {s.pestana}
           </button>
         ))}
       </div>
-      <div className="ch-chat" aria-live="polite">
-        <div className="ch-msg u">{activa ? demo.pregunta.slice(0, escrito) : demo.pregunta}</div>
-        {(pensando || mostradas > 0 || !activa) && listo && (
-          <div className="ch-msg g">
-            {pensando ? (
-              <span className="ch-dots"><i /><i /><i /></span>
-            ) : (
-              (activa ? demo.respuesta.slice(0, mostradas) : demo.respuesta).map(parte)
-            )}
+      <div className="ch-run" aria-live="polite">
+        <div className="ch-run-head">
+          <div>
+            <h3>{skill.nombre}</h3>
+            <p>{skill.disparador}</p>
+          </div>
+          <span className={fin ? "ch-estado ok" : "ch-estado"}>{fin ? rotulos.listo : rotulos.enMarcha}</span>
+        </div>
+        <ol className="ch-pasos">
+          {skill.pasos.map((p, i) => (
+            <li key={p} className={i < n ? "ok" : i === n ? "va" : undefined}>{p}</li>
+          ))}
+        </ol>
+        {m > 0 && <div className="ch-resultado">{skill.resultado.slice(0, m).map(parte)}</div>}
+        {fin && (
+          <div className="ch-medida">
+            <div><small>{rotulos.antes}</small><span>{skill.antes}</span></div>
+            <div className="now"><small>{rotulos.ahora}</small><span>{skill.ahora}</span></div>
           </div>
         )}
       </div>

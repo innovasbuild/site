@@ -22,7 +22,7 @@ export interface Lobulo {
   nodos: (string | { nombre: string; fase: number })[]
 }
 
-/** Una pieza de la respuesta del cerebro en la consola. */
+/** Una pieza de lo que deja una skill en la consola. */
 export type ParteDemo =
   | { texto: string }
   /** Barras de avance: `valor` en %, `lobulo` toma el color del lóbulo con ese índice. */
@@ -33,10 +33,35 @@ export type ParteDemo =
   | { acciones: { si: string; no: string; hecho: string; descartado: string } }
   | { fuente: string }
 
-export interface Demo {
+/**
+ * Una skill en marcha: un trabajo que se repite y que Central IA hace sola, con el criterio escrito del equipo, y deja
+ * listo para que una persona lo apruebe. No arranca con una pregunta: arranca con su disparador (una hora, un evento).
+ */
+export interface Skill {
+  /** Nombre corto para la pestaña. */
   pestana: string
-  pregunta: string
-  respuesta: ParteDemo[]
+  /** Nombre completo de la skill ("Reposición semanal"). */
+  nombre: string
+  /** Qué la dispara: una agenda o un evento ("Corre los lunes a las 7:00", "Cuando entra un pedido"). */
+  disparador: string
+  /** Lo que hace, en 3 a 5 pasos cortos que se completan uno por uno. */
+  pasos: string[]
+  /** Lo que deja listo: filas, barras, un archivo, la confirmación de una persona y la fuente. */
+  resultado: ParteDemo[]
+  /** Cuánto llevaba antes y cuánto lleva ahora ("6 horas por semana", "20 minutos de revisión"). */
+  antes: string
+  ahora: string
+}
+
+/** Una tarea que se repite, medida, y quién la toma con Central IA. */
+export interface TareaRepetitiva {
+  tarea: string
+  /** Cuántas veces por mes ("1.200 por mes"). */
+  volumen: string
+  /** Horas que consume por mes ("160 horas"). */
+  horas: string
+  /** Quién la toma: una regla escrita, una skill con aprobación humana, o una persona porque pide criterio. */
+  tipo: "regla" | "skill" | "persona"
 }
 
 export interface PresentacionCuenta {
@@ -66,8 +91,28 @@ export interface PresentacionCuenta {
     cierreBajada: string
   }
 
-  /** Bloques opcionales entre la idea y la consola. */
+  /** Bloque opcional entre la idea y lo repetitivo. */
   comoFunciona?: { eyebrow: string; titulo: string; pasos: { rotulo: string; titulo: string; texto: string; central?: boolean }[]; nota?: string }
+  /**
+   * El trabajo que se repite, medido: volumen, horas y quién lo toma. Datos inventados y rotulados como ejemplo,
+   * salvo que salgan de un relevamiento con fuente.
+   */
+  repetitivo: {
+    eyebrow: string
+    titulo: string
+    bajada?: string
+    /** Rótulo visible de que los datos son de ejemplo. */
+    rotulo: string
+    /** Encabezados de las columnas: tarea, volumen, horas y quién la toma. */
+    columnas: [string, string, string, string]
+    /** Texto de cada tipo ("Una regla", "Una skill", "Una persona"). */
+    tipos: Record<TareaRepetitiva["tipo"], string>
+    filas: TareaRepetitiva[]
+    /** Una frase de cierre debajo de la tabla, por ejemplo el total de horas que quedan disponibles. */
+    total?: string
+  }
+
+  /** Bloque opcional después de las decisiones: lo que gana la cuenta. */
   beneficios?: {
     eyebrow: string
     titulo: string
@@ -76,13 +121,17 @@ export interface PresentacionCuenta {
     fuente?: string
   }
 
+  /** Skills en marcha: el trabajo repetitivo hecho solo, de punta a punta, con una persona que aprueba. */
   consola: {
     eyebrow: string
     titulo: string
     /** Rótulo visible de que los datos son inventados. */
     rotulo: string
+    /** Debajo de la consola: el chat como una puerta más ("y si alguien necesita algo puntual, le pregunta"). */
     nota: string
-    demos: Demo[]
+    /** Rótulos de la consola en el idioma de la cuenta. */
+    rotulos: { enMarcha: string; listo: string; antes: string; ahora: string }
+    skills: Skill[]
   }
 
   /**

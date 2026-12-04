@@ -18,7 +18,7 @@ const nombreNodo = (n: string | { nombre: string }) => (typeof n === "string" ? 
 
 /** La historia completa de una cuenta: el motor es común, el contenido sale del contrato. */
 export function Historia({ p }: { p: PresentacionCuenta }) {
-  const { portada, hoy, idea, comoFunciona, beneficios, consola, procesos, etapas, control, cierre } = p
+  const { portada, hoy, idea, comoFunciona, repetitivo, beneficios, consola, procesos, etapas, control, cierre } = p
   const config: ConfigMotor = {
     sistema: p.sistema,
     lobulos: idea.lobulos.map((l) => ({ nombre: l.nombre, color: l.color, nodos: l.nodos.map((n) => (typeof n === "string" ? { nombre: n } : n)) })),
@@ -103,6 +103,66 @@ export function Historia({ p }: { p: PresentacionCuenta }) {
           </section>
         )}
 
+        {/* Lo repetitivo, medido: volumen, horas y quién lo toma */}
+        <section className="ch-sec">
+          <div className="ch-wrap">
+            <div className="ch-head">
+              <p className="ch-eyebrow" data-rv>{repetitivo.eyebrow}</p>
+              <h2 className="ch-h2" data-rv><Rico>{repetitivo.titulo}</Rico></h2>
+              {repetitivo.bajada && <p className="ch-lead" data-rv>{repetitivo.bajada}</p>}
+            </div>
+            <div className="ch-rep" data-rv role="table">
+              <div className="th" role="row">
+                {repetitivo.columnas.map((c) => <span key={c} role="columnheader">{c}</span>)}
+              </div>
+              {repetitivo.filas.map((f) => (
+                <div key={f.tarea} role="row">
+                  <span role="cell">{f.tarea}</span>
+                  <span className="n" role="cell" data-col={repetitivo.columnas[1]}>{f.volumen}</span>
+                  <span className="n" role="cell" data-col={repetitivo.columnas[2]}>{f.horas}</span>
+                  <span role="cell"><span className={`ch-tipo ${f.tipo}`}>{repetitivo.tipos[f.tipo]}</span></span>
+                </div>
+              ))}
+            </div>
+            <div className="ch-rep-pie" data-rv>
+              {repetitivo.total && <p>{repetitivo.total}</p>}
+              <span className="ch-tag">{repetitivo.rotulo}</span>
+            </div>
+          </div>
+        </section>
+
+        {/* Skills en marcha */}
+        <section className="ch-sec">
+          <div className="ch-wrap">
+            <div className="ch-head ch-centro">
+              <p className="ch-eyebrow" data-rv>{consola.eyebrow}</p>
+              <h2 className="ch-h2" data-rv><Rico>{consola.titulo}</Rico></h2>
+            </div>
+            <Consola sistema={p.sistema} consola={consola} colores={idea.lobulos.map((l) => l.color)} />
+            <p className="ch-demo-note" data-rv>{consola.nota}</p>
+          </div>
+        </section>
+
+        {/* Decisiones: dónde viven hoy y qué se resuelve solo con el criterio escrito */}
+        <section className="ch-sec">
+          <div className="ch-wrap">
+            <div className="ch-head">
+              <p className="ch-eyebrow" data-rv>{procesos.eyebrow}</p>
+              <h2 className="ch-h2" data-rv><Rico>{procesos.titulo}</Rico></h2>
+              {procesos.bajada && <p className="ch-lead" data-rv>{procesos.bajada}</p>}
+            </div>
+            <div>
+              {procesos.items.map((it) => (
+                <div key={it.titulo} className="ch-proc" data-rv>
+                  <h3>{it.titulo}</h3>
+                  <div className="was"><small>{procesos.rotuloHoy}</small><span>{it.hoy}</span></div>
+                  <div className="now"><small>{procesos.rotuloCon}</small><span>{it.con}</span></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {beneficios && (
           <section className="ch-sec">
             <div className="ch-wrap">
@@ -131,38 +191,6 @@ export function Historia({ p }: { p: PresentacionCuenta }) {
             </div>
           </section>
         )}
-
-        {/* Consola de ejemplo */}
-        <section className="ch-sec">
-          <div className="ch-wrap">
-            <div className="ch-head ch-centro">
-              <p className="ch-eyebrow" data-rv>{consola.eyebrow}</p>
-              <h2 className="ch-h2" data-rv><Rico>{consola.titulo}</Rico></h2>
-            </div>
-            <Consola sistema={p.sistema} rotulo={consola.rotulo} demos={consola.demos} colores={idea.lobulos.map((l) => l.color)} />
-            <p className="ch-demo-note" data-rv>{consola.nota}</p>
-          </div>
-        </section>
-
-        {/* Decisiones: dónde viven hoy y qué se resuelve solo con el criterio escrito */}
-        <section className="ch-sec">
-          <div className="ch-wrap">
-            <div className="ch-head">
-              <p className="ch-eyebrow" data-rv>{procesos.eyebrow}</p>
-              <h2 className="ch-h2" data-rv><Rico>{procesos.titulo}</Rico></h2>
-              {procesos.bajada && <p className="ch-lead" data-rv>{procesos.bajada}</p>}
-            </div>
-            <div>
-              {procesos.items.map((it) => (
-                <div key={it.titulo} className="ch-proc" data-rv>
-                  <h3>{it.titulo}</h3>
-                  <div className="was"><small>{procesos.rotuloHoy}</small><span>{it.hoy}</span></div>
-                  <div className="now"><small>{procesos.rotuloCon}</small><span>{it.con}</span></div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
       </div>
 
       {/* 5. Etapas: el cerebro se enciende por partes */}

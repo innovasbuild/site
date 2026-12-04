@@ -3,8 +3,8 @@ import type { PresentacionCuenta } from "./types"
 /**
  * Grupo OMINT · División Clínicas. En voseo: va para Diego Martinez, director de la división, con quien se habla así.
  * Estructura, ejes y áreas: perfil profesional de Diego Martinez (consultado el 2026-12-01). La facturación de la
- * división no se publica acá. Los dolores de "hoy" son hipótesis para validar con él. Los datos de la consola son
- * inventados y los financiadores van sin nombre.
+ * división no se publica acá. Los dolores de "hoy" son hipótesis para validar con él. Los datos de la consola de skills
+ * y de la tabla de lo repetitivo son inventados, y los financiadores van sin nombre.
  * Los lóbulos son los cuatro ejes de su portafolio: crecimiento rentable, experiencia del paciente, red ambulatoria
  * y organización ágil.
  */
@@ -21,7 +21,7 @@ export const grupoOmint: PresentacionCuenta = {
   portada: {
     eyebrow: "Grupo OMINT · División Clínicas · Central IA",
     titulo: "Tres clínicas.\nUna red ambulatoria.\n*Un solo cerebro.*",
-    bajada: "Central IA reúne lo que la división sabe hacer en cada sede y lo convierte en respuestas, con permisos y con una persona que decide.",
+    bajada: "Central IA toma el trabajo que se repite en cada sede, con el criterio de la división, y deja al equipo en lo que pide criterio. Con permisos y con una persona que decide.",
     pista: "Bajá para ver cómo",
   },
 
@@ -98,10 +98,28 @@ export const grupoOmint: PresentacionCuenta = {
     pasos: [
       { rotulo: "Fuentes", titulo: "Lo que ya existe", texto: "El sistema de gestión, la facturación, las liquidaciones de los financiadores, las encuestas y las planillas de cada sede. Todo sigue en su lugar." },
       { rotulo: "Brain", titulo: "La memoria de la división", texto: "Cómo se factura a cada financiador, qué motivos de débito se repiten, cómo se resuelve un reclamo y qué procedimiento vale en las tres clínicas." },
-      { rotulo: "Central IA", titulo: "El cerebro", texto: "Responde con todas las fuentes a la vez, muestra de dónde sale cada dato y prepara el trabajo para que el equipo lo apruebe.", central: true },
+      { rotulo: "Central IA", titulo: "El cerebro", texto: "Corre las skills con todas las fuentes a la vez, muestra de dónde sale cada dato y deja el trabajo listo para que el equipo lo apruebe.", central: true },
       { rotulo: "Equipos", titulo: "Con las herramientas de siempre", texto: "Desde la plataforma o desde el asistente de IA que cada uno ya usa, con los mismos permisos." },
     ],
     nota: "Cada persona ve lo que le corresponde según su función y su sede.",
+  },
+
+  repetitivo: {
+    eyebrow: "Lo repetitivo, medido",
+    titulo: "Lo que se repite en las tres clínicas,\n*medido.*",
+    bajada: "Cuando el criterio de la división queda escrito, el trabajo que se repite se hace solo. Lo que pide criterio sigue en manos de quien decide.",
+    rotulo: "Ejemplo ilustrativo · datos inventados",
+    columnas: ["Tarea", "Por mes", "Horas por mes", "La toma"],
+    tipos: { regla: "Una regla", skill: "Una skill", persona: "Una persona" },
+    filas: [
+      { tarea: "Reclamos de débitos a financiadores", volumen: "1.400 débitos", horas: "180 horas", tipo: "skill" },
+      { tarea: "Control de carga antes de facturar", volumen: "9.000 prácticas", horas: "150 horas", tipo: "regla" },
+      { tarea: "Respuesta a reclamos de pacientes", volumen: "220 reclamos", horas: "60 horas", tipo: "skill" },
+      { tarea: "Tablero del Comité Directivo", volumen: "1 tablero", horas: "40 horas", tipo: "skill" },
+      { tarea: "Demanda de la red ambulatoria", volumen: "4 informes", horas: "32 horas", tipo: "skill" },
+      { tarea: "Débitos fuera del criterio de cada financiador", volumen: "25 casos", horas: "30 horas", tipo: "persona" },
+    ],
+    total: "462 horas por mes que la división deja de hacer a mano.",
   },
 
   beneficios: {
@@ -115,60 +133,95 @@ export const grupoOmint: PresentacionCuenta = {
     items: [
       { titulo: "Margen que hoy se pierde", texto: "Débitos detectados antes de que se apliquen y refacturados con el motivo justo." },
       { titulo: "El directorio, con el dato al día", texto: "El tablero de cada clínica y de la red sale solo, con la fuente de cada número." },
-      { titulo: "Un estándar que se cumple", texto: "El procedimiento de la división está a una pregunta de distancia, en cualquier sede y a cualquier hora." },
-      { titulo: "Crecer sin empezar de cero", texto: "Cada centro nuevo arranca con lo que la red ya aprendió." },
+      { titulo: "Un estándar que se cumple", texto: "El procedimiento vigente se aplica igual en las tres sedes, y Central IA avisa cuando una se aparta." },
+      { titulo: "Crecer sin sumar gente al mismo ritmo", texto: "Las horas que hoy van a débitos, tableros y reclamos vuelven al equipo. Cada centro nuevo arranca con lo que la red ya aprendió." },
     ],
     fuente: "Estructura de la División Clínicas de Grupo OMINT según el perfil profesional de su director.",
   },
 
   consola: {
-    eyebrow: "Central IA en acción",
-    titulo: "Preguntar es\nasí de simple.",
+    eyebrow: "Skills en marcha",
+    titulo: "El trabajo que se repite,\n*lo hace una skill.*",
     rotulo: "Ejemplo ilustrativo · datos inventados",
-    nota: "Probá los cuatro ejemplos. Lo que sale hacia un financiador o un paciente lo confirma alguien del equipo.",
-    demos: [
+    nota: "Lo que sale hacia un financiador o un paciente lo aprueba alguien del equipo. Y si alguien necesita algo puntual, le pregunta a Central IA desde la plataforma o desde su asistente.",
+    rotulos: { enMarcha: "En marcha", listo: "Listo para revisar", antes: "Antes", ahora: "Ahora" },
+    skills: [
       {
         pestana: "Débitos",
-        pregunta: "Por qué subieron los débitos del Financiador A en octubre?",
-        respuesta: [
-          { texto: "Subieron 38% contra septiembre. Casi todo se explica por tres motivos:" },
-          { filas: [["Falta de autorización previa", "41% · sobre todo en Del Sol"], ["Código de prestación mal cargado", "27% · prácticas de diagnóstico por imágenes"], ["Documentación incompleta", "19% · internaciones de más de 5 días"]] },
-          { texto: "Los dos primeros son recuperables: hay 112 casos dentro del plazo de refacturación. Te preparo los reclamos con la documentación de cada uno?" },
-          { acciones: { si: "Preparar los reclamos", no: "Después", hecho: "112 reclamos listos para revisar. Todavía no se envió nada al financiador.", descartado: "Quedan para después." } },
+        nombre: "Reclamos de débitos",
+        disparador: "Cuando llega la liquidación de un financiador",
+        pasos: [
+          "Leyó la liquidación de octubre del Financiador A",
+          "Separó 318 débitos por motivo y por clínica",
+          "Aplicó el criterio de reclamo de ese financiador",
+          "Armó 112 reclamos con la documentación de cada caso",
+        ],
+        resultado: [
+          { texto: "Los débitos subieron 38% contra septiembre. Tres motivos explican casi todo:" },
+          { filas: [["Falta de autorización previa", "41% · sobre todo en Del Sol"], ["Código de prestación mal cargado", "27% · diagnóstico por imágenes"], ["Documentación incompleta", "19% · internaciones de más de 5 días"]] },
+          { texto: "Los dos primeros son recuperables: 112 casos dentro del plazo de refacturación, con el argumento que ya funcionó con este financiador." },
+          { acciones: { si: "Aprobar los reclamos", no: "Después", hecho: "112 reclamos aprobados y listos para enviar. Todavía no se envió nada al financiador.", descartado: "Quedan para después." } },
           { fuente: "Fuente: liquidaciones del Financiador A, facturación y procedimiento de débitos de la división" },
         ],
+        antes: "180 horas por mes",
+        ahora: "8 horas de revisión por mes",
       },
       {
         pestana: "Pacientes",
-        pregunta: "Qué se repite en los reclamos de pacientes de este mes, por clínica?",
-        respuesta: [
-          { texto: "Entraron 214 reclamos. Lo que más se repite en cada sede:" },
-          { filas: [["Bazterrica", "Demoras en la admisión de guardia"], ["Santa Isabel", "Turnos de imágenes reprogramados"], ["Del Sol", "Información al alta"]] },
-          { texto: "Santa Isabel bajó un 30% los reclamos por alta con un instructivo de egreso que armó en marzo. Te preparo la propuesta para llevarlo a Del Sol?" },
-          { acciones: { si: "Preparar la propuesta", no: "Ahora no", hecho: "Propuesta lista para el jefe de Calidad de Del Sol.", descartado: "Sin cambios." } },
-          { fuente: "Fuente: registro de reclamos, encuestas de egreso y procedimiento de alta de Santa Isabel" },
+        nombre: "Respuesta a reclamos de pacientes",
+        disparador: "Cuando entra un reclamo",
+        pasos: [
+          "Leyó el reclamo y el registro de la atención",
+          "Lo clasificó por motivo y por sede",
+          "Aplicó la política de respuesta de la división",
+          "Preparó la respuesta y avisó al jefe de servicio",
         ],
+        resultado: [
+          { filas: [["Sede", "Del Sol"], ["Motivo", "Información al alta"], ["Política de respuesta", "Entra en la regla"]] },
+          { texto: "La respuesta suma el instructivo de egreso que usa Santa Isabel, que bajó un 30% los reclamos por alta." },
+          { acciones: { si: "Aprobar la respuesta", no: "Revisar", hecho: "Respuesta aprobada. Todavía no se envió nada al paciente.", descartado: "Queda para revisar con Calidad." } },
+          { fuente: "Fuente: registro de reclamos, política de respuesta y procedimiento de alta de Santa Isabel" },
+        ],
+        antes: "60 horas por mes",
+        ahora: "10 horas de revisión por mes",
       },
       {
         pestana: "Red ambulatoria",
-        pregunta: "Dónde conviene abrir el próximo centro médico?",
-        respuesta: [
-          { texto: "Crucé la procedencia de los pacientes de los centros actuales con las derivaciones a las clínicas. Tres zonas destacan:" },
+        nombre: "Demanda de la red ambulatoria",
+        disparador: "Corre los lunes a las 7:00",
+        pasos: [
+          "Leyó la agenda de la semana de los centros médicos",
+          "Cruzó la procedencia de los pacientes con las derivaciones a cada clínica",
+          "Comparó con las últimas 4 semanas",
+          "Marcó las zonas con demanda sin cubrir",
+        ],
+        resultado: [
+          { texto: "Tres zonas siguen destacando esta semana:" },
           { filas: [["Zona norte · corredor Panamericana", "1 de cada 4 pacientes viaja más de 40 minutos"], ["Zona oeste", "Alta derivación a Bazterrica sin centro cercano"], ["CABA sur", "Demanda de odontología sin cubrir"]] },
-          { texto: "Te armo el caso de negocio de la primera, con la demanda estimada y la derivación esperada a cada clínica?" },
-          { acciones: { si: "Armar el caso", no: "Después", hecho: "Caso de negocio armado, listo para revisar antes del directorio.", descartado: "Queda para después." } },
+          { acciones: { si: "Sumar al tablero del Comité", no: "Ahora no", hecho: "Sumado al tablero del mes, listo para revisar antes del Comité.", descartado: "Queda en el informe semanal." } },
           { fuente: "Fuente: agenda de los centros médicos, derivaciones e internaciones de las clínicas" },
         ],
+        antes: "8 horas por semana",
+        ahora: "30 minutos de revisión",
       },
       {
         pestana: "Comité Directivo",
-        pregunta: "Armame el tablero del mes para el Comité Directivo.",
-        respuesta: [
-          { texto: "Listo. Avance de cada eje contra el objetivo del mes:" },
+        nombre: "Tablero del Comité Directivo",
+        disparador: "Al cierre de cada mes",
+        pasos: [
+          "Juntó el sistema de gestión, la facturación y las encuestas de las tres clínicas",
+          "Calculó el avance de cada eje contra el objetivo del mes",
+          "Explicó cada desvío con su dato de origen",
+          "Armó el tablero de la división",
+        ],
+        resultado: [
           { barras: [{ etiqueta: "Rentabilidad", valor: 94, lobulo: 0 }, { etiqueta: "Pacientes", valor: 103, lobulo: 1 }, { etiqueta: "Red", valor: 88, lobulo: 2 }, { etiqueta: "Organización", valor: 97, lobulo: 3 }] },
           { archivo: "Tablero mensual · División Clínicas" },
+          { acciones: { si: "Enviar al Comité", no: "Revisar", hecho: "Tablero aprobado. Todavía no se envió al Comité.", descartado: "Queda para revisar." } },
           { fuente: "Fuente: sistema de gestión, facturación, encuestas de pacientes y agenda ambulatoria" },
         ],
+        antes: "40 horas por mes",
+        ahora: "1 hora de revisión",
       },
     ],
   },
@@ -194,8 +247,8 @@ export const grupoOmint: PresentacionCuenta = {
     rotuloResultado: "Resultado:",
     fases: [
       { rotulo: "Radar", titulo: "Primero, el mapa", texto: "Relevamos con cada área qué sistemas usa, dónde está el dato de cada clínica y dónde se pierde más margen.", resultado: "el plan a dos años y la primera ola definida." },
-      { rotulo: "Ola 0", titulo: "Facturación y procedimientos", texto: "El brain de la división con sus permisos, conectado a la facturación, y los débitos como primer circuito.", resultado: "débitos recuperados medidos contra la línea de base." },
-      { rotulo: "Ola 1", titulo: "Pacientes y red", texto: "Reclamos, calidad y agenda de los centros médicos se suman al cerebro, con el tablero del Comité Directivo.", resultado: "el tablero mensual de los cuatro ejes, sin armarlo a mano." },
+      { rotulo: "Ola 0", titulo: "Facturación y procedimientos", texto: "El brain de la división con sus permisos, conectado a la facturación, y los débitos como primer circuito.", resultado: "2 circuitos funcionando solos, débitos y control de carga, y 330 horas por mes liberadas." },
+      { rotulo: "Ola 1", titulo: "Pacientes y red", texto: "Reclamos, calidad y agenda de los centros médicos se suman al cerebro, con el tablero del Comité Directivo.", resultado: "3 circuitos más funcionando solos, con el tablero del Comité incluido, y 132 horas por mes liberadas." },
       { rotulo: "Ola 2", titulo: "De la división al grupo", texto: "Hotelería, mantenimiento y nuevas sedes se suman, y el modelo queda listo para otras unidades del grupo, cada una con sus permisos.", resultado: "la división como la unidad que mostró cómo se adopta IA con gobierno." },
     ],
     nota: "Ilustrativo. El orden de los ejes se define en el Radar.",
@@ -208,8 +261,8 @@ export const grupoOmint: PresentacionCuenta = {
       { titulo: "Una persona confirma", texto: "Central IA prepara reclamos, informes y mensajes. Lo que sale hacia un financiador o un paciente lo aprueba alguien del equipo." },
       { titulo: "Datos de salud protegidos", texto: "Los datos de los pacientes se tratan como datos sensibles, según las leyes 25.326 y 26.529, con acceso por función." },
       { titulo: "Cada uno ve lo suyo", texto: "Permisos por persona, por área y por sede, iguales en la plataforma y en el asistente de cada uno." },
-      { titulo: "Cada respuesta, con su fuente", texto: "Central IA muestra de dónde salió cada número. Si le falta el dato, lo dice." },
-      { titulo: "Todo queda registrado", texto: "Quién preguntó, qué vio y qué se confirmó, en un registro inalterable." },
+      { titulo: "Cada resultado, con su fuente", texto: "Central IA muestra de dónde salió cada número. Si le falta el dato, lo dice." },
+      { titulo: "Todo queda registrado", texto: "Quién pidió, qué vio y qué se confirmó, en un registro inalterable." },
       { titulo: "Todo es del grupo", texto: "El conocimiento y los datos quedan a nombre de Grupo OMINT." },
     ],
   },

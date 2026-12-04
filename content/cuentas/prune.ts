@@ -15,7 +15,7 @@ import type { PresentacionCuenta } from "./types"
  * No se encontró ERP ni CRM. Mishka (comparte administración con Prüne desde 2016) queda fuera de la página.
  * El número de locales queda fuera: las fuentes no coinciden.
  * Hipótesis para validar con Sebastián: los dolores de "hoy", las decisiones de la tabla y el orden de las olas.
- * Los datos de la consola son inventados. Sin nombres de personas.
+ * Los datos de la consola y de la tabla de lo repetitivo son inventados. Sin nombres de personas.
  */
 export const prune: PresentacionCuenta = {
   slug: "prune",
@@ -30,7 +30,7 @@ export const prune: PresentacionCuenta = {
   portada: {
     eyebrow: "Prüne · Central IA",
     titulo: "27 años haciendo carteras.\nSeis países.\n*Un solo cerebro.*",
-    bajada: "Central IA reúne lo que Prüne sabe hacer, del taller a cada tienda, y lo convierte en respuestas, con permisos y con una persona que decide.",
+    bajada: "Central IA toma el trabajo que se repite en Prüne, del taller a cada tienda, con el criterio de quien más sabe. El equipo aprueba y se queda con lo que pide criterio.",
     pista: "Bajá para ver cómo",
   },
 
@@ -126,60 +126,113 @@ export const prune: PresentacionCuenta = {
       { titulo: "Cada apertura, más rápida", texto: "La tienda o la franquicia nueva arranca con el manual, la inducción y lo que aprendieron las demás." },
       { titulo: "La clienta, con una sola respuesta", texto: "Lo que vale en la tienda vale en la web y en WhatsApp, en los seis países." },
       { titulo: "El criterio, escrito", texto: "Lo que hoy sabe la familia y el equipo de diseño queda en el método de Prüne, aprobado por quien corresponde." },
-      { titulo: "Capacidad que queda disponible", texto: "El trabajo repetitivo pasa a agentes con aprobación humana, y el equipo se queda con lo que pide criterio." },
+      { titulo: "Crecer sin sumar gente al mismo ritmo", texto: "Cada tienda, franquicia o país nuevo suma trabajo que ya hacen las skills. El equipo crece por lo que pide criterio, no por lo que se repite." },
     ],
     fuente: "Prüne según La Nación (septiembre de 2024) y EY / La Nación, Hacedores que inspiran (2024).",
   },
 
-  consola: {
-    eyebrow: "Central IA en acción",
-    titulo: "Preguntar es\nasí de simple.",
+  repetitivo: {
+    eyebrow: "Lo repetitivo, medido",
+    titulo: "Mucho del trabajo de Prüne\n*se repite todas las semanas.*",
+    bajada: "Cuando el criterio de quien más sabe queda escrito, el trabajo que se repite lo toma una regla o una skill. El equipo se queda con lo que pide criterio.",
     rotulo: "Ejemplo ilustrativo · datos inventados",
-    nota: "Probá los cuatro ejemplos. Lo que sale hacia una clienta o un franquiciado lo confirma alguien del equipo.",
-    demos: [
+    columnas: ["Tarea", "Por mes", "Horas por mes", "La toma"],
+    tipos: { regla: "Una regla", skill: "Una skill", persona: "Una persona" },
+    filas: [
+      { tarea: "Consultas de stock por WhatsApp", volumen: "2.400", horas: "200", tipo: "skill" },
+      { tarea: "Cambios y excepciones en tiendas", volumen: "900", horas: "75", tipo: "regla" },
+      { tarea: "Planes de apertura", volumen: "1", horas: "30", tipo: "skill" },
+      { tarea: "Propuestas de reposición", volumen: "4", horas: "24", tipo: "skill" },
+      { tarea: "Lista de outlet", volumen: "1", horas: "16", tipo: "skill" },
+      { tarea: "Qué entra en la próxima colección", volumen: "1", horas: "20", tipo: "persona" },
+    ],
+    total: "345 horas por mes que el equipo deja de hacer a mano.",
+  },
+
+  consola: {
+    eyebrow: "Skills en marcha",
+    titulo: "El trabajo que se repite,\n*lo hace una skill.*",
+    rotulo: "Ejemplo ilustrativo · datos inventados",
+    nota: "Probá las cuatro. Lo que sale hacia una clienta o un franquiciado lo aprueba alguien del equipo. Y si alguien necesita algo puntual, le pregunta a Central IA desde la plataforma o desde su asistente.",
+    rotulos: { enMarcha: "En marcha", listo: "Listo para revisar", antes: "Antes", ahora: "Ahora" },
+    skills: [
       {
-        pestana: "Franquicias",
-        pregunta: "Una clienta quiere cambiar una cartera que compró hace 45 días en otra tienda. Se lo acepto?",
-        respuesta: [
-          { texto: "Sí, con nota de crédito. Para este caso:" },
-          { filas: [["Plazo general", "30 días con ticket"], ["Excepción aprobada", "Hasta 60 días si el producto está sin uso y con etiqueta"], ["Compra en otra tienda", "Se acepta en toda la red, propia o franquiciada"]] },
-          { texto: "Te dejo cargada la nota de crédito para que la revises antes de entregarla." },
-          { fuente: "Fuente: política de cambios vigente, aprobada por la dirección comercial" },
+        pestana: "Reposición",
+        nombre: "Reposición semanal",
+        disparador: "Corre los lunes a las 7:00",
+        pasos: [
+          "Leyó el stock por RFID de cada tienda",
+          "Cruzó la venta de las últimas cuatro semanas",
+          "Aplicó el criterio de reposición aprobado",
+          "Armó el envío de cada tienda desde el centro de distribución",
         ],
+        resultado: [
+          { texto: "Propuesta de envío para esta semana:" },
+          { filas: [["Tiendas con envío", "41 de 48"], ["Unidades", "3.860"], ["Quiebres evitados", "126 modelos que se agotaban antes del jueves"]] },
+          { archivo: "Reposición · semana 49" },
+          { acciones: { si: "Aprobar el envío", no: "Revisar", hecho: "Envío aprobado. El centro de distribución ya lo tiene para preparar.", descartado: "Queda para revisar con logística." } },
+          { fuente: "Fuente: stock por RFID, ventas por tienda y criterio de reposición vigente" },
+        ],
+        antes: "6 horas por semana",
+        ahora: "20 minutos de revisión",
       },
       {
-        pestana: "Colección",
-        pregunta: "Qué modelos de la temporada pasada conviene reeditar?",
-        respuesta: [
-          { texto: "Crucé la venta, las devoluciones y lo que preguntaron las clientas en cada país:" },
-          { barras: [{ etiqueta: "Bandolera mediana", valor: 92, lobulo: 3 }, { etiqueta: "Tote de cuero", valor: 85, lobulo: 3 }, { etiqueta: "Mochila chica", valor: 64, lobulo: 3 }, { etiqueta: "Clutch metalizado", valor: 38, lobulo: 3 }] },
-          { texto: "Las dos primeras se agotaron antes de la mitad de temporada en Argentina y Chile. La clutch va mejor en Perú que en el resto." },
-          { archivo: "Propuesta de reedición · SS27" },
-          { fuente: "Fuente: ventas por tienda y país, devoluciones y consultas de WhatsApp" },
+        pestana: "WhatsApp",
+        nombre: "Consultas de stock por WhatsApp",
+        disparador: "Cuando una clienta escribe por WhatsApp",
+        pasos: [
+          "Reconoció el modelo que vio en la web",
+          "Buscó el stock por RFID en las tiendas de su zona",
+          "Aplicó la política de reservas",
+          "Redactó la respuesta con el tono de Prüne",
         ],
-      },
-      {
-        pestana: "Clientas",
-        pregunta: "Me escribió una clienta por WhatsApp: la tote negra que vio en la web, la tienen en Unicenter?",
-        respuesta: [
-          { texto: "Sí. Según el RFID de esta mañana:" },
-          { filas: [["Unicenter", "2 unidades"], ["Alto Palermo", "1 unidad"], ["Web", "Disponible, envío en 48 horas"]] },
-          { texto: "Te preparo la respuesta con la reserva por 24 horas en Unicenter?" },
-          { acciones: { si: "Preparar la respuesta", no: "Después", hecho: "Respuesta lista para revisar. Todavía no se envió nada.", descartado: "Queda para después." } },
+        resultado: [
+          { texto: "La tote negra está disponible:" },
+          { filas: [["Unicenter", "2 unidades · reserva por 24 horas"], ["Alto Palermo", "1 unidad"], ["Web", "Envío en 48 horas"]] },
+          { acciones: { si: "Enviar la respuesta", no: "Editar", hecho: "Respuesta enviada y reserva cargada en Unicenter.", descartado: "Queda en la bandeja para editar." } },
           { fuente: "Fuente: stock por RFID, catálogo de la web y política de reservas" },
         ],
+        antes: "200 horas por mes",
+        ahora: "40 horas de revisión",
+      },
+      {
+        pestana: "Outlet",
+        nombre: "Lista de outlet",
+        disparador: "Al cierre de cada mes",
+        pasos: [
+          "Midió las semanas en tienda de cada modelo",
+          "Calculó la rotación por país",
+          "Aplicó las señales de outlet aprobadas",
+          "Separó lo que conviene mover entre países",
+        ],
+        resultado: [
+          { texto: "Propuesta de este mes:" },
+          { barras: [{ etiqueta: "A outlet", valor: 18, lobulo: 3 }, { etiqueta: "Mover de país", valor: 9, lobulo: 2 }, { etiqueta: "Sigue en tienda", valor: 73, lobulo: 0 }] },
+          { archivo: "Outlet · propuesta de diciembre" },
+          { acciones: { si: "Aprobar la lista", no: "Revisar", hecho: "Lista aprobada. Las tiendas la reciben con su envío.", descartado: "Queda para la reunión de producto." } },
+          { fuente: "Fuente: ventas y stock por país, señales de outlet aprobadas por la dirección" },
+        ],
+        antes: "16 horas por mes",
+        ahora: "1 hora de revisión",
       },
       {
         pestana: "Aperturas",
-        pregunta: "Armame el plan para la próxima apertura en Chile.",
-        respuesta: [
-          { texto: "Listo. Tomé el plan estándar y le sumé lo que aprendimos en las últimas aperturas fuera de Argentina:" },
-          { filas: [["8 semanas antes", "Selección del equipo e inducción en una tienda de Santiago"], ["4 semanas antes", "Surtido con lo que más vende en Chile, no en Buenos Aires"], ["Apertura", "Lanzamiento con la base de clientas de la zona"]] },
-          { archivo: "Plan de apertura · Chile" },
-          { texto: "Te armo las invitaciones para el equipo y el aviso a las clientas?" },
-          { acciones: { si: "Armar invitaciones", no: "Después", hecho: "Invitaciones y aviso listos para revisar. Todavía no se envió nada.", descartado: "Quedan para después." } },
-          { fuente: "Fuente: plan estándar de aperturas, minutas de las últimas aperturas y ventas por país" },
+        nombre: "Plan de apertura",
+        disparador: "Cuando se confirma un local nuevo",
+        pasos: [
+          "Tomó el plan estándar de apertura",
+          "Sumó lo aprendido en las últimas aperturas del país",
+          "Armó el surtido con lo que más vende en la zona",
+          "Preparó la inducción y el aviso a las clientas",
         ],
+        resultado: [
+          { filas: [["8 semanas antes", "Selección del equipo e inducción en una tienda de Santiago"], ["4 semanas antes", "Surtido con lo que más vende en Chile"], ["Apertura", "Aviso a la base de clientas de la zona"]] },
+          { archivo: "Plan de apertura · Chile" },
+          { acciones: { si: "Aprobar el plan", no: "Revisar", hecho: "Plan aprobado. Invitaciones y aviso listos para revisar; todavía no se envió nada.", descartado: "Queda para revisar." } },
+          { fuente: "Fuente: plan estándar, minutas de las últimas aperturas y ventas por país" },
+        ],
+        antes: "30 horas por apertura",
+        ahora: "3 horas de revisión",
       },
     ],
   },
@@ -205,9 +258,9 @@ export const prune: PresentacionCuenta = {
     rotuloResultado: "Resultado:",
     fases: [
       { rotulo: "Radar", titulo: "Tres o cuatro horas con la dirección", texto: "Recorremos los frentes de Prüne, elegimos por dónde arrancar y armamos el plan a dos años, con datos, agentes y herramientas.", resultado: "un plan concreto y la primera ola dimensionada." },
-      { rotulo: "Ola 0", titulo: "Tiendas y franquicias", texto: "El manual, la política de cambios y la inducción escritos en el brain, y las consultas de las tiendas como primer circuito.", resultado: "cada local, propio o franquiciado, con el mismo criterio." },
-      { rotulo: "Ola 1", titulo: "Online, clientas y países", texto: "La web, WhatsApp y la atención con una sola respuesta, y cada país con lo que Prüne ya sabe.", resultado: "la clienta atendida igual en todos los canales y en los seis países." },
-      { rotulo: "Ola 2", titulo: "Diseño, producto y operación", texto: "La colección, la reposición y el abastecimiento con el criterio de quien más sabe, a la vista de quien decide.", resultado: "una sola memoria para toda Prüne." },
+      { rotulo: "Ola 0", titulo: "Tiendas y franquicias", texto: "El manual, la política de cambios y la inducción escritos en el brain, y las consultas de las tiendas como primer circuito.", resultado: "la reposición y los cambios funcionando solos, y 99 horas por mes liberadas." },
+      { rotulo: "Ola 1", titulo: "Online, clientas y países", texto: "La web, WhatsApp y la atención con una sola respuesta, y cada país con lo que Prüne ya sabe.", resultado: "las consultas de stock y las aperturas funcionando solas, y 230 horas por mes más." },
+      { rotulo: "Ola 2", titulo: "Diseño, producto y operación", texto: "La colección, la reposición y el abastecimiento con el criterio de quien más sabe, a la vista de quien decide.", resultado: "la lista de outlet sola, y diseño con todo el dato a mano para decidir." },
     ],
     nota: "Tres meses por ola, con algo funcionando al final de cada una. Al cierre se decide seguir, reordenar o pausar.",
   },

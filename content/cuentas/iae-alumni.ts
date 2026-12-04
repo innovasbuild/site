@@ -3,7 +3,8 @@ import type { PresentacionCuenta } from "./types"
 /**
  * IAE Alumni (IAE Business School). En voseo: va para una persona con la que se habla así.
  * Cifras de la comunidad: iae.edu.ar/alumni (consultado el 2026-12-01). Tamaño del equipo: dato de Mati.
- * Los dolores de "hoy" son hipótesis para validar con el equipo. Los datos de la consola son inventados.
+ * Los dolores de "hoy" son hipótesis para validar con el equipo. Los datos de la consola de skills y de la tabla de lo
+ * repetitivo son inventados.
  * El CRM se nombra en genérico hasta confirmar cuál usan (probablemente Dynamics 365). El foco es lo que suma
  * Central IA sobre el CRM: la memoria del equipo, las fuentes de afuera del CRM y agentes con su criterio.
  */
@@ -20,7 +21,7 @@ export const iaeAlumni: PresentacionCuenta = {
   portada: {
     eyebrow: "IAE Alumni · Central IA",
     titulo: "21.000 alumni.\nUn equipo de cinco.\n*Un solo cerebro.*",
-    bajada: "Central IA reúne lo que el equipo de Alumni sabe de cada egresado y lo convierte en respuestas, con permisos y con una persona que decide.",
+    bajada: "Central IA toma el trabajo que se repite en Alumni, con el criterio del equipo, y deja a las cinco personas en la relación con cada egresado. Con permisos y con una persona que decide.",
     pista: "Bajá para ver cómo",
   },
 
@@ -98,10 +99,28 @@ export const iaeAlumni: PresentacionCuenta = {
     pasos: [
       { rotulo: "Fuentes", titulo: "Lo que ya existe", texto: "El CRM, las encuestas de eventos, las planillas, la Revista y los mails. Todo sigue en su lugar." },
       { rotulo: "Brain", titulo: "La memoria del equipo", texto: "Cómo se arma cada evento, con qué criterio se elige un speaker, qué tono lleva cada comunicación y qué se aprendió en cada edición." },
-      { rotulo: "Central IA", titulo: "El cerebro", texto: "Responde con todas las fuentes a la vez, muestra de dónde sale cada dato y prepara el trabajo para que el equipo lo apruebe.", central: true },
+      { rotulo: "Central IA", titulo: "El cerebro", texto: "Corre las skills con todas las fuentes a la vez, muestra de dónde sale cada dato y deja el trabajo listo para que el equipo lo apruebe.", central: true },
       { rotulo: "Equipo", titulo: "Con las herramientas de siempre", texto: "Desde la plataforma o desde el asistente de IA que cada uno ya usa, con los mismos permisos." },
     ],
     nota: "Cada persona ve lo que le corresponde según su función.",
+  },
+
+  repetitivo: {
+    eyebrow: "Lo repetitivo, medido",
+    titulo: "Lo que se repite en el equipo,\n*medido.*",
+    bajada: "Cuando el criterio del equipo queda escrito, el trabajo que se repite se hace solo. El tiempo de las cinco personas va a la relación con cada alumni.",
+    rotulo: "Ejemplo ilustrativo · datos inventados",
+    columnas: ["Tarea", "Por mes", "Horas por mes", "La toma"],
+    tipos: { regla: "Una regla", skill: "Una skill", persona: "Una persona" },
+    filas: [
+      { tarea: "Plan y convocatoria de eventos", volumen: "8 eventos", horas: "40 horas", tipo: "skill" },
+      { tarea: "Actualización de cargos y empresas en el CRM", volumen: "900 cambios", horas: "30 horas", tipo: "regla" },
+      { tarea: "Propuesta de speakers", volumen: "4 ciclos", horas: "18 horas", tipo: "skill" },
+      { tarea: "Informe de encuestas de eventos", volumen: "8 encuestas", horas: "16 horas", tipo: "skill" },
+      { tarea: "Informe para la dirección", volumen: "1 informe", horas: "12 horas", tipo: "skill" },
+      { tarea: "Pedidos especiales: becas, descuentos y excepciones", volumen: "15 pedidos", horas: "20 horas", tipo: "persona" },
+    ],
+    total: "116 horas por mes que el equipo de cinco deja de hacer a mano.",
   },
 
   beneficios: {
@@ -113,7 +132,7 @@ export const iaeAlumni: PresentacionCuenta = {
       { valor: 17, texto: "clubes regionales" },
     ],
     items: [
-      { titulo: "Un equipo de cinco que llega a todos", texto: "El criterio del equipo trabaja solo, y el equipo dedica su tiempo a la relación con cada alumni." },
+      { titulo: "Un equipo de cinco que llega a todos", texto: "Las horas de convocatorias, encuestas e informes vuelven al equipo, y la comunidad crece sin sumar gente al mismo ritmo." },
       { titulo: "El impacto del área, con números", texto: "Participación, membresías y aportes, listos para la dirección cuando se necesitan." },
       { titulo: "Un dato que sirve a toda la universidad", texto: "Admisiones, Programas Ejecutivos y Desarrollo encuentran en Alumni a sus mejores candidatos." },
       { titulo: "La innovación que el IAE enseña, aplicada adentro", texto: "El área muestra IA funcionando con gobierno, permisos y resultados medidos." },
@@ -122,53 +141,87 @@ export const iaeAlumni: PresentacionCuenta = {
   },
 
   consola: {
-    eyebrow: "Central IA en acción",
-    titulo: "Preguntar es\nasí de simple.",
+    eyebrow: "Skills en marcha",
+    titulo: "El trabajo que se repite,\n*lo hace una skill.*",
     rotulo: "Ejemplo ilustrativo · datos inventados",
-    nota: "Probá los cuatro ejemplos. Lo que le llega a un alumni lo confirma alguien del equipo.",
-    demos: [
+    nota: "Lo que le llega a un alumni lo aprueba alguien del equipo. Y si alguien necesita algo puntual, le pregunta a Central IA desde la plataforma o desde su asistente.",
+    rotulos: { enMarcha: "En marcha", listo: "Listo para revisar", antes: "Antes", ahora: "Ahora" },
+    skills: [
       {
-        pestana: "Reencuentro",
-        pregunta: "Cómo organizamos el reencuentro del año pasado y qué cambiaríamos?",
-        respuesta: [
-          { texto: "Así lo organizaron, según la minuta del equipo y la encuesta a los asistentes:" },
-          { filas: [["8 semanas antes", "Convocatoria por club y por promoción"], ["4 semanas antes", "Speakers y lugar confirmados"], ["Encuesta", "8,6 de satisfacción · pidieron más networking"]] },
-          { texto: "Para este año propongo sumar 30 minutos de networking y convocar primero por club, que fue el canal que mejor respondió." },
-          { acciones: { si: "Armar el plan", no: "Después", hecho: "Plan armado con las fechas de este año, listo para revisar.", descartado: "Queda para después." } },
+        pestana: "Eventos",
+        nombre: "Plan y convocatoria de eventos",
+        disparador: "Cuando se confirma la fecha de un evento",
+        pasos: [
+          "Leyó la minuta y la encuesta de la edición anterior",
+          "Armó el plan con 8 semanas de anticipación",
+          "Segmentó la convocatoria por club y por promoción",
+          "Preparó las invitaciones con el tono del equipo",
+        ],
+        resultado: [
+          { filas: [["8 semanas antes", "Convocatoria por club y por promoción"], ["4 semanas antes", "Speakers y lugar confirmados"], ["Cambio de este año", "30 minutos más de networking, como pidió la encuesta"]] },
+          { texto: "1.240 invitaciones listas, primero por club, que fue el canal que mejor respondió el año pasado." },
+          { acciones: { si: "Aprobar el plan", no: "Después", hecho: "Plan aprobado. Las invitaciones quedan listas y todavía no se envió nada.", descartado: "Queda para después." } },
           { fuente: "Fuente: minuta del reencuentro 2025, encuesta a asistentes y CRM" },
         ],
+        antes: "40 horas por mes",
+        ahora: "5 horas de revisión por mes",
       },
       {
         pestana: "Encuestas",
-        pregunta: "Qué dijeron los asistentes del último ciclo de IA?",
-        respuesta: [
-          { texto: "Respondieron 64 de los 112 asistentes. Lo más valorado y lo que pidieron:" },
+        nombre: "Informe de encuestas de eventos",
+        disparador: "Cuando cierra la encuesta de un evento",
+        pasos: [
+          "Leyó las 64 respuestas del ciclo de IA",
+          "Agrupó lo más valorado y lo que pidieron",
+          "Cruzó los temas pedidos con el CRM",
+          "Armó la lista para el próximo ciclo",
+        ],
+        resultado: [
           { filas: [["Lo más valorado", "Casos reales de alumni"], ["Lo que pidieron", "Más tiempo para preguntas"], ["Temas para el próximo", "IA en finanzas y en recursos humanos"]] },
-          { texto: "Cruzado con el CRM: 9 de los que pidieron IA en finanzas trabajan en bancos. Te armo la lista para invitarlos al próximo?" },
-          { acciones: { si: "Armar la lista", no: "Ahora no", hecho: "Lista armada. Las invitaciones salen cuando el equipo las apruebe.", descartado: "Sin cambios." } },
+          { texto: "9 de los que pidieron IA en finanzas trabajan en bancos. Quedan propuestos para la convocatoria del próximo ciclo." },
+          { acciones: { si: "Sumarlos a la convocatoria", no: "Ahora no", hecho: "Sumados a la lista. Las invitaciones salen cuando el equipo las apruebe.", descartado: "Sin cambios." } },
           { fuente: "Fuente: encuesta del ciclo y CRM" },
         ],
+        antes: "16 horas por mes",
+        ahora: "2 horas de revisión por mes",
       },
       {
         pestana: "Speakers",
-        pregunta: "Quién puede hablar en el ciclo de IA de marzo, con nuestro criterio de speakers?",
-        respuesta: [
-          { texto: "Con el criterio del equipo (experiencia reciente, buena valoración en eventos anteriores y primera participación del año), estos tres:" },
+        nombre: "Propuesta de speakers",
+        disparador: "Cuando se abre un ciclo nuevo",
+        pasos: [
+          "Leyó el tema y la fecha del ciclo de IA de marzo",
+          "Aplicó el criterio de speakers del equipo",
+          "Revisó la valoración de cada uno en eventos anteriores",
+          "Preparó la terna y los mails de invitación",
+        ],
+        resultado: [
+          { texto: "Experiencia reciente, buena valoración y primera participación del año. Estos tres cumplen el criterio:" },
           { filas: [["Directora de datos", "Banca · EMBA 2012"], ["CTO", "Retail · MBA 2016"], ["Socio", "Consultora · PDD 2018"]] },
-          { texto: "Te preparo el mail de invitación para cada uno, con el tono que usamos para speakers?" },
-          { acciones: { si: "Sí, prepararlos", no: "Después", hecho: "Borradores listos para revisar. Todavía no se envió nada.", descartado: "Quedan para después." } },
+          { acciones: { si: "Aprobar las invitaciones", no: "Después", hecho: "Invitaciones aprobadas. Todavía no se envió nada.", descartado: "Quedan para después." } },
           { fuente: "Fuente: criterio de speakers del equipo, encuestas de eventos y CRM" },
         ],
+        antes: "18 horas por mes",
+        ahora: "2 horas de revisión por mes",
       },
       {
-        pestana: "Informe del trimestre",
-        pregunta: "Armame el informe del trimestre para la dirección.",
-        respuesta: [
-          { texto: "Listo. Participación, membresías y aportes del trimestre, contra el objetivo:" },
+        pestana: "Dirección",
+        nombre: "Informe para la dirección",
+        disparador: "Al cierre de cada mes",
+        pasos: [
+          "Juntó el CRM, las encuestas y los aportes del mes",
+          "Calculó participación, membresías y aportes contra el objetivo",
+          "Explicó cada desvío con su dato de origen",
+          "Armó el informe del área",
+        ],
+        resultado: [
           { barras: [{ etiqueta: "Eventos", valor: 108, lobulo: 1 }, { etiqueta: "Membresías", valor: 96, lobulo: 3 }, { etiqueta: "Aportes", valor: 101, lobulo: 3 }] },
-          { archivo: "Informe trimestral · Alumni" },
+          { archivo: "Informe mensual · Alumni" },
+          { acciones: { si: "Enviar a la dirección", no: "Revisar", hecho: "Informe aprobado. Todavía no se envió a la dirección.", descartado: "Queda para revisar." } },
           { fuente: "Fuente: CRM, encuestas de eventos y desarrollo institucional" },
         ],
+        antes: "12 horas por mes",
+        ahora: "1 hora de revisión",
       },
     ],
   },
@@ -193,8 +246,8 @@ export const iaeAlumni: PresentacionCuenta = {
     rotuloResultado: "Resultado:",
     fases: [
       { rotulo: "Radar", titulo: "Primero, el mapa", texto: "Relevamos con el equipo qué usa cada frente, dónde están los datos de los alumni y por dónde conviene empezar.", resultado: "el plan a dos años y la primera ola definida." },
-      { rotulo: "Ola 0", titulo: "La comunidad en un lugar", texto: "El brain de Alumni con la memoria del equipo y sus permisos, conectado al CRM, y la organización de eventos como primer circuito.", resultado: "el próximo evento organizado con el paso a paso y lo aprendido." },
-      { rotulo: "Ola 1", titulo: "Eventos y desarrollo", texto: "Encuestas, informes para la dirección y seguimiento de membresías y aportes, todo cruzado con el CRM.", resultado: "el impacto del área medido contra la línea de base." },
+      { rotulo: "Ola 0", titulo: "La comunidad en un lugar", texto: "El brain de Alumni con la memoria del equipo y sus permisos, conectado al CRM, y la organización de eventos como primer circuito.", resultado: "2 circuitos funcionando solos, eventos y CRM, y 70 horas por mes liberadas." },
+      { rotulo: "Ola 1", titulo: "Eventos y desarrollo", texto: "Encuestas, informes para la dirección y seguimiento de membresías y aportes, todo cruzado con el CRM.", resultado: "3 circuitos más funcionando solos, encuestas, speakers e informe, y 46 horas por mes liberadas." },
       { rotulo: "Ola 2", titulo: "Del equipo a la universidad", texto: "Carrera y programas se suman al cerebro, y el modelo queda listo para otras áreas del IAE, cada una con sus permisos.", resultado: "Alumni como el área que mostró cómo se adopta IA con gobierno." },
     ],
     nota: "Ilustrativo. El orden de los frentes se define en el Radar.",
@@ -207,8 +260,8 @@ export const iaeAlumni: PresentacionCuenta = {
       { titulo: "Una persona confirma", texto: "Central IA prepara invitaciones y mensajes. Lo que le llega a un alumni lo aprueba alguien del equipo." },
       { titulo: "Datos protegidos", texto: "Los datos personales de los egresados se tratan según la Ley 25.326, con acceso por función." },
       { titulo: "Cada uno ve lo suyo", texto: "Permisos por persona y por frente, iguales en la plataforma y en el asistente de cada uno." },
-      { titulo: "Cada respuesta, con su fuente", texto: "Central IA muestra de dónde salió cada número. Si le falta el dato, lo dice." },
-      { titulo: "Todo queda registrado", texto: "Quién preguntó, qué vio y qué se confirmó, en un registro inalterable." },
+      { titulo: "Cada resultado, con su fuente", texto: "Central IA muestra de dónde salió cada número. Si le falta el dato, lo dice." },
+      { titulo: "Todo queda registrado", texto: "Quién pidió, qué vio y qué se confirmó, en un registro inalterable." },
       { titulo: "Todo es del IAE", texto: "El conocimiento y los datos quedan a nombre del IAE." },
     ],
   },
