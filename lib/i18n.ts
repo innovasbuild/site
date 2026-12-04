@@ -52,6 +52,16 @@ export function resolvePath(
 
   const isEn = path === "/en" || path.startsWith("/en/")
   if (isEn) {
+    if (path.startsWith(PRESENTACION_EN)) {
+      const slug = path.slice(PRESENTACION_EN.length)
+      return CUENTAS_EN.includes(slug) ? { locale: "en", key: `/central-ia/presentacion/${slug}` } : null
+    }
+    // Ruta interna de una presentación en inglés (la que ve el servidor): su URL pública es la de /en/ai-central/overview.
+    const interna = path.slice(3)
+    if (esPresentacionCuenta(interna)) {
+      const slug = interna.slice("/central-ia/presentacion/".length)
+      return CUENTAS_EN.includes(slug) ? { redirect: PRESENTACION_EN + slug } : null
+    }
     const byEn = routes.find((r) => r.en === path)
     if (byEn) return { locale: "en", key: byEn.key }
     const bySpanishSlug = routes.find((r) => r.key !== "/" && "/en" + r.es === path)
@@ -60,12 +70,29 @@ export function resolvePath(
 
   const byEs = routes.find((r) => r.es === path)
   if (byEs) return { locale: "es", key: byEs.key }
-  return esPresentacionCuenta(path) ? { locale: "es", key: path } : null
+  if (!esPresentacionCuenta(path)) return null
+  const slug = path.slice("/central-ia/presentacion/".length)
+  return CUENTAS_EN.includes(slug) ? { redirect: PRESENTACION_EN + slug } : { locale: "es", key: path }
+}
+
+const PRESENTACION_EN = "/en/ai-central/overview/"
+
+/**
+ * Presentaciones por cuenta escritas en inglés. Se sirven desde la versión en inglés del sitio, con su barra y su pie,
+ * en /en/ai-central/overview/<slug>; la URL en español redirige ahí. Tiene que coincidir con las cuentas de
+ * content/cuentas con idioma "en" (lo verifica tests/contenido.test.mjs).
+ */
+export const CUENTAS_EN: readonly string[] = ["cooke-hellas"]
+
+/** URL pública de la presentación de una cuenta, según su idioma. */
+export function urlPresentacionCuenta(slug: string): string {
+  return CUENTAS_EN.includes(slug) ? PRESENTACION_EN + slug : `/central-ia/presentacion/${slug}`
 }
 
 /**
- * Presentaciones por cuenta (/central-ia/presentacion/<slug>): una sola versión, en el idioma de la cuenta, bajo la
- * ruta en español. No tienen par en inglés y nunca se redirigen por idioma.
+ * Presentaciones por cuenta (/central-ia/presentacion/<slug>): una sola versión, en el idioma de la cuenta. Las que
+ * están en español viven bajo esta ruta; las que están en inglés, bajo /en/ai-central/overview/<slug> (CUENTAS_EN).
+ * No tienen par en el otro idioma y nunca se redirigen por idioma.
  */
 export function esPresentacionCuenta(path: string): boolean {
   return /^\/central-ia\/presentacion\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path)

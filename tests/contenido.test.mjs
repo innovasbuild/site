@@ -46,3 +46,15 @@ test("content/legal tiene es.ts, en.ts e index.ts, y el inglés no reexporta es"
   assert.ok(!/Central IA|Central AI/i.test(en))
   assert.ok(!/prevalec|prevail|Spanish version (shall|will)/i.test(en), "el inglés no puede decir que el español prevalece")
 })
+
+test("content/cuentas: las cuentas en inglés coinciden con CUENTAS_EN de lib/i18n.ts", async () => {
+  const { readdirSync } = await import("node:fs")
+  const { CUENTAS_EN } = await import("../lib/i18n.ts")
+  const dir = join(ROOT, "content/cuentas")
+  const enIngles = readdirSync(dir)
+    .filter((f) => f.endsWith(".ts") && !["index.ts", "types.ts"].includes(f))
+    .map((f) => readFileSync(join(dir, f), "utf8"))
+    .filter((t) => /idioma:\s*"en"/.test(t))
+    .map((t) => t.match(/slug:\s*"([^"]+)"/)[1])
+  assert.deepEqual([...enIngles].sort(), [...CUENTAS_EN].sort())
+})

@@ -4,9 +4,11 @@ import type { PresentacionCuenta } from "./types"
  * Cooke Hellas. In English: for Eugenio Meschini, CEO, to share with his directors and with Cooke corporate.
  * Reinout Verhelst runs sales, logistics and IT and reports to Eugenio.
  * Aligned with the proposal "INNOV.AS - Cooke Hellas - Program by areas", version 2026-11-24, and with the brief
- * "INNOV.AS - Cooke Hellas - Content for the Central AI account page" (Drive, 2026-12-03). The product is named
- * "Central AI", as in every document Cooke Hellas has received. No prices and no other clients named: the reference
- * case is "a large healthcare group". Prices and the order of areas after Area 1 stay for the conversation.
+ * "INNOV.AS - Cooke Hellas - Content for the Central AI account page" (Drive, 2026-12-03). Served from the English
+ * version of the site (/en/ai-central/overview/cooke-hellas), so the product is "AI Central", as on the rest of the
+ * English site. Management is not an area: it is the front that starts in week 1 inside every area. No prices and no
+ * other clients named: the reference case is "a large healthcare group". Prices and the order of areas after Area 1
+ * stay for the conversation.
  * Sources:
  * - Meeting of 2026-11-12 (Eugenio Meschini, Reinout Verhelst, Marcos Botta, Matías O'Keefe; Gemini notes and
  *   transcript): about 50,000 tonnes a year, EUR 350 million turnover, daily shipments to 30 countries; three companies
@@ -21,14 +23,14 @@ export const cookeHellas: PresentacionCuenta = {
   slug: "cooke-hellas",
   idioma: "en",
   meta: {
-    titulo: "Cooke Hellas · Central AI",
+    titulo: "Cooke Hellas · AI Central",
     descripcion: "One brain for Cooke Hellas: four companies, one standard, opened area by area with management in control.",
   },
-  sistema: "Central AI",
+  sistema: "AI Central",
   cuenta: "Cooke Hellas",
 
   portada: {
-    eyebrow: "Cooke Hellas · Central AI",
+    eyebrow: "Cooke Hellas · AI Central",
     titulo: "One brain\nfor *Cooke Hellas.*",
     bajada: "Four companies, one standard, opened area by area with management in control.",
     pista: "Scroll to see how",
@@ -49,24 +51,12 @@ export const cookeHellas: PresentacionCuenta = {
   idea: {
     eyebrow: "The idea",
     titulo: "Cooke Hellas at the center.\nEvery area around it.",
-    bajada: "Business Central, Salesforce, the data warehouse and AquaManager stay where they are. Central AI works on top of them and on what your people know, and management decides which area joins and when.",
+    bajada: "Business Central, Salesforce, the data warehouse and AquaManager stay where they are. AI Central works on top of them and on what your people know. Management decides which area joins and when, and in each one it works with its own brain from the first week.",
     rotuloLobulo: "Area",
     lobulos: [
       {
-        nombre: "Management",
-        color: "#5CC4B0",
-        texto: "Amplified from the first week: its own brain, assistant and dashboard, with every area's progress in one view and every approval in its hands.",
-        nodos: [
-          { nombre: "Program sponsor", fase: 1 },
-          { nombre: "Area heads", fase: 1 },
-          { nombre: "Approvals", fase: 1 },
-          { nombre: "Dashboard", fase: 1 },
-          { nombre: "Weekly brief", fase: 1 },
-        ],
-      },
-      {
         nombre: "Sales, logistics and IT",
-        color: "#D4F36B",
+        color: "#5CC4B0",
         texto: "The first area to open: orders, daily shipments and customer documents under one standard per destination.",
         nodos: [
           { nombre: "Orders", fase: 1 },
@@ -78,7 +68,7 @@ export const cookeHellas: PresentacionCuenta = {
       },
       {
         nombre: "Farms and hatcheries",
-        color: "#8FB8FF",
+        color: "#D4F36B",
         texto: "Site by site: what works at one farm reaches all of them, with one Cooke Hellas standard instead of four.",
         nodos: [
           { nombre: "Hatchery protocols", fase: 2 },
@@ -88,8 +78,8 @@ export const cookeHellas: PresentacionCuenta = {
         ],
       },
       {
-        nombre: "Fish health, quality and certifications",
-        color: "#5CC4B0",
+        nombre: "Fish health, quality and certification",
+        color: "#8FB8FF",
         texto: "Health checks, quality controls and certifications written once, current, and ready for every audit.",
         nodos: [
           { nombre: "Fish health", fase: 3 },
@@ -99,26 +89,45 @@ export const cookeHellas: PresentacionCuenta = {
         ],
       },
       {
-        nombre: "Feed and processing",
+        nombre: "Processing",
         color: "#F2A65A",
-        texto: "Feed mills and processing plants with their planning and yields in view of whoever decides.",
+        texto: "Processing plants with their planning and yields in view of whoever decides.",
         nodos: [
-          { nombre: "Feed mills", fase: 3 },
           { nombre: "Processing plants", fase: 3 },
           { nombre: "Production planning", fase: 3 },
           { nombre: "Yields", fase: 3 },
         ],
       },
+      {
+        nombre: "People",
+        color: "#D4F36B",
+        texto: "Roles, policies and onboarding under one standard, so whoever joins learns how Cooke Hellas works.",
+        nodos: [
+          { nombre: "Roles", fase: 3 },
+          { nombre: "Policies", fase: 3 },
+          { nombre: "Onboarding", fase: 3 },
+        ],
+      },
+      {
+        nombre: "Finance",
+        color: "#8FB8FF",
+        texto: "Production cost and profitability by SKU, with the source of every figure, and the reporting to the group.",
+        nodos: [
+          { nombre: "Production cost", fase: 3 },
+          { nombre: "Profitability by SKU", fase: 3 },
+          { nombre: "Group reporting", fase: 3 },
+        ],
+      },
     ],
-    cierreTitulo: "Five areas.\n*One brain.*",
+    cierreTitulo: "Six areas.\n*One brain.*",
     cierreBajada: "What one site learns starts working for every other site, and for whoever joins next.",
   },
 
   comoFunciona: {
     eyebrow: "How an area opens",
-    titulo: "Three months per area,\n*with management in control.*",
+    titulo: "Three months per area,\n*with management amplified from week 1.*",
     pasos: [
-      { rotulo: "Weeks 1 and 2", titulo: "Management, amplified", texto: "Governance, permissions by role and approval levels. The program sponsor and the area head work with their own brain, assistant and dashboard, and approve what is published.", central: true },
+      { rotulo: "Weeks 1 and 2", titulo: "Management, amplified", texto: "The front that starts every area. Governance, permissions by role and approval levels, and from week 1 the program sponsor and the area head work with their own brain, assistant and dashboard, and approve what is published.", central: true },
       { rotulo: "Weeks 1 to 4", titulo: "The area, listened to", texto: "Short interviews with people at every level, with no extra tasks for them: how the work is really done, what repeats, and the practices that work best." },
       { rotulo: "Weeks 3 to 9", titulo: "The method, written", texto: "With managers and team leads, the area's method is written and approved, with its process owners. Then the redesign feedback, with the target structure." },
       { rotulo: "Weeks 8 to 12", titulo: "Quick win", texto: "The repetitive circuit with the highest volume, run by agents inside the process, with its metric before and after." },
@@ -128,7 +137,7 @@ export const cookeHellas: PresentacionCuenta = {
 
   beneficios: {
     eyebrow: "What management gains",
-    titulo: "A consistent change across Cooke Hellas,\n*at management's pace.*",
+    titulo: "A consistent change across Cooke Hellas\n*within a year.*",
     cifras: [
       { valor: 50000, texto: "tonnes of sea bream and sea bass a year" },
       { valor: 30, texto: "countries with daily shipments" },
@@ -144,7 +153,7 @@ export const cookeHellas: PresentacionCuenta = {
   },
 
   consola: {
-    eyebrow: "Central AI at work",
+    eyebrow: "AI Central at work",
     titulo: "Asking is\nthis simple.",
     rotulo: "Illustrative example · made-up data",
     nota: "Try all four examples. Anything that goes out to a customer is approved by a person on the team.",
@@ -175,10 +184,10 @@ export const cookeHellas: PresentacionCuenta = {
         pregunta: "Put together this week's brief for management.",
         respuesta: [
           { texto: "Done. Sales, logistics and IT is in week 9. Progress on each front:" },
-          { barras: [{ etiqueta: "Listening", valor: 100, lobulo: 1 }, { etiqueta: "Method", valor: 85, lobulo: 1 }, { etiqueta: "Redesign", valor: 60, lobulo: 1 }, { etiqueta: "Quick win", valor: 30, lobulo: 1 }] },
+          { barras: [{ etiqueta: "Listening", valor: 100, lobulo: 0 }, { etiqueta: "Method", valor: 85, lobulo: 0 }, { etiqueta: "Redesign", valor: 60, lobulo: 0 }, { etiqueta: "Quick win", valor: 30, lobulo: 0 }] },
           { texto: "Two decisions wait for management: the export checklist for two new destinations, and when farms and hatcheries open." },
           { archivo: "Weekly brief · Management" },
-          { fuente: "Source: control dashboard, the area's brain and Central AI active users" },
+          { fuente: "Source: control dashboard, the area's brain and AI Central active users" },
         ],
       },
       {
@@ -200,7 +209,7 @@ export const cookeHellas: PresentacionCuenta = {
     titulo: "What one person knows today,\n*all of Cooke Hellas knows.*",
     bajada: "We listen to the area, management approves, the criteria are written, and what repeats runs on its own. What falls outside the rule reaches the person who decides, with the background. Each decision written and approved adds to the written method indicator on the dashboard.",
     rotuloHoy: "Today",
-    rotuloCon: "With Central AI",
+    rotuloCon: "With AI Central",
     items: [
       { titulo: "Which procedure applies at each site", hoy: "It depends on which legacy company the site came from, and on who you ask.", con: "One Cooke Hellas standard per area, written once, and every answer comes with the current version." },
       { titulo: "Whether a shipment is ready to leave", hoy: "Each team checks documents its own way, in emails and spreadsheets.", con: "The checklist per destination is written and the agent verifies it. Only the exceptions reach a person." },
@@ -211,26 +220,26 @@ export const cookeHellas: PresentacionCuenta = {
 
   etapas: {
     eyebrow: "Area by area",
-    titulo: "Management opens each area.\n*The dashboard shows the way.*",
+    titulo: "One year, area by area.\n*Management sets the pace.*",
     rotuloResultado: "Result:",
     fases: [
       { rotulo: "Method Map", titulo: "First, the map", texto: "A diagnosis of the area before it opens: how it works, what repeats and where to start. Included in every setup.", resultado: "the scope and the acceptance criteria, agreed before the work starts." },
-      { rotulo: "Area 1", titulo: "Sales, logistics and IT", texto: "Proposed as the first area, and chosen by management: management amplified from week one, the whole area listened to, the method written and approved, the redesign feedback and a quick win.", resultado: "the area working in Central AI, measured before and after." },
+      { rotulo: "Area 1", titulo: "Sales, logistics and IT", texto: "Proposed as the first area, and chosen by management: management amplified from week one, the whole area listened to, the method written and approved, the redesign feedback and a quick win.", resultado: "the area working in AI Central, measured before and after." },
       { rotulo: "Area 2", titulo: "Farms and hatcheries, site by site", texto: "A very large area, opened in several teams. Each site joins with the standard the others already wrote.", resultado: "one standard for every site, with its own quick win." },
-      { rotulo: "Following areas", titulo: "In the order management decides", texto: "Fish health, quality and certifications, feed, processing, people and finance: one at a time, or several in parallel.", resultado: "the whole of Cooke Hellas in one brain, on one dashboard." },
+      { rotulo: "Following areas", titulo: "In the order management decides", texto: "Fish health, quality and certification, processing, people and finance: one at a time, or several in parallel.", resultado: "the whole of Cooke Hellas in one brain, on one dashboard." },
     ],
-    nota: "Three months per area. At each close, management decides: continue, reorder or pause.",
+    nota: "The goal: a consistent change across Cooke Hellas within a year, with management setting the pace. Three months per area, and at each close management decides: continue, reorder or pause.",
   },
 
   control: {
     eyebrow: "Governance built in",
-    titulo: "Central AI proposes.\n*Management decides.*",
+    titulo: "AI Central proposes.\n*Management decides.*",
     items: [
       { titulo: "Management runs the program", texto: "It opens each area, assigns the roles, reviews progress every two weeks and approves what is published." },
       { titulo: "A person confirms", texto: "Anything that reaches a customer, a partner or an authority is approved by a person. Always." },
       { titulo: "Everyone sees their own", texto: "Permissions by area, site and role, with corporate sign-in only, the same on the platform and in each person's assistant." },
-      { titulo: "Data opened piece by piece", texto: "Central AI connects to the data warehouse only for each agreed purpose, never to all of it at once." },
-      { titulo: "Every answer, with its source", texto: "Central AI shows where each figure comes from. If the data is missing, it says so." },
+      { titulo: "Data opened piece by piece", texto: "AI Central connects to the data warehouse only for each agreed purpose, never to all of it at once." },
+      { titulo: "Every answer, with its source", texto: "AI Central shows where each figure comes from. If the data is missing, it says so." },
       { titulo: "Yours, and only yours", texto: "Everything is logged. The brain, the data and the procedures belong to Cooke Hellas, stay in a closed environment and never train models." },
     ],
   },
