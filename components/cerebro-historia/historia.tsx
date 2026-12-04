@@ -115,7 +115,7 @@ export function Historia({ p }: { p: PresentacionCuenta }) {
                   {beneficios.cifras.map((c) => (
                     <div key={c.texto} className="ch-stat">
                       <b data-count={c.valor} data-pre={c.prefijo} data-suf={c.sufijo}>
-                        {(c.prefijo ?? "") + c.valor.toLocaleString("es-AR") + (c.sufijo ?? "")}
+                        {(c.prefijo ?? "") + c.valor.toLocaleString(p.idioma === "en" ? "en-US" : "es-AR") + (c.sufijo ?? "")}
                       </b>
                       <span>{c.texto}</span>
                     </div>

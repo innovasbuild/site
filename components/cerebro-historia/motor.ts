@@ -468,11 +468,11 @@ export function iniciarMotor(root: HTMLElement, cfg: ConfigMotor): () => void {
   }
 
   /* ---------- aparición y contadores ---------- */
-  const fmt = (n: number) => Math.round(n).toLocaleString("es-AR")
+  const fmt = (n: number, el: HTMLElement) => Math.round(n).toLocaleString(el.closest("[lang]")?.getAttribute("lang") === "en" ? "en-US" : "es-AR")
   function count(el: HTMLElement) {
     const to = +(el.dataset.count ?? 0), pre = el.dataset.pre ?? "", suf = el.dataset.suf ?? "", t0 = performance.now(), dur = 1400
     if (RM) return
-    const tick = (t: number) => { const k = clamp((t - t0) / dur), e = 1 - Math.pow(1 - k, 4); el.textContent = pre + fmt(to * e) + suf; if (k < 1) requestAnimationFrame(tick) }
+    const tick = (t: number) => { const k = clamp((t - t0) / dur), e = 1 - Math.pow(1 - k, 4); el.textContent = pre + fmt(to * e, el) + suf; if (k < 1) requestAnimationFrame(tick) }
     requestAnimationFrame(tick)
   }
   const observers: (IntersectionObserver | ResizeObserver)[] = []
