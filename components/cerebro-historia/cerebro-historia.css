@@ -762,6 +762,15 @@
   font: 500 clamp(1.4em, 3vw, 2.2em)/1.2 var(--font-display), Georgia, serif;
   text-shadow: 0 2px 26px rgba(14, 17, 18, 1);
 }
+.ch-cierre p.ch-cierre-bajada {
+  max-width: 36em;
+  font: 400 1em/1.55 var(--font-sans), system-ui, sans-serif;
+  color: var(--mut);
+  text-shadow: none;
+  background: rgba(14, 17, 18, 0.9);
+  border-radius: 14px;
+  padding: 0.9em 1.2em;
+}
 .ch-cta {
   border-radius: 99px;
   background: var(--color-teal-ui-dark, #107468);
