@@ -110,5 +110,6 @@ export interface PresentacionCuenta {
 
   control: { eyebrow: string; titulo: string; items: { titulo: string; texto: string }[] }
 
-  cierre: { frase: string; cta?: { texto: string; href: string } }
+  /** `bajada`: una o dos frases debajo de la frase de cierre, antes del botón. */
+  cierre: { frase: string; bajada?: string; cta?: { texto: string; href: string } }
 }

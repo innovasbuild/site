@@ -211,6 +211,7 @@ export function Historia({ p }: { p: PresentacionCuenta }) {
       <section className="ch-cierre" data-scene="end">
         <div className="ch-wrap">
           <p data-rv><Rico>{cierre.frase}</Rico></p>
+          {cierre.bajada && <p className="ch-cierre-bajada" data-rv>{cierre.bajada}</p>}
           {cierre.cta && (
             <Link href={cierre.cta.href} className="ch-cta" data-rv>{cierre.cta.texto}</Link>
           )}
