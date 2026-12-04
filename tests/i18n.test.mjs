@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { routes, resolvePath, esPresentacionCuenta, pathFor, counterpart, publicPath, detectLocale, localeRedirect, hreflangFor, EN_LIVE, LOCALE_COOKIE } from "../lib/i18n.ts"
+import { routes, resolvePath, esPresentacionCuenta, urlPresentacionCuenta, CUENTAS_EN, pathFor, counterpart, publicPath, detectLocale, localeRedirect, hreflangFor, EN_LIVE, LOCALE_COOKIE } from "../lib/i18n.ts"
 
 test("resolvePath: URLs públicas a ruta interna", () => {
   assert.deepEqual(resolvePath("/servicios"), { locale: "es", key: "/servicios" })
@@ -153,4 +153,17 @@ test("presentaciones por cuenta: resuelven en español, sin par ni redirección 
   assert.equal(esPresentacionCuenta("/central-ia/presentacion"), false)
   const ua = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15"
   assert.equal(localeRedirect("/central-ia/presentacion/demo", { acceptLanguage: "en-US", userAgent: ua, enLive: true }), null)
+})
+
+test("presentaciones por cuenta en inglés: se sirven desde la versión en inglés del sitio", () => {
+  assert.ok(CUENTAS_EN.includes("cooke-hellas"))
+  assert.deepEqual(resolvePath("/en/ai-central/overview/cooke-hellas"), { locale: "en", key: "/central-ia/presentacion/cooke-hellas" })
+  assert.deepEqual(resolvePath("/central-ia/presentacion/cooke-hellas"), { redirect: "/en/ai-central/overview/cooke-hellas" })
+  assert.deepEqual(resolvePath("/en/central-ia/presentacion/cooke-hellas"), { redirect: "/en/ai-central/overview/cooke-hellas" })
+  assert.equal(publicPath("/en/central-ia/presentacion/cooke-hellas"), "/en/ai-central/overview/cooke-hellas")
+  assert.equal(urlPresentacionCuenta("cooke-hellas"), "/en/ai-central/overview/cooke-hellas")
+  assert.equal(urlPresentacionCuenta("southbay"), "/central-ia/presentacion/southbay")
+  assert.equal(resolvePath("/en/ai-central/overview/southbay"), null)
+  const ua = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15"
+  assert.equal(localeRedirect("/en/ai-central/overview/cooke-hellas", { acceptLanguage: "es-AR", userAgent: ua, enLive: true }), null)
 })
