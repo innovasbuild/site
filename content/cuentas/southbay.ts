@@ -2,14 +2,16 @@ import type { PresentacionCuenta } from "./types"
 
 /**
  * Southbay · Nike Argentina y Uruguay. En voseo: va para Marcos Ramallo, People & Culture Director (desde 2023-08).
- * Enfoque: un cerebro para toda la empresa, con People & Culture como puerta de entrada (Ola 0).
+ * Alineada con el deck "INNOV.AS - Southbay - Programa por áreas" que Marcos Botta le mandó el 2026-11-20: programa área por área
+ * que lleva People & Culture (abrir, seguir, cerrar), doce semanas por área (método escrito, lo repetitivo, feedback de
+ * rediseño, quick win) y tablero de control. Área 1 People & Culture, área 2 Retail, el resto lo abre la dirección.
  * Fuentes (consultadas el 2026-12-04):
  * - southbay.com.ar: distribuidor oficial de Nike en Argentina y Uruguay, 21 tiendas listadas, canales propio, online y multimarca.
  * - iProfesional, 2026-08-13 ("claves para entrar a trabajar en Southbay"): unas 750 personas; "Mi Tiempo", "Mi Desarrollo",
  *   viernes flex, día de cumpleaños y "semana Southbay".
  * - Forbes Argentina, 2026-03: plan de 4 a 6 aperturas por año en el interior; e-commerce cerca del 20% de la facturación.
  * - Avisos de Halaxia 2025-2026: SAP, Google Workspace con Gemini, VTEX, Power BI y Looker. No se encontró CRM.
- * Hipótesis para validar con Marcos: los dolores de "hoy", las decisiones de la tabla y el orden de las olas.
+ * Hipótesis para validar con Marcos: los dolores de "hoy", las decisiones de la tabla y las cifras de la consola.
  * Los datos de la consola son inventados. Sin nombres de personas.
  */
 export const southbay: PresentacionCuenta = {
@@ -25,7 +27,7 @@ export const southbay: PresentacionCuenta = {
   portada: {
     eyebrow: "Southbay · Nike Argentina y Uruguay · Central IA",
     titulo: "750 personas.\n21 tiendas.\n*Un solo cerebro.*",
-    bajada: "Central IA reúne lo que Southbay sabe hacer, en Olivos y en cada tienda, y lo convierte en respuestas, con permisos y con una persona que decide.",
+    bajada: "Central IA reúne lo que Southbay sabe hacer, área por área y con People & Culture al mando, y lo convierte en respuestas, con permisos y con una persona que decide.",
     pista: "Bajá para ver cómo",
   },
 
@@ -44,70 +46,70 @@ export const southbay: PresentacionCuenta = {
   idea: {
     eyebrow: "La idea",
     titulo: "Southbay en el centro.\nCada área alrededor.",
-    bajada: "SAP, VTEX y Google Workspace siguen en su lugar. Central IA trabaja sobre ellos y sobre todo lo que sabe la gente de Southbay.",
+    bajada: "SAP, VTEX y Google Workspace siguen en su lugar. Central IA trabaja sobre ellos y sobre lo que sabe la gente de Southbay, y People & Culture decide qué área se suma y cuándo.",
     rotuloLobulo: "Área",
     lobulos: [
       {
         nombre: "People & Culture",
         color: "#5CC4B0",
-        texto: "Cada colaborador tiene la respuesta en el momento, y People dedica su tiempo a lo que necesita criterio.",
+        texto: "La primera área en abrir, y la que lleva el programa: su método escrito, su trabajo repetitivo tomado por agentes y el control de las que siguen.",
         nodos: [
           { nombre: "Consultas", fase: 1 },
           { nombre: "Políticas y beneficios", fase: 1 },
           { nombre: "Inducción", fase: 1 },
-          { nombre: "Compensaciones", fase: 2 },
-          { nombre: "Clima y desarrollo", fase: 2 },
-          { nombre: "Selección", fase: 3 },
+          { nombre: "Compensaciones", fase: 1 },
+          { nombre: "Selección", fase: 1 },
+          { nombre: "Clima y desarrollo", fase: 1 },
         ],
       },
       {
-        nombre: "Tiendas",
+        nombre: "Retail",
         color: "#D4F36B",
-        texto: "Lo que funciona en una tienda llega a todas, y cada apertura arranca con lo que la red ya aprendió.",
+        texto: "Tienda por tienda: lo que funciona en una llega a todas, y cada apertura arranca con lo que la red ya aprendió.",
         nodos: [
+          { nombre: "Tiendas, una por una", fase: 2 },
           { nombre: "Vendedores", fase: 2 },
           { nombre: "Aperturas", fase: 2 },
-          { nombre: "Operación de tienda", fase: 2 },
-          { nombre: "Nike Value Stores", fase: 3 },
+          { nombre: "Nike Value Stores", fase: 2 },
         ],
       },
       {
-        nombre: "Digital commerce",
+        nombre: "E-commerce y atención",
         color: "#8FB8FF",
         texto: "El catálogo, las consultas y la experiencia online con un mismo criterio en los dos países.",
         nodos: [
-          { nombre: "nike.com", fase: 2 },
-          { nombre: "Catálogo", fase: 2 },
+          { nombre: "nike.com", fase: 3 },
           { nombre: "Mercado Libre", fase: 3 },
+          { nombre: "Atención", fase: 3 },
           { nombre: "Omnicanal", fase: 3 },
         ],
       },
       {
-        nombre: "Mayorista y planeamiento",
+        nombre: "Mayorista y operaciones",
         color: "#F2A65A",
-        texto: "Lo que se sabe de cada socio multimarca y de la demanda, a la vista de quien planifica y compra.",
+        texto: "Lo que se sabe de cada socio multimarca, de la demanda y de la operación, a la vista de quien decide.",
         nodos: [
           { nombre: "Multimarcas", fase: 3 },
-          { nombre: "Demand planning", fase: 3 },
-          { nombre: "Compras", fase: 3 },
-          { nombre: "Finanzas", fase: 3 },
+          { nombre: "Planeamiento", fase: 3 },
+          { nombre: "Logística", fase: 3 },
+          { nombre: "Administración", fase: 3 },
         ],
       },
     ],
-    cierreTitulo: "Cuatro áreas.\n*Una sola memoria.*",
-    cierreBajada: "Lo que aprende Alto Palermo empieza a servirle a Neuquén, a Montevideo y a la próxima apertura.",
+    cierreTitulo: "Área por área.\n*Una sola memoria.*",
+    cierreBajada: "Lo que aprende People & Culture empieza a servirle a cada tienda, a Montevideo y a la próxima apertura.",
   },
 
   comoFunciona: {
-    eyebrow: "Cómo funciona",
-    titulo: "Los sistemas siguen siendo el registro.\nCentral IA suma *el criterio de Southbay.*",
+    eyebrow: "Cómo se abre un área",
+    titulo: "Doce semanas por área,\n*del método escrito al quick win.*",
     pasos: [
-      { rotulo: "Fuentes", titulo: "Lo que ya existe", texto: "SAP, VTEX, Google Workspace, los tableros y las planillas de cada área. Todo sigue en su lugar." },
-      { rotulo: "Brain", titulo: "La memoria de Southbay", texto: "Las políticas vigentes, los beneficios, cómo se abre una tienda, cómo se induce a un vendedor y lo que aprendió cada equipo." },
-      { rotulo: "Central IA", titulo: "El cerebro", texto: "Responde con todas las fuentes a la vez, muestra de dónde sale cada dato y prepara el trabajo para que el equipo lo apruebe.", central: true },
-      { rotulo: "Equipos", titulo: "Con las herramientas de siempre", texto: "Desde la plataforma o desde el asistente de IA que cada uno ya usa, con los mismos permisos." },
+      { rotulo: "Semanas 1 a 8", titulo: "El método, escrito", texto: "Todo el método de trabajo del área, de la dirección a cada puesto, escrito y validado en el brain, con responsables, permisos por rol y niveles de aprobación.", central: true },
+      { rotulo: "Semanas 4 a 8", titulo: "Lo repetitivo", texto: "Cada tarea que se repite, con su volumen y las horas que consume por mes. Qué resuelve una regla y qué puede tomar un agente." },
+      { rotulo: "Semanas 6 a 9", titulo: "Feedback de rediseño", texto: "La capacidad que el área deja disponible y la estructura objetivo, con el perfil de cada rol, para que la dirección decida." },
+      { rotulo: "Semanas 8 a 12", titulo: "Quick win", texto: "El circuito repetitivo de mayor volumen, con el agente adentro del proceso, funcionando de punta a punta y medido antes y después." },
     ],
-    nota: "Cada persona ve lo que le corresponde según su función, su área y su tienda.",
+    nota: "Todo se sigue en el tablero de control. People & Culture decide y abre la siguiente área: una por vez, o tres a cinco en paralelo.",
   },
 
   beneficios: {
@@ -120,9 +122,9 @@ export const southbay: PresentacionCuenta = {
     ],
     items: [
       { titulo: "People, en lo que necesita criterio", texto: "Las consultas de todos los días se responden con la política vigente, y el equipo se queda con los casos que piden una decisión." },
+      { titulo: "Capacidad que queda disponible", texto: "El trabajo repetitivo pasa a agentes con aprobación humana, medido en horas, y la dirección decide cómo redimensiona cada área." },
       { titulo: "Cada apertura, más rápida", texto: "La tienda nueva arranca con la inducción, el manual y lo que aprendieron las demás." },
       { titulo: "Una sola versión de cada política", texto: "Lo que vale en Olivos vale en cada tienda y en los dos países, a una pregunta de distancia." },
-      { titulo: "IA con gobierno", texto: "Toda la empresa usa IA con el criterio de Southbay, con permisos por función y con registro." },
     ],
     fuente: "Southbay según iProfesional (agosto de 2026) y las tiendas listadas en southbay.com.ar.",
   },
@@ -144,6 +146,17 @@ export const southbay: PresentacionCuenta = {
         ],
       },
       {
+        pestana: "Lo repetitivo",
+        pregunta: "Qué trabajo se repite más en People & Culture y qué puede tomar un agente?",
+        respuesta: [
+          { texto: "Relevé las tareas del área con su volumen y las horas que llevan por mes:" },
+          { filas: [["Consultas de colaboradores", "1.200 por mes · 160 horas · la resuelve la política"], ["Altas y documentación de ingreso", "60 por mes · 90 horas · un agente con aprobación"], ["Cartas y certificados", "180 por mes · 45 horas · un agente con aprobación"]] },
+          { texto: "Las consultas son el circuito de mayor volumen. Te armo el quick win, con la línea de base para medir antes y después?" },
+          { acciones: { si: "Armar el quick win", no: "Después", hecho: "Quick win propuesto, listo para revisar en el próximo control.", descartado: "Queda para después." } },
+          { fuente: "Fuente: entrevistas del área, bandeja de consultas y registro de ingresos" },
+        ],
+      },
+      {
         pestana: "Inducción",
         pregunta: "Armame la inducción para las 12 personas que entran en la próxima tienda.",
         respuesta: [
@@ -156,25 +169,14 @@ export const southbay: PresentacionCuenta = {
         ],
       },
       {
-        pestana: "Rotación",
-        pregunta: "Cómo viene la rotación de vendedores por tienda este trimestre, y qué la explica?",
+        pestana: "Tablero",
+        pregunta: "Armame el tablero del programa para la dirección.",
         respuesta: [
-          { texto: "Retención a 6 meses de los ingresos del trimestre, contra el objetivo:" },
-          { barras: [{ etiqueta: "Buenos Aires", valor: 86, lobulo: 0 }, { etiqueta: "Interior", valor: 71, lobulo: 1 }, { etiqueta: "Outlets", valor: 64, lobulo: 2 }, { etiqueta: "Uruguay", valor: 90, lobulo: 3 }] },
-          { texto: "En outlets e interior, 6 de cada 10 salidas mencionan horarios en la entrevista de egreso. Las tiendas con cronograma fijo a 30 días retienen 18 puntos más. Te armo la propuesta para llevarlo al resto?" },
-          { acciones: { si: "Armar la propuesta", no: "Ahora no", hecho: "Propuesta lista para el comité de People.", descartado: "Sin cambios." } },
-          { fuente: "Fuente: SAP, entrevistas de egreso y encuesta de clima" },
-        ],
-      },
-      {
-        pestana: "Tiendas",
-        pregunta: "Qué hizo Alto Palermo después de la remodelación que convenga llevar a otras tiendas?",
-        respuesta: [
-          { texto: "Tres prácticas que no estaban en el manual y se sostuvieron en el tiempo:" },
-          { filas: [["Turnos por franja de tráfico", "Más vendedores en el piso de 17 a 21"], ["Referente de running", "Un vendedor formado por categoría"], ["Retiro en tienda", "Un espacio propio para pedidos online"]] },
-          { texto: "Te armo la ficha de cada práctica para sumarla al manual de tiendas?" },
-          { acciones: { si: "Armar las fichas", no: "Después", hecho: "Fichas listas para que las apruebe el área de Retail.", descartado: "Quedan para después." } },
-          { fuente: "Fuente: minutas de Retail, ventas por tienda y pedidos con retiro en tienda" },
+          { texto: "Listo. People & Culture está en la semana 9. Avance de cada paso:" },
+          { barras: [{ etiqueta: "Método", valor: 100, lobulo: 0 }, { etiqueta: "Lo repetitivo", valor: 100, lobulo: 0 }, { etiqueta: "Rediseño", valor: 80, lobulo: 0 }, { etiqueta: "Quick win", valor: 30, lobulo: 0 }] },
+          { texto: "El área deja disponibles 210 horas por mes. Retail está lista para abrir en el próximo control." },
+          { archivo: "Tablero de control · Programa por áreas" },
+          { fuente: "Fuente: brain del área, registro del quick win y usuarios activos de Central IA" },
         ],
       },
     ],
@@ -183,7 +185,7 @@ export const southbay: PresentacionCuenta = {
   procesos: {
     eyebrow: "Decisiones",
     titulo: "Lo que hoy sabe una persona,\nlo sabe *toda Southbay.*",
-    bajada: "Muchas decisiones de todos los días se toman con el criterio de quien tiene más experiencia. Central IA lo escucha, la dirección lo aprueba y queda escrito como el método de Southbay. Lo que entra en la regla se resuelve solo. Lo que queda afuera le llega a quien decide, con los antecedentes.",
+    bajada: "Muchas decisiones de todos los días se toman con el criterio de quien tiene más experiencia. Central IA lo escucha, People & Culture y la dirección lo aprueban y queda escrito como el método de Southbay. Lo que entra en la regla se resuelve solo. Lo que queda afuera le llega a quien decide, con los antecedentes.",
     rotuloHoy: "Hoy",
     rotuloCon: "Con Central IA",
     items: [
@@ -196,28 +198,28 @@ export const southbay: PresentacionCuenta = {
   },
 
   etapas: {
-    eyebrow: "Etapas",
-    titulo: "Cada etapa termina\ncon algo concreto.",
+    eyebrow: "Área por área",
+    titulo: "People & Culture abre.\n*La dirección sigue.*",
     rotuloResultado: "Resultado:",
     fases: [
-      { rotulo: "Radar", titulo: "Primero, el mapa", texto: "Relevamos con cada área qué sistemas usa, dónde están sus políticas y qué preguntas se repiten más.", resultado: "el plan a dos años y la primera ola definida." },
-      { rotulo: "Ola 0", titulo: "People & Culture", texto: "El brain de People con sus permisos: políticas, beneficios e inducción, y las consultas de los colaboradores como primer circuito.", resultado: "consultas respondidas con la política vigente, medidas contra la línea de base." },
-      { rotulo: "Ola 1", titulo: "Tiendas y digital", texto: "La operación de tienda, las aperturas, compensaciones y el canal online se suman al cerebro.", resultado: "cada apertura arranca con el plan, la inducción y el manual listos." },
-      { rotulo: "Ola 2", titulo: "Toda Southbay", texto: "Mayorista, planeamiento, compras y finanzas se suman, cada uno con sus permisos.", resultado: "una sola memoria para toda la empresa, en los dos países." },
+      { rotulo: "Programa", titulo: "El control, en People & Culture", texto: "People & Culture elige el área, tienda o equipo, su alcance y cuándo empieza. Cada dos semanas se revisa con los números del tablero.", resultado: "un programa que escala sin perder el control." },
+      { rotulo: "Área 1", titulo: "People & Culture", texto: "Abre primero: su método escrito, su trabajo repetitivo medido, el feedback de rediseño y las consultas de los colaboradores como quick win.", resultado: "el área funcionando con Central IA y medida antes y después." },
+      { rotulo: "Área 2", titulo: "Retail, tienda por tienda", texto: "Las tiendas se suman una por una, con la inducción, el manual y lo que aprendió cada apertura.", resultado: "cada tienda con el método de la red y su propio quick win." },
+      { rotulo: "Las que siguen", titulo: "Las abre la dirección", texto: "Mayorista, e-commerce y atención, logística y administración, una por vez o varias en paralelo.", resultado: "una sola memoria para toda Southbay, con el mismo tablero." },
     ],
-    nota: "Ilustrativo. El orden de las áreas se define en el Radar.",
+    nota: "Doce semanas por área. Al cierre de cada una se decide seguir, reordenar o pausar.",
   },
 
   control: {
     eyebrow: "Control",
     titulo: "Central IA propone.\n*El equipo decide.*",
     items: [
+      { titulo: "People & Culture lleva el programa", texto: "Abre cada área, la sigue cada dos semanas con el tablero y decide al cierre si sigue, se reordena o se pausa." },
       { titulo: "Una persona confirma", texto: "Central IA prepara respuestas, propuestas e invitaciones. Lo que sale hacia un colaborador o un candidato lo aprueba alguien del equipo." },
       { titulo: "Datos personales protegidos", texto: "Los datos de los colaboradores se tratan según la ley 25.326 en Argentina y la 18.331 en Uruguay, con acceso por función." },
       { titulo: "Cada uno ve lo suyo", texto: "Permisos por persona, por área y por tienda, iguales en la plataforma y en el asistente de cada uno." },
       { titulo: "Cada respuesta, con su fuente", texto: "Central IA muestra de dónde salió cada dato. Si le falta, lo dice." },
       { titulo: "Todo queda registrado", texto: "Quién preguntó, qué vio y qué se confirmó, en un registro inalterable." },
-      { titulo: "Todo es de Southbay", texto: "El conocimiento y los datos quedan a nombre de Southbay." },
     ],
   },
 
