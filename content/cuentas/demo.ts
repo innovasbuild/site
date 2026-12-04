@@ -135,14 +135,16 @@ export const demo: PresentacionCuenta = {
   },
 
   procesos: {
-    eyebrow: "Procesos",
-    titulo: "Lo repetitivo\nllega preparado.",
+    eyebrow: "Decisiones",
+    titulo: "Lo que hoy sabe una persona,\nlo sabe *toda la empresa.*",
+    bajada: "Muchas decisiones de todos los días se toman con el criterio de quien tiene más experiencia. Central IA lo escucha, la dirección lo aprueba y queda escrito como el método de la empresa. Lo que entra en la regla se resuelve solo. Lo que queda afuera le llega a quien decide, con los antecedentes.",
     rotuloHoy: "Hoy",
     rotuloCon: "Con Central IA",
     items: [
-      { titulo: "Informes mensuales", hoy: "Se arman juntando planillas de cada área.", con: "Llegan armados con el último cierre, listos para revisar." },
-      { titulo: "Venta cruzada", hoy: "Depende de que alguien se acuerde de preguntar.", con: "Avisa cuando un cliente puede necesitar otra línea." },
-      { titulo: "Cobranzas", hoy: "Cada uno las sigue en su propia planilla.", con: "Alerta antes del vencimiento, con el recordatorio ya escrito." },
+      { titulo: "Hasta dónde se baja un precio", hoy: "Lo sabe el gerente comercial y se le consulta caso por caso.", con: "La política de descuentos queda escrita. Lo que entra en ella se aprueba solo, y el resto le llega a quien decide con los casos anteriores." },
+      { titulo: "Qué hacer con un cliente que no paga", hoy: "Cuándo insistir, cuándo dar más plazo y cuándo cortar el crédito lo decide quien conoce a cada cliente.", con: "El criterio por tipo de cliente queda acordado. Central IA prepara el recordatorio o el plan de pago que corresponde." },
+      { titulo: "Qué ofrecerle a cada cliente", hoy: "Qué cliente puede necesitar otra línea lo detecta quien conoce los dos negocios.", con: "Las señales quedan acordadas y Central IA le avisa al vendedor que corresponde, con el contexto del cliente." },
+      { titulo: "Un cliente que cambia de manos", hoy: "Cuando alguien se va, lo que sabía de cada cliente se reconstruye preguntando.", con: "Cada cliente tiene su historial de decisiones y acuerdos, y quien lo toma sigue desde donde quedó." },
     ],
   },
 

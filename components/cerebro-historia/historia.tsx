@@ -144,12 +144,13 @@ export function Historia({ p }: { p: PresentacionCuenta }) {
           </div>
         </section>
 
-        {/* Procesos: hoy y con el cerebro */}
+        {/* Decisiones: dónde viven hoy y qué se resuelve solo con el criterio escrito */}
         <section className="ch-sec">
           <div className="ch-wrap">
             <div className="ch-head">
               <p className="ch-eyebrow" data-rv>{procesos.eyebrow}</p>
               <h2 className="ch-h2" data-rv><Rico>{procesos.titulo}</Rico></h2>
+              {procesos.bajada && <p className="ch-lead" data-rv>{procesos.bajada}</p>}
             </div>
             <div>
               {procesos.items.map((it) => (

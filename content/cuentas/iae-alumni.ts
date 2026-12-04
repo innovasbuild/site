@@ -113,7 +113,7 @@ export const iaeAlumni: PresentacionCuenta = {
       { valor: 17, texto: "clubes regionales" },
     ],
     items: [
-      { titulo: "Un equipo de cinco que llega a todos", texto: "Lo repetitivo llega preparado y el equipo dedica su tiempo a la relación con cada alumni." },
+      { titulo: "Un equipo de cinco que llega a todos", texto: "El criterio del equipo trabaja solo, y el equipo dedica su tiempo a la relación con cada alumni." },
       { titulo: "El impacto del área, con números", texto: "Participación, membresías y aportes, listos para la dirección cuando se necesitan." },
       { titulo: "Un dato que sirve a toda la universidad", texto: "Admisiones, Programas Ejecutivos y Desarrollo encuentran en Alumni a sus mejores candidatos." },
       { titulo: "La innovación que el IAE enseña, aplicada adentro", texto: "El área muestra IA funcionando con gobierno, permisos y resultados medidos." },
@@ -174,15 +174,16 @@ export const iaeAlumni: PresentacionCuenta = {
   },
 
   procesos: {
-    eyebrow: "Procesos",
-    titulo: "Lo repetitivo\nllega preparado.",
+    eyebrow: "Decisiones",
+    titulo: "Lo que hoy sabe una persona,\nlo sabe *todo el equipo.*",
+    bajada: "Muchas decisiones del área se toman con el criterio de quien más conoce a la comunidad. Central IA lo escucha, la dirección lo aprueba y queda escrito como el método del equipo. Lo que entra en la regla sale preparado. Lo que queda afuera le llega a quien decide, con los antecedentes.",
     rotuloHoy: "Hoy",
     rotuloCon: "Con Central IA",
     items: [
-      { titulo: "Organizar un evento", hoy: "Cada edición arranca de cero y depende de quién la organizó la vez anterior.", con: "Arranca con el paso a paso y lo aprendido en las ediciones anteriores." },
-      { titulo: "Consultas de alumni", hoy: "Cada uno responde según lo que sabe.", con: "Respuestas con el criterio del equipo y la información al día, listas para revisar." },
-      { titulo: "Informes para la dirección", hoy: "Se arman juntando el CRM, las encuestas y las planillas.", con: "Salen con el último dato de cada fuente, listos para presentar." },
-      { titulo: "Lo que aprende el equipo", hoy: "Queda en la cabeza de quien estuvo.", con: "Queda escrito en el brain y le sirve al que llega." },
+      { titulo: "A quién invitar como speaker", hoy: "Lo decide quien conoce a la comunidad y recuerda cómo le fue a cada uno.", con: "El criterio de speakers queda escrito. Central IA propone la terna con el porqué de cada nombre." },
+      { titulo: "Cómo se arma un evento", hoy: "Formato, fecha y a quién convocar primero los recuerda quien organizó la edición anterior.", con: "Lo aprendido en cada edición queda como regla. El evento arranca con el plan y la convocatoria propuestos." },
+      { titulo: "Qué se responde a un pedido especial", hoy: "Una beca, un descuento o un acceso fuera de lo habitual los resuelve quien tiene más años en el equipo.", con: "Las excepciones aprobadas quedan escritas. Central IA prepara la respuesta con ese criterio, y lo nuevo le llega a quien decide." },
+      { titulo: "A quién pedirle un aporte", hoy: "Quién está listo para sumarse a una membresía o a una campaña lo intuye quien conoce su vínculo con el IAE.", con: "Las señales quedan acordadas: participación, momento de carrera, promoción. Central IA propone a quién, cuándo y con qué tono." },
     ],
   },
 

@@ -174,15 +174,17 @@ export const grupoOmint: PresentacionCuenta = {
   },
 
   procesos: {
-    eyebrow: "Procesos",
-    titulo: "Lo repetitivo\nllega preparado.",
+    eyebrow: "Decisiones",
+    titulo: "Lo que hoy sabe una persona,\nlo sabe *toda la división.*",
+    bajada: "En cada clínica hay decisiones que se toman todos los días con el criterio de quien más sabe. Central IA lo escucha, el Comité Directivo lo aprueba y queda escrito para las tres sedes. Lo que entra en la regla se resuelve solo. Lo que queda afuera le llega a quien decide, con los antecedentes.",
     rotuloHoy: "Hoy",
     rotuloCon: "Con Central IA",
     items: [
-      { titulo: "Débitos y refacturación", hoy: "Se revisan cuando llega la liquidación, caso por caso.", con: "Cada débito llega con su motivo, el plazo y el reclamo listo para revisar." },
-      { titulo: "Procedimientos entre sedes", hoy: "Cada clínica guarda su versión.", con: "Una sola versión vigente, que cualquiera consulta en el momento." },
-      { titulo: "Reclamos de pacientes", hoy: "Se resuelven en cada sede y el aprendizaje queda ahí.", con: "Se agrupan por causa y lo que funcionó en una sede se propone en las otras." },
-      { titulo: "Informes para el directorio", hoy: "Se arman juntando sistemas y planillas de cada clínica.", con: "Salen con el último dato de cada fuente, listos para presentar." },
+      { titulo: "Qué débito se reclama", hoy: "Cuál vale la pena pelear y con qué argumento lo sabe quien lleva años facturándole a cada financiador.", con: "El criterio de cada financiador queda escrito. Central IA separa lo recuperable y arma el reclamo con el argumento que ya funcionó." },
+      { titulo: "Cómo se carga una práctica", hoy: "Ante un código dudoso, el facturista consulta al compañero con más oficio.", con: "La regla de carga por práctica y financiador queda escrita. Central IA la revisa antes de facturar y marca lo que generaría un débito." },
+      { titulo: "Qué versión del procedimiento vale", hoy: "Cuando dos sedes lo hacen distinto, cada jefe de servicio sigue la suya.", con: "El Comité aprueba una versión para las tres clínicas. Central IA responde con la vigente y avisa cuando una sede se aparta." },
+      { titulo: "Cómo se resuelve un reclamo", hoy: "Cada sede define a su manera hasta dónde llega la respuesta y quién la da.", con: "La política de respuesta es una sola. Lo que entra en ella sale con la respuesta lista, y el resto sube a quien decide con los casos anteriores." },
+      { titulo: "El criterio de los que más saben", hoy: "Lo que sabe un jefe con veinte años en la clínica lo aprende quien trabaja a su lado.", con: "Su criterio queda escrito en el brain, con su nombre, y les sirve a las tres sedes y al que llega." },
     ],
   },
 

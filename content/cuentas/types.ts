@@ -85,9 +85,15 @@ export interface PresentacionCuenta {
     demos: Demo[]
   }
 
+  /**
+   * Decisiones que hoy viven en la cabeza de alguien y que se automatizan porque el criterio queda escrito y aprobado.
+   * `hoy`: dónde vive la decisión. `con`: el criterio escrito y lo que se resuelve solo a partir de él.
+   */
   procesos: {
     eyebrow: string
     titulo: string
+    /** Una o dos frases: cómo el criterio pasa de una persona al método. */
+    bajada?: string
     rotuloHoy: string
     rotuloCon: string
     items: { titulo: string; hoy: string; con: string }[]
