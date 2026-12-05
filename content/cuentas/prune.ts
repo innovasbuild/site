@@ -257,7 +257,7 @@ export const prune: PresentacionCuenta = {
     titulo: "Un frente por vez.\n*Vos marcás el ritmo.*",
     rotuloResultado: "Resultado:",
     fases: [
-      { rotulo: "Radar", titulo: "Tres o cuatro horas con la dirección", texto: "Recorremos los frentes de Prüne, elegimos por dónde arrancar y armamos el plan a dos años, con datos, agentes y herramientas.", resultado: "un plan concreto y la primera ola dimensionada." },
+      { rotulo: "Radar", titulo: "Tres o cuatro horas con la dirección", texto: "Recorremos los frentes de Prüne, elegimos por dónde arrancar y armamos el plan a dos años, con datos, skills y herramientas.", resultado: "un plan concreto y la primera ola dimensionada." },
       { rotulo: "Ola 0", titulo: "Tiendas y franquicias", texto: "El manual, la política de cambios y la inducción escritos en el brain, y las consultas de las tiendas como primer circuito.", resultado: "la reposición y los cambios funcionando solos, y 99 horas por mes liberadas." },
       { rotulo: "Ola 1", titulo: "Online, clientas y países", texto: "La web, WhatsApp y la atención con una sola respuesta, y cada país con lo que Prüne ya sabe.", resultado: "las consultas de stock y las aperturas funcionando solas, y 230 horas por mes más." },
       { rotulo: "Ola 2", titulo: "Diseño, producto y operación", texto: "La colección, la reposición y el abastecimiento con el criterio de quien más sabe, a la vista de quien decide.", resultado: "la lista de outlet sola, y diseño con todo el dato a mano para decidir." },
@@ -274,7 +274,7 @@ export const prune: PresentacionCuenta = {
       { titulo: "El criterio lo aprueba quien corresponde", texto: "Lo que entra al método de Prüne lo valida la dirección. Nadie le enseña algo equivocado al cerebro." },
       { titulo: "Datos de las clientas protegidos", texto: "Se tratan según la ley de cada país, con acceso por función." },
       { titulo: "Cada respuesta, con su fuente", texto: "Central IA muestra de dónde salió cada dato. Si le falta, lo dice." },
-      { titulo: "Todo queda registrado", texto: "Quién preguntó, qué vio y qué se confirmó, en un registro inalterable." },
+      { titulo: "Todo queda registrado", texto: "Qué corrió cada skill, con qué datos y quién lo aprobó, en un registro inalterable." },
     ],
   },
 

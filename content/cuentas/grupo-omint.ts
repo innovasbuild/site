@@ -262,7 +262,7 @@ export const grupoOmint: PresentacionCuenta = {
       { titulo: "Datos de salud protegidos", texto: "Los datos de los pacientes se tratan como datos sensibles, según las leyes 25.326 y 26.529, con acceso por función." },
       { titulo: "Cada uno ve lo suyo", texto: "Permisos por persona, por área y por sede, iguales en la plataforma y en el asistente de cada uno." },
       { titulo: "Cada resultado, con su fuente", texto: "Central IA muestra de dónde salió cada número. Si le falta el dato, lo dice." },
-      { titulo: "Todo queda registrado", texto: "Quién pidió, qué vio y qué se confirmó, en un registro inalterable." },
+      { titulo: "Todo queda registrado", texto: "Qué corrió cada skill, con qué datos y quién lo aprobó, en un registro inalterable." },
       { titulo: "Todo es del grupo", texto: "El conocimiento y los datos quedan a nombre de Grupo OMINT." },
     ],
   },

@@ -20,7 +20,7 @@ export const historia: PresentacionCuenta = {
   portada: {
     eyebrow: "INNOV.AS · Central IA",
     titulo: "La IA ya entró\na la empresa.\n*Falta ordenarla.*",
-    bajada: "Central IA toma el trabajo que se repite, con el método del equipo, y deja a la gente en lo que pide criterio. Reúne el conocimiento, los agentes y las herramientas de la empresa bajo un mismo modelo de permisos, y un equipo la implementa ola por ola.",
+    bajada: "Central IA toma el trabajo que se repite, con el método del equipo, y deja a la gente en lo que pide criterio. Reúne el conocimiento, las skills y las herramientas de la empresa bajo un mismo modelo de permisos, y un equipo la implementa ola por ola.",
     pista: "Baja para ver cómo",
   },
 
@@ -39,7 +39,7 @@ export const historia: PresentacionCuenta = {
   idea: {
     eyebrow: "La idea",
     titulo: "La empresa en el centro.\nCada área alrededor.",
-    bajada: "Cada área sigue con sus sistemas. Central IA trabaja sobre ellos y sobre lo que sabe su gente, con un brain, agentes y herramientas bajo los mismos permisos.",
+    bajada: "Cada área sigue con sus sistemas. Central IA trabaja sobre ellos y sobre lo que sabe su gente, con un brain, skills y herramientas bajo los mismos permisos.",
     rotuloLobulo: "Área",
     lobulos: [
       {
@@ -91,12 +91,12 @@ export const historia: PresentacionCuenta = {
 
   comoFunciona: {
     eyebrow: "Tres piezas, un lugar",
-    titulo: "Brain, agentes y herramientas,\n*con los mismos permisos.*",
+    titulo: "Brain, skills y herramientas,\n*con los mismos permisos.*",
     pasos: [
       { rotulo: "Herramientas", titulo: "Lo que ya existe", texto: "El sistema de gestión, el CRM, el correo y las planillas, conectados con el mismo nivel de permisos. Todo sigue en su lugar." },
       { rotulo: "Brain", titulo: "La memoria de la empresa", texto: "Productos, clientes, procedimientos, criterios y decisiones. Cada área decide quién le enseña y qué queda escrito." },
-      { rotulo: "Central IA", titulo: "El cerebro", texto: "Trabaja con todas las fuentes a la vez, muestra de dónde sale cada dato y deja el trabajo listo para que una persona lo apruebe.", central: true },
-      { rotulo: "Agentes", titulo: "El trabajo repetitivo", texto: "Trabajadores de IA preparados con cada área: consultas, presupuestos, documentos, informes. Cada agente ve, como máximo, lo que ve la persona que lo usa." },
+      { rotulo: "Central IA", titulo: "El cerebro", texto: "Corre las skills con todas las fuentes a la vez, muestra de dónde sale cada dato y deja el trabajo listo para que una persona lo apruebe.", central: true },
+      { rotulo: "Skills", titulo: "El trabajo repetitivo", texto: "Armadas con cada área: consultas, presupuestos, documentos, informes. Arrancan solas, hacen sus pasos y dejan el resultado para aprobar. Cada skill ve, como máximo, lo que ve la persona que la aprueba." },
     ],
     nota: "Dos puertas: desde la plataforma, o desde el Claude, ChatGPT, Gemini o Copilot que cada persona ya usa, con los mismos permisos. Se parte de las licencias que la empresa ya paga.",
   },
@@ -124,7 +124,7 @@ export const historia: PresentacionCuenta = {
     titulo: "De personas aceleradas\na una empresa *que aprende.*",
     items: [
       { titulo: "Un brain que crece por sus responsables", texto: "Cada área decide quién le enseña y qué queda escrito. Hay una sola versión de cada criterio." },
-      { titulo: "Agentes según roles", texto: "Cada persona usa los agentes que le corresponden, con los datos que puede ver." },
+      { titulo: "Skills según roles", texto: "Cada persona aprueba lo que preparan las skills de su área, con los datos que puede ver." },
       { titulo: "Más capacidad, sin sumar gente", texto: "El trabajo que se repite corre solo y el equipo recupera horas para lo que pide criterio. La operación crece sin sumar gente al mismo ritmo." },
       { titulo: "Lo aprendido se queda", texto: "Si una persona deja la empresa, su acceso se corta y lo que cargó queda en el brain." },
     ],
@@ -238,7 +238,7 @@ export const historia: PresentacionCuenta = {
     fases: [
       { rotulo: "Diagnóstico", titulo: "Primero, el mapa", texto: "Relevamos con la empresa su método de trabajo: qué usa cada área, dónde está su conocimiento y por dónde conviene empezar.", resultado: "el plan a 24 meses, ordenado en olas." },
       { rotulo: "Ola de inicio", titulo: "El brain de la empresa", texto: "Instalamos Central IA y armamos el brain con sus permisos y sus responsables, con un primer circuito en marcha.", resultado: "las primeras áreas trabajando en Central IA y un primer circuito funcionando solo en pocas semanas." },
-      { rotulo: "Olas de 3 meses", titulo: "Un proceso por ola", texto: "Cada ola toma un proceso concreto del negocio, con agentes para lo repetitivo, y lo deja funcionando con su métrica.", resultado: "circuitos funcionando solos y horas liberadas, medidas contra la línea de base. En el ejemplo, 4 skills y 144 horas por mes." },
+      { rotulo: "Olas de 3 meses", titulo: "Un proceso por ola", texto: "Cada ola toma un proceso concreto del negocio, con skills para lo repetitivo, y lo deja funcionando con su métrica.", resultado: "circuitos funcionando solos y horas liberadas, medidas contra la línea de base. En el ejemplo, 4 skills y 144 horas por mes." },
       { rotulo: "Toda la empresa", titulo: "El cerebro completo", texto: "Se suman las áreas que faltan y sus herramientas, con los mismos permisos. Al cierre de cada ola se decide seguir, cambiar el foco o parar.", resultado: "la empresa entera en un mismo cerebro." },
     ],
     nota: "Un equipo senior con 25 años transformando más de 150 organizaciones en 14 países, de la primera conversación a la operación diaria.",
@@ -249,10 +249,10 @@ export const historia: PresentacionCuenta = {
     titulo: "Central IA propone.\n*Las personas deciden.*",
     items: [
       { titulo: "Una persona confirma", texto: "Lo que le llega a alguien de afuera, como un cliente, lo aprueba una persona. Siempre." },
-      { titulo: "Cada uno ve lo suyo", texto: "Permisos por carpeta, por persona y por rol, iguales en la plataforma, en el asistente y en el chat con un agente." },
+      { titulo: "Cada uno ve lo suyo", texto: "Permisos por carpeta, por persona y por rol, iguales en la plataforma, en el asistente y en cada skill." },
       { titulo: "Cada acción, con su nivel", texto: "Leer corre solo. Escribir en un sistema de la empresa sigue la política que elige la empresa, y por defecto pide aprobación." },
       { titulo: "Cada resultado, con su fuente", texto: "Central IA muestra de dónde salió cada número. Si le falta el dato, lo dice." },
-      { titulo: "Todo queda registrado", texto: "Quién preguntó, qué vio y qué se confirmó, con su costo, en un registro inalterable." },
+      { titulo: "Todo queda registrado", texto: "Qué corrió cada skill, con qué datos, quién lo aprobó y cuánto costó, en un registro inalterable." },
       { titulo: "Las credenciales, aparte", texto: "Las claves de cada sistema quedan fuera del alcance del modelo." },
     ],
   },

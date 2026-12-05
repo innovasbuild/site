@@ -261,7 +261,7 @@ export const iaeAlumni: PresentacionCuenta = {
       { titulo: "Datos protegidos", texto: "Los datos personales de los egresados se tratan según la Ley 25.326, con acceso por función." },
       { titulo: "Cada uno ve lo suyo", texto: "Permisos por persona y por frente, iguales en la plataforma y en el asistente de cada uno." },
       { titulo: "Cada resultado, con su fuente", texto: "Central IA muestra de dónde salió cada número. Si le falta el dato, lo dice." },
-      { titulo: "Todo queda registrado", texto: "Quién pidió, qué vio y qué se confirmó, en un registro inalterable." },
+      { titulo: "Todo queda registrado", texto: "Qué corrió cada skill, con qué datos y quién lo aprobó, en un registro inalterable." },
       { titulo: "Todo es del IAE", texto: "El conocimiento y los datos quedan a nombre del IAE." },
     ],
   },

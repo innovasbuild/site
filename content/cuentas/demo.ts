@@ -224,7 +224,7 @@ export const demo: PresentacionCuenta = {
       { titulo: "Una persona confirma", texto: "Central IA prepara y sugiere. Enviar un aviso o cambiar un dato lo aprueba una persona." },
       { titulo: "Cada uno ve lo suyo", texto: "Permisos por área y por función, iguales en la plataforma y en el asistente de cada uno." },
       { titulo: "Cada resultado, con su fuente", texto: "Central IA muestra de dónde salió cada número. Si le falta el dato, lo dice." },
-      { titulo: "Todo queda registrado", texto: "Quién preguntó, qué vio y qué se confirmó, en un registro inalterable." },
+      { titulo: "Todo queda registrado", texto: "Qué corrió cada skill, con qué datos y quién lo aprobó, en un registro inalterable." },
       { titulo: "Las credenciales, aparte", texto: "Las claves de cada sistema quedan fuera del alcance del modelo." },
       { titulo: "Todo es de la empresa", texto: "El conocimiento y los datos quedan a nombre de la empresa." },
     ],
