@@ -52,7 +52,7 @@ export const southbay: PresentacionCuenta = {
       {
         nombre: "People & Culture",
         color: "#5CC4B0",
-        texto: "La primera área en abrir, y la que lleva el programa: su método escrito, su trabajo repetitivo tomado por agentes y el control de las que siguen.",
+        texto: "La primera área en abrir, y la que lleva el programa: su método escrito, su trabajo repetitivo tomado por skills y el control de las que siguen.",
         nodos: [
           { nombre: "Consultas", fase: 1 },
           { nombre: "Políticas y beneficios", fase: 1 },
@@ -274,7 +274,7 @@ export const southbay: PresentacionCuenta = {
       { titulo: "Datos personales protegidos", texto: "Los datos de los colaboradores se tratan según la ley 25.326 en Argentina y la 18.331 en Uruguay, con acceso por función." },
       { titulo: "Cada uno ve lo suyo", texto: "Permisos por persona, por área y por tienda, iguales en la plataforma y en el asistente de cada uno." },
       { titulo: "Cada resultado, con su fuente", texto: "Central IA muestra de dónde salió cada dato. Si le falta, lo dice." },
-      { titulo: "Todo queda registrado", texto: "Quién preguntó, qué vio y qué se confirmó, en un registro inalterable." },
+      { titulo: "Todo queda registrado", texto: "Qué corrió cada skill, con qué datos y quién lo aprobó, en un registro inalterable." },
     ],
   },
 
