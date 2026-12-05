@@ -6,6 +6,10 @@
 export const locales = ["es", "en"] as const
 export type Locale = (typeof locales)[number]
 
+export function isLocale(value: string): value is Locale {
+  return (locales as readonly string[]).includes(value)
+}
+
 /** Mientras sea false no se redirige a nadie a /en y el inglés queda noindex. */
 export const EN_LIVE = true
 
@@ -52,15 +56,18 @@ export function resolvePath(
 
   const isEn = path === "/en" || path.startsWith("/en/")
   if (isEn) {
+    // Cualquier slug válido: puede ser una cuenta en archivo o una página de la plataforma. Si la página no está en
+    // inglés, la ruta responde 404.
     if (path.startsWith(PRESENTACION_EN)) {
-      const slug = path.slice(PRESENTACION_EN.length)
-      return CUENTAS_EN.includes(slug) ? { locale: "en", key: `/central-ia/presentacion/${slug}` } : null
+      const key = `/central-ia/presentacion/${path.slice(PRESENTACION_EN.length)}`
+      return esPresentacionCuenta(key) ? { locale: "en", key } : null
     }
-    // Ruta interna de una presentación en inglés (la que ve el servidor): su URL pública es la de /en/ai-central/overview.
+    // Ruta interna de una presentación en inglés (la que ve el servidor): para las cuentas en archivo su URL pública
+    // es la de /en/ai-central/overview; el idioma de las de la plataforma no se conoce acá, así que pasan.
     const interna = path.slice(3)
     if (esPresentacionCuenta(interna)) {
       const slug = interna.slice("/central-ia/presentacion/".length)
-      return CUENTAS_EN.includes(slug) ? { redirect: PRESENTACION_EN + slug } : null
+      return CUENTAS_EN.includes(slug) ? { redirect: PRESENTACION_EN + slug } : { locale: "en", key: interna }
     }
     const byEn = routes.find((r) => r.en === path)
     if (byEn) return { locale: "en", key: byEn.key }

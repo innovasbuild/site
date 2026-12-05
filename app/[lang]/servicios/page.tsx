@@ -14,10 +14,10 @@ import { buildMetadata } from "@/lib/metadata"
 import { faq } from "@/content/faq"
 import { servicios } from "@/content/servicios"
 import { lang } from "next/root-params"
-import type { Locale } from "@/lib/i18n"
+import { localeOrNotFound } from "@/lib/locale"
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = (await lang()) as Locale
+  const locale = localeOrNotFound(await lang())
   return buildMetadata("/servicios", locale)
 }
 
@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * cómo trabajamos, quién hace qué, el primer paso y preguntas.
  */
 export default async function ServiciosPage() {
-  const locale = (await lang()) as Locale
+  const locale = localeOrNotFound(await lang())
   const { faqMetodo, faqProducto } = faq[locale]
   const { hero, principios, faqSection, finalCta } = servicios[locale]
   return (

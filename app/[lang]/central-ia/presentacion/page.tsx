@@ -1,12 +1,12 @@
 import type { Metadata } from "next"
 import { lang } from "next/root-params"
+import { localeOrNotFound } from "@/lib/locale"
 import { Historia } from "@/components/cerebro-historia/historia"
 import { buildMetadata } from "@/lib/metadata"
 import { presentacion } from "@/content/presentacion"
-import type { Locale } from "@/lib/i18n"
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = (await lang()) as Locale
+  const locale = localeOrNotFound(await lang())
   return buildMetadata("/central-ia/presentacion", locale, { noindex: true })
 }
 
@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * presentación adaptada a la empresa.
  */
 export default async function PresentacionPage() {
-  const locale = (await lang()) as Locale
+  const locale = localeOrNotFound(await lang())
   return (
     <main>
       <Historia p={presentacion[locale]} />

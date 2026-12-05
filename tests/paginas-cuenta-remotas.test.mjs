@@ -1,0 +1,199 @@
+import { test, beforeEach, afterEach } from "node:test"
+import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+import { fetchPaginaCuentaRemota, paginaCuentaSchema, CONTRACT_VERSION } from "../lib/paginas-cuenta-remotas.ts"
+
+const fixture = JSON.parse(readFileSync(new URL("./fixtures/pagina-cuenta-prune.json", import.meta.url), "utf8"))
+const clone = () => structuredClone(fixture)
+const SECRET = "secreto-de-lectura"
+const VISTA = "token-de-vista"
+
+const ENV = {
+  ACCOUNT_PAGES_API_URL: "https://plataforma.test/",
+  ACCOUNT_PAGES_TENANT: "innovas",
+  ACCOUNT_PAGES_READ_SECRET: SECRET,
+}
+const guardado = {}
+beforeEach(() => {
+  for (const k of Object.keys(ENV)) {
+    guardado[k] = process.env[k]
+    process.env[k] = ENV[k]
+  }
+})
+afterEach(() => {
+  for (const k of Object.keys(ENV)) {
+    if (guardado[k] === undefined) delete process.env[k]
+    else process.env[k] = guardado[k]
+  }
+})
+
+const respuesta = (status, body) =>
+  new Response(typeof body === "string" ? body : JSON.stringify(body), { status })
+const falso = (res) => {
+  const llamadas = []
+  const fetchImpl = async (url, init) => {
+    llamadas.push({ url, init })
+    if (res instanceof Error) throw res
+    return res
+  }
+  return { fetchImpl, llamadas }
+}
+const ok = (content = fixture, extra = {}) => respuesta(200, { contractVersion: 1, language: content.idioma, content, ...extra })
+const sinLog = (t) => t.mock.method(console, "error", () => {})
+
+// --- esquema ---
+test("el fixture de Prüne valida", () => {
+  assert.equal(paginaCuentaSchema.safeParse(fixture).success, true)
+  assert.equal(CONTRACT_VERSION, 1)
+})
+
+const rechaza = (nombre, mutar) =>
+  test(`esquema rechaza: ${nombre}`, () => {
+    const p = clone()
+    mutar(p)
+    assert.equal(paginaCuentaSchema.safeParse(p).success, false)
+  })
+const acepta = (href) =>
+  test(`esquema acepta href ${JSON.stringify(href)}`, () => {
+    const p = clone()
+    p.cierre.cta.href = href
+    assert.equal(paginaCuentaSchema.safeParse(p).success, true)
+  })
+
+for (const h of ["https://innov.as/x", "mailto:a@b.co", "/contacto"]) acepta(h)
+for (const h of ["javascript:alert(1)", "//evil.example", "/\\evil.example", "/\t/evil.example", "/\n/evil.example", "https://ok.example/\tx", "mailto:a@b.co\n", "https://ok.example/ x", "http://x.test"])
+  rechaza(`href ${JSON.stringify(h)}`, (p) => { p.cierre.cta.href = h })
+rechaza("sin consola", (p) => { delete p.consola })
+rechaza("consola.skills vacío", (p) => { p.consola.skills = [] })
+rechaza("idea.lobulos vacío", (p) => { p.idea.lobulos = [] })
+rechaza("etapas.fases vacío", (p) => { p.etapas.fases = [] })
+rechaza("repetitivo.filas vacío", (p) => { p.repetitivo.filas = [] })
+rechaza("fase -1", (p) => { p.idea.lobulos[0].nodos.push({ nombre: "x", fase: -1 }) })
+rechaza("fase 1.5", (p) => { p.idea.lobulos[0].nodos.push({ nombre: "x", fase: 1.5 }) })
+rechaza("color que no es #RRGGBB", (p) => { p.idea.lobulos[0].color = "teal" })
+for (const s of ["Prune", "prune_x", "-prune", "a--b", "a".repeat(81)]) rechaza(`slug ${s.slice(0, 12)}`, (p) => { p.slug = s })
+rechaza("idioma pt", (p) => { p.idioma = "pt" })
+rechaza("parte de resultado desconocida", (p) => { p.consola.skills[0].resultado.push({ video: "x" }) })
+rechaza("campos desconocidos", (p) => { p.cierre.extra = "x" })
+test("esquema rechaza null y strings", () => {
+  assert.equal(paginaCuentaSchema.safeParse(null).success, false)
+  assert.equal(paginaCuentaSchema.safeParse("x").success, false)
+})
+
+// --- lectura remota ---
+test("200 válido devuelve la página, con URL, bearer y revalidate", async () => {
+  const { fetchImpl, llamadas } = falso(ok())
+  const p = await fetchPaginaCuentaRemota("prune", { fetchImpl })
+  assert.deepEqual(p, fixture)
+  assert.equal(llamadas.length, 1)
+  assert.equal(llamadas[0].url, "https://plataforma.test/api/public/account-pages/innovas/prune")
+  assert.equal(llamadas[0].init.headers.Authorization, `Bearer ${SECRET}`)
+  assert.deepEqual(llamadas[0].init.next, { revalidate: 60 })
+  assert.equal(llamadas[0].init.cache, undefined)
+})
+
+test("404 devuelve null", async () => {
+  const { fetchImpl } = falso(respuesta(404, { error: "not_found" }))
+  assert.equal(await fetchPaginaCuentaRemota("prune", { fetchImpl }), null)
+})
+
+test("otro estado devuelve null y loguea sin el secreto", async (t) => {
+  const log = sinLog(t)
+  const { fetchImpl } = falso(respuesta(500, { error: "internal" }))
+  assert.equal(await fetchPaginaCuentaRemota("prune", { fetchImpl }), null)
+  assert.equal(log.mock.callCount(), 1)
+})
+
+test("contenido inválido devuelve null y loguea el slug", async (t) => {
+  const log = sinLog(t)
+  const malo = clone()
+  delete malo.consola
+  const { fetchImpl } = falso(ok(malo, { language: "es" }))
+  assert.equal(await fetchPaginaCuentaRemota("prune", { fetchImpl }), null)
+  assert.equal(log.mock.callCount(), 1)
+  assert.match(String(log.mock.calls[0].arguments[0]), /prune/)
+})
+
+test("contractVersion 2 devuelve null y loguea", async (t) => {
+  const log = sinLog(t)
+  const { fetchImpl } = falso(ok(fixture, { contractVersion: 2 }))
+  assert.equal(await fetchPaginaCuentaRemota("prune", { fetchImpl }), null)
+  assert.equal(log.mock.callCount(), 1)
+})
+
+test("language distinto de content.idioma devuelve null y loguea", async (t) => {
+  const log = sinLog(t)
+  const { fetchImpl } = falso(ok(fixture, { language: fixture.idioma === "es" ? "en" : "es" }))
+  assert.equal(await fetchPaginaCuentaRemota("prune", { fetchImpl }), null)
+  assert.equal(log.mock.callCount(), 1)
+})
+
+test("cuerpo que no es JSON devuelve null y loguea", async (t) => {
+  const log = sinLog(t)
+  const { fetchImpl } = falso(respuesta(200, "<html>"))
+  assert.equal(await fetchPaginaCuentaRemota("prune", { fetchImpl }), null)
+  assert.equal(log.mock.callCount(), 1)
+})
+
+test("fetch que tira devuelve null y no filtra el secreto", async (t) => {
+  const log = sinLog(t)
+  const { fetchImpl } = falso(new Error("red caída"))
+  assert.equal(await fetchPaginaCuentaRemota("prune", { fetchImpl }), null)
+  assert.equal(log.mock.callCount(), 1)
+  assert.doesNotMatch(JSON.stringify(log.mock.calls), new RegExp(SECRET))
+})
+
+for (const faltante of Object.keys(ENV)) {
+  test(`sin ${faltante} devuelve null sin llamar a fetch`, async () => {
+    delete process.env[faltante]
+    const { fetchImpl, llamadas } = falso(ok())
+    assert.equal(await fetchPaginaCuentaRemota("prune", { fetchImpl }), null)
+    assert.equal(llamadas.length, 0)
+  })
+}
+
+test("slug con forma inválida devuelve null sin llamar a fetch", async () => {
+  const { fetchImpl, llamadas } = falso(ok())
+  for (const s of ["../x", "Prune", "a/b", "a".repeat(81), ""]) {
+    assert.equal(await fetchPaginaCuentaRemota(s, { fetchImpl }), null)
+  }
+  assert.equal(llamadas.length, 0)
+})
+
+test("con vista manda el token, no-store y sin revalidate; el token no se loguea", async (t) => {
+  const log = sinLog(t)
+  const { fetchImpl, llamadas } = falso(respuesta(500, {}))
+  await fetchPaginaCuentaRemota("prune", { vista: VISTA, fetchImpl })
+  assert.equal(llamadas[0].url, `https://plataforma.test/api/public/account-pages/innovas/prune?vista=${VISTA}`)
+  assert.equal(llamadas[0].init.cache, "no-store")
+  assert.equal(llamadas[0].init.next, undefined)
+  assert.doesNotMatch(JSON.stringify(log.mock.calls), new RegExp(VISTA))
+})
+
+test("la vista se codifica en la URL", async () => {
+  const { fetchImpl, llamadas } = falso(ok())
+  await fetchPaginaCuentaRemota("prune", { vista: "a b&c=d", fetchImpl })
+  assert.match(llamadas[0].url, /\?vista=a\+b%26c%3Dd$/)
+})
+
+test("un fetch que tira con la URL en el mensaje no filtra el token de vista", async (t) => {
+  const log = sinLog(t)
+  const fetchImpl = async (url) => {
+    throw new TypeError(`Failed to parse URL from ${url}`)
+  }
+  assert.equal(await fetchPaginaCuentaRemota("prune", { vista: "TOKEN123", fetchImpl }), null)
+  assert.equal(log.mock.callCount(), 1)
+  assert.doesNotMatch(JSON.stringify(log.mock.calls), /TOKEN123/)
+})
+
+test("ACCOUNT_PAGES_API_URL sin esquema devuelve null, sin fetch y sin loguear su valor", async (t) => {
+  const log = sinLog(t)
+  process.env.ACCOUNT_PAGES_API_URL = "plataforma.test"
+  const { fetchImpl, llamadas } = falso(ok())
+  assert.equal(await fetchPaginaCuentaRemota("prune", { vista: "TOKEN123", fetchImpl }), null)
+  assert.equal(llamadas.length, 0)
+  assert.equal(log.mock.callCount(), 1)
+  const texto = JSON.stringify(log.mock.calls)
+  assert.match(texto, /ACCOUNT_PAGES_API_URL/)
+  assert.doesNotMatch(texto, /plataforma\.test|TOKEN123/)
+})

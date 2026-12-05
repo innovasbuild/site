@@ -13,10 +13,10 @@ import { buildMetadata } from "@/lib/metadata"
 import { productSchema } from "@/lib/schema"
 import { centralIa } from "@/content/central-ia"
 import { lang } from "next/root-params"
-import type { Locale } from "@/lib/i18n"
+import { localeOrNotFound } from "@/lib/locale"
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = (await lang()) as Locale
+  const locale = localeOrNotFound(await lang())
   return buildMetadata("/central-ia", locale)
 }
 
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * componentes, continuidad del conocimiento, control, el equipo que la implementa y el detalle para sistemas.
  */
 export default async function CentralIaPage() {
-  const locale = (await lang()) as Locale
+  const locale = localeOrNotFound(await lang())
   const { hero, control, conEquipo, sistemas, finalCta } = centralIa[locale]
   return (
     <main>

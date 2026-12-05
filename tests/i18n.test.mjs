@@ -147,7 +147,7 @@ test("presentaciones por cuenta: resuelven en español, sin par ni redirección 
   assert.deepEqual(resolvePath("/central-ia/presentacion/demo"), { locale: "es", key: "/central-ia/presentacion/demo" })
   assert.deepEqual(resolvePath("/central-ia/presentacion/iae-alumni/"), { locale: "es", key: "/central-ia/presentacion/iae-alumni" })
   assert.deepEqual(resolvePath("/es/central-ia/presentacion/demo"), { redirect: "/central-ia/presentacion/demo" })
-  for (const p of ["/central-ia/presentacion/Demo", "/central-ia/presentacion/a/b", "/central-ia/presentacion/-x", "/en/ai-central/overview/demo"]) {
+  for (const p of ["/central-ia/presentacion/Demo", "/central-ia/presentacion/a/b", "/central-ia/presentacion/-x"]) {
     assert.equal(resolvePath(p), null, p)
   }
   assert.equal(esPresentacionCuenta("/central-ia/presentacion"), false)
@@ -163,7 +163,21 @@ test("presentaciones por cuenta en inglés: se sirven desde la versión en ingl�
   assert.equal(publicPath("/en/central-ia/presentacion/cooke-hellas"), "/en/ai-central/overview/cooke-hellas")
   assert.equal(urlPresentacionCuenta("cooke-hellas"), "/en/ai-central/overview/cooke-hellas")
   assert.equal(urlPresentacionCuenta("southbay"), "/central-ia/presentacion/southbay")
-  assert.equal(resolvePath("/en/ai-central/overview/southbay"), null)
+  // Una cuenta en español pedida por la URL en inglés llega a la ruta interna en inglés, que responde 404.
+  assert.deepEqual(resolvePath("/en/ai-central/overview/southbay"), { locale: "en", key: "/central-ia/presentacion/southbay" })
   const ua = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15"
   assert.equal(localeRedirect("/en/ai-central/overview/cooke-hellas", { acceptLanguage: "es-AR", userAgent: ua, enLive: true }), null)
+})
+
+test("páginas de cuenta de la plataforma: cualquier slug válido se sirve en los dos idiomas", () => {
+  assert.deepEqual(resolvePath("/en/ai-central/overview/acme"), { locale: "en", key: "/central-ia/presentacion/acme" })
+  assert.deepEqual(resolvePath("/en/ai-central/overview/acme/"), { locale: "en", key: "/central-ia/presentacion/acme" })
+  assert.deepEqual(resolvePath("/en/ai-central/overview/cooke-hellas"), { locale: "en", key: "/central-ia/presentacion/cooke-hellas" })
+  assert.deepEqual(resolvePath("/central-ia/presentacion/cooke-hellas"), { redirect: "/en/ai-central/overview/cooke-hellas" })
+  assert.deepEqual(resolvePath("/central-ia/presentacion/acme"), { locale: "es", key: "/central-ia/presentacion/acme" })
+  // La ruta interna en inglés redirige a la pública solo para las cuentas en archivo; el resto pasa.
+  assert.deepEqual(resolvePath("/en/central-ia/presentacion/acme"), { locale: "en", key: "/central-ia/presentacion/acme" })
+  for (const p of ["/en/ai-central/overview/Acme", "/en/ai-central/overview/a/b", "/en/ai-central/overview/-x", "/en/ai-central/overview//evil.com"]) {
+    assert.equal(resolvePath(p), null, p)
+  }
 })

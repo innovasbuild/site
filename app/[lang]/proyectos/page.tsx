@@ -12,15 +12,15 @@ import { buildMetadata } from "@/lib/metadata"
 import { buildServiceCatalogSchema } from "@/lib/schema"
 import { proyectos } from "@/content/proyectos"
 import { lang } from "next/root-params"
-import type { Locale } from "@/lib/i18n"
+import { localeOrNotFound } from "@/lib/locale"
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = (await lang()) as Locale
+  const locale = localeOrNotFound(await lang())
   return buildMetadata("/proyectos", locale)
 }
 
 export default async function ProyectosPage() {
-  const locale = (await lang()) as Locale
+  const locale = localeOrNotFound(await lang())
   const { hero, solutionTypes, methodology, audience, finalCta } = proyectos[locale]
   return (
     <main>
