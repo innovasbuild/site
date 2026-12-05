@@ -6,15 +6,15 @@ import { OrientationCard } from "@/components/orientation-card"
 import { buildMetadata } from "@/lib/metadata"
 import { contacto } from "@/content/contacto"
 import { lang } from "next/root-params"
-import type { Locale } from "@/lib/i18n"
+import { localeOrNotFound } from "@/lib/locale"
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = (await lang()) as Locale
+  const locale = localeOrNotFound(await lang())
   return buildMetadata("/contacto", locale)
 }
 
 export default async function ContactoPage() {
-  const locale = (await lang()) as Locale
+  const locale = localeOrNotFound(await lang())
   const { hero, formTitle } = contacto[locale]
   return (
     <main>

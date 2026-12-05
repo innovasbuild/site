@@ -15,7 +15,7 @@ import { productSchema } from "@/lib/schema"
 import { faq } from "@/content/faq"
 import { home } from "@/content/home"
 import { lang } from "next/root-params"
-import type { Locale } from "@/lib/i18n"
+import { localeOrNotFound } from "@/lib/locale"
 
 /**
  * Home. Se cuenta desde quien decide: qué hacemos (manifiesto), dónde está su empresa hoy, qué contrata
@@ -23,7 +23,7 @@ import type { Locale } from "@/lib/i18n"
  * y quiénes somos. La plataforma aparece como la base, sin pantallas.
  */
 export default async function Home() {
-  const locale = (await lang()) as Locale
+  const locale = localeOrNotFound(await lang())
   const { faqHome } = faq[locale]
   const { hero, faqSection, finalCta } = home[locale]
   return (

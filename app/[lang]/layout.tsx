@@ -1,16 +1,14 @@
 import type { Metadata } from "next"
 import { buildMetadata } from "@/lib/metadata"
-import { notFound } from "next/navigation"
 import { lang } from "next/root-params"
-import { locales, type Locale } from "@/lib/i18n"
+import type { Locale } from "@/lib/i18n"
+import { localeOrNotFound } from "@/lib/locale"
 import { SiteShell } from "../site-shell"
 
 // Sin dynamicParams = false: Next 16 lo aplica a toda la ruta y bloquearía las páginas de cuenta de la plataforma
 // (presentacion/[cuenta] genera slugs al pedirlos). Los idiomas se limitan acá.
 async function locale(): Promise<Locale> {
-  const l = await lang()
-  if (!(locales as readonly string[]).includes(l)) notFound()
-  return l as Locale
+  return localeOrNotFound(await lang())
 }
 
 export function generateStaticParams() {

@@ -7,16 +7,16 @@ import { CtaBanner } from "@/components/cta-banner"
 import { buildMetadata } from "@/lib/metadata"
 import { precios } from "@/content/precios"
 import { lang } from "next/root-params"
-import type { Locale } from "@/lib/i18n"
+import { localeOrNotFound } from "@/lib/locale"
 
 // Fuera del menú y sin indexar hasta que el portal de pagos esté listo.
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = (await lang()) as Locale
+  const locale = localeOrNotFound(await lang())
   return buildMetadata("/precios", locale, { noindex: true })
 }
 
 export default async function PreciosPage() {
-  const locale = (await lang()) as Locale
+  const locale = localeOrNotFound(await lang())
   const { hero, planes, consumo, faqSection, faqPrecios, finalCta } = precios[locale]
   return (
     <main>

@@ -11,10 +11,10 @@ import { buildMetadata } from "@/lib/metadata"
 import { home } from "@/content/home"
 import { nosotros } from "@/content/nosotros"
 import { lang } from "next/root-params"
-import type { Locale } from "@/lib/i18n"
+import { localeOrNotFound } from "@/lib/locale"
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = (await lang()) as Locale
+  const locale = localeOrNotFound(await lang())
   return buildMetadata("/nosotros", locale)
 }
 
@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * pensamos. Sin nombres ni bios (regla del brain); las fotos son de ambiente.
  */
 export default async function NosotrosPage() {
-  const locale = (await lang()) as Locale
+  const locale = localeOrNotFound(await lang())
   const { trayectoria: delHome } = home[locale]
   const { hero, porQue, finalCta } = nosotros[locale]
   return (
