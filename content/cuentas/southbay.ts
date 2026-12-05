@@ -11,8 +11,8 @@ import type { PresentacionCuenta } from "./types"
  *   viernes flex, día de cumpleaños y "semana Southbay".
  * - Forbes Argentina, 2026-03: plan de 4 a 6 aperturas por año en el interior; e-commerce cerca del 20% de la facturación.
  * - Avisos de Halaxia 2025-2026: SAP, Google Workspace con Gemini, VTEX, Power BI y Looker. No se encontró CRM.
- * Hipótesis para validar con Marcos: los dolores de "hoy", las decisiones de la tabla y las cifras de la consola.
- * Los datos de la consola son inventados. Sin nombres de personas.
+ * Hipótesis para validar con Marcos: los dolores de "hoy", las decisiones, la tabla de lo repetitivo y las skills de la consola.
+ * Los datos de la consola y de la tabla de lo repetitivo son inventados. Sin nombres de personas.
  */
 export const southbay: PresentacionCuenta = {
   slug: "southbay",
@@ -27,7 +27,7 @@ export const southbay: PresentacionCuenta = {
   portada: {
     eyebrow: "Southbay · Nike Argentina y Uruguay · Central IA",
     titulo: "750 personas.\n21 tiendas.\n*Un solo cerebro.*",
-    bajada: "Central IA reúne lo que Southbay sabe hacer, área por área y con People & Culture al mando, y lo convierte en respuestas, con permisos y con una persona que decide.",
+    bajada: "Central IA toma el trabajo que se repite, área por área y con People & Culture al mando. Lo hace con el criterio de Southbay y deja a la gente en lo que pide una decisión, con permisos y con una persona que aprueba.",
     pista: "Bajá para ver cómo",
   },
 
@@ -105,9 +105,9 @@ export const southbay: PresentacionCuenta = {
     titulo: "Doce semanas por área,\n*del método escrito al quick win.*",
     pasos: [
       { rotulo: "Semanas 1 a 8", titulo: "El método, escrito", texto: "Todo el método de trabajo del área, de la dirección a cada puesto, escrito y validado en el brain, con responsables, permisos por rol y niveles de aprobación.", central: true },
-      { rotulo: "Semanas 4 a 8", titulo: "Lo repetitivo", texto: "Cada tarea que se repite, con su volumen y las horas que consume por mes. Qué resuelve una regla y qué puede tomar un agente." },
+      { rotulo: "Semanas 4 a 8", titulo: "Lo repetitivo", texto: "Cada tarea que se repite, con su volumen y las horas que consume por mes. Qué resuelve una regla, qué toma una skill y qué queda en una persona." },
       { rotulo: "Semanas 6 a 9", titulo: "Feedback de rediseño", texto: "La capacidad que el área deja disponible y la estructura objetivo, con el perfil de cada rol, para que la dirección decida." },
-      { rotulo: "Semanas 8 a 12", titulo: "Quick win", texto: "El circuito repetitivo de mayor volumen, con el agente adentro del proceso, funcionando de punta a punta y medido antes y después." },
+      { rotulo: "Semanas 8 a 12", titulo: "Quick win", texto: "El circuito repetitivo de mayor volumen, con la skill adentro del proceso, funcionando de punta a punta y medido antes y después." },
     ],
     nota: "Todo se sigue en el tablero de control. People & Culture decide y abre la siguiente área: una por vez, o tres a cinco en paralelo.",
   },
@@ -121,63 +121,118 @@ export const southbay: PresentacionCuenta = {
       { valor: 2, texto: "países" },
     ],
     items: [
-      { titulo: "People, en lo que necesita criterio", texto: "Las consultas de todos los días se responden con la política vigente, y el equipo se queda con los casos que piden una decisión." },
-      { titulo: "Capacidad que queda disponible", texto: "El trabajo repetitivo pasa a agentes con aprobación humana, medido en horas, y la dirección decide cómo redimensiona cada área." },
+      { titulo: "People, en lo que necesita criterio", texto: "Las altas, las constancias y las consultas de todos los días salen solas con la política vigente, y el equipo se queda con los casos que piden una decisión." },
+      { titulo: "Capacidad que queda disponible", texto: "El trabajo repetitivo pasa a skills con aprobación humana, medido en horas. Southbay suma tiendas sin sumar gente en People al mismo ritmo, y la dirección decide cómo redimensiona cada área." },
       { titulo: "Cada apertura, más rápida", texto: "La tienda nueva arranca con la inducción, el manual y lo que aprendieron las demás." },
-      { titulo: "Una sola versión de cada política", texto: "Lo que vale en Olivos vale en cada tienda y en los dos países, a una pregunta de distancia." },
+      { titulo: "Una sola versión de cada política", texto: "Lo que vale en Olivos vale en cada tienda y en los dos países, y Central IA trabaja siempre con la vigente." },
     ],
     fuente: "Southbay según iProfesional (agosto de 2026) y las tiendas listadas en southbay.com.ar.",
   },
 
-  consola: {
-    eyebrow: "Central IA en acción",
-    titulo: "Preguntar es\nasí de simple.",
+  repetitivo: {
+    eyebrow: "Lo repetitivo, medido",
+    titulo: "Lo que se repite en People,\n*medido en horas.*",
+    bajada: "Es el paso 2 de cada área. El criterio de People & Culture se escribe una vez, y el trabajo que se repite se hace solo, con una persona que aprueba lo que sale.",
     rotulo: "Ejemplo ilustrativo · datos inventados",
-    nota: "Probá los cuatro ejemplos. Lo que sale hacia un colaborador o un candidato lo confirma alguien del equipo.",
-    demos: [
+    columnas: ["Tarea", "Por mes", "Horas por mes", "La toma"],
+    tipos: { regla: "Una regla", skill: "Una skill", persona: "Una persona" },
+    filas: [
+      { tarea: "Consultas de colaboradores", volumen: "1.200 por mes", horas: "160 horas", tipo: "regla" },
+      { tarea: "Altas y documentación de ingreso", volumen: "60 por mes", horas: "90 horas", tipo: "skill" },
+      { tarea: "Inducción de ingresantes", volumen: "60 por mes", horas: "70 horas", tipo: "skill" },
+      { tarea: "Cartas y constancias", volumen: "180 por mes", horas: "45 horas", tipo: "skill" },
+      { tarea: "Tablero del programa para la dirección", volumen: "4 por mes", horas: "30 horas", tipo: "skill" },
+      { tarea: "Excepciones y casos especiales", volumen: "40 por mes", horas: "50 horas", tipo: "persona" },
+    ],
+    total: "395 horas por mes que People & Culture deja de hacer a mano.",
+  },
+
+  consola: {
+    eyebrow: "Skills en marcha",
+    titulo: "El trabajo que se repite,\n*lo hace una skill.*",
+    rotulo: "Ejemplo ilustrativo · datos inventados",
+    nota: "Lo que sale hacia un colaborador o un candidato lo aprueba alguien de People. Y si alguien necesita algo puntual, como cuándo puede tomar su semana Southbay, le pregunta a Central IA desde la plataforma o desde su asistente.",
+    rotulos: { enMarcha: "En marcha", listo: "Listo para revisar", antes: "Antes", ahora: "Ahora" },
+    skills: [
       {
-        pestana: "Colaboradores",
-        pregunta: "Entré hace un mes a la tienda de Alto Comahue. Cómo funciona la semana Southbay y cuándo la puedo tomar?",
-        respuesta: [
-          { texto: "Es una semana extra de descanso al año. Para tu caso:" },
-          { filas: [["Desde cuándo", "Con 6 meses de antigüedad · enero de 2027"], ["Cómo se pide", "Con tu líder de tienda, 30 días antes"], ["Temporada alta", "No se toma en diciembre ni en la vuelta a clases"]] },
-          { texto: "Si querés, te aviso cuando se habilite y te dejo el pedido armado para tu líder." },
-          { fuente: "Fuente: política de beneficios vigente, aprobada por People & Culture" },
+        pestana: "Altas",
+        nombre: "Altas y documentación de ingreso",
+        disparador: "Cuando una oferta queda aceptada en Selección",
+        pasos: [
+          "Tomó los datos de las 3 ofertas aceptadas",
+          "Revisó cada legajo contra la lista de ingreso",
+          "Preparó el alta en SAP con puesto, tienda y banda",
+          "Redactó el pedido de lo que falta",
         ],
-      },
-      {
-        pestana: "Lo repetitivo",
-        pregunta: "Qué trabajo se repite más en People & Culture y qué puede tomar un agente?",
-        respuesta: [
-          { texto: "Relevé las tareas del área con su volumen y las horas que llevan por mes:" },
-          { filas: [["Consultas de colaboradores", "1.200 por mes · 160 horas · la resuelve la política"], ["Altas y documentación de ingreso", "60 por mes · 90 horas · un agente con aprobación"], ["Cartas y certificados", "180 por mes · 45 horas · un agente con aprobación"]] },
-          { texto: "Las consultas son el circuito de mayor volumen. Te armo el quick win, con la línea de base para medir antes y después?" },
-          { acciones: { si: "Armar el quick win", no: "Después", hecho: "Quick win propuesto, listo para revisar en el próximo control.", descartado: "Queda para después." } },
-          { fuente: "Fuente: entrevistas del área, bandeja de consultas y registro de ingresos" },
+        resultado: [
+          { texto: "Tres ingresos de esta semana, listos para dar de alta:" },
+          { filas: [["Alto Comahue", "2 vendedores · documentación completa"], ["Oficinas de Olivos", "1 analista · falta el apto médico"]] },
+          { texto: "El pedido del apto médico al ingresante quedó en borrador." },
+          { acciones: { si: "Aprobar las altas", no: "Después", hecho: "Altas aprobadas y cargadas en SAP. El pedido al ingresante espera tu revisión: todavía no se envió nada.", descartado: "Quedan para después." } },
+          { fuente: "Fuente: ofertas aceptadas, lista de ingreso aprobada por People & Culture y legajos" },
         ],
+        antes: "Hora y media por alta",
+        ahora: "10 minutos de revisión",
       },
       {
         pestana: "Inducción",
-        pregunta: "Armame la inducción para las 12 personas que entran en la próxima tienda.",
-        respuesta: [
-          { texto: "Listo. Tomé la inducción estándar y le sumé lo que aprendimos en las últimas cuatro aperturas:" },
+        nombre: "Inducción de ingresantes",
+        disparador: "Cuando se confirma la fecha de una apertura",
+        pasos: [
+          "Tomó las 12 altas de la tienda nueva",
+          "Partió de la inducción estándar",
+          "Sumó lo aprendido en las últimas cuatro aperturas",
+          "Asignó un vendedor referente por semana",
+        ],
+        resultado: [
           { filas: [["Semana 1", "Cultura, beneficios y producto · en la tienda más cercana"], ["Semana 2", "Caja, stock y omnicanal · con un vendedor referente"], ["Semana 3", "Piso de venta con acompañamiento"]] },
           { archivo: "Plan de inducción · tienda nueva" },
-          { texto: "Te preparo las invitaciones para las 12 personas y sus líderes?" },
-          { acciones: { si: "Preparar invitaciones", no: "Después", hecho: "Invitaciones listas para revisar. Todavía no se envió nada.", descartado: "Quedan para después." } },
+          { texto: "Las invitaciones para las 12 personas y sus líderes quedaron armadas." },
+          { acciones: { si: "Aprobar invitaciones", no: "Después", hecho: "Invitaciones aprobadas, listas para salir con tu confirmación final. Todavía no se envió nada.", descartado: "Quedan para después." } },
           { fuente: "Fuente: inducción estándar, minutas de las últimas aperturas y encuestas a ingresantes" },
         ],
+        antes: "70 horas por mes",
+        ahora: "4 horas de revisión por mes",
+      },
+      {
+        pestana: "Constancias",
+        nombre: "Cartas y constancias",
+        disparador: "Corre todos los días a las 8:00",
+        pasos: [
+          "Juntó los 9 pedidos de ayer",
+          "Tomó antigüedad, puesto y sueldo de SAP",
+          "Armó cada carta con el modelo aprobado",
+          "Separó los casos que necesitan la firma de la dirección",
+        ],
+        resultado: [
+          { texto: "Siete constancias listas y dos que pasan a la dirección:" },
+          { filas: [["Constancia de trabajo", "4 · lista para firmar"], ["Certificado de haberes", "3 · lista para firmar"], ["Carta para visa", "2 · pasa a la dirección"]] },
+          { acciones: { si: "Aprobar las 7", no: "Después", hecho: "Constancias aprobadas. A cada colaborador le llega la suya con tu firma.", descartado: "Quedan para después. No se envió nada." } },
+          { fuente: "Fuente: pedidos del portal, SAP y modelos de carta aprobados por People & Culture" },
+        ],
+        antes: "45 horas por mes",
+        ahora: "5 minutos por día",
       },
       {
         pestana: "Tablero",
-        pregunta: "Armame el tablero del programa para la dirección.",
-        respuesta: [
-          { texto: "Listo. People & Culture está en la semana 9. Avance de cada paso:" },
+        nombre: "Tablero del programa para la dirección",
+        disparador: "Corre los lunes a las 7:00",
+        pasos: [
+          "Leyó el avance del programa en el brain del área",
+          "Midió las horas del quick win contra la línea de base",
+          "Sumó los usuarios activos de Central IA",
+          "Armó el tablero para la dirección",
+        ],
+        resultado: [
+          { texto: "People & Culture está en la semana 9. Avance de cada paso:" },
           { barras: [{ etiqueta: "Método", valor: 100, lobulo: 0 }, { etiqueta: "Lo repetitivo", valor: 100, lobulo: 0 }, { etiqueta: "Rediseño", valor: 80, lobulo: 0 }, { etiqueta: "Quick win", valor: 30, lobulo: 0 }] },
-          { texto: "El área deja disponibles 210 horas por mes. Retail está lista para abrir en el próximo control." },
+          { texto: "El área ya deja disponibles 210 de las 395 horas por mes. Retail está lista para abrir en el próximo control." },
           { archivo: "Tablero de control · Programa por áreas" },
+          { acciones: { si: "Compartir con la dirección", no: "Después", hecho: "Tablero compartido con la dirección para el próximo control.", descartado: "Queda para después." } },
           { fuente: "Fuente: brain del área, registro del quick win y usuarios activos de Central IA" },
         ],
+        antes: "Un día de trabajo por semana",
+        ahora: "15 minutos de revisión",
       },
     ],
   },
@@ -203,7 +258,7 @@ export const southbay: PresentacionCuenta = {
     rotuloResultado: "Resultado:",
     fases: [
       { rotulo: "Programa", titulo: "El control, en People & Culture", texto: "People & Culture elige el área, tienda o equipo, su alcance y cuándo empieza. Cada dos semanas se revisa con los números del tablero.", resultado: "un programa que escala sin perder el control." },
-      { rotulo: "Área 1", titulo: "People & Culture", texto: "Abre primero: su método escrito, su trabajo repetitivo medido, el feedback de rediseño y las consultas de los colaboradores como quick win.", resultado: "el área funcionando con Central IA y medida antes y después." },
+      { rotulo: "Área 1", titulo: "People & Culture", texto: "Abre primero: su método escrito, su trabajo repetitivo medido, el feedback de rediseño y las consultas de los colaboradores como quick win.", resultado: "4 circuitos funcionando solos y hasta 395 horas por mes liberadas, medidas antes y después." },
       { rotulo: "Área 2", titulo: "Retail, tienda por tienda", texto: "Las tiendas se suman una por una, con la inducción, el manual y lo que aprendió cada apertura.", resultado: "cada tienda con el método de la red y su propio quick win." },
       { rotulo: "Las que siguen", titulo: "Las abre la dirección", texto: "Mayorista, e-commerce y atención, logística y administración, una por vez o varias en paralelo.", resultado: "una sola memoria para toda Southbay, con el mismo tablero." },
     ],
@@ -215,10 +270,10 @@ export const southbay: PresentacionCuenta = {
     titulo: "Central IA propone.\n*El equipo decide.*",
     items: [
       { titulo: "People & Culture lleva el programa", texto: "Abre cada área, la sigue cada dos semanas con el tablero y decide al cierre si sigue, se reordena o se pausa." },
-      { titulo: "Una persona confirma", texto: "Central IA prepara respuestas, propuestas e invitaciones. Lo que sale hacia un colaborador o un candidato lo aprueba alguien del equipo." },
+      { titulo: "Una persona confirma", texto: "Central IA prepara altas, constancias, propuestas e invitaciones. Lo que sale hacia un colaborador o un candidato lo aprueba alguien del equipo." },
       { titulo: "Datos personales protegidos", texto: "Los datos de los colaboradores se tratan según la ley 25.326 en Argentina y la 18.331 en Uruguay, con acceso por función." },
       { titulo: "Cada uno ve lo suyo", texto: "Permisos por persona, por área y por tienda, iguales en la plataforma y en el asistente de cada uno." },
-      { titulo: "Cada respuesta, con su fuente", texto: "Central IA muestra de dónde salió cada dato. Si le falta, lo dice." },
+      { titulo: "Cada resultado, con su fuente", texto: "Central IA muestra de dónde salió cada dato. Si le falta, lo dice." },
       { titulo: "Todo queda registrado", texto: "Quién preguntó, qué vio y qué se confirmó, en un registro inalterable." },
     ],
   },

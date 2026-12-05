@@ -5,7 +5,7 @@ import type { PresentacionCuenta } from "../cuentas/types"
  * que armamos"). Cuenta la historia del cerebro con el mismo motor que las presentaciones por cuenta, para cualquier
  * empresa: el contenido sale del deck "INNOV.AS · Central IA · Resumen". Cierra ofreciendo una conversación, para
  * la que se arma una presentación adaptada a la empresa. No se indexa.
- * Los datos de la consola son inventados y van rotulados como ejemplo.
+ * Los datos de la consola de skills y de la tabla de lo repetitivo son inventados y van rotulados como ejemplo.
  */
 export const historia: PresentacionCuenta = {
   slug: "presentacion",
@@ -20,7 +20,7 @@ export const historia: PresentacionCuenta = {
   portada: {
     eyebrow: "INNOV.AS · Central IA",
     titulo: "La IA ya entró\na la empresa.\n*Falta ordenarla.*",
-    bajada: "Central IA reúne el conocimiento, los agentes y las herramientas de la empresa bajo un mismo modelo de permisos, y un equipo la implementa ola por ola.",
+    bajada: "Central IA toma el trabajo que se repite, con el método del equipo, y deja a la gente en lo que pide criterio. Reúne el conocimiento, los agentes y las herramientas de la empresa bajo un mismo modelo de permisos, y un equipo la implementa ola por ola.",
     pista: "Baja para ver cómo",
   },
 
@@ -95,10 +95,28 @@ export const historia: PresentacionCuenta = {
     pasos: [
       { rotulo: "Herramientas", titulo: "Lo que ya existe", texto: "El sistema de gestión, el CRM, el correo y las planillas, conectados con el mismo nivel de permisos. Todo sigue en su lugar." },
       { rotulo: "Brain", titulo: "La memoria de la empresa", texto: "Productos, clientes, procedimientos, criterios y decisiones. Cada área decide quién le enseña y qué queda escrito." },
-      { rotulo: "Central IA", titulo: "El cerebro", texto: "Responde con todas las fuentes a la vez, muestra de dónde sale cada dato y prepara el trabajo para que una persona lo apruebe.", central: true },
+      { rotulo: "Central IA", titulo: "El cerebro", texto: "Trabaja con todas las fuentes a la vez, muestra de dónde sale cada dato y deja el trabajo listo para que una persona lo apruebe.", central: true },
       { rotulo: "Agentes", titulo: "El trabajo repetitivo", texto: "Trabajadores de IA preparados con cada área: consultas, presupuestos, documentos, informes. Cada agente ve, como máximo, lo que ve la persona que lo usa." },
     ],
     nota: "Dos puertas: desde la plataforma, o desde el Claude, ChatGPT, Gemini o Copilot que cada persona ya usa, con los mismos permisos. Se parte de las licencias que la empresa ya paga.",
+  },
+
+  repetitivo: {
+    eyebrow: "Lo repetitivo, medido",
+    titulo: "Cada semana, el mismo trabajo.\n*Medido en horas.*",
+    bajada: "Cada área tiene tareas que se repiten todas las semanas. Cuando el criterio queda escrito, ese trabajo se hace solo y una persona lo revisa.",
+    rotulo: "Ejemplo ilustrativo · datos inventados",
+    columnas: ["Tarea", "Por mes", "Horas por mes", "La toma"],
+    tipos: { regla: "Una regla", skill: "Una skill", persona: "Una persona" },
+    filas: [
+      { tarea: "Carga de facturas de proveedores", volumen: "600 por mes", horas: "50 horas", tipo: "skill" },
+      { tarea: "Recordatorios de cobranza", volumen: "300 por mes", horas: "40 horas", tipo: "skill" },
+      { tarea: "Pedidos de descuento", volumen: "120 por mes", horas: "30 horas", tipo: "skill" },
+      { tarea: "Reporte semanal para la dirección", volumen: "4 por mes", horas: "24 horas", tipo: "skill" },
+      { tarea: "Alta de clientes nuevos en el sistema", volumen: "80 por mes", horas: "16 horas", tipo: "regla" },
+      { tarea: "Excepciones con clientes clave", volumen: "20 por mes", horas: "30 horas", tipo: "persona" },
+    ],
+    total: "160 horas por mes que el equipo deja de hacer a mano.",
   },
 
   beneficios: {
@@ -107,56 +125,94 @@ export const historia: PresentacionCuenta = {
     items: [
       { titulo: "Un brain que crece por sus responsables", texto: "Cada área decide quién le enseña y qué queda escrito. Hay una sola versión de cada criterio." },
       { titulo: "Agentes según roles", texto: "Cada persona usa los agentes que le corresponden, con los datos que puede ver." },
-      { titulo: "Cada uno con su herramienta", texto: "Cada persona sigue trabajando desde su asistente de siempre, ahora conectado a la empresa." },
+      { titulo: "Más capacidad, sin sumar gente", texto: "El trabajo que se repite corre solo y el equipo recupera horas para lo que pide criterio. La operación crece sin sumar gente al mismo ritmo." },
       { titulo: "Lo aprendido se queda", texto: "Si una persona deja la empresa, su acceso se corta y lo que cargó queda en el brain." },
     ],
   },
 
   consola: {
-    eyebrow: "Central IA en acción",
-    titulo: "Preguntar es\nasí de simple.",
+    eyebrow: "Skills en marcha",
+    titulo: "El trabajo que se repite,\n*lo hace una skill.*",
     rotulo: "Ejemplo ilustrativo · datos inventados",
-    nota: "Prueba los cuatro ejemplos. Lo que sale hacia un cliente lo confirma una persona.",
-    demos: [
-      {
-        pestana: "Números del mes",
-        pregunta: "Cómo viene la empresa este mes?",
-        respuesta: [
-          { texto: "La empresa está muy cerca del objetivo del mes. Comercial y Finanzas están arriba; Operaciones es el área que más lejos quedó." },
-          { barras: [{ etiqueta: "Comercial", valor: 104, lobulo: 0 }, { etiqueta: "Operaciones", valor: 92, lobulo: 1 }, { etiqueta: "Finanzas", valor: 101, lobulo: 2 }] },
-          { fuente: "Avance sobre el objetivo del mes · Fuente: tablero de la empresa, cierre de ayer" },
-        ],
-      },
-      {
-        pestana: "Un criterio",
-        pregunta: "Un cliente pide 15% de descuento por volumen. Se lo damos?",
-        respuesta: [
-          { texto: "Según la política comercial vigente, para su categoría corresponde hasta 10% sin aprobación. El 15% necesita el OK de la gerencia comercial." },
-          { filas: [["Política", "Hasta 10% por volumen, clientes categoría A"], ["Antecedentes", "2 pedidos similares aprobados al 12% este año"], ["Margen con 15%", "Por debajo del mínimo de la línea"]] },
-          { texto: "Te preparo la consulta para la gerencia, con los antecedentes?" },
-          { acciones: { si: "Preparar la consulta", no: "Ahora no", hecho: "Consulta lista para la gerencia comercial, con los antecedentes.", descartado: "Sin cambios." } },
-          { fuente: "Fuente: política comercial aprobada, historial del cliente y lista de precios" },
-        ],
-      },
+    nota: "Lo que sale hacia afuera lo aprueba una persona. Y si alguien necesita algo puntual, le pregunta a Central IA desde la plataforma o desde su asistente.",
+    rotulos: { enMarcha: "En marcha", listo: "Listo para revisar", antes: "Antes", ahora: "Ahora" },
+    skills: [
       {
         pestana: "Cobranzas",
-        pregunta: "Qué facturas vencen en los próximos 30 días?",
-        respuesta: [
-          { texto: "Vencen 12 facturas. Ya preparé el borrador del recordatorio para cada cliente." },
-          { filas: [["Esta semana", "3 facturas"], ["En 15 días", "4 facturas"], ["En 30 días", "5 facturas"]] },
-          { texto: "Los borradores esperan la revisión de una persona." },
-          { acciones: { si: "Revisar borradores", no: "Después", hecho: "Borradores abiertos para revisar. Todavía no se envió nada.", descartado: "Quedan para después." } },
-          { fuente: "Fuente: sistema de facturación" },
+        nombre: "Recordatorios de cobranza",
+        disparador: "Corre los lunes a las 7:00",
+        pasos: [
+          "Leyó las facturas que vencen en los próximos 30 días",
+          "Cruzó el historial de pago de cada cliente",
+          "Aplicó el criterio de cobranza por tipo de cliente",
+          "Redactó un recordatorio para cada cliente",
         ],
+        resultado: [
+          { texto: "Vencen 12 facturas. Cada cliente tiene su recordatorio, con el tono que marca su historial." },
+          { filas: [["Esta semana", "3 facturas"], ["En 15 días", "4 facturas"], ["En 30 días", "5 facturas"]] },
+          { acciones: { si: "Revisar borradores", no: "Después", hecho: "Borradores abiertos para revisar. Todavía no se envió nada.", descartado: "Quedan para después." } },
+          { fuente: "Fuente: sistema de facturación y criterio de cobranza aprobado" },
+        ],
+        antes: "10 horas por semana",
+        ahora: "30 minutos de revisión",
+      },
+      {
+        pestana: "Descuentos",
+        nombre: "Pedidos de descuento",
+        disparador: "Cuando entra un pedido con descuento",
+        pasos: [
+          "Leyó el pedido: 15% por volumen, cliente categoría A",
+          "Buscó la política comercial vigente",
+          "Revisó los antecedentes del cliente",
+          "Calculó el margen con el descuento pedido",
+        ],
+        resultado: [
+          { texto: "El 15% queda fuera de la política: hasta 10% se aprueba solo. La consulta para la gerencia comercial está lista, con los antecedentes." },
+          { filas: [["Política", "Hasta 10% por volumen, clientes categoría A"], ["Antecedentes", "2 pedidos similares aprobados al 12% este año"], ["Margen con 15%", "Por debajo del mínimo de la línea"]] },
+          { acciones: { si: "Enviar a la gerencia", no: "Ahora no", hecho: "Consulta enviada a la gerencia comercial, con los antecedentes. Al cliente todavía no se le respondió.", descartado: "Sin cambios." } },
+          { fuente: "Fuente: política comercial aprobada, historial del cliente y lista de precios" },
+        ],
+        antes: "15 minutos por pedido",
+        ahora: "1 minuto de revisión",
+      },
+      {
+        pestana: "Proveedores",
+        nombre: "Carga de facturas de proveedores",
+        disparador: "Cuando llega una factura al correo de compras",
+        pasos: [
+          "Leyó la factura adjunta",
+          "La cruzó con la orden de compra y el remito",
+          "Encontró una diferencia de precio en un ítem",
+          "Preparó la carga en el sistema de gestión",
+        ],
+        resultado: [
+          { texto: "La factura coincide con la orden de compra, salvo un ítem cobrado 4% por encima del precio acordado." },
+          { filas: [["Orden de compra", "OC 2.418, coincide"], ["Remito", "Recibido completo"], ["Diferencia", "1 ítem, 4% sobre lo acordado"]] },
+          { acciones: { si: "Cargar y avisar a compras", no: "Dejar en espera", hecho: "Factura cargada en el sistema. La diferencia quedó marcada para compras.", descartado: "Queda en espera, sin cargar." } },
+          { fuente: "Fuente: correo de compras, órdenes de compra y sistema de gestión" },
+        ],
+        antes: "5 minutos por factura",
+        ahora: "30 segundos de revisión",
       },
       {
         pestana: "Para la dirección",
-        pregunta: "Arma el resumen de la semana para la dirección.",
-        respuesta: [
-          { texto: "Listo. Ventas, cobranzas, los tres clientes que más crecieron y los dos temas que necesitan una decisión." },
-          { archivo: "Resumen semanal · Dirección" },
-          { fuente: "Fuente: CRM, facturación y minutas de la semana" },
+        nombre: "Reporte semanal para la dirección",
+        disparador: "Corre los viernes a las 18:00",
+        pasos: [
+          "Leyó ventas, cobranzas y avance de cada área",
+          "Comparó la semana contra el objetivo del mes",
+          "Marcó los temas que necesitan una decisión",
+          "Armó el reporte",
         ],
+        resultado: [
+          { texto: "La empresa está muy cerca del objetivo del mes. Comercial y Finanzas están arriba; Operaciones es el área que más lejos quedó. Hay dos temas que necesitan una decisión." },
+          { barras: [{ etiqueta: "Comercial", valor: 104, lobulo: 0 }, { etiqueta: "Operaciones", valor: 92, lobulo: 1 }, { etiqueta: "Finanzas", valor: 101, lobulo: 2 }] },
+          { archivo: "Reporte semanal · Dirección" },
+          { acciones: { si: "Enviar a la dirección", no: "Revisar antes", hecho: "Reporte enviado a la dirección.", descartado: "Queda abierto para revisar." } },
+          { fuente: "Avance sobre el objetivo del mes · Fuente: CRM, facturación y tablero de la empresa" },
+        ],
+        antes: "6 horas por semana",
+        ahora: "20 minutos de revisión",
       },
     ],
   },
@@ -181,8 +237,8 @@ export const historia: PresentacionCuenta = {
     rotuloResultado: "Resultado:",
     fases: [
       { rotulo: "Diagnóstico", titulo: "Primero, el mapa", texto: "Relevamos con la empresa su método de trabajo: qué usa cada área, dónde está su conocimiento y por dónde conviene empezar.", resultado: "el plan a 24 meses, ordenado en olas." },
-      { rotulo: "Ola de inicio", titulo: "El brain de la empresa", texto: "Instalamos Central IA y armamos el brain con sus permisos y sus responsables, con un primer circuito en marcha.", resultado: "las primeras áreas respondiendo en Central IA en pocas semanas." },
-      { rotulo: "Olas de 3 meses", titulo: "Un proceso por ola", texto: "Cada ola toma un proceso concreto del negocio, con agentes para lo repetitivo, y lo deja funcionando con su métrica.", resultado: "menos carga manual, medida contra la línea de base." },
+      { rotulo: "Ola de inicio", titulo: "El brain de la empresa", texto: "Instalamos Central IA y armamos el brain con sus permisos y sus responsables, con un primer circuito en marcha.", resultado: "las primeras áreas trabajando en Central IA y un primer circuito funcionando solo en pocas semanas." },
+      { rotulo: "Olas de 3 meses", titulo: "Un proceso por ola", texto: "Cada ola toma un proceso concreto del negocio, con agentes para lo repetitivo, y lo deja funcionando con su métrica.", resultado: "circuitos funcionando solos y horas liberadas, medidas contra la línea de base. En el ejemplo, 4 skills y 144 horas por mes." },
       { rotulo: "Toda la empresa", titulo: "El cerebro completo", texto: "Se suman las áreas que faltan y sus herramientas, con los mismos permisos. Al cierre de cada ola se decide seguir, cambiar el foco o parar.", resultado: "la empresa entera en un mismo cerebro." },
     ],
     nota: "Un equipo senior con 25 años transformando más de 150 organizaciones en 14 países, de la primera conversación a la operación diaria.",
@@ -195,7 +251,7 @@ export const historia: PresentacionCuenta = {
       { titulo: "Una persona confirma", texto: "Lo que le llega a alguien de afuera, como un cliente, lo aprueba una persona. Siempre." },
       { titulo: "Cada uno ve lo suyo", texto: "Permisos por carpeta, por persona y por rol, iguales en la plataforma, en el asistente y en el chat con un agente." },
       { titulo: "Cada acción, con su nivel", texto: "Leer corre solo. Escribir en un sistema de la empresa sigue la política que elige la empresa, y por defecto pide aprobación." },
-      { titulo: "Cada respuesta, con su fuente", texto: "Central IA muestra de dónde salió cada número. Si le falta el dato, lo dice." },
+      { titulo: "Cada resultado, con su fuente", texto: "Central IA muestra de dónde salió cada número. Si le falta el dato, lo dice." },
       { titulo: "Todo queda registrado", texto: "Quién preguntó, qué vio y qué se confirmó, con su costo, en un registro inalterable." },
       { titulo: "Las credenciales, aparte", texto: "Las claves de cada sistema quedan fuera del alcance del modelo." },
     ],

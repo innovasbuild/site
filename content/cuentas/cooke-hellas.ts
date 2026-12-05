@@ -17,7 +17,7 @@ import type { PresentacionCuenta } from "./types"
  * - Proposal of 2026-11-24: Europe's largest producer of sea bream and sea bass; about 1,800 people (to confirm);
  *   Nireus, Selonda, Andromeda and Perseus; Area 1 proposed: sales, logistics and IT; Area 2: farms and hatcheries.
  * Hypotheses to validate with Eugenio: the pains in "today", the decisions table and the order of areas.
- * Console data is made up. No names of Cooke Hellas people on the page.
+ * Console skills and the repetitive work table are made up. No names of Cooke Hellas people on the page.
  */
 export const cookeHellas: PresentacionCuenta = {
   slug: "cooke-hellas",
@@ -32,7 +32,7 @@ export const cookeHellas: PresentacionCuenta = {
   portada: {
     eyebrow: "Cooke Hellas · AI Central",
     titulo: "One brain\nfor *Cooke Hellas.*",
-    bajada: "Four companies, one standard, opened area by area with management in control.",
+    bajada: "AI Central takes the work that repeats, with your teams' criteria, and leaves people on what needs judgment. Four companies, one standard, opened area by area with management in control.",
     pista: "Scroll to see how",
   },
 
@@ -135,6 +135,24 @@ export const cookeHellas: PresentacionCuenta = {
     nota: "Everything is followed on the control dashboard, with a review every two weeks. At the close of each area, management decides: continue, reorder or pause. It is the same program a large healthcare group runs today, area after area.",
   },
 
+  repetitivo: {
+    eyebrow: "Repetitive work, measured",
+    titulo: "What repeats in Area 1,\n*with its hours.*",
+    bajada: "Once the criteria are written and approved, the work runs on its own. People keep what needs judgment, and approve what goes out.",
+    rotulo: "Illustrative example · made-up data",
+    columnas: ["Task", "Per month", "Hours per month", "Handled by"],
+    tipos: { regla: "A rule", skill: "A skill", persona: "A person" },
+    filas: [
+      { tarea: "Shipping document checks", volumen: "620 a month", horas: "150 hours", tipo: "skill" },
+      { tarea: "Matching fish on the water with orders", volumen: "22 a month", horas: "120 hours", tipo: "skill" },
+      { tarea: "Customer shipment updates", volumen: "900 a month", horas: "110 hours", tipo: "skill" },
+      { tarea: "Booking with logistics partners", volumen: "240 a month", horas: "60 hours", tipo: "regla" },
+      { tarea: "Weekly management brief", volumen: "4 a month", horas: "24 hours", tipo: "skill" },
+      { tarea: "Quality claims from customers", volumen: "45 a month", horas: "40 hours", tipo: "persona" },
+    ],
+    total: "464 hours a month that the team stops doing by hand.",
+  },
+
   beneficios: {
     eyebrow: "What management gains",
     titulo: "A consistent change across Cooke Hellas\n*within a year.*",
@@ -144,8 +162,8 @@ export const cookeHellas: PresentacionCuenta = {
       { valor: 350, prefijo: "EUR ", sufijo: "M", texto: "annual turnover" },
     ],
     items: [
-      { titulo: "One standard instead of four", texto: "Procedures, criteria, roles and owners written once per area, and every answer given with the current version." },
-      { titulo: "Structure decided with data", texto: "The repetitive work of each area, with its volume and monthly hours, and the capacity it frees up. Decisions about the teams stay with Cooke Hellas." },
+      { titulo: "One standard instead of four", texto: "Procedures, criteria, roles and owners written once per area, and every circuit runs on the current version." },
+      { titulo: "Capacity freed, growth without matching headcount", texto: "The repetitive work of each area runs on its own, measured in hours, so the operation grows without adding people at the same rate. Decisions about the teams stay with Cooke Hellas." },
       { titulo: "Know-how that stays", texto: "When people change roles or leave, what they knew is already in the brain, approved by management." },
       { titulo: "Before refilling a position", texto: "The process shows which part of the work agents can take, so each opening is covered with the area's real needs in view." },
     ],
@@ -153,53 +171,92 @@ export const cookeHellas: PresentacionCuenta = {
   },
 
   consola: {
-    eyebrow: "AI Central at work",
-    titulo: "Asking is\nthis simple.",
+    eyebrow: "Skills at work",
+    titulo: "The work that repeats,\n*runs as a skill.*",
     rotulo: "Illustrative example · made-up data",
-    nota: "Try all four examples. Anything that goes out to a customer is approved by a person on the team.",
-    demos: [
+    nota: "Anything that goes out to a customer or a partner is approved by a person on the team. And if someone needs something specific, they ask AI Central from the platform or from their assistant.",
+    rotulos: { enMarcha: "Running", listo: "Ready for review", antes: "Before", ahora: "Now" },
+    skills: [
       {
         pestana: "Shipment check",
-        pregunta: "Is the documentation for today's shipment to Italy complete?",
-        respuesta: [
-          { texto: "I checked each document against the Cooke Hellas standard for Italy. One is missing:" },
-          { filas: [["Commercial invoice", "Ready"], ["Health certificate", "Ready, issued this morning"], ["Packing list", "Ready"], ["Catch certificate", "Missing for 2 of 14 pallets"]] },
-          { texto: "Should I prepare the request to the processing plant for the two missing certificates?" },
-          { acciones: { si: "Prepare the request", no: "Not now", hecho: "Request ready for review. Nothing goes to the customer until a person approves.", descartado: "No changes." } },
-          { fuente: "Source: shipping checklist for Italy, approved by logistics, and today's order in Business Central" },
+        nombre: "Shipping document checks",
+        disparador: "Runs every day at 6:00, for the day's shipments",
+        pasos: [
+          "Read today's 28 shipments in Business Central",
+          "Matched each one with the checklist for its destination",
+          "Checked invoices, certificates and packing lists",
+          "Found two gaps and drafted the requests",
         ],
+        resultado: [
+          { texto: "26 shipments are ready to leave. Two need a document:" },
+          { filas: [["Italy · order 4471", "Catch certificate missing for 2 of 14 pallets"], ["Spain · order 4502", "Health certificate pending from the plant"]] },
+          { texto: "The requests to the processing plant are drafted." },
+          { acciones: { si: "Send the requests", no: "Not now", hecho: "Requests sent to the processing plant. Nothing went to the customers.", descartado: "No changes." } },
+          { fuente: "Source: shipping checklists by destination, approved by logistics, and today's orders in Business Central" },
+        ],
+        antes: "35 hours a week",
+        ahora: "20 minutes of review a day",
       },
       {
-        pestana: "Current procedure",
-        pregunta: "Which grading procedure applies at the Selonda site?",
-        respuesta: [
-          { texto: "The current Cooke Hellas grading procedure applies at every site, Selonda's included." },
-          { filas: [["Version", "Cooke Hellas grading standard v3"], ["Process owner", "Head of farm operations"], ["Approved", "October 2026"], ["Replaces", "The former Selonda grading procedure"]] },
-          { archivo: "Grading procedure · Cooke Hellas standard" },
-          { fuente: "Source: farm operations folder in the brain, approved by management" },
+        pestana: "Customer updates",
+        nombre: "Customer shipment updates",
+        disparador: "When a truck leaves a processing plant",
+        pasos: [
+          "Read the dispatch in Business Central",
+          "Matched the order with the customer in Salesforce",
+          "Took the arrival time from the logistics partner",
+          "Drafted the update in the customer's language",
         ],
+        resultado: [
+          { texto: "Update ready for a customer in Germany:" },
+          { filas: [["Order", "4488 · 9 pallets of sea bream"], ["Left the plant", "Today, 14:20"], ["Estimated arrival", "Thursday, 08:00"], ["Documents", "Complete and attached"]] },
+          { archivo: "Shipment update · order 4488" },
+          { acciones: { si: "Approve and send", no: "Hold", hecho: "Approved and sent to the customer.", descartado: "Held. Nothing was sent." } },
+          { fuente: "Source: dispatch in Business Central, the customer record in Salesforce and the partner's tracking" },
+        ],
+        antes: "25 hours a week",
+        ahora: "2 hours of review a week",
+      },
+      {
+        pestana: "Fish and orders",
+        nombre: "Matching fish on the water with orders",
+        disparador: "Runs every day at 5:30",
+        pasos: [
+          "Read the harvest plans by site in AquaManager",
+          "Read the open orders in Salesforce and Business Central",
+          "Matched sizes and volumes with demand by customer",
+          "Applied the allocation criteria approved by sales",
+        ],
+        resultado: [
+          { texto: "Allocation for the next 7 days, orders covered by size:" },
+          { barras: [{ etiqueta: "Sea bream 400 to 600 g", valor: 100, lobulo: 0 }, { etiqueta: "Sea bream 600 to 800 g", valor: 92, lobulo: 0 }, { etiqueta: "Sea bass 400 to 600 g", valor: 100, lobulo: 0 }, { etiqueta: "Sea bass 800 to 1,000 g", valor: 74, lobulo: 0 }] },
+          { texto: "Sea bass 800 to 1,000 g is 18 tonnes short. Two options are drafted for sales to decide." },
+          { acciones: { si: "Write the allocation to Business Central", no: "Review first", hecho: "Allocation written to Business Central. The shortage stays with sales to decide.", descartado: "Nothing was written. The draft stays for review." } },
+          { fuente: "Source: harvest plans in AquaManager, open orders in Salesforce and the allocation criteria approved by sales" },
+        ],
+        antes: "5.5 hours a day",
+        ahora: "30 minutes of review a day",
       },
       {
         pestana: "Weekly brief",
-        pregunta: "Put together this week's brief for management.",
-        respuesta: [
-          { texto: "Done. Sales, logistics and IT is in week 9. Progress on each front:" },
+        nombre: "Weekly management brief",
+        disparador: "Runs on Mondays at 7:00",
+        pasos: [
+          "Read the control dashboard",
+          "Gathered the week's shipments, claims and on-time deliveries",
+          "Updated the progress of the area",
+          "Listed the decisions waiting for management",
+        ],
+        resultado: [
+          { texto: "Brief ready. Sales, logistics and IT is in week 9. Progress on each front:" },
           { barras: [{ etiqueta: "Listening", valor: 100, lobulo: 0 }, { etiqueta: "Method", valor: 85, lobulo: 0 }, { etiqueta: "Redesign", valor: 60, lobulo: 0 }, { etiqueta: "Quick win", valor: 30, lobulo: 0 }] },
           { texto: "Two decisions wait for management: the export checklist for two new destinations, and when farms and hatcheries open." },
           { archivo: "Weekly brief · Management" },
+          { acciones: { si: "Share with the directors", no: "Edit first", hecho: "Shared with the directors. Nothing went outside Cooke Hellas.", descartado: "Kept as a draft." } },
           { fuente: "Source: control dashboard, the area's brain and AI Central active users" },
         ],
-      },
-      {
-        pestana: "Repetitive work",
-        pregunta: "Which tasks repeat most in logistics?",
-        respuesta: [
-          { texto: "These are the top tasks, with their monthly volume and the hours they take:" },
-          { filas: [["Shipping document checks", "620 a month · 150 hours · an agent, with approval"], ["Customer shipment updates", "900 a month · 110 hours · an agent, with approval"], ["Booking with logistics partners", "240 a month · 60 hours · a rule covers most cases"]] },
-          { texto: "Document checks are the highest-volume circuit. Should I set them up as the quick win, with the baseline to measure before and after?" },
-          { acciones: { si: "Set up the quick win", no: "Later", hecho: "Quick win proposed, ready for the next review with the program sponsor.", descartado: "Saved for later." } },
-          { fuente: "Source: listening interviews, shipping records and the logistics inbox" },
-        ],
+        antes: "6 hours a week",
+        ahora: "15 minutes of review",
       },
     ],
   },
@@ -211,7 +268,7 @@ export const cookeHellas: PresentacionCuenta = {
     rotuloHoy: "Today",
     rotuloCon: "With AI Central",
     items: [
-      { titulo: "Which procedure applies at each site", hoy: "It depends on which legacy company the site came from, and on who you ask.", con: "One Cooke Hellas standard per area, written once, and every answer comes with the current version." },
+      { titulo: "Which procedure applies at each site", hoy: "It depends on which legacy company the site came from, and on who you ask.", con: "One Cooke Hellas standard per area, written once, and every circuit uses the current version." },
       { titulo: "Whether a shipment is ready to leave", hoy: "Each team checks documents its own way, in emails and spreadsheets.", con: "The checklist per destination is written and the agent verifies it. Only the exceptions reach a person." },
       { titulo: "Where an area can free up capacity", hoy: "An opinion, without volume or time measured.", con: "The repetitive work is measured and the target structure is proposed with data, for management to decide." },
       { titulo: "Whether to refill an open position", hoy: "The position is refilled as it was.", con: "Before refilling it, the process shows which part of the work agents can take." },
@@ -224,8 +281,8 @@ export const cookeHellas: PresentacionCuenta = {
     rotuloResultado: "Result:",
     fases: [
       { rotulo: "Method Map", titulo: "First, the map", texto: "A diagnosis of the area before it opens: how it works, what repeats and where to start. Included in every setup.", resultado: "the scope and the acceptance criteria, agreed before the work starts." },
-      { rotulo: "Area 1", titulo: "Sales, logistics and IT", texto: "Proposed as the first area, and chosen by management: management amplified from week one, the whole area listened to, the method written and approved, the redesign feedback and a quick win.", resultado: "the area working in AI Central, measured before and after." },
-      { rotulo: "Area 2", titulo: "Farms and hatcheries, site by site", texto: "A very large area, opened in several teams. Each site joins with the standard the others already wrote.", resultado: "one standard for every site, with its own quick win." },
+      { rotulo: "Area 1", titulo: "Sales, logistics and IT", texto: "Proposed as the first area, and chosen by management: management amplified from week one, the whole area listened to, the method written and approved, the redesign feedback and a quick win.", resultado: "4 circuits running on their own and 464 hours a month freed, measured before and after." },
+      { rotulo: "Area 2", titulo: "Farms and hatcheries, site by site", texto: "A very large area, opened in several teams. Each site joins with the standard the others already wrote.", resultado: "one standard for every site, and its repetitive circuits running on their own." },
       { rotulo: "Following areas", titulo: "In the order management decides", texto: "Fish health, quality and certification, processing, people and finance: one at a time, or several in parallel.", resultado: "the whole of Cooke Hellas in one brain, on one dashboard." },
     ],
     nota: "The goal: a consistent change across Cooke Hellas within a year, with management setting the pace. Three months per area, and at each close management decides: continue, reorder or pause.",
@@ -239,7 +296,7 @@ export const cookeHellas: PresentacionCuenta = {
       { titulo: "A person confirms", texto: "Anything that reaches a customer, a partner or an authority is approved by a person. Always." },
       { titulo: "Everyone sees their own", texto: "Permissions by area, site and role, with corporate sign-in only, the same on the platform and in each person's assistant." },
       { titulo: "Data opened piece by piece", texto: "AI Central connects to the data warehouse only for each agreed purpose, never to all of it at once." },
-      { titulo: "Every answer, with its source", texto: "AI Central shows where each figure comes from. If the data is missing, it says so." },
+      { titulo: "Every result, with its source", texto: "AI Central shows where each figure comes from. If the data is missing, it says so." },
       { titulo: "Yours, and only yours", texto: "Everything is logged. The brain, the data and the procedures belong to Cooke Hellas, stay in a closed environment and never train models." },
     ],
   },
