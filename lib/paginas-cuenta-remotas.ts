@@ -10,9 +10,9 @@ const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const MAX_SLUG = 80
 const REVALIDATE_SEGUNDOS = 60
 
-type Opciones = { vista?: string; fetchImpl?: typeof fetch }
+type Opciones = { fetchImpl?: typeof fetch }
 
-// Nunca loguea el secreto ni el token de vista: solo el slug y datos propios.
+// Solo lee páginas publicadas (con caché de 60 s). Nunca loguea el secreto: solo el slug y datos propios.
 export async function fetchPaginaCuentaRemota(slug: string, opts: Opciones = {}): Promise<PresentacionCuenta | null> {
   const base = process.env.ACCOUNT_PAGES_API_URL?.replace(/\/+$/, "")
   const tenant = process.env.ACCOUNT_PAGES_TENANT
@@ -27,13 +27,9 @@ export async function fetchPaginaCuentaRemota(slug: string, opts: Opciones = {})
     return null
   }
 
-  const { vista, fetchImpl = fetch } = opts
-  const query = vista === undefined ? "" : `?${new URLSearchParams({ vista })}`
-  const url = `${base}/api/public/account-pages/${encodeURIComponent(tenant)}/${encodeURIComponent(slug)}${query}`
-  const init = {
-    headers: { Authorization: `Bearer ${secret}` },
-    ...(vista === undefined ? { next: { revalidate: REVALIDATE_SEGUNDOS } } : { cache: "no-store" as const }),
-  }
+  const { fetchImpl = fetch } = opts
+  const url = `${base}/api/public/account-pages/${encodeURIComponent(tenant)}/${encodeURIComponent(slug)}`
+  const init = { headers: { Authorization: `Bearer ${secret}` }, next: { revalidate: REVALIDATE_SEGUNDOS } }
 
   try {
     const res = await fetchImpl(url, init)
@@ -60,7 +56,7 @@ export async function fetchPaginaCuentaRemota(slug: string, opts: Opciones = {})
     }
     return parsed.data
   } catch (error) {
-    // Solo el nombre del error: el mensaje de fetch puede traer la URL completa, con el token de vista.
+    // Solo el nombre del error: el mensaje de fetch puede traer la URL completa.
     console.error(`páginas de cuenta: falló la lectura de "${slug}" (${error instanceof Error ? error.name : "error"})`)
     return null
   }

@@ -8,9 +8,7 @@ import { Presentacion, metadataPresentacion, resolverPresentacion } from "./pres
  * bajo /en/ai-central/overview/<slug>. Fuera de los buscadores.
  *
  * Las cuentas en archivo (content/cuentas) se prerenderizan y ganan siempre. Cualquier otro slug se busca en la
- * plataforma al pedirlo y queda en caché (ISR, se revalida a los 60 s, lo marca el fetch). Esta página no lee
- * searchParams: una ruta prerenderizada no puede volverse dinámica al pedirla. Los borradores (?vista=) los sirve
- * vista/page.tsx, adonde los reescribe el proxy.
+ * plataforma al pedirlo, solo si está publicada, y queda en caché (ISR, se revalida a los 60 s, lo marca el fetch).
  */
 export const dynamicParams = true
 
