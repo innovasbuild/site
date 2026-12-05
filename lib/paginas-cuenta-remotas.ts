@@ -20,6 +20,13 @@ export async function fetchPaginaCuentaRemota(slug: string, opts: Opciones = {})
   if (!base || !tenant || !secret) return null
   if (slug.length > MAX_SLUG || !SLUG.test(slug)) return null
 
+  try {
+    new URL(base)
+  } catch {
+    console.error("páginas de cuenta: ACCOUNT_PAGES_API_URL no es una URL válida")
+    return null
+  }
+
   const { vista, fetchImpl = fetch } = opts
   const query = vista === undefined ? "" : `?${new URLSearchParams({ vista })}`
   const url = `${base}/api/public/account-pages/${encodeURIComponent(tenant)}/${encodeURIComponent(slug)}${query}`
@@ -53,7 +60,8 @@ export async function fetchPaginaCuentaRemota(slug: string, opts: Opciones = {})
     }
     return parsed.data
   } catch (error) {
-    console.error(`páginas de cuenta: falló la lectura de "${slug}"`, error instanceof Error ? error.message : error)
+    // Solo el nombre del error: el mensaje de fetch puede traer la URL completa, con el token de vista.
+    console.error(`páginas de cuenta: falló la lectura de "${slug}" (${error instanceof Error ? error.name : "error"})`)
     return null
   }
 }

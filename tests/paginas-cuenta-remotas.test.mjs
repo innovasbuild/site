@@ -175,3 +175,25 @@ test("la vista se codifica en la URL", async () => {
   await fetchPaginaCuentaRemota("prune", { vista: "a b&c=d", fetchImpl })
   assert.match(llamadas[0].url, /\?vista=a\+b%26c%3Dd$/)
 })
+
+test("un fetch que tira con la URL en el mensaje no filtra el token de vista", async (t) => {
+  const log = sinLog(t)
+  const fetchImpl = async (url) => {
+    throw new TypeError(`Failed to parse URL from ${url}`)
+  }
+  assert.equal(await fetchPaginaCuentaRemota("prune", { vista: "TOKEN123", fetchImpl }), null)
+  assert.equal(log.mock.callCount(), 1)
+  assert.doesNotMatch(JSON.stringify(log.mock.calls), /TOKEN123/)
+})
+
+test("ACCOUNT_PAGES_API_URL sin esquema devuelve null, sin fetch y sin loguear su valor", async (t) => {
+  const log = sinLog(t)
+  process.env.ACCOUNT_PAGES_API_URL = "plataforma.test"
+  const { fetchImpl, llamadas } = falso(ok())
+  assert.equal(await fetchPaginaCuentaRemota("prune", { vista: "TOKEN123", fetchImpl }), null)
+  assert.equal(llamadas.length, 0)
+  assert.equal(log.mock.callCount(), 1)
+  const texto = JSON.stringify(log.mock.calls)
+  assert.match(texto, /ACCOUNT_PAGES_API_URL/)
+  assert.doesNotMatch(texto, /plataforma\.test|TOKEN123/)
+})
