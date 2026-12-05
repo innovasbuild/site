@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { negotiate } from "@/lib/negotiation"
 import { buildHomeMarkdown, buildNotFoundMarkdown } from "@/lib/markdown"
-import { LOCALE_COOKIE, localeRedirect, resolvePath, type Locale } from "@/lib/i18n"
+import { LOCALE_COOKIE, esPresentacionCuenta, localeRedirect, resolvePath, type Locale } from "@/lib/i18n"
 
 const isCuentas = (pathname: string) => pathname === "/cuentas" || pathname.startsWith("/cuentas/")
 
@@ -87,6 +87,8 @@ export function proxy(request: NextRequest) {
   // que se ponga acá o en next.config), así que Vary: Accept solo viaja en las respuestas Markdown y 406.
   const url = request.nextUrl.clone()
   url.pathname = `/${resolved.locale}${resolved.key === "/" ? "" : resolved.key}`
+  // Vista previa de una página de cuenta (?vista=<token>): va a la ruta dinámica; la publicada queda en caché (ISR).
+  if (esPresentacionCuenta(resolved.key) && request.nextUrl.searchParams.get("vista")) url.pathname += "/vista"
   // x-lang solo lo fija este proxy (para el 404 global): se descarta el que mande el cliente.
   const headers = new Headers(request.headers)
   headers.delete("x-lang")

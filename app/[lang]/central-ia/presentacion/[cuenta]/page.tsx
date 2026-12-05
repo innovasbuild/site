@@ -1,15 +1,18 @@
 import type { Metadata } from "next"
-import { notFound } from "next/navigation"
-import { Historia } from "@/components/cerebro-historia/historia"
 import { cuentas } from "@/content/cuentas"
-import { urlPresentacionCuenta } from "@/lib/i18n"
+import { Presentacion, metadataPresentacion, resolverPresentacion } from "./presentacion"
 
 /**
  * Presentación por cuenta: la historia del cerebro contada para una empresa puntual, para mandar por link.
  * Una sola versión, en el idioma de la cuenta y con el marco del sitio en ese idioma: las cuentas en inglés se sirven
  * bajo /en/ai-central/overview/<slug>. Fuera de los buscadores.
+ *
+ * Las cuentas en archivo (content/cuentas) se prerenderizan y ganan siempre. Cualquier otro slug se busca en la
+ * plataforma al pedirlo y queda en caché (ISR, se revalida a los 60 s, lo marca el fetch). Esta página no lee
+ * searchParams: una ruta prerenderizada no puede volverse dinámica al pedirla. Los borradores (?vista=) los sirve
+ * vista/page.tsx, adonde los reescribe el proxy.
  */
-export const dynamicParams = false
+export const dynamicParams = true
 
 // Se generan para los dos idiomas: el proxy solo enruta la del idioma de la cuenta y la otra responde 404.
 export function generateStaticParams() {
@@ -19,25 +22,11 @@ export function generateStaticParams() {
 type Props = { params: Promise<{ lang: string; cuenta: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = cuentas[(await params).cuenta]
-  if (!p) return {}
-  const url = urlPresentacionCuenta(p.slug)
-  return {
-    title: p.meta.titulo,
-    description: p.meta.descripcion,
-    alternates: { canonical: url },
-    openGraph: { title: p.meta.titulo, description: p.meta.descripcion, url, siteName: "INNOV.AS", type: "website" },
-    robots: { index: false, follow: false },
-  }
+  const { lang, cuenta } = await params
+  return metadataPresentacion(await resolverPresentacion(lang, cuenta))
 }
 
 export default async function PresentacionCuentaPage({ params }: Props) {
   const { lang, cuenta } = await params
-  const p = cuentas[cuenta]
-  if (!p || lang !== p.idioma) notFound()
-  return (
-    <main lang={p.idioma}>
-      <Historia p={p} />
-    </main>
-  )
+  return <Presentacion p={await resolverPresentacion(lang, cuenta)} />
 }
