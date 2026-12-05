@@ -23,7 +23,7 @@ export const hubspotForm = {
 
 export const footerContact = {
   email: "hola@innov.as",
-  linkedin: "https://www.linkedin.com/company/innov-as",
+  linkedin: "https://www.linkedin.com/company/innovas-build",
 }
 
 export const directEmail = "hola@innov.as"
