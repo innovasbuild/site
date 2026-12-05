@@ -6,7 +6,6 @@ import { fetchPaginaCuentaRemota, paginaCuentaSchema, CONTRACT_VERSION } from ".
 const fixture = JSON.parse(readFileSync(new URL("./fixtures/pagina-cuenta-prune.json", import.meta.url), "utf8"))
 const clone = () => structuredClone(fixture)
 const SECRET = "secreto-de-lectura"
-const VISTA = "token-de-vista"
 
 const ENV = {
   ACCOUNT_PAGES_API_URL: "https://plataforma.test/",
@@ -160,40 +159,22 @@ test("slug con forma inválida devuelve null sin llamar a fetch", async () => {
   assert.equal(llamadas.length, 0)
 })
 
-test("con vista manda el token, no-store y sin revalidate; el token no se loguea", async (t) => {
-  const log = sinLog(t)
-  const { fetchImpl, llamadas } = falso(respuesta(500, {}))
-  await fetchPaginaCuentaRemota("prune", { vista: VISTA, fetchImpl })
-  assert.equal(llamadas[0].url, `https://plataforma.test/api/public/account-pages/innovas/prune?vista=${VISTA}`)
-  assert.equal(llamadas[0].init.cache, "no-store")
-  assert.equal(llamadas[0].init.next, undefined)
-  assert.doesNotMatch(JSON.stringify(log.mock.calls), new RegExp(VISTA))
-})
-
-test("la vista se codifica en la URL", async () => {
+test("la URL nunca lleva query y siempre revalida a los 60 s, aunque llegue una vista", async () => {
   const { fetchImpl, llamadas } = falso(ok())
-  await fetchPaginaCuentaRemota("prune", { vista: "a b&c=d", fetchImpl })
-  assert.match(llamadas[0].url, /\?vista=a\+b%26c%3Dd$/)
-})
-
-test("un fetch que tira con la URL en el mensaje no filtra el token de vista", async (t) => {
-  const log = sinLog(t)
-  const fetchImpl = async (url) => {
-    throw new TypeError(`Failed to parse URL from ${url}`)
-  }
-  assert.equal(await fetchPaginaCuentaRemota("prune", { vista: "TOKEN123", fetchImpl }), null)
-  assert.equal(log.mock.callCount(), 1)
-  assert.doesNotMatch(JSON.stringify(log.mock.calls), /TOKEN123/)
+  await fetchPaginaCuentaRemota("prune", { vista: "TOKEN123", fetchImpl })
+  assert.equal(llamadas[0].url, "https://plataforma.test/api/public/account-pages/innovas/prune")
+  assert.equal(llamadas[0].init.next.revalidate, 60)
+  assert.equal(llamadas[0].init.cache, undefined)
 })
 
 test("ACCOUNT_PAGES_API_URL sin esquema devuelve null, sin fetch y sin loguear su valor", async (t) => {
   const log = sinLog(t)
   process.env.ACCOUNT_PAGES_API_URL = "plataforma.test"
   const { fetchImpl, llamadas } = falso(ok())
-  assert.equal(await fetchPaginaCuentaRemota("prune", { vista: "TOKEN123", fetchImpl }), null)
+  assert.equal(await fetchPaginaCuentaRemota("prune", { fetchImpl }), null)
   assert.equal(llamadas.length, 0)
   assert.equal(log.mock.callCount(), 1)
   const texto = JSON.stringify(log.mock.calls)
   assert.match(texto, /ACCOUNT_PAGES_API_URL/)
-  assert.doesNotMatch(texto, /plataforma\.test|TOKEN123/)
+  assert.doesNotMatch(texto, /plataforma\.test/)
 })
