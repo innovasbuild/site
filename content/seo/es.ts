@@ -32,6 +32,11 @@ export const seo: Record<RouteKey, SeoMeta> = {
     description:
       "El mismo equipo que implementa Central IA construye plataformas de datos y software a medida, del descubrimiento a la operación continua.",
   },
+  "/blog": {
+    title: "Blog: IA aplicada por rubro | INNOV.AS",
+    description:
+      "Dónde la inteligencia artificial rinde en cada rubro: agroindustria, industria, seguros, distribución y más, escrito desde la operación.",
+  },
   "/nosotros": {
     title: "Nosotros | INNOV.AS",
     description:

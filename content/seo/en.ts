@@ -32,6 +32,11 @@ export const seo: Record<RouteKey, SeoMeta> = {
     description:
       "The same team that implements AI Central builds custom data platforms and software, from discovery through ongoing operations.",
   },
+  "/blog": {
+    title: "Blog: applied AI by industry | INNOV.AS",
+    description:
+      "Where artificial intelligence pays off in each industry: agribusiness, manufacturing, insurance, distribution and more, written from the operation.",
+  },
   "/nosotros": {
     title: "About | INNOV.AS",
     description:

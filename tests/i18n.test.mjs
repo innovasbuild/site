@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { routes, resolvePath, esPresentacionCuenta, urlPresentacionCuenta, CUENTAS_EN, pathFor, counterpart, publicPath, detectLocale, localeRedirect, hreflangFor, EN_LIVE, LOCALE_COOKIE } from "../lib/i18n.ts"
+import { routes, esBlogDinamica, resolvePath, esPresentacionCuenta, urlPresentacionCuenta, CUENTAS_EN, pathFor, counterpart, publicPath, detectLocale, localeRedirect, hreflangFor, EN_LIVE, LOCALE_COOKIE } from "../lib/i18n.ts"
 
 test("resolvePath: URLs públicas a ruta interna", () => {
   assert.deepEqual(resolvePath("/servicios"), { locale: "es", key: "/servicios" })
@@ -180,4 +180,34 @@ test("páginas de cuenta de la plataforma: cualquier slug válido se sirve en lo
   for (const p of ["/en/ai-central/overview/Acme", "/en/ai-central/overview/a/b", "/en/ai-central/overview/-x", "/en/ai-central/overview//evil.com"]) {
     assert.equal(resolvePath(p), null, p)
   }
+})
+
+test("blog: /blog ↔ /en/blog en el mapa", () => {
+  assert.equal(pathFor("/blog", "es"), "/blog")
+  assert.equal(pathFor("/blog", "en"), "/en/blog")
+  assert.deepEqual(resolvePath("/blog"), { locale: "es", key: "/blog" })
+  assert.deepEqual(resolvePath("/en/blog"), { locale: "en", key: "/blog" })
+  assert.equal(counterpart("/blog", "en"), "/en/blog")
+  assert.equal(counterpart("/en/blog", "es"), "/blog")
+  assert.deepEqual(hreflangFor("/blog", true), { es: "/blog", en: "/en/blog", "x-default": "/blog" })
+})
+
+test("blog: vertical y artículo se resuelven por forma, con slugs compartidos entre idiomas", () => {
+  assert.deepEqual(resolvePath("/blog/seguros"), { locale: "es", key: "/blog/seguros" })
+  assert.deepEqual(resolvePath("/blog/seguros/"), { locale: "es", key: "/blog/seguros" })
+  assert.deepEqual(resolvePath("/en/blog/seguros"), { locale: "en", key: "/blog/seguros" })
+  assert.deepEqual(resolvePath("/blog/agroindustria-granos/mi-articulo"), { locale: "es", key: "/blog/agroindustria-granos/mi-articulo" })
+  assert.deepEqual(resolvePath("/en/blog/agroindustria-granos/mi-articulo"), { locale: "en", key: "/blog/agroindustria-granos/mi-articulo" })
+  assert.deepEqual(resolvePath("/es/blog/seguros"), { redirect: "/blog/seguros" })
+  assert.equal(pathFor("/blog/seguros/x", "en"), "/en/blog/seguros/x")
+  assert.equal(pathFor("/blog/seguros/x", "es"), "/blog/seguros/x")
+  assert.equal(counterpart("/blog/seguros/x", "en"), "/en/blog/seguros/x")
+  assert.equal(counterpart("/en/blog/seguros", "es"), "/blog/seguros")
+  assert.deepEqual(hreflangFor("/blog/seguros/x", true), {
+    es: "/blog/seguros/x", en: "/en/blog/seguros/x", "x-default": "/blog/seguros/x",
+  })
+  for (const p of ["/blog/Seguros", "/blog/a/b/c", "/blog/-x", "/en/blog/a/b/c", "/en/blog//evil.com", "/blog//evil.com"]) {
+    assert.equal(resolvePath(p), null, p)
+  }
+  assert.equal(esBlogDinamica("/blog"), false)
 })
