@@ -73,6 +73,7 @@ export function proxy(request: NextRequest) {
       country: request.headers.get("x-vercel-ip-country"),
       userAgent: request.headers.get("user-agent"),
       accept: request.headers.get("accept"),
+      preview: request.nextUrl.searchParams.has("vista"),
     })
     if (target) {
       const url = request.nextUrl.clone()

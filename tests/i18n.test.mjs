@@ -211,3 +211,10 @@ test("blog: vertical y artículo se resuelven por forma, con slugs compartidos e
   }
   assert.equal(esBlogDinamica("/blog"), false)
 })
+
+test("localeRedirect: una URL con vista previa (?vista) no redirige por idioma", () => {
+  const input = { enLive: true, acceptLanguage: "en-US", userAgent: BROWSER }
+  assert.equal(localeRedirect("/blog/x/y", { ...input, preview: true }), null)
+  assert.equal(localeRedirect("/servicios", { ...input, preview: true }), null)
+  assert.equal(localeRedirect("/servicios", input), "/en/services")
+})
