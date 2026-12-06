@@ -1,9 +1,17 @@
 // Lectura de posts del blog desde la plataforma (server a server). Nunca tira: ante
 // cualquier problema devuelve [] (índice) o null (post) y el llamador decide.
 // Sin alias "@/" ni next/*, para que node --test lo cargue directo.
-import { blogIndexSchema, blogPostSchema, isVertical, type BlogIndexItem, type BlogPost } from "./blog-schema.ts"
+import {
+  blogDraftPostSchema,
+  blogIndexSchema,
+  blogPostSchema,
+  isVertical,
+  type BlogDraftPost,
+  type BlogIndexItem,
+  type BlogPost,
+} from "./blog-schema.ts"
 
-export type { BlogIndexItem, BlogPost }
+export type { BlogDraftPost, BlogIndexItem, BlogPost }
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const MAX_SLUG = 80
@@ -59,7 +67,10 @@ export async function fetchBlogIndex(opts: Pick<Opciones, "fetchImpl"> = {}): Pr
   return parsed.data.posts.flatMap((p) => (isVertical(p.vertical) ? [{ ...p, vertical: p.vertical }] : []))
 }
 
-export async function fetchBlogPost(slug: string, opts: Opciones = {}): Promise<BlogPost | null> {
+// Sin vista: post publicado (es y en). Con vista: borrador, que puede tener un solo idioma.
+export async function fetchBlogPost(slug: string, opts?: Omit<Opciones, "vista">): Promise<BlogPost | null>
+export async function fetchBlogPost(slug: string, opts: Opciones & { vista: string }): Promise<BlogDraftPost | null>
+export async function fetchBlogPost(slug: string, opts: Opciones = {}): Promise<BlogPost | BlogDraftPost | null> {
   const cfg = configuracion()
   if (!cfg) return null
   if (slug.length > MAX_SLUG || !SLUG.test(slug)) return null
@@ -69,7 +80,7 @@ export async function fetchBlogPost(slug: string, opts: Opciones = {}): Promise<
   const url = `${cfg.base}/api/public/blog/${encodeURIComponent(cfg.tenant)}/${encodeURIComponent(slug)}${query}`
   const body = await leer(url, cfg.secret, vista !== undefined, fetchImpl)
   if (body === null) return null
-  const parsed = blogPostSchema.safeParse(body)
+  const parsed = (vista === undefined ? blogPostSchema : blogDraftPostSchema).safeParse(body)
   if (!parsed.success) {
     console.error(`blog: el post "${slug}" no valida contra el contrato`)
     return null

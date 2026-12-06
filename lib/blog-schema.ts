@@ -39,6 +39,11 @@ export const blogPostSchema = z.strictObject({
   en: idioma,
 })
 
+// Borrador (preview con ?vista=): la plataforma permite un solo idioma, pero al menos uno.
+export const blogDraftPostSchema = blogPostSchema
+  .extend({ es: idioma.optional(), en: idioma.optional() })
+  .refine((p) => p.es || p.en, { message: "se necesita al menos es o en" })
+
 // Ítem del índice. `vertical` es string a propósito: un vertical que el sitio aún no
 // conoce se filtra en la lectura en vez de invalidar todo el índice.
 export const blogIndexItemSchema = z.strictObject({
@@ -53,4 +58,5 @@ export const blogIndexItemSchema = z.strictObject({
 export const blogIndexSchema = z.strictObject({ posts: z.array(blogIndexItemSchema) })
 
 export type BlogPost = z.infer<typeof blogPostSchema>
+export type BlogDraftPost = z.infer<typeof blogDraftPostSchema>
 export type BlogIndexItem = Omit<z.infer<typeof blogIndexItemSchema>, "vertical"> & { vertical: Vertical }

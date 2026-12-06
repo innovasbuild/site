@@ -143,3 +143,15 @@ test("post: un fallo no loguea el token de vista ni el secreto", async (t) => {
   const salida = JSON.stringify(log.mock.calls)
   assert.equal(salida.includes(VISTA) || salida.includes(SECRET), false)
 })
+test("post: borrador solo-es con vista devuelve el objeto; sin vista devuelve null", async (t) => {
+  sinLog(t)
+  const { en, ...soloEs } = post()
+  const { fetchImpl } = falso(respuesta(200, soloEs))
+  assert.deepEqual(await fetchBlogPost("primer-post", { vista: VISTA, fetchImpl }), soloEs)
+  assert.equal(await fetchBlogPost("primer-post", { fetchImpl: falso(respuesta(200, soloEs)).fetchImpl }), null)
+})
+test("post: borrador sin es ni en se rechaza aun con vista", async (t) => {
+  sinLog(t)
+  const { es, en, ...sinIdiomas } = post()
+  assert.equal(await fetchBlogPost("primer-post", { vista: VISTA, fetchImpl: falso(respuesta(200, sinIdiomas)).fetchImpl }), null)
+})
