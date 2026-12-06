@@ -3,6 +3,7 @@ import type { Vertical } from "@/lib/blog-schema"
 export const indice = {
   titulo: "Blog",
   bajada: "Where artificial intelligence pays off in each industry, written from the operation and not from theory.",
+  todos: "All",
   vacio: "We are preparing the first posts. Check back soon.",
 }
 
