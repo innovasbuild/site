@@ -24,6 +24,7 @@ export const routes = [
   { key: "/nosotros", es: "/nosotros", en: "/en/about" },
   { key: "/contacto", es: "/contacto", en: "/en/contact" },
   { key: "/proyectos", es: "/proyectos", en: "/en/projects" },
+  { key: "/blog", es: "/blog", en: "/en/blog" },
   { key: "/precios", es: "/precios", en: "/en/pricing" },
   { key: "/privacidad", es: "/privacidad", en: "/en/privacy" },
   { key: "/terminos", es: "/terminos", en: "/en/terms" },
@@ -70,6 +71,7 @@ export function resolvePath(
       return CUENTAS_EN.includes(slug) ? { redirect: PRESENTACION_EN + slug } : { locale: "en", key: interna }
     }
     const byEn = routes.find((r) => r.en === path)
+    if (!byEn && esBlogDinamica(path.slice(3))) return { locale: "en", key: path.slice(3) }
     if (byEn) return { locale: "en", key: byEn.key }
     const bySpanishSlug = routes.find((r) => r.key !== "/" && "/en" + r.es === path)
     return bySpanishSlug ? { redirect: bySpanishSlug.en } : null
@@ -77,6 +79,7 @@ export function resolvePath(
 
   const byEs = routes.find((r) => r.es === path)
   if (byEs) return { locale: "es", key: byEs.key }
+  if (esBlogDinamica(path)) return { locale: "es", key: path }
   if (!esPresentacionCuenta(path)) return null
   const slug = path.slice("/central-ia/presentacion/".length)
   return CUENTAS_EN.includes(slug) ? { redirect: PRESENTACION_EN + slug } : { locale: "es", key: path }
@@ -105,7 +108,17 @@ export function esPresentacionCuenta(path: string): boolean {
   return /^\/central-ia\/presentacion\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path)
 }
 
+/**
+ * Niveles dinámicos del blog: /blog/<vertical> y /blog/<vertical>/<slug>. Se resuelven por forma, como las
+ * presentaciones por cuenta; que el vertical o el artículo existan lo decide la página (404 si no). A diferencia de
+ * las presentaciones tienen par en los dos idiomas: los slugs son los mismos y solo cambia el prefijo /en.
+ */
+export function esBlogDinamica(path: string): boolean {
+  return /^\/blog\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?$/.test(path)
+}
+
 export function pathFor(key: string, locale: Locale): string {
+  if (esBlogDinamica(key)) return locale === "en" ? `/en${key}` : key
   const route = routes.find((r) => r.key === key)
   if (!route) return locale === "en" ? "/en" : "/"
   return route[locale]
@@ -178,9 +191,10 @@ export function detectLocale(input: {
 /** Destino del redirect por idioma (307) para una URL pública conocida, o null. Sin EN_LIVE no se redirige a nadie. */
 export function localeRedirect(
   pathname: string,
-  input: Parameters<typeof detectLocale>[0],
+  input: Parameters<typeof detectLocale>[0] & { preview?: boolean },
 ): string | null {
-  if (!(input.enLive ?? EN_LIVE)) return null
+  // Con vista previa (?vista) no se redirige: el borrador puede existir solo en un idioma.
+  if (input.preview || !(input.enLive ?? EN_LIVE)) return null
   const resolved = resolvePath(pathname)
   if (!resolved || !("key" in resolved) || esPresentacionCuenta(resolved.key)) return null
   const detected = detectLocale(input)

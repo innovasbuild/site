@@ -1,0 +1,57 @@
+import type { Metadata } from "next"
+import { notFound } from "next/navigation"
+import { Hero } from "@/components/hero"
+import { PageSection } from "@/components/page-section"
+import { PostCard } from "@/components/blog/post-card"
+import { FiltroVerticales } from "@/components/blog/filtro-verticales"
+import { buildBlogMetadata } from "@/lib/blog-metadata"
+import { fetchBlogIndex } from "@/lib/blog-remoto"
+import { isVertical } from "@/lib/blog-schema"
+import { pathFor } from "@/lib/i18n"
+import { blog } from "@/content/blog"
+import { lang } from "next/root-params"
+import { localeOrNotFound } from "@/lib/locale"
+
+type Props = { params: Promise<{ vertical: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = localeOrNotFound(await lang())
+  const { vertical } = await params
+  if (!isVertical(vertical)) notFound()
+  const { rotulo, intro } = blog[locale].verticales[vertical]
+  return buildBlogMetadata({ key: `/blog/${vertical}`, locale, title: `${rotulo} | Blog | INNOV.AS`, description: intro })
+}
+
+export default async function BlogVerticalPage({ params }: Props) {
+  const locale = localeOrNotFound(await lang())
+  const { vertical } = await params
+  if (!isVertical(vertical)) notFound()
+  const { indice, articulo, verticales } = blog[locale]
+  const posts = (await fetchBlogIndex()).filter((p) => p.vertical === vertical)
+  return (
+    <main>
+      <Hero
+        field="blocks"
+        eyebrow={indice.titulo}
+        posterTitle={verticales[vertical].rotulo}
+        posterSize="sm"
+        subhead={verticales[vertical].intro}
+        ctaPrimary={{ label: articulo.ctaBoton, href: pathFor("/contacto", locale) }}
+      />
+      <PageSection kicker={{ index: "01", label: verticales[vertical].rotulo }} posterTitle={indice.titulo} width="lg">
+        <div className="mt-8">
+          <FiltroVerticales locale={locale} activo={vertical} />
+        </div>
+        {posts.length === 0 ? (
+          <p className="mt-10 text-ink-70">{indice.vacio}</p>
+        ) : (
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post) => (
+              <PostCard key={post.slug} post={post} locale={locale} />
+            ))}
+          </div>
+        )}
+      </PageSection>
+    </main>
+  )
+}
