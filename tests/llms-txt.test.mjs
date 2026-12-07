@@ -31,11 +31,15 @@ function itemsDeSeccion(lines, titulo) {
 }
 
 const archivos = [
-  { nombre: "llms.txt", lines: read("../public/llms.txt"), seccion: "## Cuándo usar INNOV.AS", contacto: "https://innov.as/contacto", otro: "https://innov.as/en/llms.txt" },
-  { nombre: "en/llms.txt", lines: read("../public/en/llms.txt"), seccion: "## When to use INNOV.AS", contacto: "https://innov.as/en/contact", otro: "https://innov.as/llms.txt" },
+  { nombre: "llms.txt", lines: read("../public/llms.txt"), seccion: "## Cuándo usar INNOV.AS", contacto: "https://innov.as/contacto", otro: "https://innov.as/en/llms.txt", blog: "https://innov.as/blog" },
+  { nombre: "en/llms.txt", lines: read("../public/en/llms.txt"), seccion: "## When to use INNOV.AS", contacto: "https://innov.as/en/contact", otro: "https://innov.as/llms.txt", blog: "https://innov.as/en/blog" },
 ]
 
-for (const { nombre, lines, seccion, contacto, otro } of archivos) {
+for (const { nombre, lines, seccion, contacto, otro, blog } of archivos) {
+  test(`${nombre} enlaza el blog`, () => {
+    assert.ok(itemsDeSeccion(lines, "## Blog").some((l) => l.includes(`(${blog})`)), "falta el link al blog")
+  })
+
   test(`${nombre} sigue el formato de llmstxt.org`, () => validarFormato(lines))
 
   test(`${nombre} tiene la sección de cuándo usar INNOV.AS`, () => {

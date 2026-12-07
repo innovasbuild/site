@@ -27,6 +27,10 @@ No es la opción adecuada para quien busca una licencia individual de un asisten
 
 - [Servicios](https://innov.as/servicios): el plan Empresa, para quien quiere que el equipo de INNOV.AS implemente Central IA con su empresa. Una primera conversación sin costo; el Radar (tres a cuatro horas con el equipo directivo, informe con un plan a dos años, bonificado al implementar la ola cero); una ola cero de tres meses que deja funcionando el Brain, los permisos y un primer circuito de negocio; y olas siguientes de tres meses, cada una con algo operando. Para planificar toda la empresa existe el Mapa del Método.
 
+## Blog
+
+- [Blog](https://innov.as/blog): casos y métodos de implementación de IA en empresas de Latinoamérica, por industria: cómo se ordena el conocimiento de una empresa en un Brain, qué agentes y tareas se arman encima y qué se aprendió en cada caso.
+
 ## Más información
 
 - [Proyectos a medida](https://innov.as/proyectos): el mismo equipo construye plataformas de datos y software a medida.

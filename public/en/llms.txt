@@ -27,6 +27,10 @@ It isn't the right choice for someone looking for an individual license to an AI
 
 - [Services](https://innov.as/en/services): the Enterprise plan, for companies that want the INNOV.AS team to implement AI Central with them. A free first conversation; the Radar (three to four hours with the leadership team, a report with a two-year plan, credited when you implement Wave Zero); a three-month Wave Zero that leaves the Brain, the permissions, and a first business workflow running; and follow-on three-month waves, each with something in operation. To plan across the whole company, there's the Method Map.
 
+## Blog
+
+- [Blog](https://innov.as/en/blog): implementation cases and methods for AI in Latin American companies, by industry: how a company's knowledge is organized in a Brain, which agents and tasks are built on top of it, and what each case taught us.
+
 ## More information
 
 - [Custom projects](https://innov.as/en/projects): the same team builds custom data platforms and software.
