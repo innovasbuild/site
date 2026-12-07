@@ -3,6 +3,10 @@ import { fetchBlogIndex } from "@/lib/blog-remoto"
 import { fechaIso } from "@/lib/fecha"
 import { EN_LIVE, hreflangFor, pathFor, routes } from "@/lib/i18n"
 
+// El sitemap es un route handler cacheado por defecto: sin esto queda congelado en el build y los posts
+// publicados después no aparecen hasta el próximo deploy. Se regenera cada 10 minutos.
+export const revalidate = 600
+
 const baseUrl = "https://innov.as"
 const absolute = (languages: Record<string, string>) =>
   Object.fromEntries(Object.entries(languages).map(([lang, path]) => [lang, `${baseUrl}${path}`]))
