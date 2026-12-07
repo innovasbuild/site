@@ -44,6 +44,15 @@ export function SiteShell({
           src={`//js.hs-scripts.com/${process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID}.js`}
           strategy="afterInteractive"
         />
+        {process.env.NODE_ENV === "production" && (
+          <Script id="clarity-script" strategy="afterInteractive">
+            {`(function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "zpilmgk111");`}
+          </Script>
+        )}
         <Script id="apollo-script" strategy="afterInteractive">
           {`function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");
           o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,
