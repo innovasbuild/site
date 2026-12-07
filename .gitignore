@@ -28,3 +28,5 @@ next-env.d.ts
 .gstack/
 
 winter-cogency-496120-n7-31ba914bcba0.json
+# macOS
+.DS_Store
