@@ -8,6 +8,7 @@ import { CtaBanner } from "@/components/cta-banner"
 import { Camino } from "@/components/servicios/camino"
 import { DosFormas } from "@/components/servicios/dos-formas"
 import { OlaCero } from "@/components/servicios/ola-cero"
+import { Datos } from "@/components/servicios/datos"
 import { Roles } from "@/components/servicios/roles"
 import { PrimerPaso } from "@/components/servicios/primer-paso"
 import { buildMetadata } from "@/lib/metadata"
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Servicios contados desde quien decide (v1.6): un equipo que implementa la IA de la empresa de punta a punta.
  * Mismas secciones que el sitio publicado, en el mismo orden: el camino, dos formas de empezar, la ola cero,
- * cómo trabajamos, quién hace qué, el primer paso y preguntas.
+ * los datos en orden, cómo trabajamos, quién hace qué, el primer paso y preguntas.
  */
 export default async function ServiciosPage() {
   const locale = localeOrNotFound(await lang())
@@ -51,16 +52,19 @@ export default async function ServiciosPage() {
       {/* 03 — Qué deja la ola cero */}
       <OlaCero />
 
-      {/* 04 — Cómo trabajamos */}
+      {/* 04 — Los datos, en orden */}
+      <Datos />
+
+      {/* 05 — Cómo trabajamos */}
       <BandaFoto kicker={principios.kicker} frase={principios.frase} intro={principios.intro} foto={principios.foto} items={principios.items} encender />
 
-      {/* 05 — Quién hace qué */}
+      {/* 06 — Quién hace qué */}
       <Roles />
 
-      {/* 06 — El primer paso */}
+      {/* 07 — El primer paso */}
       <PrimerPaso />
 
-      {/* 07 — Preguntas frecuentes */}
+      {/* 08 — Preguntas frecuentes */}
       <section className="border-t border-line">
         <div className="mx-auto max-w-3xl px-6 py-20">
           <SectionKicker index={faqSection.kicker.index} label={faqSection.kicker.label} />
