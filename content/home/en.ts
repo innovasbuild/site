@@ -103,7 +103,7 @@ export const oferta = {
 /** Layers that light up as the walkthrough advances (bottom to top). */
 export const capas = [
   "Infrastructure and access",
-  "Your company's knowledge",
+  "Your company's decision criteria",
   "First agent in production",
   "Agents in more areas",
   "Ongoing operations and improvement",

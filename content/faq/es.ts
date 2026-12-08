@@ -7,7 +7,7 @@ export const faqProducto: FaqItem[] = [
   {
     question: "¿Ya pagamos licencias de ChatGPT o Claude. Central IA las reemplaza?",
     answer:
-      "Las aprovecha. La licencia le da un asistente a cada persona. Central IA le da a la empresa un conocimiento compartido, permisos y agentes, y cada persona los usa desde el asistente que ya tiene.",
+      "Las aprovecha. La licencia le da un asistente a cada persona. Central IA le da a la empresa los criterios con los que decide, permisos y agentes, y cada persona los usa desde el asistente que ya tiene.",
   },
   {
     question: "¿Necesito contratarlos para usar Central IA?",
@@ -46,7 +46,7 @@ export const faqHome: FaqItem[] = [
   {
     question: "¿Ya pagamos licencias de ChatGPT o Claude. Central IA las reemplaza?",
     answer:
-      "Las aprovecha. La licencia le da un asistente a cada persona. Central IA le da a la empresa un conocimiento compartido, permisos y agentes, y cada persona los usa desde el asistente que ya tiene.",
+      "Las aprovecha. La licencia le da un asistente a cada persona. Central IA le da a la empresa los criterios con los que decide, permisos y agentes, y cada persona los usa desde el asistente que ya tiene.",
   },
   {
     question: "¿Dónde queda la información de mi empresa?",
