@@ -5,7 +5,7 @@ export const seo: Record<RouteKey, SeoMeta> = {
   "/": {
     title: "Empresa Coordinada con AI | INNOV.AS",
     description:
-      "Ordenamos los criterios con los que decide tu gente, los conectamos con tus sistemas y construimos los agentes que hacen el trabajo que se repite, sobre Central IA y con permisos.",
+      "Ordenamos los criterios con los que decide tu gente, los conectamos con tus sistemas y construimos los agentes que hacen el trabajo repetitivo, con permisos.",
   },
   "/central-ia": {
     title: "Central IA: gente, agentes y herramientas | INNOV.AS",
@@ -18,7 +18,7 @@ export const seo: Record<RouteKey, SeoMeta> = {
       "La presentación de Central IA en una página: el conocimiento, los agentes y las herramientas de la empresa con un mismo modelo de permisos, y el equipo que la implementa ola por ola.",
   },
   "/servicios": {
-    title: "Servicios: la IA que trabaja con el criterio de tu empresa | INNOV.AS",
+    title: "Servicios: IA con el criterio de tu empresa | INNOV.AS",
     description:
       "Escribimos con tu gente los criterios con los que decide, ordenamos los datos y construimos los agentes, por olas de tres meses.",
   },
