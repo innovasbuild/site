@@ -7,6 +7,7 @@ import { imagenes, type Imagen } from "../imagenes/en"
  * The request: put the company's decision criteria at the center. The Brain is the layer where the criteria
  * people decide by live, and agents work with them. Abstractions give way to concrete examples, and
  * institutions are dropped from the logo list.
+ * English rule: "el criterio" (singular, the company's) is "judgment"; "los criterios" (plural, concrete, written) is "criteria".
  */
 
 export const hero = {
@@ -31,7 +32,7 @@ export const hero = {
 export const manifiesto = {
   kicker: { index: "01", label: "what we do" },
   frases: [
-    { texto: "We write down how your people decide, together with the people who decide.", foto: imagenes.rolesTuLado },
+    { texto: "We write down how your people make decisions, with the people who make them.", foto: imagenes.rolesTuLado },
     { texto: "We connect it to your systems, and agents do the work that repeats.", foto: imagenes.rolesNuestro },
     { texto: "Your people approve. The judgment stays in the company.", foto: imagenes.equipoFondo },
   ] as { texto: string; foto: Imagen }[],
@@ -39,7 +40,7 @@ export const manifiesto = {
 
 export const antesDespues = {
   kicker: { index: "02", label: "where you are today" },
-  posterTitle: "From the judgment of a few to the whole company's",
+  posterTitle: "From a few people's judgment to the whole company's",
   posterAccent: "the whole company's",
   intro:
     "Every company has people who know how things get done. That judgment is their edge, and today it lives in their heads.",
@@ -76,7 +77,7 @@ export const oferta = {
       etiqueta: "infrastructure",
       titulo: "The foundation everything else is built on",
       texto:
-        "AI Central, our platform, is where your company's judgment lives: its decisions, its processes, and who can see and change each thing. Connected to the assistant each person already uses, it works as the company's conscience. Every new agent works from that judgment and under the same rules.",
+        "AI Central, our platform, is where your company's judgment lives: its decisions, its processes, and who can see and change each thing. Connected to the assistant each person already uses, it works like the company's inner voice. Every new agent works from that judgment and under the same rules.",
       foto: imagenes.estructura,
       cta: { label: "Explore AI Central", href: "/en/ai-central" } as Cta,
     },
@@ -182,7 +183,7 @@ export const agentes = {
       nombre: "Construction",
       tareas: [
         {
-          titulo: "Bid precedents",
+          titulo: "Bid references",
           agente: "Pulls together past projects, certificates, and costs for the bid.",
           gente: "Whoever prices the job reviews it.",
         },
@@ -243,7 +244,7 @@ export const agentes = {
       tareas: [
         {
           titulo: "Collections",
-          agente: "Using the account statement from the accounting system and each customer's criteria, drafts every outreach.",
+          agente: "Drafts each collection notice from the customer's statement in the accounting system and the rules set for that customer.",
           gente: "Administration approves it before it goes out.",
         },
         {
@@ -268,7 +269,7 @@ export const control = {
     "The rules don't sit in a document. The infrastructure enforces them, the same way for every person and every agent, every day.",
   foto: imagenes.reunionControl,
   items: [
-    { titulo: "Everyone sees their own", texto: "Margins are visible to the owner and their partner, and nobody else. Agents work with the same permissions as the person using them." },
+    { titulo: "Everyone sees their own", texto: "Margins are visible to the owner and their business partner, and nobody else. Agents work with the same permissions as the person using them." },
     { titulo: "The data belongs to your company", texto: "Download it in readable files whenever you want, and if you close the account, it's deleted." },
     { titulo: "A person approves whatever goes out", texto: "No email reaches a customer without an approval." },
     { titulo: "Everything is logged", texto: "Every action and its cost, in a log that can't be edited." },

@@ -123,7 +123,7 @@ export const olaCero = {
     { titulo: "Central IA instalada", texto: "Tu empresa dada de alta, con el ingreso de cada persona con su cuenta de la empresa." },
     { titulo: "El Brain en tres frentes", texto: "Personas y roles, procesos, y los criterios con los que se decide." },
     { titulo: "Permisos y responsables", texto: "Quién lee, quién escribe y quién aprueba en cada tema." },
-    { titulo: "Tus licencias de IA, conectadas", texto: "Las que ya pagan, trabajando con lo que sabe la empresa." },
+    { titulo: "Tus licencias de IA, conectadas", texto: "Las que ya pagan, trabajando con los criterios de la empresa." },
     { titulo: "Un primer circuito operando", texto: "El que se eligió en el Radar, con su agente y su medición." },
   ],
   nota: "Arrancamos por lo blando (criterios, manuales, decisiones) y después ordenamos los datos y conectamos los sistemas.",

@@ -11,7 +11,7 @@ export const hero = {
   posterTitle: "A team that sits down with yours",
   posterAccent: "with yours",
   subhead:
-    "We write down with your people the criteria they use to decide, organize the data behind them, and build the agents that work with both. We work in three-month waves, and each one ends with a business workflow up and running.",
+    "We work with your people to write down the criteria they decide by, organize the data behind them, and build the agents that work with both. We work in three-month waves, and each one ends with a business workflow up and running.",
   ctaPrimary: primaryCta,
   note: conversationCtaNote,
   fotos: [imagenes.heroServicios],
@@ -121,7 +121,7 @@ export const olaCero = {
     { titulo: "AI Central installed", texto: "Your company set up, with each person signing in with their company account." },
     { titulo: "The Brain, in three parts", texto: "People and roles, processes, and the criteria used to decide." },
     { titulo: "Permissions and owners", texto: "Who reads, who writes, and who approves on each topic." },
-    { titulo: "Your AI licenses, connected", texto: "The ones you already pay for, working with what the company knows." },
+    { titulo: "Your AI licenses, connected", texto: "The ones you already pay for, working from the company's criteria." },
     { titulo: "A first workflow in operation", texto: "The one chosen in the Radar, with its agent and its measurements." },
   ],
   nota: "We start with the human side of the business (criteria, manuals, decisions), then organize the data and connect the systems.",

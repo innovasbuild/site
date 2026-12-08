@@ -59,11 +59,12 @@ test("content/cuentas: las cuentas en inglés coinciden con CUENTAS_EN de lib/i1
   assert.deepEqual([...enIngles].sort(), [...CUENTAS_EN].sort())
 })
 
-test("el home no nombra organismos ni ministerios", () => {
-  for (const f of ["es.ts", "en.ts"]) {
-    const texto = readFileSync(join(ROOT, "content/home", f), "utf8")
-    for (const nombre of ["BID", "FAO", "SAGyP", "SENASA", "IDB"]) {
-      assert.ok(!new RegExp(`"${nombre}"`).test(texto), `content/home/${f} nombra ${nombre}`)
+test("home, servicios y faq no nombran organismos ni ministerios", () => {
+  const prohibido = /\b(BID|IDB|FAO|SAGyP|SENASA)\b|Ministeri|Ministry/
+  for (const dir of ["home", "servicios", "faq"]) {
+    for (const f of ["es.ts", "en.ts"]) {
+      const texto = readFileSync(join(ROOT, "content", dir, f), "utf8")
+      assert.ok(!prohibido.test(texto), `content/${dir}/${f} nombra un organismo o ministerio`)
     }
   }
 })

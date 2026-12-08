@@ -63,7 +63,7 @@ export const faqHome: FaqItem[] = [
   {
     question: "Are we locked into a fixed cost?",
     answer:
-      "No. The platform is paid per user. Work with our team is quoted by wave, with a closed scope, and at the end of each wave you decide whether to continue, change the order, or stop.",
+      "No. The platform is billed per user. Work with our team is quoted by wave, with a defined scope, and at the end of each wave you decide whether to continue, change the order, or stop.",
   },
 ]
 

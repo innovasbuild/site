@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef } from "react"
-import { useInView, useReducedMotion } from "framer-motion"
+import { useInView } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { PosterHeading } from "@/components/poster-heading"
 import { servicios } from "@/content/servicios"
@@ -20,8 +20,7 @@ export function Datos() {
   const { datos: c } = servicios[locale]
   const ref = useRef<HTMLOListElement>(null)
   const visto = useInView(ref, { once: true, amount: 0.3 })
-  const reduce = useReducedMotion()
-  const on = visto || reduce
+  const on = visto
   const ultimo = c.escalones.length - 1
 
   return (
@@ -39,7 +38,7 @@ export function Datos() {
           <p className="max-w-xl text-[17px] leading-[1.6] text-ink-70 lg:justify-self-end">{c.intro}</p>
         </div>
 
-        <ol ref={ref} className="mt-14 border-t border-ink lg:grid lg:grid-cols-5 lg:border-t-0">
+        <ol ref={ref} role="list" className="mt-14 border-t border-ink lg:grid lg:grid-cols-5 lg:border-t-0">
           {c.escalones.map((e, i) => {
             const agente = i === ultimo
             return (
@@ -47,16 +46,17 @@ export function Datos() {
                 key={e.nombre}
                 className={cn(
                   "grid grid-cols-[2.5rem_1fr] gap-4 border-b border-line py-5 transition-[opacity,transform] duration-700 ease-[var(--ease-out-quint)]",
+                  "motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none",
                   "lg:mt-[var(--alto)] lg:block lg:border-t-2 lg:border-b-0 lg:border-l lg:border-l-line lg:bg-paper-soft lg:px-5 lg:pt-5 lg:pb-8",
                   agente ? "lg:border-t-teal" : "lg:border-t-ink",
                   on ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
                 )}
                 style={{
                   ["--alto" as string]: `${(ultimo - i) * ALTO}rem`,
-                  transitionDelay: reduce ? undefined : `${i * 140}ms`,
+                  transitionDelay: `${i * 140}ms`,
                 }}
               >
-                <span className={cn("font-mono text-[13px] tracking-[0.12em] tabular-nums", agente ? "text-teal" : "text-ink-40")}>
+                <span aria-hidden className={cn("font-mono text-[13px] tracking-[0.12em] tabular-nums", agente ? "text-teal" : "text-ink-40")}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="lg:mt-3">
@@ -69,7 +69,7 @@ export function Datos() {
         </ol>
 
         <div className="mt-16 grid gap-6 lg:grid-cols-[5fr_7fr] lg:gap-20">
-          <p className="text-[20px] leading-[1.3] font-semibold text-ink">{c.sistemasTitulo}</p>
+          <h3 className="text-[20px] leading-[1.3] font-semibold text-ink">{c.sistemasTitulo}</h3>
           <dl className="border-t border-ink">
             {c.sistemas.map((s) => (
               <div key={s.accion} className="grid gap-1 border-b border-line py-5 md:grid-cols-[11rem_1fr] md:gap-6">
