@@ -1,8 +1,9 @@
 import type { PresentacionCuenta } from "../cuentas/types"
 
 /**
- * /central-ia/presentacion. La presentación de Central IA que se deja en el seguimiento del outreach ("te dejo esto
- * que armamos"). Cuenta la historia del cerebro con el mismo motor que las presentaciones por cuenta, para cualquier
+ * /central-ia/presentacion. La presentación de Central IA que se deja en el seguimiento del outreach. Desde
+ * diciembre 2026 cuenta el posicionamiento del criterio (como la home): los criterios con los que decide la gente,
+ * escritos con quien decide y puestos a trabajar en agentes. Usa el mismo motor que las presentaciones por cuenta, para cualquier
  * empresa: el contenido sale del deck "INNOV.AS · Central IA · Resumen". Cierra ofreciendo una conversación, para
  * la que se arma una presentación adaptada a la empresa. No se indexa.
  * Los datos de la consola de skills y de la tabla de lo repetitivo son inventados y van rotulados como ejemplo.
@@ -12,34 +13,34 @@ export const historia: PresentacionCuenta = {
   idioma: "es",
   meta: {
     titulo: "Central IA · Presentación",
-    descripcion: "La IA ya entró a la empresa. Central IA es donde se gobierna: un solo cerebro para todas sus áreas.",
+    descripcion: "Central IA pone a trabajar el criterio de tu empresa: los criterios con los que decide tu gente, conectados con sus sistemas y aplicados por agentes.",
   },
   sistema: "Central IA",
   cuenta: "INNOV.AS",
 
   portada: {
     eyebrow: "INNOV.AS · Central IA",
-    titulo: "La IA ya entró\na la empresa.\n*Falta ordenarla.*",
-    bajada: "Central IA toma el trabajo que se repite, con el método del equipo, y deja a la gente en lo que pide criterio. Reúne el conocimiento, las skills y las herramientas de la empresa bajo un mismo modelo de permisos, y un equipo la implementa ola por ola.",
+    titulo: "La IA que trabaja\ncon el criterio\n*de tu empresa.*",
+    bajada: "Ordenamos con tu gente los criterios con los que decide, los conectamos con los sistemas que ya usan y los ponemos a trabajar en agentes. Los agentes dejan el trabajo listo y una persona lo aprueba.",
     pista: "Baja para ver cómo",
   },
 
   hoy: {
-    titulo: "La IA ya acelera a cada persona.\nLa empresa, todavía no.",
-    giro: "Y si la empresa aprendiera *como una sola*?",
+    titulo: "La IA ya acelera a cada persona.\n*Cada una, por su lado.*",
+    giro: "Y si toda la empresa decidiera *con el mismo criterio*?",
     dolores: [
-      "Lo que aprende cada persona con su IA queda en su cuenta y se va con ella.",
-      "Cada uno le enseña a su IA lo que cree: un procedimiento o una lista de precios conviven en varias versiones.",
+      "Uno le pregunta a su ChatGPT, otro a su Claude, y cada uno sale con una respuesta distinta.",
+      "El criterio para cotizar, cobrar o elegir un proveedor vive en la cabeza de dos o tres personas.",
+      "Cuando una de esas personas se va, su criterio se va con ella.",
       "Datos de clientes, precios y remuneraciones pasan por cuentas personales, fuera de los permisos de la empresa.",
-      "El método de trabajo vive en mails, planillas y en la cabeza de pocas personas.",
-      "Cada conversación con un asistente arranca de cero.",
+      "Cada conversación con un asistente arranca de cero, sin los criterios de la empresa.",
     ],
   },
 
   idea: {
     eyebrow: "La idea",
-    titulo: "La empresa en el centro.\nCada área alrededor.",
-    bajada: "Cada área sigue con sus sistemas. Central IA trabaja sobre ellos y sobre lo que sabe su gente, con un brain, skills y herramientas bajo los mismos permisos.",
+    titulo: "Los criterios de la empresa en el centro.\nCada área alrededor.",
+    bajada: "Cada área sigue con sus sistemas. Central IA trabaja sobre ellos con los criterios que escribe su gente, y los agentes los aplican con los mismos permisos.",
     rotuloLobulo: "Área",
     lobulos: [
       {
@@ -77,7 +78,7 @@ export const historia: PresentacionCuenta = {
       {
         nombre: "Personas",
         color: "#8FB8FF",
-        texto: "Lo que sabe cada equipo queda escrito y le sirve al que llega.",
+        texto: "Los criterios de cada equipo quedan escritos y le sirven al que llega.",
         nodos: [
           { nombre: "Políticas", fase: 1 },
           { nombre: "Inducción", fase: 1 },
@@ -85,18 +86,18 @@ export const historia: PresentacionCuenta = {
         ],
       },
     ],
-    cierreTitulo: "Cuatro áreas.\n*Un solo cerebro.*",
-    cierreBajada: "Lo que aprende un área empieza a servirles a las demás.",
+    cierreTitulo: "Cuatro áreas.\n*Un mismo criterio.*",
+    cierreBajada: "Cada área escribe sus criterios, y quedan a mano de toda la empresa.",
   },
 
   comoFunciona: {
     eyebrow: "Tres piezas, un lugar",
-    titulo: "Brain, skills y herramientas,\n*con los mismos permisos.*",
+    titulo: "Criterios, agentes y sistemas,\n*con los mismos permisos.*",
     pasos: [
       { rotulo: "Herramientas", titulo: "Lo que ya existe", texto: "El sistema de gestión, el CRM, el correo y las planillas, conectados con el mismo nivel de permisos. Todo sigue en su lugar." },
-      { rotulo: "Brain", titulo: "La memoria de la empresa", texto: "Productos, clientes, procedimientos, criterios y decisiones. Cada área decide quién le enseña y qué queda escrito." },
-      { rotulo: "Central IA", titulo: "El cerebro", texto: "Corre las skills con todas las fuentes a la vez, muestra de dónde sale cada dato y deja el trabajo listo para que una persona lo apruebe.", central: true },
-      { rotulo: "Skills", titulo: "El trabajo repetitivo", texto: "Armadas con cada área: consultas, presupuestos, documentos, informes. Arrancan solas, hacen sus pasos y dejan el resultado para aprobar. Cada skill ve, como máximo, lo que ve la persona que la aprueba." },
+      { rotulo: "Brain", titulo: "Los criterios de la empresa", texto: "Cómo se cotiza, cómo se cobra, a quién se le compra, y las decisiones ya tomadas. Cada área decide quién los escribe y quién los aprueba." },
+      { rotulo: "Central IA", titulo: "La plataforma", texto: "Corre los agentes con los criterios y todas las fuentes a la vez, muestra de dónde sale cada dato y deja el trabajo listo para que una persona lo apruebe.", central: true },
+      { rotulo: "Agentes", titulo: "El trabajo que se repite", texto: "Armados con cada área: consultas, presupuestos, documentos, informes. Arrancan solos, aplican los criterios de la empresa y dejan el resultado para aprobar. Cada agente ve, como máximo, lo que ve la persona que lo aprueba." },
     ],
     nota: "Dos puertas: desde la plataforma, o desde el Claude, ChatGPT, Gemini o Copilot que cada persona ya usa, con los mismos permisos. Se parte de las licencias que la empresa ya paga.",
   },
@@ -104,10 +105,10 @@ export const historia: PresentacionCuenta = {
   repetitivo: {
     eyebrow: "Lo repetitivo, medido",
     titulo: "Cada semana, el mismo trabajo.\n*Medido en horas.*",
-    bajada: "Cada área tiene tareas que se repiten todas las semanas. Cuando el criterio queda escrito, ese trabajo se hace solo y una persona lo revisa.",
+    bajada: "Cada área tiene tareas que se repiten todas las semanas. Cuando el criterio queda escrito, ese trabajo lo hace un agente y una persona lo revisa.",
     rotulo: "Ejemplo ilustrativo · datos inventados",
     columnas: ["Tarea", "Por mes", "Horas por mes", "La toma"],
-    tipos: { regla: "Una regla", skill: "Una skill", persona: "Una persona" },
+    tipos: { regla: "Una regla", skill: "Un agente", persona: "Una persona" },
     filas: [
       { tarea: "Carga de facturas de proveedores", volumen: "600 por mes", horas: "50 horas", tipo: "skill" },
       { tarea: "Recordatorios de cobranza", volumen: "300 por mes", horas: "40 horas", tipo: "skill" },
@@ -121,18 +122,18 @@ export const historia: PresentacionCuenta = {
 
   beneficios: {
     eyebrow: "Lo que proponemos",
-    titulo: "De personas aceleradas\na una empresa *que aprende.*",
+    titulo: "Del criterio de pocos\nal de *toda la empresa.*",
     items: [
-      { titulo: "Un brain que crece por sus responsables", texto: "Cada área decide quién le enseña y qué queda escrito. Hay una sola versión de cada criterio." },
-      { titulo: "Skills según roles", texto: "Cada persona aprueba lo que preparan las skills de su área, con los datos que puede ver." },
+      { titulo: "Una sola versión de cada criterio", texto: "Cada área decide quién escribe sus criterios y quién los aprueba. Todos trabajan con la misma versión." },
+      { titulo: "Agentes según roles", texto: "Cada persona aprueba lo que preparan los agentes de su área, con los datos que puede ver." },
       { titulo: "Más capacidad, sin sumar gente", texto: "El trabajo que se repite corre solo y el equipo recupera horas para lo que pide criterio. La operación crece sin sumar gente al mismo ritmo." },
-      { titulo: "Lo aprendido se queda", texto: "Si una persona deja la empresa, su acceso se corta y lo que cargó queda en el brain." },
+      { titulo: "El criterio se queda", texto: "Si una persona deja la empresa, su acceso se corta y sus criterios quedan escritos en el brain." },
     ],
   },
 
   consola: {
-    eyebrow: "Skills en marcha",
-    titulo: "El trabajo que se repite,\n*lo hace una skill.*",
+    eyebrow: "Agentes en marcha",
+    titulo: "El trabajo que se repite,\n*lo hace un agente.*",
     rotulo: "Ejemplo ilustrativo · datos inventados",
     nota: "Lo que sale hacia afuera lo aprueba una persona. Y si alguien necesita algo puntual, le pregunta a Central IA desde la plataforma o desde su asistente.",
     rotulos: { enMarcha: "En marcha", listo: "Listo para revisar", antes: "Antes", ahora: "Ahora" },
@@ -218,9 +219,9 @@ export const historia: PresentacionCuenta = {
   },
 
   procesos: {
-    eyebrow: "Decisiones",
-    titulo: "Lo que hoy sabe una persona,\nlo sabe *toda la empresa.*",
-    bajada: "Muchas decisiones de todos los días se toman con el criterio de quien tiene más experiencia. Central IA lo escucha, la dirección lo aprueba y queda escrito como el método de la empresa. Lo que entra en la regla se resuelve solo. Lo que queda afuera le llega a quien decide, con los antecedentes.",
+    eyebrow: "Criterios",
+    titulo: "El criterio de una persona,\nel de *toda la empresa.*",
+    bajada: "Muchas decisiones de todos los días se toman con el criterio de quien tiene más experiencia. Lo escribimos con quien lo aplica, la dirección lo aprueba y queda como criterio de la empresa. Lo que entra en la regla se resuelve solo. Lo que queda afuera le llega a quien decide, con los antecedentes.",
     rotuloHoy: "Hoy",
     rotuloCon: "Con Central IA",
     items: [
@@ -236,10 +237,10 @@ export const historia: PresentacionCuenta = {
     titulo: "Cada etapa termina\ncon algo concreto.",
     rotuloResultado: "Resultado:",
     fases: [
-      { rotulo: "Diagnóstico", titulo: "Primero, el mapa", texto: "Relevamos con la empresa su método de trabajo: qué usa cada área, dónde está su conocimiento y por dónde conviene empezar.", resultado: "el plan a 24 meses, ordenado en olas." },
-      { rotulo: "Ola de inicio", titulo: "El brain de la empresa", texto: "Instalamos Central IA y armamos el brain con sus permisos y sus responsables, con un primer circuito en marcha.", resultado: "las primeras áreas trabajando en Central IA y un primer circuito funcionando solo en pocas semanas." },
-      { rotulo: "Olas de 3 meses", titulo: "Un proceso por ola", texto: "Cada ola toma un proceso concreto del negocio, con skills para lo repetitivo, y lo deja funcionando con su métrica.", resultado: "circuitos funcionando solos y horas liberadas, medidas contra la línea de base. En el ejemplo, 4 skills y 144 horas por mes." },
-      { rotulo: "Toda la empresa", titulo: "El cerebro completo", texto: "Se suman las áreas que faltan y sus herramientas, con los mismos permisos. Al cierre de cada ola se decide seguir, cambiar el foco o parar.", resultado: "la empresa entera en un mismo cerebro." },
+      { rotulo: "Diagnóstico", titulo: "Primero, el mapa", texto: "Relevamos cómo decide la empresa: qué criterios usa cada área, dónde están sus datos y por dónde conviene empezar.", resultado: "el plan a 24 meses, ordenado en olas." },
+      { rotulo: "Ola de inicio", titulo: "Los primeros criterios", texto: "Instalamos Central IA y armamos el brain con los primeros criterios, sus permisos y sus responsables, con un primer circuito en marcha.", resultado: "las primeras áreas trabajando en Central IA y un primer circuito funcionando solo en pocas semanas." },
+      { rotulo: "Olas de 3 meses", titulo: "Un proceso por ola", texto: "Cada ola toma un proceso concreto del negocio, con agentes para lo repetitivo, y lo deja funcionando con su métrica.", resultado: "circuitos funcionando solos y horas liberadas, medidas contra la línea de base. En el ejemplo, 4 agentes y 144 horas por mes." },
+      { rotulo: "Toda la empresa", titulo: "Toda la empresa", texto: "Se suman las áreas que faltan y sus sistemas, con los mismos permisos. En una empresa mediana se suma toda la empresa; en una grande, por etapas o por departamentos. Al cierre de cada ola se decide seguir, cambiar el foco o parar.", resultado: "toda la empresa decidiendo con los mismos criterios." },
     ],
     nota: "Un equipo senior con 25 años transformando más de 150 organizaciones en 14 países, de la primera conversación a la operación diaria.",
   },
@@ -249,16 +250,16 @@ export const historia: PresentacionCuenta = {
     titulo: "Central IA propone.\n*Las personas deciden.*",
     items: [
       { titulo: "Una persona confirma", texto: "Lo que le llega a alguien de afuera, como un cliente, lo aprueba una persona. Siempre." },
-      { titulo: "Cada uno ve lo suyo", texto: "Permisos por carpeta, por persona y por rol, iguales en la plataforma, en el asistente y en cada skill." },
+      { titulo: "Cada uno ve lo suyo", texto: "Permisos por carpeta, por persona y por rol, iguales en la plataforma, en el asistente y en cada agente." },
       { titulo: "Cada acción, con su nivel", texto: "Leer corre solo. Escribir en un sistema de la empresa sigue la política que elige la empresa, y por defecto pide aprobación." },
       { titulo: "Cada resultado, con su fuente", texto: "Central IA muestra de dónde salió cada número. Si le falta el dato, lo dice." },
-      { titulo: "Todo queda registrado", texto: "Qué corrió cada skill, con qué datos, quién lo aprobó y cuánto costó, en un registro inalterable." },
+      { titulo: "Todo queda registrado", texto: "Qué hizo cada agente, con qué datos, quién lo aprobó y cuánto costó, en un registro inalterable." },
       { titulo: "Las credenciales, aparte", texto: "Las claves de cada sistema quedan fuera del alcance del modelo." },
     ],
   },
 
   cierre: {
-    frase: "Cada empresa tiene su forma de trabajar.\nSu cerebro también es *único.*",
+    frase: "Cada empresa decide a su manera.\nSu IA tendría que *decidir igual.*",
     bajada: "Coordinemos una conversación. Para la reunión armamos una presentación como esta, adaptada a tu empresa: sus áreas, sus sistemas y por dónde conviene empezar.",
     cta: { texto: "Coordinar una conversación", href: "/contacto" },
   },
