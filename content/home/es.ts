@@ -3,19 +3,19 @@ import { primaryCta, conversationCtaNote } from "../global/es"
 import { imagenes, type Imagen } from "../imagenes/es"
 
 /**
- * Home, octubre 2026 (segunda vuelta). Pedido del dueño: menos plataforma a la vista y más la venta de un
- * proceso grande para empresas grandes. Quien decide tiene que ver tres cosas: una infraestructura sobre la
- * que se construye todo ordenado, agentes que van tomando trabajo, y un equipo que implementa y acompaña
- * de punta a punta.
+ * Home, diciembre 2026. Pedido: poner el criterio de la empresa al centro. El Brain es la capa donde viven
+ * los criterios con los que decide la gente, y los agentes trabajan con ellos. Se reemplazan las
+ * abstracciones por ejemplos concretos (cobranza, presupuestos, listas de precios) y se sacan los
+ * organismos de la lista de logos.
  */
 
 export const hero = {
   eyebrow: "// consultoría e implementación de IA",
-  posterTitle: "La IA de tu empresa, de punta a punta",
-  posterAccent: "de punta a punta",
-  supportLine: "Ponemos la infraestructura, construimos los agentes y te acompañamos en cada etapa.",
+  posterTitle: "La IA que trabaja con el criterio de tu empresa",
+  posterAccent: "el criterio",
+  supportLine: "Ordenamos los criterios con los que decide tu gente, los conectamos con tus sistemas y los ponemos a trabajar.",
   subhead:
-    "Un solo equipo responsable de todo el proceso: relevamos cómo trabaja tu empresa, ordenamos lo que sabe, sumamos agentes que toman el trabajo que se repite y los operamos contigo, ola tras ola.",
+    "Cada día tu gente decide cientos de veces: a qué cliente reclamarle primero, cómo cotizar una obra, qué proveedor elegir. Escribimos esos criterios con quien los aplica, y los agentes dejan el trabajo listo para que una persona lo apruebe.",
   ctaPrimary: primaryCta,
   note: conversationCtaNote,
   rails: [
@@ -31,36 +31,36 @@ export const hero = {
 export const manifiesto = {
   kicker: { index: "01", label: "qué hacemos" },
   frases: [
-    { texto: "Una base ordenada donde vive lo que sabe tu empresa.", foto: imagenes.rolesTuLado },
-    { texto: "Agentes que toman el trabajo que se repite.", foto: imagenes.rolesNuestro },
-    { texto: "Y un equipo senior que lo implementa con el tuyo, y se queda.", foto: imagenes.equipoFondo },
+    { texto: "Escribimos cómo decide tu gente, con quien decide.", foto: imagenes.rolesTuLado },
+    { texto: "Lo conectamos con tus sistemas, y los agentes hacen el trabajo que se repite.", foto: imagenes.rolesNuestro },
+    { texto: "Tu gente aprueba. El criterio queda en la empresa.", foto: imagenes.equipoFondo },
   ] as { texto: string; foto: Imagen }[],
 }
 
 export const antesDespues = {
   kicker: { index: "02", label: "dónde estás hoy" },
-  posterTitle: "De IA suelta a IA de toda la empresa",
+  posterTitle: "Del criterio de pocos al de toda la empresa",
   posterAccent: "toda la empresa",
   intro:
-    "Tu empresa ya usa IA: licencias repartidas, asistentes personales y alguna automatización por área. Funciona, pero cada uno por su lado.",
+    "En cada empresa hay personas que saben cómo se hacen las cosas. Ese criterio es su ventaja, y hoy vive en sus cabezas.",
   hoyLabel: "Hoy",
   despuesLabel: "Con INNOV.AS",
   filas: [
     {
-      hoy: "La IA quedó en una o dos personas. Si se van, se la llevan.",
-      despues: "Lo que saben queda en la empresa y le sirve a todo el equipo.",
+      hoy: "La cobranza la sabe una persona. Si se va, se la lleva.",
+      despues: "Sus criterios quedan escritos, y quien llega arranca desde ahí.",
     },
     {
-      hoy: "Cualquiera le enseña a la IA, sin criterio.",
-      despues: "Cada tema tiene quién lo escribe, quién lo lee y quién lo aprueba.",
+      hoy: "Armar un presupuesto lleva días de buscar antecedentes y costos.",
+      despues: "Los antecedentes y el borrador quedan listos para revisar.",
     },
     {
-      hoy: "Datos de clientes en cuentas personales y aplicaciones sueltas.",
-      despues: "Todo en un espacio propio de la empresa, con permisos y registro.",
+      hoy: "Nadie recuerda por qué el directorio decidió lo que decidió.",
+      despues: "Cada decisión queda registrada, con quién la tomó y por qué.",
     },
     {
-      hoy: "Pilotos que nunca pasan del piloto.",
-      despues: "Circuitos de negocio operando, uno nuevo en cada ola.",
+      hoy: "Datos de clientes en cuentas personales de IA.",
+      despues: "Todo en un espacio de la empresa, con permisos y registro.",
     },
   ],
 }
@@ -76,7 +76,7 @@ export const oferta = {
       etiqueta: "infraestructura",
       titulo: "La base sobre la que se construye todo",
       texto:
-        "Central IA, nuestra plataforma, ordena el conocimiento, los accesos y los sistemas de tu empresa. Cada agente nuevo se apoya en lo que ya está, con las mismas reglas.",
+        "Central IA, nuestra plataforma, es donde vive el criterio de tu empresa: sus decisiones, sus procesos y quién puede ver y cambiar cada cosa. Conectada al asistente que cada uno ya usa, funciona como la voz de la conciencia de la empresa. Cada agente nuevo trabaja con ese criterio y con las mismas reglas.",
       foto: imagenes.estructura,
       cta: { label: "Conoce Central IA", href: "/central-ia" } as Cta,
     },
@@ -142,7 +142,7 @@ export const recorrido = {
       nombre: "Ola cero",
       duracion: "3 meses",
       texto:
-        "Instalamos la base: Central IA en tu empresa, los accesos de cada persona, el Brain con lo que sabe tu empresa y un primer circuito de negocio, elegido en el Radar.",
+        "Instalamos la base: Central IA en tu empresa, los accesos de cada persona, el Brain con los criterios de tu empresa y un primer circuito de negocio, elegido en el Radar.",
       entrega: "La infraestructura andando y un primer agente trabajando con tu equipo.",
       equipo: "Un grupo chico de tu área, nuestro perfil de datos y quien construye los agentes.",
       capas: { encendidas: 3, planeadas: 5 },
@@ -179,62 +179,62 @@ export const agentes = {
   rubrosLabel: "Rubros",
   rubros: [
     {
-      nombre: "Seguros",
+      nombre: "Construcción",
       tareas: [
         {
-          titulo: "Cotizaciones",
-          agente: "Arma la cotización con los datos del cliente y las condiciones de cada aseguradora.",
-          gente: "El productor la revisa y la envía.",
+          titulo: "Antecedentes de un pliego",
+          agente: "Reúne obras, certificados y costos de antecedentes para el pliego.",
+          gente: "Quien presupuesta lo revisa.",
         },
         {
-          titulo: "Siniestros",
-          agente: "Ordena la denuncia, pide lo que falta y arma el legajo.",
-          gente: "El analista define el curso.",
+          titulo: "Registros de calidad por obra",
+          agente: "Carga cada registro con el mismo formato en todas las obras.",
+          gente: "El responsable de calidad lo valida.",
         },
         {
-          titulo: "Renovaciones",
-          agente: "Detecta vencimientos, prepara la propuesta y agenda el contacto.",
-          gente: "El ejecutivo la aprueba antes de que salga.",
+          titulo: "Comparación de cotizaciones",
+          agente: "Compara las cotizaciones con los criterios de compra de la empresa.",
+          gente: "Compras decide.",
         },
       ],
     },
     {
-      nombre: "Servicios financieros",
+      nombre: "Industria y distribución",
       tareas: [
+        {
+          titulo: "Listas de precios",
+          agente: "Prepara la lista con los criterios de margen de la empresa.",
+          gente: "La dirección la aprueba.",
+        },
+        {
+          titulo: "Pedidos",
+          agente: "Toma el pedido que entra por mail o WhatsApp y lo carga.",
+          gente: "Ventas confirma las excepciones.",
+        },
+        {
+          titulo: "Seguimiento de clientes",
+          agente: "Detecta quién dejó de comprar y prepara el contacto.",
+          gente: "El vendedor decide.",
+        },
+      ],
+    },
+    {
+      nombre: "Salud y servicios",
+      tareas: [
+        {
+          titulo: "Consultas internas",
+          agente: "Responde las preguntas frecuentes de sueldos y licencias con los criterios vigentes.",
+          gente: "El equipo toma los casos especiales.",
+        },
         {
           titulo: "Legajos",
-          agente: "Reúne la documentación de cada cliente y la controla contra la política de la empresa.",
-          gente: "Cumplimiento aprueba las excepciones.",
+          agente: "Reúne la documentación y la controla contra la política de la empresa.",
+          gente: "El responsable aprueba las excepciones.",
         },
         {
-          titulo: "Análisis de crédito",
-          agente: "Prepara el análisis con la información interna y la de fuentes externas.",
-          gente: "El comité decide.",
-        },
-        {
-          titulo: "Cobranzas",
-          agente: "Prioriza la cartera, redacta cada gestión y registra la respuesta.",
-          gente: "El equipo aprueba los acuerdos de pago.",
-        },
-      ],
-    },
-    {
-      nombre: "Estudios jurídicos",
-      tareas: [
-        {
-          titulo: "Expedientes",
-          agente: "Resume cada novedad y la deja en la ficha del caso.",
-          gente: "El abogado a cargo la valida.",
-        },
-        {
-          titulo: "Escritos",
-          agente: "Arma el primer borrador con los modelos y los criterios del estudio.",
-          gente: "El socio lo revisa y lo firma.",
-        },
-        {
-          titulo: "Plazos",
-          agente: "Sigue los vencimientos y avisa con tiempo a quien corresponde.",
-          gente: "Cada responsable confirma la acción.",
+          titulo: "Turnos y agenda",
+          agente: "Confirma y reprograma con las reglas de la empresa.",
+          gente: "Recepción resuelve lo que no encaja.",
         },
       ],
     },
@@ -242,14 +242,14 @@ export const agentes = {
       nombre: "Toda la empresa",
       tareas: [
         {
-          titulo: "Atención comercial",
-          agente: "Responde consultas con los criterios y precios vigentes, y registra cada contacto.",
-          gente: "Ventas toma los casos que piden una persona.",
+          titulo: "Cobranzas",
+          agente: "Con el estado de cuenta del sistema contable y los criterios de cada cliente, redacta cada gestión.",
+          gente: "Administración la aprueba antes de que salga.",
         },
         {
-          titulo: "Compras",
-          agente: "Compara proveedores con los criterios de la empresa y arma la recomendación.",
-          gente: "El responsable de compras decide.",
+          titulo: "Minutas de dirección",
+          agente: "Registra las decisiones y los pendientes de cada reunión.",
+          gente: "Cada responsable confirma.",
         },
         {
           titulo: "Altas y bajas",
@@ -268,8 +268,8 @@ export const control = {
     "Las reglas no quedan en un documento: las hace cumplir la infraestructura, igual para todas las personas y todos los agentes, todos los días.",
   foto: imagenes.reunionControl,
   items: [
-    { titulo: "Cada uno ve lo suyo", texto: "Permisos por persona, por tema y por documento." },
-    { titulo: "El agente no ve de más", texto: "Trabaja con los mismos permisos de quien lo usa." },
+    { titulo: "Cada uno ve lo suyo", texto: "Los márgenes los ven el dueño y su socio, y nadie más. Los agentes trabajan con los mismos permisos de quien los usa." },
+    { titulo: "Los datos son de tu empresa", texto: "Se descargan en archivos legibles cuando quieras, y si cierras la cuenta, se borran." },
     { titulo: "Lo que sale, lo aprueba una persona", texto: "Ningún mail llega a un cliente sin una aprobación." },
     { titulo: "Todo queda registrado", texto: "Cada acción y su costo, en un registro que no se edita." },
   ],
@@ -289,10 +289,6 @@ export const trayectoria = {
     "McGraw Hill",
     "Despegar.com",
     "Falabella",
-    "BID",
-    "FAO",
-    "SAGyP",
-    "SENASA",
     "Google Argentina",
     "Grupo Don Mario",
     "BASF",

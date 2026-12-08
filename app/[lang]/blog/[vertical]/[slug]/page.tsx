@@ -86,7 +86,7 @@ export default async function BlogArticlePage({ params, searchParams }: Props) {
           <Link href={pathFor(`/blog/${post.vertical}`, locale)} className="text-teal hover:underline">
             {verticales[post.vertical].rotulo}
           </Link>{" "}
-          · {articulo.publicado} {formatearFecha(post.fecha, locale)}
+          · {articulo.publicado} <time dateTime={post.fecha}>{formatearFecha(post.fecha, locale)}</time>
         </p>
         <h1 className="mt-4 text-balance font-display text-4xl font-bold leading-tight text-ink md:text-5xl">{titulo}</h1>
         {post.portada && (

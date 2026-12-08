@@ -2,15 +2,21 @@ import type { Cta, Vertical } from "../types"
 import { primaryCta, conversationCtaNote } from "../global/en"
 import { imagenes, type Imagen } from "../imagenes/en"
 
-/** Home page, English version. Same sections and order as es.ts, written for a US buyer. */
+/**
+ * Home page, English version, December 2026. Same sections and order as es.ts, written for a US buyer.
+ * The request: put the company's decision criteria at the center. The Brain is the layer where the criteria
+ * people decide by live, and agents work with them. Abstractions give way to concrete examples, and
+ * institutions are dropped from the logo list.
+ * English rule: "el criterio" (singular, the company's) is "judgment"; "los criterios" (plural, concrete, written) is "criteria".
+ */
 
 export const hero = {
   eyebrow: "// AI consulting and implementation",
-  posterTitle: "Your company's AI, end to end",
-  posterAccent: "end to end",
-  supportLine: "We set up the infrastructure, build the agents, and stay with you at every stage.",
+  posterTitle: "AI that works with your company's judgment",
+  posterAccent: "your company's judgment",
+  supportLine: "We organize the criteria your people decide by, connect them to your systems, and put them to work.",
   subhead:
-    "One team accountable for the whole process. We map how your company works, organize what it knows, add agents that take over repetitive work, and run them with you, wave after wave.",
+    "Every day your people make hundreds of calls: which customer to chase first, how to price a job, which supplier to pick. We write those criteria down with the people who apply them, and agents leave the work ready for a person to approve.",
   ctaPrimary: primaryCta,
   note: conversationCtaNote,
   rails: [
@@ -26,36 +32,36 @@ export const hero = {
 export const manifiesto = {
   kicker: { index: "01", label: "what we do" },
   frases: [
-    { texto: "One organized foundation for everything your company knows.", foto: imagenes.rolesTuLado },
-    { texto: "Agents that take over the work that repeats.", foto: imagenes.rolesNuestro },
-    { texto: "And a senior team that implements it alongside yours, and stays.", foto: imagenes.equipoFondo },
+    { texto: "We write down how your people make decisions, with the people who make them.", foto: imagenes.rolesTuLado },
+    { texto: "We connect it to your systems, and agents do the work that repeats.", foto: imagenes.rolesNuestro },
+    { texto: "Your people approve. The judgment stays in the company.", foto: imagenes.equipoFondo },
   ] as { texto: string; foto: Imagen }[],
 }
 
 export const antesDespues = {
   kicker: { index: "02", label: "where you are today" },
-  posterTitle: "From scattered AI to company-wide AI",
-  posterAccent: "company-wide AI",
+  posterTitle: "From a few people's judgment to the whole company's",
+  posterAccent: "the whole company's",
   intro:
-    "Your company already uses AI: licenses spread around, personal assistants, and an automation here and there. It works, but everyone does their own thing.",
+    "Every company has people who know how things get done. That judgment is their edge, and today it lives in their heads.",
   hoyLabel: "Today",
   despuesLabel: "With INNOV.AS",
   filas: [
     {
-      hoy: "AI lives with one or two people. If they leave, it leaves with them.",
-      despues: "What they know stays in the company and helps the whole team.",
+      hoy: "One person knows how collections work. If they leave, it leaves with them.",
+      despues: "Their criteria are written down, and whoever comes next starts from there.",
     },
     {
-      hoy: "Anyone can teach the AI, with no standards.",
-      despues: "Every topic has someone who writes it, someone who reads it, and someone who approves it.",
+      hoy: "Putting together a quote takes days of digging for past jobs and costs.",
+      despues: "Past jobs and a first draft are ready to review.",
     },
     {
-      hoy: "Customer data sits in personal accounts and standalone apps.",
-      despues: "Everything lives in one company-owned space, with permissions and an activity log.",
+      hoy: "Nobody remembers why the board decided what it decided.",
+      despues: "Every decision is on record, with who made it and why.",
     },
     {
-      hoy: "Pilots that never make it past the pilot stage.",
-      despues: "Business workflows in operation, with a new one every wave.",
+      hoy: "Customer data in personal AI accounts.",
+      despues: "Everything in one company space, with permissions and an activity log.",
     },
   ],
 }
@@ -71,7 +77,7 @@ export const oferta = {
       etiqueta: "infrastructure",
       titulo: "The foundation everything else is built on",
       texto:
-        "AI Central, our platform, organizes your company's knowledge, access, and systems. Every new agent builds on what's already there, under the same rules.",
+        "AI Central, our platform, is where your company's judgment lives: its decisions, its processes, and who can see and change each thing. Connected to the assistant each person already uses, it works like the company's inner voice. Every new agent works from that judgment and under the same rules.",
       foto: imagenes.estructura,
       cta: { label: "Explore AI Central", href: "/en/ai-central" } as Cta,
     },
@@ -137,7 +143,7 @@ export const recorrido = {
       nombre: "Wave Zero",
       duracion: "3 months",
       texto:
-        "We install the foundation: AI Central in your company, access for each person, the Brain with what your company knows, and a first business workflow, chosen in the Radar.",
+        "We install the foundation: AI Central in your company, access for each person, the Brain with your company's decision criteria, and a first business workflow, chosen in the Radar.",
       entrega: "The infrastructure up and running, and a first agent working with your team.",
       equipo: "A small group from your department, our data specialist, and the person who builds the agents.",
       capas: { encendidas: 3, planeadas: 5 },
@@ -174,62 +180,62 @@ export const agentes = {
   rubrosLabel: "Industries",
   rubros: [
     {
-      nombre: "Insurance",
+      nombre: "Construction",
       tareas: [
         {
-          titulo: "Quotes",
-          agente: "Builds the quote from the customer's data and each carrier's terms.",
-          gente: "The broker reviews it and sends it.",
+          titulo: "Bid references",
+          agente: "Pulls together past projects, certificates, and costs for the bid.",
+          gente: "Whoever prices the job reviews it.",
         },
         {
-          titulo: "Claims",
-          agente: "Organizes the claim report, requests what's missing, and assembles the file.",
-          gente: "The claims analyst decides how to proceed.",
+          titulo: "Quality records by site",
+          agente: "Logs every record in the same format across all sites.",
+          gente: "The quality manager validates it.",
         },
         {
-          titulo: "Renewals",
-          agente: "Spots upcoming expirations, prepares the proposal, and schedules the outreach.",
-          gente: "The account executive approves it before it goes out.",
+          titulo: "Quote comparison",
+          agente: "Compares supplier quotes against the company's purchasing criteria.",
+          gente: "Purchasing decides.",
         },
       ],
     },
     {
-      nombre: "Financial services",
+      nombre: "Manufacturing and distribution",
       tareas: [
         {
-          titulo: "Client files",
-          agente: "Collects each client's documents and checks them against company policy.",
-          gente: "Compliance approves the exceptions.",
+          titulo: "Price lists",
+          agente: "Prepares the list using the company's margin rules.",
+          gente: "Management approves it.",
         },
         {
-          titulo: "Credit analysis",
-          agente: "Prepares the analysis from internal information and external sources.",
-          gente: "The committee decides.",
+          titulo: "Orders",
+          agente: "Picks up orders that arrive by email or WhatsApp and enters them.",
+          gente: "Sales confirms the exceptions.",
         },
         {
-          titulo: "Collections",
-          agente: "Prioritizes the portfolio, drafts each outreach, and logs the response.",
-          gente: "The team approves payment agreements.",
+          titulo: "Customer follow-up",
+          agente: "Spots who stopped buying and prepares the outreach.",
+          gente: "The salesperson decides.",
         },
       ],
     },
     {
-      nombre: "Law firms",
+      nombre: "Healthcare and services",
       tareas: [
         {
-          titulo: "Case files",
-          agente: "Summarizes each update and adds it to the case record.",
-          gente: "The attorney in charge validates it.",
+          titulo: "Internal questions",
+          agente: "Answers common questions about pay and leave using the current policies.",
+          gente: "The team handles the special cases.",
         },
         {
-          titulo: "Filings",
-          agente: "Drafts a first version using the firm's templates and standards.",
-          gente: "The partner reviews and signs it.",
+          titulo: "Employee files",
+          agente: "Collects the documents and checks them against company policy.",
+          gente: "The manager approves exceptions.",
         },
         {
-          titulo: "Deadlines",
-          agente: "Tracks due dates and alerts the right person in time.",
-          gente: "Each owner confirms the action.",
+          titulo: "Appointments and scheduling",
+          agente: "Confirms and reschedules using the company's rules.",
+          gente: "Reception handles whatever doesn't fit.",
         },
       ],
     },
@@ -237,14 +243,14 @@ export const agentes = {
       nombre: "Across the company",
       tareas: [
         {
-          titulo: "Customer inquiries",
-          agente: "Answers questions using current policies and pricing, and logs every contact.",
-          gente: "Sales takes the cases that need a person.",
+          titulo: "Collections",
+          agente: "Drafts each collection notice from the customer's statement in the accounting system and the rules set for that customer.",
+          gente: "Administration approves it before it goes out.",
         },
         {
-          titulo: "Purchasing",
-          agente: "Compares suppliers against the company's criteria and drafts a recommendation.",
-          gente: "The purchasing manager decides.",
+          titulo: "Leadership meeting minutes",
+          agente: "Records the decisions and open items from each meeting.",
+          gente: "Each owner confirms.",
         },
         {
           titulo: "Onboarding and offboarding",
@@ -263,8 +269,8 @@ export const control = {
     "The rules don't sit in a document. The infrastructure enforces them, the same way for every person and every agent, every day.",
   foto: imagenes.reunionControl,
   items: [
-    { titulo: "Everyone sees their own", texto: "Permissions by person, by topic, and by document." },
-    { titulo: "Agents don't see more than they should", texto: "They work with the same permissions as the person using them." },
+    { titulo: "Everyone sees their own", texto: "Margins are visible to the owner and their business partner, and nobody else. Agents work with the same permissions as the person using them." },
+    { titulo: "The data belongs to your company", texto: "Download it in readable files whenever you want, and if you close the account, it's deleted." },
     { titulo: "A person approves whatever goes out", texto: "No email reaches a customer without an approval." },
     { titulo: "Everything is logged", texto: "Every action and its cost, in a log that can't be edited." },
   ],
@@ -284,10 +290,6 @@ export const trayectoria = {
     "McGraw Hill",
     "Despegar.com",
     "Falabella",
-    "IDB",
-    "FAO",
-    "SAGyP",
-    "SENASA",
     "Google Argentina",
     "Grupo Don Mario",
     "BASF",

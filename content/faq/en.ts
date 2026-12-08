@@ -55,6 +55,16 @@ export const faqHome: FaqItem[] = [
     answer:
       "The Radar has a fixed price and is credited when you implement Wave Zero. Each wave is quoted with a fixed scope before it starts. The platform is billed per user, and AI usage by consumption.",
   },
+  {
+    question: "What happens to our data if we stop working together?",
+    answer:
+      "It belongs to your company. You can download it in readable files whenever you want, and if you close the account, it's deleted.",
+  },
+  {
+    question: "Are we locked into a fixed cost?",
+    answer:
+      "No. The platform is billed per user. Work with our team is quoted by wave, with a defined scope, and at the end of each wave you decide whether to continue, change the order, or stop.",
+  },
 ]
 
 export const faqMetodo: FaqItem[] = [

@@ -37,7 +37,6 @@ export const productSchema = (locale: Locale) => ({
   operatingSystem: "Web",
   description: seo[locale]["/"].description,
   provider: { "@type": "Organization", name: "INNOV.AS", url: "https://innov.as" },
-  areaServed: global[locale].schemaText.areaServed,
 })
 
 export function buildServiceCatalogSchema(locale: Locale) {

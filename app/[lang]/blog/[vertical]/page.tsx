@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { Hero } from "@/components/hero"
+import { JsonLd } from "@/components/json-ld"
 import { PageSection } from "@/components/page-section"
 import { PostCard } from "@/components/blog/post-card"
 import { FiltroVerticales } from "@/components/blog/filtro-verticales"
@@ -18,8 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = localeOrNotFound(await lang())
   const { vertical } = await params
   if (!isVertical(vertical)) notFound()
-  const { rotulo, intro } = blog[locale].verticales[vertical]
-  return buildBlogMetadata({ key: `/blog/${vertical}`, locale, title: `${rotulo} | Blog | INNOV.AS`, description: intro })
+  const { rotulo, meta } = blog[locale].verticales[vertical]
+  return buildBlogMetadata({ key: `/blog/${vertical}`, locale, title: `${rotulo} | Blog | INNOV.AS`, description: meta })
 }
 
 export default async function BlogVerticalPage({ params }: Props) {
@@ -28,8 +29,21 @@ export default async function BlogVerticalPage({ params }: Props) {
   if (!isVertical(vertical)) notFound()
   const { indice, articulo, verticales } = blog[locale]
   const posts = (await fetchBlogIndex()).filter((p) => p.vertical === vertical)
+  // CollectionPage y no Article: sin este schema los crawlers clasifican el hub como artículo y le reclaman fechas.
+  const fechas = posts.map((p) => p.fecha).sort()
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: verticales[vertical].rotulo,
+    description: verticales[vertical].meta,
+    inLanguage: locale,
+    url: `https://innov.as${pathFor(`/blog/${vertical}`, locale)}`,
+    isPartOf: { "@type": "Blog", name: "Blog | INNOV.AS", url: `https://innov.as${pathFor("/blog", locale)}` },
+    ...(fechas.length > 0 ? { datePublished: fechas[0], dateModified: fechas[fechas.length - 1] } : {}),
+  }
   return (
     <main>
+      <JsonLd data={schema} />
       <Hero
         field="blocks"
         eyebrow={indice.titulo}
