@@ -5,7 +5,7 @@ export const seo: Record<RouteKey, SeoMeta> = {
   "/": {
     title: "Empresa Coordinada con AI | INNOV.AS",
     description:
-      "Ordenamos los criterios con los que decide tu gente, los conectamos con tus sistemas y construimos los agentes que hacen el trabajo repetitivo, con permisos.",
+      "Ordenamos los criterios con los que decide tu gente, los conectamos a tus sistemas y construimos los agentes que hacen el trabajo repetitivo, con permisos.",
   },
   "/central-ia": {
     title: "Central IA: gente, agentes y herramientas | INNOV.AS",

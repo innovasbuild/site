@@ -18,7 +18,7 @@ export const seo: Record<RouteKey, SeoMeta> = {
       "The AI Central overview on one page: your company's knowledge, agents, and tools under one permission model, plus the team that rolls it out wave by wave.",
   },
   "/servicios": {
-    title: "Services: AI that works with your company's judgment | INNOV.AS",
+    title: "Services: AI with your company's judgment | INNOV.AS",
     description:
       "We write down with your team how it decides, organize the data, and build the agents, in three-month waves.",
   },
