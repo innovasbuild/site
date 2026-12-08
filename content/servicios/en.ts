@@ -2,8 +2,8 @@ import { primaryCta, conversationCtaNote } from "../global/en"
 import { imagenes, type Imagen } from "../imagenes/en"
 
 /**
- * Services, English version. Same sections as es.ts: the path, two ways to start, Wave Zero, how we work,
- * who does what, the first step, and questions.
+ * Services, English version (December 2026, company criteria at the center). Same sections as es.ts: the path,
+ * two ways to start, Wave Zero, the data in order, how we work, who does what, the first step, and questions.
  */
 
 export const hero = {
@@ -11,7 +11,7 @@ export const hero = {
   posterTitle: "A team that sits down with yours",
   posterAccent: "with yours",
   subhead:
-    "We implement AI across your company, end to end: we map how it works, organize what it knows, build the agents, and run them with you. We work in three-month waves, and each one ends with a business workflow up and running.",
+    "We write down with your people the criteria they use to decide, organize the data behind them, and build the agents that work with both. We work in three-month waves, and each one ends with a business workflow up and running.",
   ctaPrimary: primaryCta,
   note: conversationCtaNote,
   fotos: [imagenes.heroServicios],
@@ -124,12 +124,39 @@ export const olaCero = {
     { titulo: "Your AI licenses, connected", texto: "The ones you already pay for, working with what the company knows." },
     { titulo: "A first workflow in operation", texto: "The one chosen in the Radar, with its agent and its measurements." },
   ],
-  nota: "We start with the human side of the business (criteria, manuals, decisions) and connect the systems after that.",
+  nota: "We start with the human side of the business (criteria, manuals, decisions), then organize the data and connect the systems.",
+}
+
+/** Data moves up one step at a time, from someone's head to an agent. Sits between Wave Zero and how we work. */
+export const datos = {
+  kicker: { index: "04", label: "your data, in order" },
+  posterTitle: "From your people's heads to agents",
+  posterAccent: "agents",
+  intro:
+    "An agent is only as good as the data and criteria it works from. So before we build one, we move each piece of data up a step, starting with the ones that drive the business.",
+  escalones: [
+    { nombre: "In someone's head", ejemplo: "Marta knows collections: who to chase, when, and in what tone." },
+    { nombre: "Written down", ejemplo: "Her criteria, written with her and approved by the right person." },
+    {
+      nombre: "In a spreadsheet",
+      ejemplo: "The one that would stop a team if it were deleted tomorrow. We know who maintains it and where its data comes from.",
+    },
+    { nombre: "In a database", ejemplo: "One place, with an owner, permissions, and the same version for everyone." },
+    { nombre: "In an agent", ejemplo: "Works from that database, using those criteria, and logs every task." },
+  ],
+  sistemasTitulo: "What happens to your systems",
+  sistemas: [
+    { accion: "Connected", texto: "Tango, your ERP, email, and WhatsApp stay where they are. The agents work with them." },
+    { accion: "Organized", texto: "The spreadsheets that run the business move into a shared database." },
+    { accion: "Replaced", texto: "The duplicate spreadsheet and the Excel file nobody updates." },
+  ],
+  cierre:
+    "The agents work from the same database, and each one logs what it did, so you can measure how much time it gives back to your people.",
 }
 
 /** Photo band with how we work. */
 export const principios = {
-  kicker: { index: "04", label: "how we work" },
+  kicker: { index: "05", label: "how we work" },
   frase: "Something working every week or two.",
   intro: "The big project that delivers everything at the end is ruled out by design. We launch working and improve with use.",
   foto: imagenes.comoTrabajamos as Imagen,
@@ -142,7 +169,7 @@ export const principios = {
 }
 
 export const roles = {
-  kicker: { index: "05", label: "who does what" },
+  kicker: { index: "06", label: "who does what" },
   posterTitle: "Who sits at the table",
   posterAccent: "at the table",
   lados: [
@@ -176,7 +203,7 @@ export const roles = {
 
 /** The first step: what gets approved and what risk it reduces. */
 export const primerPaso = {
-  kicker: { index: "06", label: "the first step" },
+  kicker: { index: "07", label: "the first step" },
   titulo: "A limited first step",
   intro: "The first commitment is small, has a fixed price, and leaves a report that's useful even if you decide to stop there.",
   foto: imagenes.conversacion,
@@ -203,7 +230,7 @@ export const primerPaso = {
 }
 
 export const faqSection = {
-  kicker: { index: "07", label: "frequently asked questions" },
+  kicker: { index: "08", label: "frequently asked questions" },
   posterTitle: "Questions",
 }
 

@@ -2,10 +2,10 @@ import { primaryCta, conversationCtaNote } from "../global/es"
 import { imagenes, type Imagen } from "../imagenes/es"
 
 /**
- * Servicios, octubre 2026 (venta enterprise). Mismo pedido que el home: quien decide tiene que ver un equipo
- * que acompaña de punta a punta. Contenido tomado del brain (producto/proceso-de-implementacion,
- * company/innov-overview y marketing/mensajes-innovas). Respeta las secciones del sitio publicado: el camino,
- * dos formas de empezar, la ola cero, cómo trabajamos, quién hace qué, el primer paso y preguntas.
+ * Servicios, diciembre 2026 (criterio de la empresa al centro). Mismo pedido que el home: el valor está en los
+ * criterios con los que decide la gente, y los datos se ordenan escalón por escalón hasta que un agente trabaja
+ * sobre ellos. Orden de las secciones: el camino, dos formas de empezar, la ola cero, los datos en orden,
+ * cómo trabajamos, quién hace qué, el primer paso y preguntas.
  */
 
 export const hero = {
@@ -13,7 +13,7 @@ export const hero = {
   posterTitle: "Un equipo que se sienta con el tuyo",
   posterAccent: "con el tuyo",
   subhead:
-    "Implementamos la IA en tu empresa de punta a punta: relevamos cómo trabaja, ordenamos lo que sabe, construimos los agentes y los operamos contigo. Por olas de tres meses, cada una con un circuito de negocio funcionando al final.",
+    "Escribimos con tu gente los criterios con los que decide, ordenamos los datos que los alimentan y construimos los agentes que trabajan con ellos. Por olas de tres meses, cada una con un circuito de negocio funcionando al final.",
   ctaPrimary: primaryCta,
   note: conversationCtaNote,
   fotos: [imagenes.heroServicios],
@@ -126,12 +126,39 @@ export const olaCero = {
     { titulo: "Tus licencias de IA, conectadas", texto: "Las que ya pagan, trabajando con lo que sabe la empresa." },
     { titulo: "Un primer circuito operando", texto: "El que se eligió en el Radar, con su agente y su medición." },
   ],
-  nota: "Arrancamos por lo blando (criterios, manuales, decisiones) y después conectamos los sistemas.",
+  nota: "Arrancamos por lo blando (criterios, manuales, decisiones) y después ordenamos los datos y conectamos los sistemas.",
+}
+
+/** Los datos suben de escalón, de la cabeza de alguien hasta un agente. Va entre la ola cero y cómo trabajamos. */
+export const datos = {
+  kicker: { index: "04", label: "los datos, en orden" },
+  posterTitle: "De la cabeza de tu gente a los agentes",
+  posterAccent: "los agentes",
+  intro:
+    "Un agente es tan bueno como los datos y los criterios que usa. Por eso, antes de construirlo, subimos cada dato un escalón, empezando por los que mueven el negocio.",
+  escalones: [
+    { nombre: "La cabeza", ejemplo: "La cobranza la sabe Marta: a quién reclamarle, cuándo y con qué tono." },
+    { nombre: "El papel", ejemplo: "Sus criterios, escritos con ella y aprobados por quien corresponde." },
+    {
+      nombre: "La planilla",
+      ejemplo: "La que, si se borra mañana, frena un área. Sabemos quién la mantiene y de dónde salen sus datos.",
+    },
+    { nombre: "La base", ejemplo: "Un solo lugar, con dueño, permisos y la misma versión para todos." },
+    { nombre: "El agente", ejemplo: "Trabaja sobre esa base, con esos criterios, y deja registro de cada tarea." },
+  ],
+  sistemasTitulo: "Qué pasa con tus sistemas",
+  sistemas: [
+    { accion: "Se conecta", texto: "Tango, el ERP, el correo y WhatsApp siguen donde están. Los agentes trabajan con ellos." },
+    { accion: "Se ordena", texto: "Las planillas que mueven el negocio pasan a una base compartida." },
+    { accion: "Se reemplaza", texto: "La planilla duplicada y el Excel que nadie actualiza." },
+  ],
+  cierre:
+    "Los agentes trabajan sobre la misma base, y cada uno deja registro de lo que hizo: así se mide cuánto tiempo le devuelve a tu gente.",
 }
 
 /** Banda de foto con la forma de trabajar. */
 export const principios = {
-  kicker: { index: "04", label: "cómo trabajamos" },
+  kicker: { index: "05", label: "cómo trabajamos" },
   frase: "Algo andando cada una o dos semanas.",
   intro: "El gran proyecto que entrega todo al final queda descartado por diseño. Salimos andando y mejoramos con el uso.",
   foto: imagenes.comoTrabajamos as Imagen,
@@ -144,7 +171,7 @@ export const principios = {
 }
 
 export const roles = {
-  kicker: { index: "05", label: "quién hace qué" },
+  kicker: { index: "06", label: "quién hace qué" },
   posterTitle: "Quién se sienta en la mesa",
   posterAccent: "en la mesa",
   lados: [
@@ -178,7 +205,7 @@ export const roles = {
 
 /** El primer paso: qué se aprueba y qué riesgo baja. */
 export const primerPaso = {
-  kicker: { index: "06", label: "el primer paso" },
+  kicker: { index: "07", label: "el primer paso" },
   titulo: "Un paso acotado",
   intro: "El primer compromiso es chico, tiene precio fijo y deja un informe que sirve aunque la decisión sea frenar ahí.",
   foto: imagenes.conversacion,
@@ -205,7 +232,7 @@ export const primerPaso = {
 }
 
 export const faqSection = {
-  kicker: { index: "07", label: "preguntas frecuentes" },
+  kicker: { index: "08", label: "preguntas frecuentes" },
   posterTitle: "Preguntas",
 }
 
