@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 import { fetchBlogIndex } from "@/lib/blog-remoto"
+import { VERTICALS } from "@/lib/blog-schema"
 import { fechaIso } from "@/lib/fecha"
 import { EN_LIVE, hreflangFor, pathFor, routes } from "@/lib/i18n"
 
@@ -25,8 +26,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   const estaticas = keys.flatMap((key) => locales.map((locale) => entry(key, locale, new Date())))
 
-  // Blog dinámico: un artículo por post y un hub por vertical con al menos un post. fetchBlogIndex nunca tira
-  // (índice vacío si falta la config o la plataforma no responde), así que el sitemap queda con las estáticas.
+  // Blog dinámico: un artículo por post y todos los hubs de vertical, tengan posts o no (son páginas
+  // indexables y linkeadas desde /blog). fetchBlogIndex nunca tira (índice vacío si falta la config o la
+  // plataforma no responde), así que el sitemap queda con las estáticas y los hubs.
   const posts = await fetchBlogIndex()
   const articulos = posts.flatMap((p) =>
     locales.map((locale) => entry(`/blog/${p.vertical}/${p.slug}`, locale, fechaIso(p.fecha))),
@@ -36,8 +38,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const previa = ultimaPorVertical.get(p.vertical)
     if (!previa || p.fecha > previa) ultimaPorVertical.set(p.vertical, p.fecha)
   }
-  const hubs = [...ultimaPorVertical].flatMap(([vertical, fecha]) =>
-    locales.map((locale) => entry(`/blog/${vertical}`, locale, fechaIso(fecha))),
-  )
+  const hubs = VERTICALS.flatMap((vertical) => {
+    const fecha = ultimaPorVertical.get(vertical)
+    return locales.map((locale) => entry(`/blog/${vertical}`, locale, fecha ? fechaIso(fecha) : undefined))
+  })
   return [...estaticas, ...hubs, ...articulos]
 }

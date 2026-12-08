@@ -5,12 +5,12 @@ export const seo: Record<RouteKey, SeoMeta> = {
   "/": {
     title: "Empresa Coordinada con AI | INNOV.AS",
     description:
-      "Ordenamos el conocimiento y los datos de tu empresa y construimos los agentes que hacen el trabajo que se repite, sobre Central IA, nuestra plataforma, con permisos sobre quién accede a qué.",
+      "Ordenamos el conocimiento y los datos de tu empresa y construimos los agentes que hacen el trabajo que se repite, sobre Central IA y con permisos.",
   },
   "/central-ia": {
-    title: "Central IA: tu gente, tus agentes y tus herramientas, con permisos | INNOV.AS",
+    title: "Central IA: gente, agentes y herramientas | INNOV.AS",
     description:
-      "El conocimiento de la empresa, sus agentes y sus herramientas en un solo lugar, con permisos por persona. Se usa desde la plataforma o desde Claude y ChatGPT.",
+      "El conocimiento de la empresa, sus agentes y sus herramientas en un solo lugar, con permisos por persona. Se usa desde la plataforma, Claude o ChatGPT.",
   },
   "/central-ia/presentacion": {
     title: "Presentación de Central IA | INNOV.AS",
@@ -18,9 +18,9 @@ export const seo: Record<RouteKey, SeoMeta> = {
       "La presentación de Central IA en una página: el conocimiento, los agentes y las herramientas de la empresa con un mismo modelo de permisos, y el equipo que la implementa ola por ola.",
   },
   "/servicios": {
-    title: "Servicios: un equipo que implementa la IA de tu empresa de punta a punta | INNOV.AS",
+    title: "Servicios: la IA de tu empresa, de punta a punta | INNOV.AS",
     description:
-      "Relevamos cómo trabaja tu empresa, ordenamos lo que sabe, construimos los agentes y los operamos contigo, por olas de tres meses con algo funcionando al final de cada una.",
+      "Relevamos cómo trabaja tu empresa, ordenamos lo que sabe, construimos los agentes y los operamos contigo, por olas de tres meses.",
   },
   "/precios": {
     title: "Precios de Central IA: gratis por tres meses | INNOV.AS",

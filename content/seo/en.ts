@@ -5,10 +5,10 @@ export const seo: Record<RouteKey, SeoMeta> = {
   "/": {
     title: "A Company Run on Coordinated AI | INNOV.AS",
     description:
-      "We organize your company's knowledge and data, then build the agents that take over repetitive work. It all runs on AI Central, our platform, with permissions that control who can access what.",
+      "We organize your company's knowledge and data, then build the agents that take over repetitive work, on AI Central and with permissions.",
   },
   "/central-ia": {
-    title: "AI Central: your people, agents, and tools, with permissions | INNOV.AS",
+    title: "AI Central: people, agents, and tools | INNOV.AS",
     description:
       "Your company's knowledge, agents, and tools in one place, with permissions for each person. Use it from the platform or from Claude and ChatGPT.",
   },
@@ -18,9 +18,9 @@ export const seo: Record<RouteKey, SeoMeta> = {
       "The AI Central overview on one page: your company's knowledge, agents, and tools under one permission model, plus the team that rolls it out wave by wave.",
   },
   "/servicios": {
-    title: "Services: a team that implements AI across your company, end to end | INNOV.AS",
+    title: "Services: AI across your company, end to end | INNOV.AS",
     description:
-      "We map how your company works, organize what it knows, build the agents, and run them with you. We work in three-month waves, and each one ends with something running.",
+      "We map how your company works, organize what it knows, build the agents, and run them with you, in three-month waves.",
   },
   "/precios": {
     title: "AI Central pricing: free for three months | INNOV.AS",
