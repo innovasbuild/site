@@ -4,7 +4,7 @@ export const faqProducto: FaqItem[] = [
   {
     question: "We already pay for ChatGPT or Claude licenses. Does AI Central replace them?",
     answer:
-      "No, it builds on them. A license gives each person an assistant. AI Central gives the company shared knowledge, permissions, and agents, and each person uses them from the assistant they already have.",
+      "No, it builds on them. A license gives each person an assistant. AI Central gives the company its decision criteria, permissions, and agents, and each person uses them from the assistant they already have.",
   },
   {
     question: "Do I need to hire you to use AI Central?",
@@ -43,7 +43,7 @@ export const faqHome: FaqItem[] = [
   {
     question: "We already pay for ChatGPT or Claude licenses. Does AI Central replace them?",
     answer:
-      "No, it builds on them. A license gives each person an assistant. AI Central gives the company shared knowledge, permissions, and agents, and each person uses them from the assistant they already have.",
+      "No, it builds on them. A license gives each person an assistant. AI Central gives the company its decision criteria, permissions, and agents, and each person uses them from the assistant they already have.",
   },
   {
     question: "Where does my company's information live?",

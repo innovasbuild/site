@@ -102,7 +102,7 @@ export const oferta = {
 /** Capas que se van encendiendo a medida que avanza el recorrido (de abajo hacia arriba). */
 export const capas = [
   "Infraestructura y accesos",
-  "El conocimiento de la empresa",
+  "Los criterios de la empresa",
   "Primer agente en producción",
   "Agentes en más áreas",
   "Operación y mejora continua",

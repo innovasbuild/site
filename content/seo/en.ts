@@ -10,12 +10,12 @@ export const seo: Record<RouteKey, SeoMeta> = {
   "/central-ia": {
     title: "AI Central: people, agents, and tools | INNOV.AS",
     description:
-      "Your company's knowledge, agents, and tools in one place, with permissions for each person. Use it from the platform or from Claude and ChatGPT.",
+      "Your company's decision criteria, agents, and tools in one place, with permissions for each person. Use it from the platform or from Claude and ChatGPT.",
   },
   "/central-ia/presentacion": {
     title: "AI Central overview | INNOV.AS",
     description:
-      "The AI Central overview on one page: your company's knowledge, agents, and tools under one permission model, plus the team that rolls it out wave by wave.",
+      "AI Central on one page: your company's decision criteria, agents, and tools under one permission model, plus the team that rolls it out wave by wave.",
   },
   "/servicios": {
     title: "Services: AI with your company's judgment | INNOV.AS",
