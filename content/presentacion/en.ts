@@ -1,8 +1,9 @@
 import type { PresentacionCuenta } from "../cuentas/types"
 
 /**
- * /en/ai-central/overview. The AI Central overview we leave in outreach follow-ups. It tells the brain story with
- * the same engine as the per-account presentations, for any company, written as an original English version of
+ * /en/ai-central/overview. The AI Central overview we leave in outreach follow-ups. Since December 2026 it tells
+ * the decision-criteria story (as on the home page): the criteria your people decide with, written down with them
+ * and put to work by agents. Same engine as the per-account presentations, for any company, written as an original English version of
  * the "INNOV.AS · AI Central · Summary" deck. It closes by offering a conversation, for which we build a
  * presentation tailored to the company. Not indexed. The skills console and the repetitive-work table use made-up
  * data, labeled as an example.
@@ -12,34 +13,34 @@ export const historia: PresentacionCuenta = {
   idioma: "en",
   meta: {
     titulo: "AI Central · Overview",
-    descripcion: "AI is already inside your company. AI Central is where you govern it: one brain for every team.",
+    descripcion: "AI Central puts your company's decision criteria to work: written down with your people, connected to your systems, and applied by agents.",
   },
   sistema: "AI Central",
   cuenta: "INNOV.AS",
 
   portada: {
     eyebrow: "INNOV.AS · AI Central",
-    titulo: "AI is already\ninside your company.\n*Now it needs order.*",
-    bajada: "AI Central takes on the work that repeats, following your team's method, and leaves people free for what needs judgment. It brings your company's knowledge, skills, and tools under one permission model, and a team rolls it out wave by wave.",
+    titulo: "AI that works\nwith your company's\n*decision criteria.*",
+    bajada: "We work with your people to write down the criteria they decide with, connect them to the systems you already use, and put them to work in agents. The agents get the work ready, and a person approves it.",
     pista: "Scroll to see how",
   },
 
   hoy: {
-    titulo: "AI already speeds up each person.\nThe company, not yet.",
-    giro: "What if the company learned *as one*?",
+    titulo: "AI already speeds up each person.\n*Each in their own direction.*",
+    giro: "What if the whole company decided *by the same criteria*?",
     dolores: [
-      "What each person learns with their AI stays in their account, and leaves with them.",
-      "Everyone teaches their AI what they believe: a procedure or a price list ends up in several versions.",
+      "One person asks ChatGPT, another asks Claude, and each comes back with a different answer.",
+      "How to quote, collect, or pick a supplier lives in the heads of two or three people.",
+      "When one of them leaves, their judgment leaves too.",
       "Client data, prices, and salaries go through personal accounts, outside the company's permissions.",
-      "The way the company works lives in emails, spreadsheets, and a few people's heads.",
-      "Every conversation with an assistant starts from scratch.",
+      "Every conversation with an assistant starts from scratch, without the company's criteria.",
     ],
   },
 
   idea: {
     eyebrow: "The idea",
-    titulo: "The company at the center.\nEvery team around it.",
-    bajada: "Each team keeps its systems. AI Central works on top of them and on what your people know, with a brain, skills, and tools under the same permissions.",
+    titulo: "Your decision criteria at the center.\nEvery team around them.",
+    bajada: "Each team keeps its systems. AI Central works on top of them with the criteria your people write down, and agents apply them under the same permissions.",
     rotuloLobulo: "Team",
     lobulos: [
       {
@@ -77,7 +78,7 @@ export const historia: PresentacionCuenta = {
       {
         nombre: "People",
         color: "#8FB8FF",
-        texto: "What each team knows gets written down and helps whoever joins next.",
+        texto: "Each team's criteria get written down and help whoever joins next.",
         nodos: [
           { nombre: "Policies", fase: 1 },
           { nombre: "Onboarding", fase: 1 },
@@ -85,18 +86,18 @@ export const historia: PresentacionCuenta = {
         ],
       },
     ],
-    cierreTitulo: "Four teams.\n*One brain.*",
-    cierreBajada: "What one team learns starts working for the others.",
+    cierreTitulo: "Four teams.\n*The same criteria.*",
+    cierreBajada: "Each team writes down its criteria, and the whole company can work with them.",
   },
 
   comoFunciona: {
     eyebrow: "Three pieces, one place",
-    titulo: "Brain, skills, and tools,\n*under the same permissions.*",
+    titulo: "Criteria, agents, and systems,\n*under the same permissions.*",
     pasos: [
       { rotulo: "Tools", titulo: "What you already have", texto: "Your ERP, CRM, email, and spreadsheets, connected with the same permission levels. Everything stays where it is." },
-      { rotulo: "Brain", titulo: "The company's memory", texto: "Products, clients, procedures, criteria, and decisions. Each team decides who teaches it and what gets written down." },
-      { rotulo: "AI Central", titulo: "The brain at work", texto: "It runs the skills from every source at once, shows where each fact comes from, and gets the work ready for a person to approve.", central: true },
-      { rotulo: "Skills", titulo: "The repetitive work", texto: "Built with each team: inquiries, quotes, documents, reports. They start on their own, work through their steps, and leave the result ready to approve. A skill never sees more than the person who approves it." },
+      { rotulo: "Brain", titulo: "Your decision criteria", texto: "How you quote, how you collect, who you buy from, and the decisions already made. Each team decides who writes them and who approves them." },
+      { rotulo: "AI Central", titulo: "The platform", texto: "It runs the agents with your criteria and every source at once, shows where each fact comes from, and gets the work ready for a person to approve.", central: true },
+      { rotulo: "Agents", titulo: "The work that repeats", texto: "Built with each team: inquiries, quotes, documents, reports. They start on their own, apply your company's criteria, and leave the result ready to approve. An agent never sees more than the person who approves its work." },
     ],
     nota: "Two doors: from the platform, or from the Claude, ChatGPT, Gemini, or Copilot each person already uses, with the same permissions. It starts from the licenses you already pay for.",
   },
@@ -104,10 +105,10 @@ export const historia: PresentacionCuenta = {
   repetitivo: {
     eyebrow: "Repetitive work, measured",
     titulo: "Every week, the same work.\n*Measured in hours.*",
-    bajada: "Every team has tasks that repeat week after week. Once the criteria are written down, that work gets done on its own and a person reviews it.",
+    bajada: "Every team has tasks that repeat week after week. Once the criteria are written down, an agent does that work and a person reviews it.",
     rotulo: "Illustrative example · made-up data",
     columnas: ["Task", "Per month", "Hours per month", "Handled by"],
-    tipos: { regla: "A rule", skill: "A skill", persona: "A person" },
+    tipos: { regla: "A rule", skill: "An agent", persona: "A person" },
     filas: [
       { tarea: "Entering supplier invoices", volumen: "600 per month", horas: "50 hours", tipo: "skill" },
       { tarea: "Payment reminders", volumen: "300 per month", horas: "40 hours", tipo: "skill" },
@@ -121,18 +122,18 @@ export const historia: PresentacionCuenta = {
 
   beneficios: {
     eyebrow: "What we propose",
-    titulo: "From faster individuals\nto a company *that learns.*",
+    titulo: "From the judgment of a few\nto *the whole company.*",
     items: [
-      { titulo: "A brain that grows through its owners", texto: "Each team decides who teaches it and what gets written. There's one version of every rule." },
-      { titulo: "Skills by role", texto: "Each person approves what their team's skills prepare, with the data they're allowed to see." },
+      { titulo: "One version of every criterion", texto: "Each team decides who writes its criteria and who approves them. Everyone works from the same version." },
+      { titulo: "Agents by role", texto: "Each person approves what their team's agents prepare, with the data they're allowed to see." },
       { titulo: "More capacity, not more headcount", texto: "The work that repeats runs on its own, and your team gets hours back for what needs judgment. Operations grow without adding people at the same pace." },
-      { titulo: "What's learned stays", texto: "When someone leaves, their access is cut and what they added stays in the brain." },
+      { titulo: "The judgment stays", texto: "When someone leaves, their access is cut and their criteria stay written down in the brain." },
     ],
   },
 
   consola: {
-    eyebrow: "Skills at work",
-    titulo: "The work that repeats,\n*a skill handles it.*",
+    eyebrow: "Agents at work",
+    titulo: "The work that repeats,\n*an agent handles it.*",
     rotulo: "Illustrative example · made-up data",
     nota: "Anything that goes outside is approved by a person. And when someone needs something specific, they ask AI Central from the platform or from their assistant.",
     rotulos: { enMarcha: "Running", listo: "Ready for review", antes: "Before", ahora: "Now" },
@@ -218,9 +219,9 @@ export const historia: PresentacionCuenta = {
   },
 
   procesos: {
-    eyebrow: "Decisions",
-    titulo: "What one person knows today,\n*the whole company knows.*",
-    bajada: "Many everyday decisions rely on the judgment of whoever has the most experience. AI Central captures it, leadership approves it, and it becomes the company's written method. What fits the rule gets resolved on its own. What doesn't goes to the person who decides, with the precedents.",
+    eyebrow: "Decision criteria",
+    titulo: "One person's judgment,\n*the whole company's criteria.*",
+    bajada: "Many everyday decisions rely on the judgment of whoever has the most experience. We write it down with the person who applies it, leadership approves it, and it becomes the company's criteria. What fits the rule gets resolved on its own. What doesn't goes to the person who decides, with the precedents.",
     rotuloHoy: "Today",
     rotuloCon: "With AI Central",
     items: [
@@ -236,10 +237,10 @@ export const historia: PresentacionCuenta = {
     titulo: "Every stage ends\nwith something concrete.",
     rotuloResultado: "Result:",
     fases: [
-      { rotulo: "Assessment", titulo: "First, the map", texto: "We map how the company works: what each team uses, where its knowledge lives, and where it makes sense to start.", resultado: "a 24-month plan, organized in waves." },
-      { rotulo: "Kickoff wave", titulo: "The company brain", texto: "We set up AI Central and build the brain with its permissions and owners, with a first workflow running.", resultado: "the first teams working in AI Central and a first workflow running on its own within weeks." },
-      { rotulo: "3-month waves", titulo: "One process per wave", texto: "Each wave takes one concrete business process, with skills for the repetitive work, and leaves it running with its metric.", resultado: "workflows running on their own and hours freed up, measured against the baseline. In the example, 4 skills and 144 hours a month." },
-      { rotulo: "The whole company", titulo: "The full brain", texto: "The remaining teams and their tools join, under the same permissions. At the end of each wave you decide: keep going, change focus, or stop.", resultado: "the whole company in one brain." },
+      { rotulo: "Assessment", titulo: "First, the map", texto: "We map how the company decides: what criteria each team uses, where its data lives, and where it makes sense to start.", resultado: "a 24-month plan, organized in waves." },
+      { rotulo: "Kickoff wave", titulo: "The first criteria", texto: "We set up AI Central and build the brain with the first criteria, their permissions, and their owners, with a first workflow running.", resultado: "the first teams working in AI Central and a first workflow running on its own within weeks." },
+      { rotulo: "3-month waves", titulo: "One process per wave", texto: "Each wave takes one concrete business process, with agents for the repetitive work, and leaves it running with its metric.", resultado: "workflows running on their own and hours freed up, measured against the baseline. In the example, 4 agents and 144 hours a month." },
+      { rotulo: "The whole company", titulo: "The whole company", texto: "The remaining teams and their systems join, under the same permissions. A mid-size company joins all at once; a large one goes stage by stage or department by department. At the end of each wave you decide: keep going, change focus, or stop.", resultado: "the whole company deciding by the same criteria." },
     ],
     nota: "A senior team with 25 years transforming more than 150 organizations in 14 countries, from the first conversation to day-to-day operations.",
   },
@@ -249,16 +250,16 @@ export const historia: PresentacionCuenta = {
     titulo: "AI Central proposes.\n*People decide.*",
     items: [
       { titulo: "A person confirms", texto: "Anything that reaches someone outside, like a client, is approved by a person. Always." },
-      { titulo: "Everyone sees their own", texto: "Permissions by folder, person, and role, the same on the platform, in the assistant, and in every skill." },
+      { titulo: "Everyone sees their own", texto: "Permissions by folder, person, and role, the same on the platform, in the assistant, and in every agent." },
       { titulo: "Every action has a level", texto: "Reading runs on its own. Writing to a company system follows the policy the company chooses, and asks for approval by default." },
       { titulo: "Every result, with its source", texto: "AI Central shows where each number came from. If it's missing the data, it says so." },
-      { titulo: "Everything is logged", texto: "What each skill ran, with which data, who approved it, and what it cost, in a tamper-proof log." },
+      { titulo: "Everything is logged", texto: "What each agent did, with which data, who approved it, and what it cost, in a tamper-proof log." },
       { titulo: "Credentials stay apart", texto: "Each system's keys stay out of the model's reach." },
     ],
   },
 
   cierre: {
-    frase: "Every company has its own way of working.\nIts brain is *one of a kind* too.",
+    frase: "Every company decides its own way.\nIts AI should *decide the same way.*",
     bajada: "Let's set up a conversation. For the meeting, we'll build a presentation like this one, tailored to your company: its teams, its systems, and where it makes sense to start.",
     cta: { texto: "Set up a conversation", href: "/en/contact" },
   },
