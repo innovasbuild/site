@@ -269,7 +269,7 @@ export const control = {
   foto: imagenes.reunionControl,
   items: [
     { titulo: "Cada uno ve lo suyo", texto: "Los márgenes los ven el dueño y su socio, y nadie más. Los agentes trabajan con los mismos permisos de quien los usa." },
-    { titulo: "Los datos son de tu empresa", texto: "Se descargan en archivos legibles cuando quieras, y si cierran la cuenta, se borran." },
+    { titulo: "Los datos son de tu empresa", texto: "Se descargan en archivos legibles cuando quieras, y si cierras la cuenta, se borran." },
     { titulo: "Lo que sale, lo aprueba una persona", texto: "Ningún mail llega a un cliente sin una aprobación." },
     { titulo: "Todo queda registrado", texto: "Cada acción y su costo, en un registro que no se edita." },
   ],

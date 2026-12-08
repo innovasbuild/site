@@ -58,6 +58,16 @@ export const faqHome: FaqItem[] = [
     answer:
       "El Radar tiene precio fijo y se bonifica al implementar la ola cero. Cada ola se cotiza con alcance cerrado antes de empezar. La plataforma se paga por usuario, y el uso de IA, por consumo.",
   },
+  {
+    question: "¿Qué pasa con nuestros datos si dejamos de trabajar juntos?",
+    answer:
+      "Son de tu empresa. Se descargan en archivos legibles cuando quieras y, si cierras la cuenta, se borran.",
+  },
+  {
+    question: "¿Quedamos atados a un costo fijo?",
+    answer:
+      "No. La plataforma se paga por usuario. El trabajo con nuestro equipo se cotiza por ola, con alcance cerrado, y al final de cada ola decides si sigues, cambias el orden o frenas.",
+  },
 ]
 
 export const faqMetodo: FaqItem[] = [
