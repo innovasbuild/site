@@ -58,3 +58,12 @@ test("content/cuentas: las cuentas en inglés coinciden con CUENTAS_EN de lib/i1
     .map((t) => t.match(/slug:\s*"([^"]+)"/)[1])
   assert.deepEqual([...enIngles].sort(), [...CUENTAS_EN].sort())
 })
+
+test("el home no nombra organismos ni ministerios", () => {
+  for (const f of ["es.ts", "en.ts"]) {
+    const texto = readFileSync(join(ROOT, "content/home", f), "utf8")
+    for (const nombre of ["BID", "FAO", "SAGyP", "SENASA", "IDB"]) {
+      assert.ok(!new RegExp(`"${nombre}"`).test(texto), `content/home/${f} nombra ${nombre}`)
+    }
+  }
+})
