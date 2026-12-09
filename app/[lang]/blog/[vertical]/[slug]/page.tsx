@@ -43,11 +43,11 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { vertical, slug } = await params
   const vista = tokenVista((await searchParams).vista)
   const post = await cargar(vertical, slug, vista)
-  const { titulo, descripcion } = idiomaOrNotFound(post, locale)
+  const { titulo, tituloSeo, descripcion } = idiomaOrNotFound(post, locale)
   return buildBlogMetadata({
     key: `/blog/${post.vertical}/${post.slug}`,
     locale,
-    title: `${titulo} | INNOV.AS`,
+    title: `${tituloSeo ?? titulo} | INNOV.AS`,
     description: descripcion,
     image: post.portada?.url,
     noindex: vista !== undefined,
@@ -96,6 +96,12 @@ export default async function BlogArticlePage({ params, searchParams }: Props) {
         <div className="mt-6">
           <Markdown>{cuerpo}</Markdown>
         </div>
+        <p className="mt-12 border-t border-line pt-6 text-ink-70">
+          {articulo.plataforma}{" "}
+          <Link href={pathFor("/central-ia", locale)} className="font-bold text-teal hover:underline">
+            <ArrowText>{articulo.plataformaLink}</ArrowText>
+          </Link>
+        </p>
       </article>
       <CtaBanner title={articulo.ctaTitulo} note={articulo.ctaTexto} cta={{ label: articulo.ctaBoton, href: pathFor("/contacto", locale) }} />
     </main>

@@ -28,7 +28,9 @@ const slug = z
 const fecha = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "fecha inválida, usa YYYY-MM-DD")
 const portada = z.strictObject({ url: text, alt_es: text, alt_en: text })
 const resumen = z.strictObject({ titulo: text, descripcion: text })
-const idioma = z.strictObject({ titulo: text, descripcion: text, cuerpo: text })
+// tituloSeo (opcional, adelantado al contrato de la plataforma): el <title> del post cuando el H1 no es lo que se
+// busca. Sin él, el <title> es el titulo. Va primero en el sitio porque el esquema es estricto y lo rechazaría.
+const idioma = z.strictObject({ titulo: text, tituloSeo: text.optional(), descripcion: text, cuerpo: text })
 
 export const blogPostSchema = z.strictObject({
   slug,

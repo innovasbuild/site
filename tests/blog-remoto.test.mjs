@@ -53,6 +53,13 @@ test("esquema: contrato v1, verticales y post válido", () => {
   assert.equal(isVertical("otra"), false)
   assert.equal(blogPostSchema.safeParse(post()).success, true)
 })
+test("esquema: acepta tituloSeo opcional por idioma, y sigue rechazando campos desconocidos", () => {
+  const conSeo = post({ es: { titulo: "T", tituloSeo: "T buscable", descripcion: "D", cuerpo: "C" } })
+  assert.equal(blogPostSchema.parse(conSeo).es.tituloSeo, "T buscable")
+  assert.equal(blogPostSchema.parse(post()).es.tituloSeo, undefined)
+  assert.throws(() => blogPostSchema.parse(post({ es: { titulo: "T", descripcion: "D", cuerpo: "C", otro: "x" } })))
+})
+
 test("esquema: exige es y en", () => {
   const { en, ...sinEn } = post()
   assert.equal(blogPostSchema.safeParse(sinEn).success, false)
