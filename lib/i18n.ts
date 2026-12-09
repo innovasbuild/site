@@ -25,6 +25,7 @@ export const routes = [
   { key: "/contacto", es: "/contacto", en: "/en/contact" },
   { key: "/proyectos", es: "/proyectos", en: "/en/projects" },
   { key: "/blog", es: "/blog", en: "/en/blog" },
+  { key: "/industrias", es: "/industrias", en: "/en/industries" },
   { key: "/precios", es: "/precios", en: "/en/pricing" },
   { key: "/informe", es: "/informe", en: "/en/opportunity-report" },
   { key: "/informe/generar", es: "/informe/generar", en: "/en/opportunity-report/generate" },
@@ -33,6 +34,21 @@ export const routes = [
 ] as const satisfies readonly { key: string; es: string; en: string }[]
 
 export type RouteKey = (typeof routes)[number]["key"]
+
+/**
+ * Páginas de industria (/industrias/<es>). El slug se traduce por idioma: la clave interna usa el slug español y la
+ * URL en inglés el suyo. La lista se llena junto con el contenido; las funciones reciben la lista por parámetro
+ * (por defecto INDUSTRIAS) para poder probarlas sin depender del contenido.
+ */
+export type Industria = { es: string; en: string }
+export const INDUSTRIAS: readonly Industria[] = []
+
+const PREFIJO_INDUSTRIA = "/industrias/"
+
+/** Ruta interna /industrias/<es> con <es> en la lista. */
+export function esIndustria(key: string, industrias: readonly Industria[] = INDUSTRIAS): boolean {
+  return key.startsWith(PREFIJO_INDUSTRIA) && industrias.some((i) => i.es === key.slice(PREFIJO_INDUSTRIA.length))
+}
 
 export const SPANISH_COUNTRIES = [
   "AR", "BO", "CL", "CO", "CR", "CU", "DO", "EC", "ES", "GQ",
@@ -46,6 +62,7 @@ function stripTrailingSlash(pathname: string): string {
 /** URL pública → ruta interna. null si no es una ruta conocida; { redirect } para /es/... y /en/<slug español>. */
 export function resolvePath(
   pathname: string,
+  industrias: readonly Industria[] = INDUSTRIAS,
 ): { locale: Locale; key: string } | { redirect: string } | null {
   const path = stripTrailingSlash(pathname)
 
@@ -53,7 +70,7 @@ export function resolvePath(
   if (path.startsWith("/es/")) {
     // Solo se redirige a rutas españolas conocidas: evita redirects abiertos (//host) y 307 que terminan en 404.
     const rest = path.slice(3)
-    const target = resolvePath(rest)
+    const target = resolvePath(rest, industrias)
     return target && "key" in target && target.locale === "es" ? { redirect: rest } : null
   }
 
@@ -73,6 +90,14 @@ export function resolvePath(
       return CUENTAS_EN.includes(slug) ? { redirect: PRESENTACION_EN + slug } : { locale: "en", key: interna }
     }
     const byEn = routes.find((r) => r.en === path)
+    if (!byEn && path.startsWith("/en/industries/")) {
+      const hallada = industrias.find((i) => i.en === path.slice("/en/industries/".length))
+      return hallada ? { locale: "en", key: PREFIJO_INDUSTRIA + hallada.es } : null
+    }
+    if (!byEn && path.startsWith("/en/industrias/")) {
+      const hallada = industrias.find((i) => i.es === path.slice("/en/industrias/".length))
+      return hallada ? { redirect: `/en/industries/${hallada.en}` } : null
+    }
     if (!byEn && esBlogDinamica(path.slice(3))) return { locale: "en", key: path.slice(3) }
     if (byEn) return { locale: "en", key: byEn.key }
     const bySpanishSlug = routes.find((r) => r.key !== "/" && "/en" + r.es === path)
@@ -82,6 +107,7 @@ export function resolvePath(
   const byEs = routes.find((r) => r.es === path)
   if (byEs) return { locale: "es", key: byEs.key }
   if (esBlogDinamica(path)) return { locale: "es", key: path }
+  if (esIndustria(path, industrias)) return { locale: "es", key: path }
   if (!esPresentacionCuenta(path)) return null
   const slug = path.slice("/central-ia/presentacion/".length)
   return CUENTAS_EN.includes(slug) ? { redirect: PRESENTACION_EN + slug } : { locale: "es", key: path }
@@ -130,7 +156,11 @@ export function rutaInternaDeAccion(method: string, esAccion: boolean, pathname:
   return `/${resolved.locale}${resolved.key === "/" ? "" : resolved.key}`
 }
 
-export function pathFor(key: string, locale: Locale): string {
+export function pathFor(key: string, locale: Locale, industrias: readonly Industria[] = INDUSTRIAS): string {
+  if (esIndustria(key, industrias)) {
+    const es = key.slice(PREFIJO_INDUSTRIA.length)
+    return locale === "en" ? `/en/industries/${industrias.find((i) => i.es === es)!.en}` : key
+  }
   if (esBlogDinamica(key)) return locale === "en" ? `/en${key}` : key
   const route = routes.find((r) => r.key === key)
   if (!route) return locale === "en" ? "/en" : "/"
@@ -138,17 +168,17 @@ export function pathFor(key: string, locale: Locale): string {
 }
 
 /** Par de una URL pública en el otro idioma; si no hay par, la home de ese idioma. */
-export function counterpart(pathname: string, to: Locale): string {
-  const resolved = resolvePath(publicPath(pathname))
-  return pathFor(resolved && "key" in resolved ? resolved.key : "/", to)
+export function counterpart(pathname: string, to: Locale, industrias: readonly Industria[] = INDUSTRIAS): string {
+  const resolved = resolvePath(publicPath(pathname, industrias), industrias)
+  return pathFor(resolved && "key" in resolved ? resolved.key : "/", to, industrias)
 }
 
 /**
  * Ruta interna (/es/servicios, /en/servicios, /es) → URL pública. Las páginas se prerenderizan bajo la ruta
  * interna, así que usePathname() en el servidor la devuelve; el cliente ve la pública. Esto las iguala.
  */
-export function publicPath(pathname: string): string {
-  const resolved = resolvePath(pathname)
+export function publicPath(pathname: string, industrias: readonly Industria[] = INDUSTRIAS): string {
+  const resolved = resolvePath(pathname, industrias)
   return resolved && "redirect" in resolved ? resolved.redirect : pathname
 }
 

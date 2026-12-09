@@ -37,6 +37,11 @@ export const seo: Record<RouteKey, SeoMeta> = {
     description:
       "Dónde la inteligencia artificial rinde en cada rubro: agroindustria, industria, seguros, distribución y más, escrito desde la operación.",
   },
+  "/industrias": {
+    title: "IA por industria: dónde rinde en cada rubro | INNOV.AS",
+    description:
+      "Dónde la inteligencia artificial rinde en cada industria: qué procesos conviene automatizar primero y qué criterio hace falta para que funcione en la operación.",
+  },
   "/nosotros": {
     title: "Nosotros | INNOV.AS",
     description:

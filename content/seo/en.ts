@@ -37,6 +37,11 @@ export const seo: Record<RouteKey, SeoMeta> = {
     description:
       "Where artificial intelligence pays off in each industry: agribusiness, manufacturing, insurance, distribution and more, written from the operation.",
   },
+  "/industrias": {
+    title: "AI by industry: where it pays off in each sector | INNOV.AS",
+    description:
+      "Where artificial intelligence pays off in each industry: which processes are worth automating first and what judgment it takes to make it work in operations.",
+  },
   "/nosotros": {
     title: "About | INNOV.AS",
     description:
