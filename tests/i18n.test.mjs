@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { routes, esBlogDinamica, resolvePath, esPresentacionCuenta, urlPresentacionCuenta, CUENTAS_EN, pathFor, counterpart, publicPath, detectLocale, localeRedirect, hreflangFor, EN_LIVE, LOCALE_COOKIE } from "../lib/i18n.ts"
+import { routes, INDUSTRIAS, esBlogDinamica, resolvePath, esPresentacionCuenta, urlPresentacionCuenta, CUENTAS_EN, pathFor, counterpart, publicPath, detectLocale, localeRedirect, hreflangFor, EN_LIVE, LOCALE_COOKIE } from "../lib/i18n.ts"
 
 test("resolvePath: URLs públicas a ruta interna", () => {
   assert.deepEqual(resolvePath("/servicios"), { locale: "es", key: "/servicios" })
@@ -246,4 +246,41 @@ test("rutaInternaDeAccion: un POST de server action a la URL pública se reescri
   assert.equal(rutaInternaDeAccion("POST", true, "/foo"), null)
   assert.equal(rutaInternaDeAccion("POST", true, "/es/informe"), null)
   assert.equal(rutaInternaDeAccion("POST", true, "/cuentas/x"), null)
+})
+
+const IND = [{ es: "seguros", en: "insurance" }]
+
+test("industrias: índice en el mapa", () => {
+  assert.deepEqual(resolvePath("/industrias"), { locale: "es", key: "/industrias" })
+  assert.deepEqual(resolvePath("/en/industries"), { locale: "en", key: "/industrias" })
+})
+test("industrias: slug traducido por idioma", () => {
+  assert.deepEqual(resolvePath("/industrias/seguros", IND), { locale: "es", key: "/industrias/seguros" })
+  assert.deepEqual(resolvePath("/en/industries/insurance", IND), { locale: "en", key: "/industrias/seguros" })
+  assert.deepEqual(resolvePath("/en/industries/insurance/", IND), { locale: "en", key: "/industrias/seguros" })
+  assert.equal(pathFor("/industrias/seguros", "en", IND), "/en/industries/insurance")
+  assert.equal(pathFor("/industrias/seguros", "es", IND), "/industrias/seguros")
+})
+test("industrias: redirects y 404", () => {
+  assert.deepEqual(resolvePath("/en/industrias/seguros", IND), { redirect: "/en/industries/insurance" })
+  assert.deepEqual(resolvePath("/es/industrias/seguros", IND), { redirect: "/industrias/seguros" })
+  assert.equal(resolvePath("/industrias/insurance", IND), null)
+  assert.equal(resolvePath("/industries/insurance", IND), null)
+  assert.equal(resolvePath("/en/industries/seguros", IND), null)
+  assert.equal(resolvePath("/industrias/otra", IND), null)
+  assert.equal(resolvePath("/en/industries/otra", IND), null)
+})
+test("industrias: gemela desde la URL pública y desde la ruta interna del prerender", () => {
+  assert.equal(counterpart("/industrias/seguros", "en", IND), "/en/industries/insurance")
+  assert.equal(counterpart("/en/industries/insurance", "es", IND), "/industrias/seguros")
+  assert.equal(counterpart("/en/industrias/seguros", "es", IND), "/industrias/seguros")
+  assert.equal(publicPath("/en/industrias/seguros", IND), "/en/industries/insurance")
+})
+test("industrias: slugs únicos y con forma válida", () => {
+  const forma = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+  for (const lado of ["es", "en"]) {
+    const slugs = INDUSTRIAS.map((i) => i[lado])
+    assert.equal(new Set(slugs).size, slugs.length)
+    for (const s of slugs) assert.match(s, forma)
+  }
 })

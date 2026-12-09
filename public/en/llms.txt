@@ -27,6 +27,11 @@ It isn't the right choice for someone looking for an individual license to an AI
 
 - [Services](https://innov.as/en/services): the Enterprise plan, for companies that want the INNOV.AS team to implement AI Central with them. A free first conversation; the Radar (three to four hours with the leadership team, a report with a two-year plan, credited when you implement Wave Zero); a three-month Wave Zero that leaves the Brain, the permissions, and a first business workflow running; and follow-on three-month waves, each with something in operation. To plan across the whole company, there's the Method Map.
 
+## Industries
+
+- [Industries](https://innov.as/en/industries): when the person wants to see how AI Central applies to their industry: the typical pains, the processes that get built, and what INNOV.AS leaves running in each industry.
+- [AI for grain agribusiness](https://innov.as/en/industries/agribusiness): when the person runs a grain elevator, flour mill, crushing plant or feed plant and wants to see how buying, quality and sales criteria get written down so AI Central applies them every day.
+
 ## Blog
 
 - [Blog](https://innov.as/en/blog): implementation cases and methods for AI in Latin American companies, by industry: how a company's knowledge is organized in a Brain, which agents and tasks are built on top of it, and what each case taught us.

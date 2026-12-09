@@ -31,11 +31,18 @@ function itemsDeSeccion(lines, titulo) {
 }
 
 const archivos = [
-  { nombre: "llms.txt", lines: read("../public/llms.txt"), seccion: "## Cuándo usar INNOV.AS", contacto: "https://innov.as/contacto", otro: "https://innov.as/en/llms.txt", blog: "https://innov.as/blog" },
-  { nombre: "en/llms.txt", lines: read("../public/en/llms.txt"), seccion: "## When to use INNOV.AS", contacto: "https://innov.as/en/contact", otro: "https://innov.as/llms.txt", blog: "https://innov.as/en/blog" },
+  { nombre: "llms.txt", lines: read("../public/llms.txt"), seccion: "## Cuándo usar INNOV.AS", contacto: "https://innov.as/contacto", otro: "https://innov.as/en/llms.txt", blog: "https://innov.as/blog", industrias: "## Industrias", indUrl: "https://innov.as/industrias" },
+  { nombre: "en/llms.txt", lines: read("../public/en/llms.txt"), seccion: "## When to use INNOV.AS", contacto: "https://innov.as/en/contact", otro: "https://innov.as/llms.txt", blog: "https://innov.as/en/blog", industrias: "## Industries", indUrl: "https://innov.as/en/industries" },
 ]
 
-for (const { nombre, lines, seccion, contacto, otro, blog } of archivos) {
+for (const { nombre, lines, seccion, contacto, otro, blog, industrias, indUrl } of archivos) {
+  test(`${nombre} enlaza el índice de industrias`, () => {
+    const items = itemsDeSeccion(lines, industrias)
+    assert.ok(items.length > 0, "la sección de industrias tiene ítems")
+    assert.ok(lines.indexOf(industrias) < lines.indexOf("## Blog"), "industrias va antes del blog")
+    assert.ok(items[0].includes(`(${indUrl})`), "el primer ítem es el índice de industrias")
+  })
+
   test(`${nombre} enlaza el blog`, () => {
     assert.ok(itemsDeSeccion(lines, "## Blog").some((l) => l.includes(`(${blog})`)), "falta el link al blog")
   })

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 import { fetchBlogIndex } from "@/lib/blog-remoto"
 import { VERTICALS } from "@/lib/blog-schema"
 import { fechaIso } from "@/lib/fecha"
-import { EN_LIVE, hreflangFor, pathFor, routes } from "@/lib/i18n"
+import { EN_LIVE, INDUSTRIAS, hreflangFor, pathFor, routes } from "@/lib/i18n"
 
 // El sitemap es un route handler cacheado por defecto: sin esto queda congelado en el build y los posts
 // publicados después no aparecen hasta el próximo deploy. Se regenera cada 10 minutos.
@@ -28,6 +28,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   const estaticas = keys.flatMap((key) => locales.map((locale) => entry(key, locale, new Date())))
 
+  // Una página por industria y por idioma; el índice /industrias ya entra con las estáticas.
+  const paginasIndustria = INDUSTRIAS.flatMap((i) => locales.map((locale) => entry(`/industrias/${i.es}`, locale)))
+
   // Blog dinámico: un artículo por post y todos los hubs de vertical, tengan posts o no (son páginas
   // indexables y linkeadas desde /blog). fetchBlogIndex nunca tira (índice vacío si falta la config o la
   // plataforma no responde), así que el sitemap queda con las estáticas y los hubs.
@@ -44,5 +47,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const fecha = ultimaPorVertical.get(vertical)
     return locales.map((locale) => entry(`/blog/${vertical}`, locale, fecha ? fechaIso(fecha) : undefined))
   })
-  return [...estaticas, ...hubs, ...articulos]
+  return [...estaticas, ...paginasIndustria, ...hubs, ...articulos]
 }

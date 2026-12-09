@@ -27,6 +27,11 @@ No es la opción adecuada para quien busca una licencia individual de un asisten
 
 - [Servicios](https://innov.as/servicios): el plan Empresa, para quien quiere que el equipo de INNOV.AS implemente Central IA con su empresa. Una primera conversación sin costo; el Radar (tres a cuatro horas con el equipo directivo, informe con un plan a dos años, bonificado al implementar la ola cero); una ola cero de tres meses que deja funcionando el Brain, los permisos y un primer circuito de negocio; y olas siguientes de tres meses, cada una con algo operando. Para planificar toda la empresa existe el Mapa del Método.
 
+## Industrias
+
+- [Industrias](https://innov.as/industrias): cuando la persona quiere ver cómo se aplica Central IA en su rubro: los dolores típicos, los procesos que se arman y qué deja funcionando INNOV.AS en cada industria.
+- [IA para la agroindustria](https://innov.as/industrias/agroindustria): cuando la persona tiene un acopio, un molino, una aceitera o una planta de balanceados y quiere ver cómo se escribe el criterio de compra, calidad y venta de granos para que Central IA lo aplique todos los días.
+
 ## Blog
 
 - [Blog](https://innov.as/blog): casos y métodos de implementación de IA en empresas de Latinoamérica, por industria: cómo se ordena el conocimiento de una empresa en un Brain, qué agentes y tareas se arman encima y qué se aprendió en cada caso.

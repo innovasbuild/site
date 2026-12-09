@@ -23,6 +23,7 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { label: "Central IA", href: "/central-ia" },
       { label: "Servicios", href: "/servicios" },
+      { label: "Industrias", href: "/industrias" },
       { label: "Proyectos a medida", href: "/proyectos" },
     ],
   },
