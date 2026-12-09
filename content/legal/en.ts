@@ -165,7 +165,25 @@ export const privacidad: LegalDocument = {
       ],
     },
     {
-      title: "13. Contact",
+      title: "13. Opportunity report",
+      blocks: [
+        {
+          p: `If you request an opportunity report at **innov.as/en/opportunity-report**, we handle the data from that request as follows.`,
+        },
+        {
+          ul: [
+            `**Data we ask for:** your name, company email, company, website, industry, size, and an optional note.`,
+            `**Reading your website:** to build the report with AI, we read the company's public website: the home page and up to two more pages.`,
+            `**Publication:** the report is published at a link, hidden from search engines, for 90 days. After that it is unpublished and we delete the personal data from the request.`,
+            `**Unconfirmed requests:** if you don't confirm your request, we delete it after 72 hours.`,
+            `**CRM:** the request data is kept in INNOV.AS's CRM as a contact, and someone on the team may write to offer you a meeting.`,
+            `**Technical cookies:** the waiting page uses two cookies, \`informe_token\` (15 minutes) and \`informe_id\` (1 day). We don't load any measurement tools on that page.`,
+          ],
+        },
+      ],
+    },
+    {
+      title: "14. Contact",
       blocks: [
         { p: `For any questions about this policy or how we handle your data, contact us at:` },
         {

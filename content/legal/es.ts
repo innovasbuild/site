@@ -178,7 +178,25 @@ export const privacidad: LegalDocument = {
       ],
     },
     {
-      title: "13. Contacto",
+      title: "13. Informe de oportunidades",
+      blocks: [
+        {
+          p: `Si pides un informe de oportunidades en **innov.as/informe**, tratamos los datos de ese pedido de la siguiente manera.`,
+        },
+        {
+          ul: [
+            `**Datos que pedimos:** nombre, email de la empresa, empresa, web, rubro, tamaño y una nota opcional.`,
+            `**Lectura de tu web:** para armar el informe con IA leemos la web pública de la empresa: la página de inicio y hasta dos páginas más.`,
+            `**Publicación:** el informe queda publicado en un link, fuera de los buscadores, durante 90 días. Pasado ese plazo se despublica y borramos los datos personales del pedido.`,
+            `**Pedidos sin confirmar:** si no confirmas el pedido, lo borramos a las 72 horas.`,
+            `**CRM:** los datos del pedido quedan en el CRM de INNOV.AS como contacto, y alguien del equipo puede escribirte para ofrecerte una reunión.`,
+            `**Cookies técnicas:** la página de espera usa dos cookies, \`informe_token\` (15 minutos) e \`informe_id\` (1 día). No cargamos herramientas de medición en esa página.`,
+          ],
+        },
+      ],
+    },
+    {
+      title: "14. Contacto",
       blocks: [
         { p: `Para cualquier consulta sobre esta política o el tratamiento de tus datos, contáctanos en:` },
         {
