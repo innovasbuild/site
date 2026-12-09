@@ -38,6 +38,8 @@ const archivos = [
 for (const { nombre, lines, seccion, contacto, otro, blog, industrias, indUrl } of archivos) {
   test(`${nombre} enlaza el índice de industrias`, () => {
     const items = itemsDeSeccion(lines, industrias)
+    assert.ok(items.length > 0, "la sección de industrias tiene ítems")
+    assert.ok(lines.indexOf(industrias) < lines.indexOf("## Blog"), "industrias va antes del blog")
     assert.ok(items[0].includes(`(${indUrl})`), "el primer ítem es el índice de industrias")
   })
 

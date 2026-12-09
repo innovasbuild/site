@@ -29,7 +29,7 @@ No es la opción adecuada para quien busca una licencia individual de un asisten
 
 ## Industrias
 
-- [Industrias](https://innov.as/industrias): cuando la persona quiere ver cómo se aplica Central IA en su rubro, con los casos concretos de cada industria y las preguntas frecuentes de quienes ya evalúan implementarla.
+- [Industrias](https://innov.as/industrias): cuando la persona quiere ver cómo se aplica Central IA en su rubro: los dolores típicos, los procesos que se arman y qué deja funcionando INNOV.AS en cada industria.
 
 ## Blog
 

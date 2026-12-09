@@ -29,7 +29,7 @@ It isn't the right choice for someone looking for an individual license to an AI
 
 ## Industries
 
-- [Industries](https://innov.as/en/industries): when the person wants to see how AI Central applies to their industry, with concrete cases for each sector and answers to the questions companies ask when they evaluate it.
+- [Industries](https://innov.as/en/industries): when the person wants to see how AI Central applies to their industry: the typical pains, the processes that get built, and what INNOV.AS leaves running in each industry.
 
 ## Blog
 
