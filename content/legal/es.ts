@@ -187,9 +187,9 @@ export const privacidad: LegalDocument = {
           ul: [
             `**Datos que pedimos:** nombre, email de la empresa, empresa, web, rubro, tamaño y una nota opcional.`,
             `**Lectura de tu web:** para armar el informe con IA leemos la web pública de la empresa: la página de inicio y hasta dos páginas más.`,
-            `**Publicación:** el informe queda publicado en un link, fuera de los buscadores, durante 90 días. Pasado ese plazo se despublica y borramos los datos personales del pedido.`,
-            `**Pedidos sin confirmar:** si no confirmas el pedido, lo borramos a las 72 horas.`,
-            `**CRM:** los datos del pedido quedan en el CRM de INNOV.AS como contacto, y alguien del equipo puede escribirte para ofrecerte una reunión.`,
+            `**Publicación:** el informe queda publicado en un link, fuera de los buscadores, durante 90 días. Pasado ese plazo se despublica y el link deja de funcionar. De la base de pedidos borramos tu nombre, email, empresa, web y nota. El contenido generado del informe se conserva en los sistemas de INNOV.AS, pero ya no es público.`,
+            `**Pedidos sin confirmar y pedidos con error:** si no confirmas el pedido, lo borramos a las 72 horas. Los pedidos que terminan con error se borran a los 90 días.`,
+            `**CRM:** los datos del pedido quedan en el CRM de INNOV.AS como contacto, empresa y oportunidad comercial, junto con el mensaje que dejaste, y alguien del equipo puede escribirte para ofrecerte una reunión. Se conservan hasta que pidas borrarlos; puedes hacerlo como se explica en la sección 12.`,
             `**Cookies técnicas:** la página de espera usa dos cookies, \`informe_token\` (15 minutos) e \`informe_id\` (1 día). No cargamos herramientas de medición en esa página.`,
           ],
         },

@@ -174,9 +174,9 @@ export const privacidad: LegalDocument = {
           ul: [
             `**Data we ask for:** your name, company email, company, website, industry, size, and an optional note.`,
             `**Reading your website:** to build the report with AI, we read the company's public website: the home page and up to two more pages.`,
-            `**Publication:** the report is published at a link, hidden from search engines, for 90 days. After that it is unpublished and we delete the personal data from the request.`,
-            `**Unconfirmed requests:** if you don't confirm your request, we delete it after 72 hours.`,
-            `**CRM:** the request data is kept in INNOV.AS's CRM as a contact, and someone on the team may write to offer you a meeting.`,
+            `**Publication:** the report is published at a link, hidden from search engines, for 90 days. After that it is unpublished and the link stops working. We delete your name, email, company, website, and note from the request database. The generated content of the report stays in INNOV.AS's systems, but it is no longer public.`,
+            `**Unconfirmed and failed requests:** if you don't confirm your request, we delete it after 72 hours. Requests that end in an error are deleted after 90 days.`,
+            `**CRM:** the request data is kept in INNOV.AS's CRM as a contact, a company, and a sales opportunity, along with the message you left, and someone on the team may write to offer you a meeting. It is kept until you ask us to delete it, which you can do as explained in section 12.`,
             `**Technical cookies:** the waiting page uses two cookies, \`informe_token\` (15 minutes) and \`informe_id\` (1 day). We don't load any measurement tools on that page.`,
           ],
         },
