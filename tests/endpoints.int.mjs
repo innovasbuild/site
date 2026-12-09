@@ -204,3 +204,21 @@ test("sitemap.xml lista las URLs en ambos idiomas y deja afuera /precios", async
   assert.match(xml, /<loc>https:\/\/innov\.as\/en\/services<\/loc>/)
   assert.doesNotMatch(xml, /precios|\/en\/pricing/)
 })
+
+const decodificar = (s) =>
+  s.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+
+for (const path of ["/", "/servicios", "/en", "/en/services"]) {
+  test(`${path}: cada respuesta del FAQPage está en el HTML visible`, async () => {
+    const html = await (await get(path, "text/html")).text()
+    const faqs = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+      .flatMap((m) => [JSON.parse(m[1])].flat())
+      .filter((d) => d["@type"] === "FAQPage")
+    assert.equal(faqs.length, 1, "falta el FAQPage")
+    const visible = decodificar(html.replace(/<script\b[^>]*>.*?<\/script>/gs, ""))
+    for (const q of faqs[0].mainEntity) {
+      assert.ok(visible.includes(q.name), `pregunta ausente: ${q.name}`)
+      assert.ok(visible.includes(q.acceptedAnswer.text), `respuesta ausente: ${q.name}`)
+    }
+  })
+}
