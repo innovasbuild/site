@@ -1,0 +1,220 @@
+{
+  "clave": "rubro-ficticio",
+  "blog": "transversal",
+  "nombre": "Rubro ficticio",
+  "resumen": "Una industria inventada para probar el canon.",
+  "meta": {
+    "titulo": "Asistentes digitales para el rubro ficticio",
+    "descripcion": "Cómo un rubro ficticio convierte decisiones repetidas en trabajo hecho solo, con criterio escrito y una persona que aprueba cada paso importante."
+  },
+  "h1": "Asistentes digitales para el rubro ficticio",
+  "respuesta": "Un asistente digital toma el trabajo repetido del rubro y lo deja listo para aprobar. El criterio del equipo queda escrito y se aplica igual todos los días. Las personas se quedan con lo que pide juicio.",
+  "dolores": {
+    "titulo": "Lo que hoy frena al rubro",
+    "items": [
+      {
+        "titulo": "Dolor a",
+        "texto": "Una tarea que tarda mucho y depende de una sola persona."
+      },
+      {
+        "titulo": "Dolor b",
+        "texto": "Una tarea que tarda mucho y depende de una sola persona."
+      },
+      {
+        "titulo": "Dolor c",
+        "texto": "Una tarea que tarda mucho y depende de una sola persona."
+      },
+      {
+        "titulo": "Dolor d",
+        "texto": "Una tarea que tarda mucho y depende de una sola persona."
+      }
+    ]
+  },
+  "procesos": {
+    "titulo": "Qué se automatiza",
+    "areas": [
+      {
+        "nombre": "Área a",
+        "tareas": [
+          "Primera tarea",
+          "Segunda tarea"
+        ],
+        "skill": "Reposición semanal"
+      },
+      {
+        "nombre": "Área b",
+        "tareas": [
+          "Primera tarea",
+          "Segunda tarea"
+        ],
+        "skill": "Reposición semanal"
+      }
+    ]
+  },
+  "consola": {
+    "eyebrow": "Skills en marcha",
+    "titulo": "Así se ve",
+    "rotulo": "Ejemplo ilustrativo · datos inventados",
+    "nota": "Y si alguien necesita algo puntual, le pregunta.",
+    "rotulos": {
+      "enMarcha": "En marcha",
+      "listo": "Listo",
+      "antes": "Antes",
+      "ahora": "Ahora"
+    },
+    "skills": [
+      {
+        "pestana": "Uno",
+        "nombre": "Skill Uno",
+        "disparador": "Corre los lunes a las 7:00",
+        "pasos": [
+          "Lee los pedidos de la semana",
+          "Cruza con el stock",
+          "Arma la propuesta"
+        ],
+        "resultado": [
+          {
+            "texto": "Propuesta lista"
+          },
+          {
+            "acciones": {
+              "si": "Aprobar",
+              "no": "Rechazar",
+              "hecho": "Enviada",
+              "descartado": "Descartada"
+            }
+          }
+        ],
+        "antes": "6 horas por semana",
+        "ahora": "20 minutos de revisión"
+      },
+      {
+        "pestana": "Dos",
+        "nombre": "Skill Dos",
+        "disparador": "Corre los lunes a las 7:00",
+        "pasos": [
+          "Lee los pedidos de la semana",
+          "Cruza con el stock",
+          "Arma la propuesta"
+        ],
+        "resultado": [
+          {
+            "texto": "Propuesta lista"
+          },
+          {
+            "acciones": {
+              "si": "Aprobar",
+              "no": "Rechazar",
+              "hecho": "Enviada",
+              "descartado": "Descartada"
+            }
+          }
+        ],
+        "antes": "6 horas por semana",
+        "ahora": "20 minutos de revisión"
+      },
+      {
+        "pestana": "Tres",
+        "nombre": "Skill Tres",
+        "disparador": "Corre los lunes a las 7:00",
+        "pasos": [
+          "Lee los pedidos de la semana",
+          "Cruza con el stock",
+          "Arma la propuesta"
+        ],
+        "resultado": [
+          {
+            "texto": "Propuesta lista"
+          },
+          {
+            "acciones": {
+              "si": "Aprobar",
+              "no": "Rechazar",
+              "hecho": "Enviada",
+              "descartado": "Descartada"
+            }
+          }
+        ],
+        "antes": "6 horas por semana",
+        "ahora": "20 minutos de revisión"
+      }
+    ]
+  },
+  "decisiones": {
+    "titulo": "Decisiones que dejan de vivir en una cabeza",
+    "rotuloHoy": "Hoy",
+    "rotuloCon": "Con criterio escrito",
+    "items": [
+      {
+        "titulo": "Decisión a",
+        "hoy": "Lo sabe una persona.",
+        "con": "Queda escrito y se aplica solo."
+      },
+      {
+        "titulo": "Decisión b",
+        "hoy": "Lo sabe una persona.",
+        "con": "Queda escrito y se aplica solo."
+      },
+      {
+        "titulo": "Decisión c",
+        "hoy": "Lo sabe una persona.",
+        "con": "Queda escrito y se aplica solo."
+      }
+    ]
+  },
+  "implementacion": {
+    "titulo": "Cómo se implementa",
+    "texto": "Se empieza chico y se crece por olas. Una ola de USD 1.500 puede cerrar el alcance.",
+    "fases": [
+      {
+        "titulo": "Radar",
+        "texto": "Qué pasa en esta fase."
+      },
+      {
+        "titulo": "Ola 0",
+        "texto": "Qué pasa en esta fase."
+      },
+      {
+        "titulo": "Ola 1",
+        "texto": "Qué pasa en esta fase."
+      },
+      {
+        "titulo": "Ola 2",
+        "texto": "Qué pasa en esta fase."
+      }
+    ]
+  },
+  "faq": {
+    "titulo": "Preguntas frecuentes",
+    "items": [
+      {
+        "pregunta": "Pregunta a",
+        "respuesta": "Respuesta breve."
+      },
+      {
+        "pregunta": "Pregunta b",
+        "respuesta": "Respuesta breve."
+      },
+      {
+        "pregunta": "Pregunta c",
+        "respuesta": "Respuesta breve."
+      },
+      {
+        "pregunta": "Pregunta d",
+        "respuesta": "Respuesta breve."
+      },
+      {
+        "pregunta": "Pregunta e",
+        "respuesta": "Respuesta breve."
+      },
+      {
+        "pregunta": "Pregunta f",
+        "respuesta": "Respuesta breve."
+      }
+    ]
+  },
+  "cierre": {
+    "titulo": "Empecemos por el informe",
+    "texto": "Te mostramos dónde está el trabajo repetido de tu empresa."
+  }
+}
