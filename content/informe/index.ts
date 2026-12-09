@@ -24,10 +24,16 @@ const SIN_LINKS = /:\/\/|www\.|[@<>]/i
 const UN_EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/
 const SEPARADORES = /[\s,;]/
 
+const CON_ESQUEMA = /^[a-z][a-z0-9+.-]*:\/\//i
+const DOMINIO = /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i
+
+/** Una web sin esquema ("acme.com.ar", "www.acme.com") se toma como https. */
+export const normalizarWeb = (valor: string) => (valor === "" || CON_ESQUEMA.test(valor) ? valor : `https://${valor}`)
+
 const esUrlHttp = (valor: string) => {
   try {
-    const { protocol } = new URL(valor)
-    return protocol === "http:" || protocol === "https:"
+    const { protocol, hostname } = new URL(valor)
+    return (protocol === "http:" || protocol === "https:") && DOMINIO.test(hostname)
   } catch {
     return false
   }
@@ -58,6 +64,7 @@ const crearEsquema = (m: typeof es.formErrors) =>
       .trim()
       .min(1, m.webRequerida)
       .max(300, m.webLarga)
+      .transform(normalizarWeb)
       .refine((v) => v === "" || /^https?:\/\//i.test(v), m.webHttp)
       .refine((v) => !/^https?:\/\//i.test(v) || esUrlHttp(v), m.webInvalida),
     rubro: z.enum(RUBROS, { errorMap: () => ({ message: m.opcionRequerida }) }),

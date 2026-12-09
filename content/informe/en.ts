@@ -26,7 +26,7 @@ export const fields = {
   emailAyuda: "It has to be your company email, on the same domain as the website. Personal addresses like Gmail don't work.",
   empresa: "Company",
   web: "Company website",
-  webPlaceholder: "https://yourcompany.com",
+  webPlaceholder: "yourcompany.com",
   rubro: "Industry",
   tamano: "How many people are in your company?",
   nota: "What would you like to sort out? (optional)",
