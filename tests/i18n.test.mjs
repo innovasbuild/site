@@ -226,3 +226,17 @@ test("localeRedirect: una URL con vista previa (?vista) no redirige por idioma",
   assert.equal(localeRedirect("/servicios", { ...input, preview: true }), null)
   assert.equal(localeRedirect("/servicios", input), "/en/services")
 })
+
+test("rutaInternaDeAccion: un POST de server action a la URL pública se reescribe a la ruta interna", async () => {
+  const { rutaInternaDeAccion } = await import("../lib/i18n.ts")
+  assert.equal(rutaInternaDeAccion("POST", true, "/en/opportunity-report"), "/en/informe")
+  assert.equal(rutaInternaDeAccion("POST", true, "/informe"), "/es/informe")
+  assert.equal(rutaInternaDeAccion("POST", true, "/"), "/es")
+  // Sin el header next-action, o sin ser POST, sigue de largo.
+  assert.equal(rutaInternaDeAccion("POST", false, "/en/opportunity-report"), null)
+  assert.equal(rutaInternaDeAccion("GET", true, "/en/opportunity-report"), null)
+  // Rutas desconocidas, redirects y /cuentas no se reescriben.
+  assert.equal(rutaInternaDeAccion("POST", true, "/foo"), null)
+  assert.equal(rutaInternaDeAccion("POST", true, "/es/informe"), null)
+  assert.equal(rutaInternaDeAccion("POST", true, "/cuentas/x"), null)
+})

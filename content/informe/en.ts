@@ -1,7 +1,7 @@
 export const hero = {
   eyebrow: "// opportunity report → by email",
   title: "The opportunities in a company like yours",
-  subhead: "A first approximation, built from what you tell us and from your website. It arrives by email.",
+  subhead: "A first take, built from what you tell us and from your website. It arrives by email.",
 }
 
 /** Side card: what the report covers and what it doesn't. */
@@ -10,7 +10,7 @@ export const incluye = {
   title: "What you'll get",
   items: [
     "The pains that are typical in your industry: where work gets stuck in companies like yours.",
-    "The tasks that can be automated, with concrete examples from your operation.",
+    "The tasks that can be automated, with examples from companies in your industry.",
     "What it would look like with AI Central: your company's criteria, its agents and its tools working together.",
   ],
   aclaracion: "It's a first look. We go through the detail of your case in a meeting with your team.",
@@ -22,6 +22,7 @@ export const formTitle = "Request your report"
 export const fields = {
   nombre: "Name",
   email: "Company email",
+  emailAyuda: "It has to be your company email, on the same domain as the website. Personal addresses like Gmail don't work.",
   empresa: "Company",
   web: "Company website",
   webPlaceholder: "https://yourcompany.com",

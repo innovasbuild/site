@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { negotiate } from "@/lib/negotiation"
 import { buildHomeMarkdown, buildNotFoundMarkdown } from "@/lib/markdown"
-import { LOCALE_COOKIE, localeRedirect, resolvePath, type Locale } from "@/lib/i18n"
+import { LOCALE_COOKIE, localeRedirect, resolvePath, rutaInternaDeAccion, type Locale } from "@/lib/i18n"
 
 const isCuentas = (pathname: string) => pathname === "/cuentas" || pathname.startsWith("/cuentas/")
 
@@ -24,11 +24,10 @@ export function proxy(request: NextRequest) {
   const isNavigation = request.method === "GET" || request.method === "HEAD"
   // Una server action es un POST a la URL pública de la página que la llama (/informe): solo se reescribe a la ruta
   // interna, sin negociación ni redirección por idioma. Sin esto, /en/opportunity-report responde 404.
-  if (request.method === "POST" && request.headers.has("next-action") && !isCuentas(pathname)) {
-    const resolved = resolvePath(pathname)
-    if (!resolved || !("key" in resolved)) return NextResponse.next()
+  const accion = rutaInternaDeAccion(request.method, request.headers.has("next-action"), pathname)
+  if (accion) {
     const url = request.nextUrl.clone()
-    url.pathname = `/${resolved.locale}${resolved.key === "/" ? "" : resolved.key}`
+    url.pathname = accion
     const headers = new Headers(request.headers)
     headers.delete("x-lang")
     return NextResponse.rewrite(url, { request: { headers } })

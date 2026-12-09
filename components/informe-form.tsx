@@ -60,8 +60,16 @@ export function InformeForm() {
         </div>
         <div>
           <Label htmlFor="email">{fields.email}</Label>
-          <Input id="email" type="email" autoComplete="email" {...register("email")} className="mt-2" />
-          {errors.email && <p className="mt-1 text-xs text-danger">{errors.email.message}</p>}
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            aria-describedby={errors.email ? "email-ayuda email-error" : "email-ayuda"}
+            {...register("email")}
+            className="mt-2"
+          />
+          <p id="email-ayuda" className="mt-1 text-xs text-ink-40">{fields.emailAyuda}</p>
+          {errors.email && <p id="email-error" className="mt-1 text-xs text-danger">{errors.email.message}</p>}
         </div>
         <div>
           <Label htmlFor="empresa">{fields.empresa}</Label>

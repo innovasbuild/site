@@ -11,7 +11,7 @@ export const incluye = {
   title: "Qué vas a recibir",
   items: [
     "Los dolores típicos de tu rubro: dónde se traba el trabajo en empresas como la tuya.",
-    "Las tareas que se pueden automatizar, con ejemplos concretos de tu operación.",
+    "Las tareas que se pueden automatizar, con ejemplos de empresas de tu rubro.",
     "Cómo se vería con Central IA: los criterios de tu empresa, los agentes y las herramientas trabajando juntos.",
   ],
   aclaracion: "Es una primera mirada. El detalle de tu caso lo vemos en una reunión con tu equipo.",
@@ -23,6 +23,7 @@ export const formTitle = "Pide tu informe"
 export const fields = {
   nombre: "Nombre",
   email: "Email de la empresa",
+  emailAyuda: "Tiene que ser de tu empresa, del mismo dominio que la web. Los emails personales, como Gmail, no sirven.",
   empresa: "Empresa",
   web: "Web de la empresa",
   webPlaceholder: "https://tuempresa.com",

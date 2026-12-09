@@ -70,3 +70,12 @@ test("el mensaje de éxito nombra el email y en español usa tuteo", () => {
   assert.equal(informe.es.exito("ana@acme.com"), "Te mandamos un mail a ana@acme.com. Abre el link para generar tu informe.")
   assert.match(informe.en.exito("ana@acme.com"), /ana@acme\.com/)
 })
+
+test("el campo email explica antes de enviar que tiene que ser de la empresa, del dominio de la web", () => {
+  assert.match(informe.es.fields.emailAyuda, /empresa/)
+  assert.match(informe.es.fields.emailAyuda, /dominio/)
+  assert.match(informe.es.fields.emailAyuda, /personales/)
+  assert.match(informe.en.fields.emailAyuda, /company/)
+  assert.match(informe.en.fields.emailAyuda, /domain/)
+  assert.match(informe.en.fields.emailAyuda, /[Pp]ersonal/)
+})
