@@ -199,3 +199,17 @@ test("anuncio del paso para lectores de pantalla, en los dos idiomas", () => {
   assert.equal(informe.es.generar.anuncioPaso(2, 5, "Identificando tu rubro"), "Paso 2 de 5: Identificando tu rubro")
   assert.equal(informe.en.generar.anuncioPaso(2, 5, "Identifying your industry"), "Step 2 of 5: Identifying your industry")
 })
+
+test("textos de link vencido y de fallo: sin promesas de mail, con link para volver a pedir o escribir", () => {
+  const { es, en } = informe
+  assert.match(es.generar.errores.linkUsado.texto, /ya no es válido/)
+  assert.match(es.generar.errores.linkUsado.texto, /72 horas/)
+  assert.match(en.generar.errores.linkUsado.texto, /no longer valid/)
+  assert.match(en.generar.errores.linkUsado.texto, /72 hours/)
+  for (const t of [es.generar.errores.fallo.texto, en.generar.errores.fallo.texto]) {
+    assert.doesNotMatch(t, /mail|email/i)
+  }
+  for (const t of [es.generar.errores, en.generar.errores]) {
+    assert.ok(t.linkUsado.link && t.fallo.link)
+  }
+})

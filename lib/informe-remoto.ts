@@ -87,7 +87,11 @@ export async function solicitarInforme(
   opts: Opciones = {},
 ): Promise<{ ok: true } | { ok: false; error: ErrorSolicitud }> {
   const cfg = config()
-  if (!cfg) return { ok: false, error: "unavailable" }
+  if (!cfg) {
+    // Sin nombres ni valores: solo que falta.
+    console.error("informe: falta configuración")
+    return { ok: false, error: "unavailable" }
+  }
   const res = await llamar(opts.fetchImpl ?? fetch, cfg.base, cfg.secret, "el pedido", body)
   if (!res) return { ok: false, error: "unavailable" }
   if (res.status === 202) return { ok: true }

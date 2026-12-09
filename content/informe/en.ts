@@ -97,9 +97,14 @@ export const generar = {
   avisoMail: "This is taking longer than usual. You can close this page: your report will reach you by email as soon as it's ready.",
   errores: {
     sinLink: "Open the link from the email on this device to generate your report.",
-    linkUsado: "This link has already been used. If you already generated your report, it was also sent to you by email.",
+    // Since redemption is idempotent, this only shows up with an invalid or expired token.
+    linkUsado: {
+      texto: "This link is no longer valid. It may have expired: links last 72 hours.",
+      link: "Request your report again",
+    },
     noDisponible: "We couldn't start your report. Try again in a few seconds.",
-    fallo: "We couldn't generate your report automatically. We'll email you so we can go through it together.",
+    // The platform sends no email in this case: we invite them to get in touch.
+    fallo: { texto: "We couldn't generate your report automatically.", link: "Write to us and we'll go through it together." },
   },
   reintentar: "Try again",
 }

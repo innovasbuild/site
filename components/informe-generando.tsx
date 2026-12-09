@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { informe } from "@/content/informe"
 import { useLocale } from "@/components/locale-provider"
+import { pathFor } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { CADA_MS, PASOS, decidirEspera, vistaDelEstado } from "@/lib/informe-flujo"
 import { arrancar, consultar } from "@/app/[lang]/informe/generar/acciones"
@@ -103,9 +104,17 @@ export function InformeGenerando() {
             tabIndex={-1}
             className="text-balance font-display text-3xl font-bold text-ink outline-none md:text-4xl"
           >
-            {fase === "sin_link" ? t.errores.sinLink : t.errores.linkUsado}
+            {fase === "sin_link" ? t.errores.sinLink : t.errores.linkUsado.texto}
           </h1>
-        ) : (
+        ) : null}
+        {fase === "link_usado" && (
+          <p className="mt-6 text-lg">
+            <a href={pathFor("/informe", locale)} className="font-medium text-teal underline hover:text-ink">
+              {t.errores.linkUsado.link}
+            </a>
+          </p>
+        )}
+        {!sinPasos && (
           <>
             <p className="font-mono text-xs uppercase tracking-wider text-teal">{t.eyebrow}</p>
             <h1 className="mt-6 text-balance font-display text-4xl font-bold text-ink md:text-5xl">{t.title}</h1>
@@ -153,7 +162,14 @@ export function InformeGenerando() {
             <p className="sr-only">{t.anuncioPaso(paso + 1, PASOS.length, t.pasos[PASOS[paso]])}</p>
           )}
           {(fase === "esperando" || fase === "cortado") && aviso && <p className="rounded bg-paper-soft p-3 text-sm text-ink">{t.avisoMail}</p>}
-          {fase === "fallo" && <p className="rounded bg-paper-soft p-3 text-sm text-ink">{t.errores.fallo}</p>}
+          {fase === "fallo" && (
+            <p className="rounded bg-paper-soft p-3 text-sm text-ink">
+              {t.errores.fallo.texto}{" "}
+              <a href={pathFor("/contacto", locale)} className="font-medium text-teal underline hover:text-ink">
+                {t.errores.fallo.link}
+              </a>
+            </p>
+          )}
           {fase === "unavailable" && (
             <div className="rounded bg-danger/10 p-4 text-sm text-danger">
               <p>{t.errores.noDisponible}</p>

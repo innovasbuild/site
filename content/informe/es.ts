@@ -98,9 +98,14 @@ export const generar = {
   avisoMail: "Está tardando más de lo habitual. Puedes cerrar esta página: el informe te llega por mail apenas esté listo.",
   errores: {
     sinLink: "Abre el link del mail en este dispositivo para generar tu informe.",
-    linkUsado: "Este link ya se usó. Si ya generaste tu informe, también te llegó por mail.",
+    // Desde que el canje es idempotente, solo aparece con un token inválido o vencido.
+    linkUsado: {
+      texto: "Este link ya no es válido. Puede haber vencido: los links duran 72 horas.",
+      link: "Pide tu informe de nuevo",
+    },
     noDisponible: "No pudimos arrancar tu informe. Prueba de nuevo en unos segundos.",
-    fallo: "No pudimos generar tu informe automático. Te escribimos por mail para verlo juntos.",
+    // En este caso la plataforma no manda mail: se invita a escribir por contacto.
+    fallo: { texto: "No pudimos generar tu informe automático.", link: "Escríbenos y lo vemos juntos." },
   },
   reintentar: "Reintentar",
 }

@@ -190,3 +190,25 @@ test("no loguea secreto, token ni email", async () => {
   const todo = logs.join("\n")
   for (const secreto of [SECRET, TOKEN, pedido.email]) assert.ok(!todo.includes(secreto))
 })
+
+test("solicitar sin configuración: loguea que falta, sin ningún valor de env, y no toca la red", async () => {
+  for (const falta of Object.keys(ENV)) {
+    const valor = process.env[falta]
+    delete process.env[falta]
+    const logs = []
+    const original = console.error
+    console.error = (...a) => logs.push(a.join(" "))
+    let r
+    const { fetchImpl, llamadas } = falso(respuesta(202, { ok: true }))
+    try {
+      r = await solicitarInforme(pedido, { fetchImpl })
+    } finally {
+      console.error = original
+      process.env[falta] = valor
+    }
+    assert.deepEqual(r, { ok: false, error: "unavailable" }, falta)
+    assert.equal(llamadas.length, 0, falta)
+    assert.deepEqual(logs, ["informe: falta configuración"], falta)
+    for (const v of Object.values(ENV)) assert.ok(!logs.join("\n").includes(v), falta)
+  }
+})
