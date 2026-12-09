@@ -78,7 +78,7 @@ export function InformeForm() {
         </div>
         <div>
           <Label htmlFor="web">{fields.web}</Label>
-          <Input id="web" type="url" placeholder={fields.webPlaceholder} {...register("web")} className="mt-2" />
+          <Input id="web" type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} placeholder={fields.webPlaceholder} {...register("web")} className="mt-2" />
           {errors.web && <p className="mt-1 text-xs text-danger">{errors.web.message}</p>}
         </div>
         <div>

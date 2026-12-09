@@ -22,12 +22,24 @@ test("informeFormSchema acepta un pedido válido con la nota vacía", () => {
   assert.deepEqual(mensajes("es", { ...valido, nota: undefined }), [])
 })
 
-test("informeFormSchema rechaza una web sin http(s):// con su mensaje", () => {
+test("informeFormSchema toma una web sin esquema como https y rechaza otros esquemas", () => {
   for (const locale of ["es", "en"]) {
-    assert.deepEqual(mensajes(locale, { ...valido, web: "acme.com.ar" }), [informe[locale].formErrors.webHttp])
     assert.deepEqual(mensajes(locale, { ...valido, web: "ftp://acme.com.ar" }), [informe[locale].formErrors.webHttp])
   }
-  assert.deepEqual(mensajes("es", { ...valido, web: "http://acme.com.ar" }), [])
+  for (const web of ["acme.com.ar", "www.acme.com", "acme.com/contacto"]) {
+    const r = informeFormSchema("es").safeParse({ ...valido, web })
+    assert.equal(r.success, true, web)
+    assert.equal(r.data.web, `https://${web}`)
+  }
+  assert.equal(informeFormSchema("es").safeParse({ ...valido, web: "http://acme.com.ar" }).data?.web, "http://acme.com.ar")
+  assert.equal(informeFormSchema("es").safeParse({ ...valido, web: "https://acme.com.ar" }).data?.web, "https://acme.com.ar")
+})
+
+test("informeFormSchema rechaza una web que no es un dominio", () => {
+  const m = informe.es.formErrors
+  for (const web of ["acme", "acme .com", "https://localhost", "acme.c"]) {
+    assert.deepEqual(mensajes("es", { ...valido, web }), [m.webInvalida], web)
+  }
 })
 
 test("informeFormSchema replica las reglas de la plataforma, cada una con su mensaje", () => {

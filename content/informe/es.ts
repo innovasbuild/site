@@ -27,7 +27,7 @@ export const fields = {
   emailAyuda: "Tiene que ser de tu empresa, del mismo dominio que la web. Los emails personales, como Gmail, no sirven.",
   empresa: "Empresa",
   web: "Web de la empresa",
-  webPlaceholder: "https://tuempresa.com",
+  webPlaceholder: "tuempresa.com",
   rubro: "Rubro",
   tamano: "Cuántas personas son",
   nota: "¿Qué te gustaría ordenar? (opcional)",
