@@ -188,27 +188,27 @@
     "titulo": "Preguntas frecuentes",
     "items": [
       {
-        "pregunta": "Pregunta a",
+        "pregunta": "¿Pregunta a?",
         "respuesta": "Respuesta breve."
       },
       {
-        "pregunta": "Pregunta b",
+        "pregunta": "¿Pregunta b?",
         "respuesta": "Respuesta breve."
       },
       {
-        "pregunta": "Pregunta c",
+        "pregunta": "¿Pregunta c?",
         "respuesta": "Respuesta breve."
       },
       {
-        "pregunta": "Pregunta d",
+        "pregunta": "¿Pregunta d?",
         "respuesta": "Respuesta breve."
       },
       {
-        "pregunta": "Pregunta e",
+        "pregunta": "¿Pregunta e?",
         "respuesta": "Respuesta breve."
       },
       {
-        "pregunta": "Pregunta f",
+        "pregunta": "¿Pregunta f?",
         "respuesta": "Respuesta breve."
       }
     ]

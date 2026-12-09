@@ -30,6 +30,7 @@ It isn't the right choice for someone looking for an individual license to an AI
 ## Industries
 
 - [Industries](https://innov.as/en/industries): when the person wants to see how AI Central applies to their industry: the typical pains, the processes that get built, and what INNOV.AS leaves running in each industry.
+- [AI for grain agribusiness](https://innov.as/en/industries/agribusiness): when the person runs a grain elevator, flour mill, crushing plant or feed plant and wants to see how buying, quality and sales criteria get written down so AI Central applies them every day.
 
 ## Blog
 

@@ -13,7 +13,6 @@ const OLAS = { es: /\bOla [012]\b/g, en: /\bWave [012]\b/g }
 const PROHIBIDOS = [
   [/—/u, "guion largo (—)"],
   [/\p{Extended_Pictographic}/u, "emoji"],
-  [/¿/u, "¿"],
   [/¡/u, "¡"],
   [/[≈~±]/u, "símbolo ≈ ~ ±"],
   [/Alidot|Estudio Spota|Lagomarsino|O['’]Keefe|Swiss Medical|Welttechnik|Prüne/iu, "nombre de cliente"],
@@ -43,8 +42,17 @@ function problemas(p, idioma) {
   if (largo < 120 || largo > 160) out.push(`meta.descripcion: ${largo} caracteres, debe tener de 120 a 160`)
 
   const { consola, ...resto } = p
+  // "¿" solo se permite como primer carácter de faq.items[].pregunta en español.
+  const esPregunta = (ruta) => /^faq\.items\[\d+\]\.pregunta$/.test(ruta)
   for (const [ruta, t] of textos(p)) {
     for (const [re, nombre] of PROHIBIDOS) if (re.test(t)) out.push(`${ruta}: contiene ${nombre}`)
+    const permitido = idioma === "es" && esPregunta(ruta) ? t.replace(/^¿/u, "") : t
+    if (/¿/u.test(permitido)) out.push(`${ruta}: contiene ¿ fuera del inicio de una pregunta del faq`)
+  }
+  if (idioma === "es") {
+    p.faq.items.forEach((it, i) => {
+      if (!it.pregunta.startsWith("¿") || !it.pregunta.endsWith("?")) out.push(`faq.items[${i}].pregunta: en español debe empezar con ¿ y terminar con ?`)
+    })
   }
   for (const [ruta, t] of textos(resto)) {
     const sinPermitidos = t.replaceAll(USD[idioma], "").replace(OLAS[idioma], "")
@@ -61,7 +69,7 @@ function problemas(p, idioma) {
 
 test("la fixture válida no tiene problemas", () => assert.deepEqual(problemas(fixture, "es"), []))
 
-test("detecta guion largo, ¿, cifras fuera de la consola y faq corta", () => {
+test("detecta guion largo, ¿ fuera de la pregunta, cifras fuera de la consola y faq corta", () => {
   const mala = structuredClone(fixture)
   mala.dolores.items[0].texto = "Tarda — mucho"
   mala.h1 = "¿IA?"
@@ -69,6 +77,21 @@ test("detecta guion largo, ¿, cifras fuera de la consola y faq corta", () => {
   mala.faq.items = mala.faq.items.slice(0, 3)
   const p = problemas(mala, "es")
   for (const frag of ["—", "¿", "cifra", "faq"]) assert.ok(p.some((x) => x.includes(frag)), frag)
+})
+
+test("¿ solo se permite al inicio de una pregunta del faq en español", () => {
+  const con = (fn, idioma = "es") => {
+    const m = structuredClone(fixture)
+    fn(m)
+    return problemas(m, idioma)
+  }
+  assert.deepEqual(con((m) => (m.faq.items[0].pregunta = "¿Con qué sistemas se conecta?")), [])
+  assert.ok(con((m) => (m.faq.items[0].pregunta = "¿Qué hace ¿esto?")).some((x) => x.includes("¿")))
+  assert.ok(con((m) => (m.faq.items[0].respuesta = "¿Sí?")).some((x) => x.includes("¿")))
+  assert.ok(con((m) => (m.h1 = "¿IA?")).some((x) => x.includes("¿")))
+  assert.ok(con((m) => (m.faq.items[0].pregunta = "Sin signos")).some((x) => x.includes("empezar con ¿")))
+  assert.ok(con((m) => (m.faq.items[0].pregunta = "¿Sin cierre")).some((x) => x.includes("terminar con ?")))
+  assert.ok(con((m) => (m.faq.items[0].pregunta = "¿Is it safe?"), "en").some((x) => x.includes("¿")))
 })
 
 test("las olas de implementación y USD 1.500 no cuentan como cifras, 30 horas sí", () => {

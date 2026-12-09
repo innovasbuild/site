@@ -33,7 +33,7 @@ El brain se usa con las herramientas MCP del brain de INNOV.AS (`brain_search`, 
 3. `content/industrias/es.ts` y `en.ts`: una entrada en `industrias.lista` con la misma `clave` (= slug es) y en el mismo orden que `INDUSTRIAS`. `blog` opcional: el vertical del blog de `lib/blog-schema.ts` (`VERTICALS`), si tiene hub.
 4. `public/llms.txt` y `public/en/llms.txt`: un ítem en la sección "## Industrias" / "## Industries".
 
-`tests/industrias.test.mjs` hace cumplir el canon: rangos de cantidad por sección, caracteres prohibidos, sin cifras fuera de la consola salvo USD 1.500 y Ola 0/1/2, rótulo de consola "Ejemplo ilustrativo · datos inventados", sin nombres de clientes. Si falla, se corrige el texto, no el test.
+`tests/industrias.test.mjs` hace cumplir el canon: rangos de cantidad por sección, caracteres prohibidos (¿ solo al inicio de las preguntas del faq en español, que deben empezar con ¿ y terminar con ?), sin cifras fuera de la consola salvo USD 1.500 y Ola 0/1/2, rótulo de consola "Ejemplo ilustrativo · datos inventados", sin nombres de clientes. Si falla, se corrige el texto, no el test.
 
 ## Cuándo parar y esperar a Mati
 
