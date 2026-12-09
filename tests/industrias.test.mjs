@@ -39,7 +39,7 @@ function problemas(p, idioma) {
   if (p.implementacion.fases.length !== 4) out.push(`implementacion.fases: ${p.implementacion.fases.length}, deben ser exactamente 4`)
   rango("faq", p.faq.items.length, 6, 8)
   const largo = p.meta.descripcion.length
-  if (largo < 120 || largo > 160) out.push(`meta.descripcion: ${largo} caracteres, debe tener de 120 a 160`)
+  if (largo < 150 || largo > 160) out.push(`meta.descripcion: ${largo} caracteres, debe tener de 150 a 160`)
 
   const { consola, ...resto } = p
   // "¿" solo se permite como primer carácter de faq.items[].pregunta en español.
@@ -144,6 +144,10 @@ test("el rótulo de la consola y el nombre del producto dependen del idioma", ()
 test("es y en tienen las mismas claves, en el orden de INDUSTRIAS", () => {
   assert.deepEqual(es.lista.map((p) => p.clave), INDUSTRIAS.map((i) => i.es))
   assert.deepEqual(en.lista.map((p) => p.clave), INDUSTRIAS.map((i) => i.es))
+})
+
+test("es y en tienen el mismo blog por clave", () => {
+  for (const p of es.lista) assert.equal(en.lista.find((q) => q.clave === p.clave)?.blog, p.blog, p.clave)
 })
 
 test("cada industria publicada cumple el canon", () => {

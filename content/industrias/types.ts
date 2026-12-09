@@ -1,3 +1,4 @@
+import type { Vertical } from "../../lib/blog-schema.ts"
 import type { PresentacionCuenta } from "../cuentas/types.ts"
 
 /** Consola de skills de una presentación por cuenta: las páginas de industria usan la misma. */
@@ -14,10 +15,10 @@ export type ItemTexto = { titulo: string; texto: string }
 /** Una página de industria. Los textos de una industria no llevan cifras: los números viven solo en `consola` (datos inventados). */
 export type PaginaIndustria = {
   clave: string // = slug español de INDUSTRIAS, igual en es.ts y en.ts
-  blog?: string // vertical del hub del blog del mismo rubro (lib/blog-schema VERTICALS)
+  blog?: Vertical // vertical del hub del blog del mismo rubro
   nombre: string // índice y breadcrumb
   resumen: string // una línea para el índice
-  meta: { titulo: string; descripcion: string } // descripción de 120 a 160 caracteres
+  meta: { titulo: string; descripcion: string } // descripción de 150 a 160 caracteres
   h1: string
   respuesta: string // párrafo citable, 2 o 3 frases; no empieza con "IA"/"AI"
   dolores: { titulo: string; items: ItemTexto[] } // 4 a 6
@@ -36,7 +37,7 @@ export type PaginaIndustria = {
 }
 
 export type UiIndustrias = {
-  indice: { titulo: string; bajada: string; eyebrow: string }
+  indice: { titulo: string; seccion: string; bajada: string; eyebrow: string }
   breadcrumbInicio: string
   ctaInforme: string
   ctaReunion: string

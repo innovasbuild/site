@@ -49,7 +49,7 @@ export default async function IndustriasIndexPage() {
         ctaPrimary={{ label: ui.ctaInforme, href: pathFor("/informe", locale) }}
       />
       {lista.length > 0 && (
-        <PageSection kicker={{ index: "01", label: ui.indice.titulo }} posterTitle={ui.indice.titulo} width="lg">
+        <PageSection kicker={{ index: "01", label: ui.indice.titulo }} posterTitle={ui.indice.seccion} width="lg">
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {lista.map((p) => (
               <Link
