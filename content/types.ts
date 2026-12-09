@@ -6,6 +6,8 @@ export interface Cta {
 export interface SeoMeta {
   title: string
   description: string
+  /** Página fuera de los buscadores (robots noindex). */
+  noindex?: boolean
 }
 
 export interface NavLink {

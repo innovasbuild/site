@@ -13,8 +13,10 @@ const absolute = (languages: Record<string, string>) =>
   Object.fromEntries(Object.entries(languages).map(([lang, path]) => [lang, `${baseUrl}${path}`]))
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // /precios queda fuera mientras no esté publicada; la presentación de Central IA es material por link, sin indexar.
-  const keys = routes.map((r) => r.key).filter((key) => key !== "/precios" && key !== "/central-ia/presentacion")
+  // /precios queda fuera mientras no esté publicada; la presentación de Central IA es material por link, sin indexar;
+  // /informe/generar es la página del link del mail, noindex.
+  const fuera: string[] = ["/precios", "/central-ia/presentacion", "/informe/generar"]
+  const keys = routes.map((r) => r.key).filter((key) => !fuera.includes(key))
   const locales = EN_LIVE ? (["es", "en"] as const) : (["es"] as const)
   const entry = (key: string, locale: (typeof locales)[number], lastModified?: Date) => {
     const languages = hreflangFor(key)

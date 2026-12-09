@@ -47,6 +47,16 @@ export const seo: Record<RouteKey, SeoMeta> = {
     description:
       "Escríbenos o agenda una charla de orientación de 30 minutos, sin costo: cómo es trabajar con IA coordinada y con gobernanza, con ejemplos de tu empresa.",
   },
+  "/informe": {
+    title: "Informe de oportunidades con IA para tu empresa | INNOV.AS",
+    description:
+      "Una aproximación inicial a las oportunidades de IA en tu empresa: los dolores de tu rubro, qué tareas automatizar y cómo se vería con Central IA.",
+  },
+  "/informe/generar": {
+    title: "Generando tu informe de oportunidades | INNOV.AS",
+    description: "Estamos armando tu informe de oportunidades. Te llega también por mail.",
+    noindex: true,
+  },
   "/privacidad": {
     title: "Política de Privacidad | INNOV.AS",
     description: "Cómo INNOV.AS recopila, usa y protege los datos personales de clientes y usuarios de sus servicios.",

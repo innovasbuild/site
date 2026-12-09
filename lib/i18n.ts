@@ -26,6 +26,8 @@ export const routes = [
   { key: "/proyectos", es: "/proyectos", en: "/en/projects" },
   { key: "/blog", es: "/blog", en: "/en/blog" },
   { key: "/precios", es: "/precios", en: "/en/pricing" },
+  { key: "/informe", es: "/informe", en: "/en/opportunity-report" },
+  { key: "/informe/generar", es: "/informe/generar", en: "/en/opportunity-report/generate" },
   { key: "/privacidad", es: "/privacidad", en: "/en/privacy" },
   { key: "/terminos", es: "/terminos", en: "/en/terms" },
 ] as const satisfies readonly { key: string; es: string; en: string }[]

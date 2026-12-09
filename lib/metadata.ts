@@ -7,10 +7,10 @@ const defaultImage = "/images/home-hero.png"
 const ogLocale = { es: "es_419", en: "en_US" } as const
 
 export function buildMetadata(key: RouteKey, locale: Locale, options?: { noindex?: boolean }): Metadata {
-  const { title, description } = seo[locale][key]
+  const { title, description, noindex } = seo[locale][key]
   const path = pathFor(key, locale)
   const languages = hreflangFor(key)
-  const hidden = options?.noindex || (locale === "en" && !EN_LIVE)
+  const hidden = options?.noindex || noindex || (locale === "en" && !EN_LIVE)
   return {
     title,
     description,

@@ -47,6 +47,16 @@ export const seo: Record<RouteKey, SeoMeta> = {
     description:
       "Write to us or book a free 30-minute orientation call: what it's like to work with coordinated, governed AI, with examples from your own company.",
   },
+  "/informe": {
+    title: "AI opportunity report for your company | INNOV.AS",
+    description:
+      "A first take on where AI fits in your company: the typical pains in your industry, which tasks to automate and what it would look like with AI Central.",
+  },
+  "/informe/generar": {
+    title: "Generating your opportunity report | INNOV.AS",
+    description: "We're putting your opportunity report together. It also arrives by email.",
+    noindex: true,
+  },
   "/privacidad": {
     title: "Privacy Policy | INNOV.AS",
     description: "How INNOV.AS collects, uses, and protects the personal data of its clients and the users of its services.",

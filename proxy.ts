@@ -22,6 +22,17 @@ const markdownHeaders = {
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const isNavigation = request.method === "GET" || request.method === "HEAD"
+  // Una server action es un POST a la URL pública de la página que la llama (/informe): solo se reescribe a la ruta
+  // interna, sin negociación ni redirección por idioma. Sin esto, /en/opportunity-report responde 404.
+  if (request.method === "POST" && request.headers.has("next-action") && !isCuentas(pathname)) {
+    const resolved = resolvePath(pathname)
+    if (!resolved || !("key" in resolved)) return NextResponse.next()
+    const url = request.nextUrl.clone()
+    url.pathname = `/${resolved.locale}${resolved.key === "/" ? "" : resolved.key}`
+    const headers = new Headers(request.headers)
+    headers.delete("x-lang")
+    return NextResponse.rewrite(url, { request: { headers } })
+  }
   // Lo que no es una navegación y el material por cuenta no se tocan.
   if (!isNavigation || isCuentas(pathname)) return NextResponse.next()
 

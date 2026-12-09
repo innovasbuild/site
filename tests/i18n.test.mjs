@@ -9,6 +9,14 @@ test("resolvePath: URLs públicas a ruta interna", () => {
   assert.deepEqual(resolvePath("/en"), { locale: "en", key: "/" })
 })
 
+test("resolvePath: el informe de oportunidades y su página de generación", () => {
+  assert.deepEqual(resolvePath("/informe"), { locale: "es", key: "/informe" })
+  assert.deepEqual(resolvePath("/en/opportunity-report"), { locale: "en", key: "/informe" })
+  assert.deepEqual(resolvePath("/informe/generar"), { locale: "es", key: "/informe/generar" })
+  assert.deepEqual(resolvePath("/en/opportunity-report/generate"), { locale: "en", key: "/informe/generar" })
+  assert.equal(counterpart("/informe", "en"), "/en/opportunity-report")
+})
+
 test("resolvePath tolera la barra final", () => {
   assert.deepEqual(resolvePath("/servicios/"), { locale: "es", key: "/servicios" })
   assert.deepEqual(resolvePath("/en/"), { locale: "en", key: "/" })
