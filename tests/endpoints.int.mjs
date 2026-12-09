@@ -23,10 +23,10 @@ test("home con Accept: text/html sigue respondiendo HTML", async () => {
   assert.match(await res.text(), /<html/)
 })
 
-test("el título del home es Empresa Coordinada con AI", async () => {
+test("el título del home sale de content/seo/es.ts", async () => {
   const html = await (await get("/", "text/html")).text()
-  assert.match(html, /<title>Empresa Coordinada con AI \| INNOV\.AS<\/title>/)
-  assert.match(html, /<meta property="og:title" content="Empresa Coordinada con AI \| INNOV\.AS"/)
+  assert.match(html, /<title>Implementar IA en tu empresa, con permisos \| Central IA<\/title>/)
+  assert.match(html, /<meta property="og:title" content="Implementar IA en tu empresa, con permisos \| Central IA"/)
 })
 
 test("404 con Accept: text/markdown devuelve cuerpo Markdown", async () => {
