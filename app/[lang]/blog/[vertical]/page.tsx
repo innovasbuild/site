@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Hero } from "@/components/hero"
 import { JsonLd } from "@/components/json-ld"
@@ -10,6 +11,7 @@ import { fetchBlogIndex } from "@/lib/blog-remoto"
 import { isVertical } from "@/lib/blog-schema"
 import { pathFor } from "@/lib/i18n"
 import { blog } from "@/content/blog"
+import { industrias } from "@/content/industrias"
 import { lang } from "next/root-params"
 import { localeOrNotFound } from "@/lib/locale"
 
@@ -41,6 +43,7 @@ export default async function BlogVerticalPage({ params }: Props) {
     isPartOf: { "@type": "Blog", name: "Blog | INNOV.AS", url: `https://innov.as${pathFor("/blog", locale)}` },
     ...(fechas.length > 0 ? { datePublished: fechas[0], dateModified: fechas[fechas.length - 1] } : {}),
   }
+  const industria = industrias[locale].lista.find((i) => i.blog === vertical)
   return (
     <main>
       <JsonLd data={schema} />
@@ -52,6 +55,13 @@ export default async function BlogVerticalPage({ params }: Props) {
         subhead={verticales[vertical].intro}
         ctaPrimary={{ label: articulo.ctaBoton, href: pathFor("/contacto", locale) }}
       />
+      {industria ? (
+        <p className="mx-auto mt-8 max-w-6xl px-6">
+          <Link href={pathFor(`/industrias/${industria.clave}`, locale)} className="font-bold text-teal hover:underline">
+            {industrias[locale].ui.verIndustria}
+          </Link>
+        </p>
+      ) : null}
       <PageSection kicker={{ index: "01", label: verticales[vertical].rotulo }} posterTitle={indice.titulo} width="lg">
         <div className="mt-8">
           <FiltroVerticales locale={locale} activo={vertical} />
