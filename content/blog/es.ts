@@ -59,4 +59,7 @@ export const articulo = {
   ctaTitulo: "¿Quieres ver esto en tu operación?",
   ctaTexto: "Cuéntanos tu caso y te mostramos cómo lo resolvería un asistente digital con el conocimiento de tu empresa.",
   ctaBoton: "Hablemos",
+  plataforma:
+    "Este caso corre sobre Central IA: los criterios, los agentes y las herramientas de la empresa en un solo lugar, con permisos por persona.",
+  plataformaLink: "Conoce Central IA",
 }
