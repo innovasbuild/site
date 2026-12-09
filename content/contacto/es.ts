@@ -1,6 +1,7 @@
 export const hero = {
   eyebrow: "// contacto → primera conversación",
   title: "Empecemos por conversar",
+  accent: "conversar",
   subhead: "Déjanos tus datos y te escribimos, o agenda directo una charla de orientación con nuestro equipo.",
 }
 

@@ -1,6 +1,7 @@
 export const hero = {
   eyebrow: "// opportunity report → by email",
   title: "The opportunities in a company like yours",
+  accent: "like yours",
   subhead: "A first take, built from what you tell us and from your website. It arrives by email.",
 }
 
