@@ -23,10 +23,10 @@ test("home con Accept: text/html sigue respondiendo HTML", async () => {
   assert.match(await res.text(), /<html/)
 })
 
-test("el título del home es Empresa Coordinada con AI", async () => {
+test("el título del home sale de content/seo/es.ts", async () => {
   const html = await (await get("/", "text/html")).text()
-  assert.match(html, /<title>Empresa Coordinada con AI \| INNOV\.AS<\/title>/)
-  assert.match(html, /<meta property="og:title" content="Empresa Coordinada con AI \| INNOV\.AS"/)
+  assert.match(html, /<title>Implementar IA en tu empresa, con permisos \| Central IA<\/title>/)
+  assert.match(html, /<meta property="og:title" content="Implementar IA en tu empresa, con permisos \| Central IA"/)
 })
 
 test("404 con Accept: text/markdown devuelve cuerpo Markdown", async () => {
@@ -204,3 +204,21 @@ test("sitemap.xml lista las URLs en ambos idiomas y deja afuera /precios", async
   assert.match(xml, /<loc>https:\/\/innov\.as\/en\/services<\/loc>/)
   assert.doesNotMatch(xml, /precios|\/en\/pricing/)
 })
+
+const decodificar = (s) =>
+  s.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+
+for (const path of ["/", "/servicios", "/en", "/en/services"]) {
+  test(`${path}: cada respuesta del FAQPage está en el HTML visible`, async () => {
+    const html = await (await get(path, "text/html")).text()
+    const faqs = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+      .flatMap((m) => [JSON.parse(m[1])].flat())
+      .filter((d) => d["@type"] === "FAQPage")
+    assert.equal(faqs.length, 1, "falta el FAQPage")
+    const visible = decodificar(html.replace(/<script\b[^>]*>.*?<\/script>/gs, ""))
+    for (const q of faqs[0].mainEntity) {
+      assert.ok(visible.includes(q.name), `pregunta ausente: ${q.name}`)
+      assert.ok(visible.includes(q.acceptedAnswer.text), `respuesta ausente: ${q.name}`)
+    }
+  })
+}
