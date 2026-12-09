@@ -26,6 +26,8 @@ export const routes = [
   { key: "/proyectos", es: "/proyectos", en: "/en/projects" },
   { key: "/blog", es: "/blog", en: "/en/blog" },
   { key: "/precios", es: "/precios", en: "/en/pricing" },
+  { key: "/informe", es: "/informe", en: "/en/opportunity-report" },
+  { key: "/informe/generar", es: "/informe/generar", en: "/en/opportunity-report/generate" },
   { key: "/privacidad", es: "/privacidad", en: "/en/privacy" },
   { key: "/terminos", es: "/terminos", en: "/en/terms" },
 ] as const satisfies readonly { key: string; es: string; en: string }[]
@@ -117,6 +119,17 @@ export function esBlogDinamica(path: string): boolean {
   return /^\/blog\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?$/.test(path)
 }
 
+/**
+ * Ruta interna a la que se reescribe una server action. La acción es un POST a la URL pública de la página que la
+ * llama (/en/opportunity-report); sin reescribirla cae fuera de app/[lang] y responde 404. null: sigue de largo.
+ */
+export function rutaInternaDeAccion(method: string, esAccion: boolean, pathname: string): string | null {
+  if (method !== "POST" || !esAccion) return null
+  const resolved = resolvePath(pathname)
+  if (!resolved || !("key" in resolved)) return null
+  return `/${resolved.locale}${resolved.key === "/" ? "" : resolved.key}`
+}
+
 export function pathFor(key: string, locale: Locale): string {
   if (esBlogDinamica(key)) return locale === "en" ? `/en${key}` : key
   const route = routes.find((r) => r.key === key)
@@ -197,6 +210,8 @@ export function localeRedirect(
   if (input.preview || !(input.enLive ?? EN_LIVE)) return null
   const resolved = resolvePath(pathname)
   if (!resolved || !("key" in resolved) || esPresentacionCuenta(resolved.key)) return null
+  // La espera del informe queda en el idioma del pedido, el que trae el link del mail.
+  if (resolved.key === "/informe/generar") return null
   const detected = detectLocale(input)
   return detected && detected !== resolved.locale ? counterpart(pathname, detected) : null
 }

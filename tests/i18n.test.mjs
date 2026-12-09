@@ -9,6 +9,14 @@ test("resolvePath: URLs públicas a ruta interna", () => {
   assert.deepEqual(resolvePath("/en"), { locale: "en", key: "/" })
 })
 
+test("resolvePath: el informe de oportunidades y su página de generación", () => {
+  assert.deepEqual(resolvePath("/informe"), { locale: "es", key: "/informe" })
+  assert.deepEqual(resolvePath("/en/opportunity-report"), { locale: "en", key: "/informe" })
+  assert.deepEqual(resolvePath("/informe/generar"), { locale: "es", key: "/informe/generar" })
+  assert.deepEqual(resolvePath("/en/opportunity-report/generate"), { locale: "en", key: "/informe/generar" })
+  assert.equal(counterpart("/informe", "en"), "/en/opportunity-report")
+})
+
 test("resolvePath tolera la barra final", () => {
   assert.deepEqual(resolvePath("/servicios/"), { locale: "es", key: "/servicios" })
   assert.deepEqual(resolvePath("/en/"), { locale: "en", key: "/" })
@@ -133,6 +141,13 @@ test("localeRedirect: bots y mismo idioma no redirigen", () => {
   assert.equal(localeRedirect("/foo", { enLive: true, acceptLanguage: "en-US", userAgent: BROWSER }), null)
 })
 
+test("localeRedirect: la espera del informe queda en el idioma que pidió el link del mail", () => {
+  assert.equal(localeRedirect("/en/opportunity-report/generate", { enLive: true, cookie: "es", userAgent: BROWSER }), null)
+  assert.equal(localeRedirect("/informe/generar", { enLive: true, acceptLanguage: "en-US", userAgent: BROWSER }), null)
+  // El formulario sí sigue la preferencia del visitante.
+  assert.equal(localeRedirect("/en/opportunity-report", { enLive: true, cookie: "es", userAgent: BROWSER }), "/informe")
+})
+
 test("hreflangFor: sin EN_LIVE no hay alternates; con EN_LIVE es/en/x-default (español)", () => {
   assert.equal(hreflangFor("/servicios", false), null)
   assert.deepEqual(hreflangFor("/servicios", true), {
@@ -217,4 +232,18 @@ test("localeRedirect: una URL con vista previa (?vista) no redirige por idioma",
   assert.equal(localeRedirect("/blog/x/y", { ...input, preview: true }), null)
   assert.equal(localeRedirect("/servicios", { ...input, preview: true }), null)
   assert.equal(localeRedirect("/servicios", input), "/en/services")
+})
+
+test("rutaInternaDeAccion: un POST de server action a la URL pública se reescribe a la ruta interna", async () => {
+  const { rutaInternaDeAccion } = await import("../lib/i18n.ts")
+  assert.equal(rutaInternaDeAccion("POST", true, "/en/opportunity-report"), "/en/informe")
+  assert.equal(rutaInternaDeAccion("POST", true, "/informe"), "/es/informe")
+  assert.equal(rutaInternaDeAccion("POST", true, "/"), "/es")
+  // Sin el header next-action, o sin ser POST, sigue de largo.
+  assert.equal(rutaInternaDeAccion("POST", false, "/en/opportunity-report"), null)
+  assert.equal(rutaInternaDeAccion("GET", true, "/en/opportunity-report"), null)
+  // Rutas desconocidas, redirects y /cuentas no se reescriben.
+  assert.equal(rutaInternaDeAccion("POST", true, "/foo"), null)
+  assert.equal(rutaInternaDeAccion("POST", true, "/es/informe"), null)
+  assert.equal(rutaInternaDeAccion("POST", true, "/cuentas/x"), null)
 })
