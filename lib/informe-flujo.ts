@@ -73,3 +73,30 @@ export function vistaDelEstado(estado: EstadoInforme | null): VistaEstado | null
   const paso = estado.step ? PASOS.indexOf(estado.step) : 0
   return { tipo: "esperando", paso: Math.max(0, paso) }
 }
+
+export type DecisionEspera = { tipo: "listo"; url: string } | { tipo: "fallo" } | { tipo: "cortado" } | { tipo: "esperando"; aviso: boolean }
+
+/**
+ * Qué hace la espera según el tiempo transcurrido y la última vista: listo y fallo mandan; desde los 10 minutos corta
+ * (deja de consultar); antes sigue consultando, con el aviso de mail desde los 3 minutos.
+ */
+export function decidirEspera(transcurridoMs: number, vista: VistaEstado | null): DecisionEspera {
+  if (vista?.tipo === "listo" || vista?.tipo === "fallo") return vista
+  if (transcurridoMs >= CORTE_MS) return { tipo: "cortado" }
+  return { tipo: "esperando", aviso: transcurridoMs >= AVISO_MAIL_MS }
+}
+
+/** Rutas públicas sin GA4, HubSpot ni otros trackers: la espera del informe, a la que se llega desde el link del mail. */
+export const RUTAS_SIN_SEGUIMIENTO: readonly string[] = [pathFor("/informe/generar", "es"), pathFor("/informe/generar", "en")]
+
+const sinBarraFinal = (pathname: string) => pathname.replace(/\/+$/, "")
+
+export function conSeguimiento(pathname: string): boolean {
+  return !RUTAS_SIN_SEGUIMIENTO.includes(sinBarraFinal(pathname))
+}
+
+/**
+ * La misma condición que conSeguimiento, como expresión JS para los scripts inline del layout (que se prerenderiza y
+ * no conoce la ruta). Lee location.pathname en el navegador.
+ */
+export const GUARDA_SEGUIMIENTO = `${JSON.stringify(RUTAS_SIN_SEGUIMIENTO)}.indexOf(location.pathname.replace(/\\/+$/, "")) < 0`

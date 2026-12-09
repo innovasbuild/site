@@ -92,6 +92,8 @@ export const generar = {
     validating: "Validando el informe",
   },
   estadoPaso: { hecho: "Listo", actual: "En curso", pendiente: "Pendiente" },
+  /** Solo para lectores de pantalla: se anuncia cuando cambia el paso. */
+  anuncioPaso: (n: number, total: number, paso: string) => `Paso ${n} de ${total}: ${paso}`,
   listo: "Tu informe está listo. Abriéndolo...",
   avisoMail: "Está tardando más de lo habitual. Puedes cerrar esta página: el informe te llega por mail apenas esté listo.",
   errores: {

@@ -91,6 +91,8 @@ export const generar = {
     validating: "Validating the report",
   },
   estadoPaso: { hecho: "Done", actual: "In progress", pendiente: "Pending" },
+  /** Screen readers only: announced when the step changes. */
+  anuncioPaso: (n: number, total: number, paso: string) => `Step ${n} of ${total}: ${paso}`,
   listo: "Your report is ready. Opening it...",
   avisoMail: "This is taking longer than usual. You can close this page: your report will reach you by email as soon as it's ready.",
   errores: {

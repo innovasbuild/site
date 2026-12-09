@@ -4,9 +4,11 @@ import {
   destinoDelLink,
   arrancarInforme,
   vistaDelEstado,
-  AVISO_MAIL_MS,
-  CORTE_MS,
+  decidirEspera,
+  conSeguimiento,
+  GUARDA_SEGUIMIENTO,
 } from "../lib/informe-flujo.ts"
+import { informe } from "../content/informe/index.ts"
 
 const TOKEN = "Ab3_-".repeat(8) + "xyz" // 43 caracteres
 const ID = "C".repeat(22)
@@ -105,7 +107,46 @@ test("vistaDelEstado: failed deja de esperar; pending y working siguen el paso",
   assert.equal(vistaDelEstado(null), null)
 })
 
-test("tiempos: aviso de mail a los 3 minutos y corte a los 10", () => {
-  assert.equal(AVISO_MAIL_MS, 3 * 60_000)
-  assert.equal(CORTE_MS, 10 * 60_000)
+const MIN = 60_000
+const esperando = { tipo: "esperando", paso: 1 }
+
+test("decidirEspera: antes de los 3 minutos consulta sin aviso", () => {
+  assert.deepEqual(decidirEspera(0, null), { tipo: "esperando", aviso: false })
+  assert.deepEqual(decidirEspera(3 * MIN - 1, esperando), { tipo: "esperando", aviso: false })
+})
+
+test("decidirEspera: desde los 3 minutos avisa del mail y sigue consultando", () => {
+  assert.deepEqual(decidirEspera(3 * MIN, esperando), { tipo: "esperando", aviso: true })
+  assert.deepEqual(decidirEspera(10 * MIN - 1, null), { tipo: "esperando", aviso: true })
+})
+
+test("decidirEspera: a los 10 minutos corta (deja de consultar)", () => {
+  assert.deepEqual(decidirEspera(10 * MIN, esperando), { tipo: "cortado" })
+  assert.deepEqual(decidirEspera(60 * MIN, null), { tipo: "cortado" })
+})
+
+test("decidirEspera: listo y fallo mandan sobre el tiempo", () => {
+  const listo = { tipo: "listo", url: "https://x.io/r" }
+  assert.deepEqual(decidirEspera(1 * MIN, listo), listo)
+  assert.deepEqual(decidirEspera(11 * MIN, listo), listo)
+  assert.deepEqual(decidirEspera(1 * MIN, { tipo: "fallo" }), { tipo: "fallo" })
+})
+
+test("conSeguimiento: la espera del informe (es y en) no carga trackers; el resto sí", () => {
+  for (const p of ["/informe/generar", "/informe/generar/", "/en/opportunity-report/generate"]) {
+    assert.equal(conSeguimiento(p), false, p)
+  }
+  for (const p of ["/", "/informe", "/en/opportunity-report", "/servicios"]) assert.equal(conSeguimiento(p), true, p)
+})
+
+test("GUARDA_SEGUIMIENTO: el JS que va en los scripts del layout decide igual que conSeguimiento", () => {
+  const guarda = new Function("location", `return ${GUARDA_SEGUIMIENTO}`)
+  for (const p of ["/informe/generar", "/informe/generar/", "/en/opportunity-report/generate", "/", "/informe", "/en"]) {
+    assert.equal(guarda({ pathname: p }), conSeguimiento(p), p)
+  }
+})
+
+test("anuncio del paso para lectores de pantalla, en los dos idiomas", () => {
+  assert.equal(informe.es.generar.anuncioPaso(2, 5, "Identificando tu rubro"), "Paso 2 de 5: Identificando tu rubro")
+  assert.equal(informe.en.generar.anuncioPaso(2, 5, "Identifying your industry"), "Step 2 of 5: Identifying your industry")
 })
