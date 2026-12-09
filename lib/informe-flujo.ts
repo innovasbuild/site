@@ -100,3 +100,17 @@ export function conSeguimiento(pathname: string): boolean {
  * no conoce la ruta). Lee location.pathname en el navegador.
  */
 export const GUARDA_SEGUIMIENTO = `${JSON.stringify(RUTAS_SIN_SEGUIMIENTO)}.indexOf(location.pathname.replace(/\\/+$/, "")) < 0`
+
+/**
+ * Registro de los trackers del layout, como JS para el primer script del head. Cada script se registra con su carga
+ * (registrar) y corre en el acto si la ruta del documento lo permite. La guarda mira la ruta una sola vez por
+ * documento; si se entra por la espera y se sale con next/link, components/seguimiento.tsx llama a cargar() en la
+ * nueva ruta. Cada carga corre una sola vez por documento.
+ */
+export const REGISTRO_SEGUIMIENTO = `window.__seguimiento = window.__seguimiento || {
+  hechos: {},
+  cargas: {},
+  registrar: function (nombre, carga) { this.cargas[nombre] = carga; if (${GUARDA_SEGUIMIENTO}) this.correr(nombre); },
+  correr: function (nombre) { if (this.hechos[nombre] || !this.cargas[nombre]) return; this.hechos[nombre] = true; this.cargas[nombre](); },
+  cargar: function () { for (var nombre in this.cargas) this.correr(nombre); }
+};`

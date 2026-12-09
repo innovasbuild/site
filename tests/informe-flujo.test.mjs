@@ -7,6 +7,7 @@ import {
   decidirEspera,
   conSeguimiento,
   GUARDA_SEGUIMIENTO,
+  REGISTRO_SEGUIMIENTO,
 } from "../lib/informe-flujo.ts"
 import { informe } from "../content/informe/index.ts"
 
@@ -144,6 +145,54 @@ test("GUARDA_SEGUIMIENTO: el JS que va en los scripts del layout decide igual qu
   for (const p of ["/informe/generar", "/informe/generar/", "/en/opportunity-report/generate", "/", "/informe", "/en"]) {
     assert.equal(guarda({ pathname: p }), conSeguimiento(p), p)
   }
+})
+
+test("conSeguimiento con publicPath (lo que usa <Seguimiento />): las rutas internas de la espera tampoco cargan", async () => {
+  const { publicPath } = await import("../lib/i18n.ts")
+  for (const p of ["/es/informe/generar", "/en/informe/generar"]) assert.equal(conSeguimiento(publicPath(p)), false, p)
+  for (const p of ["/es/contacto", "/contacto", "/en/contact"]) assert.equal(conSeguimiento(publicPath(p)), true, p)
+})
+
+// Corre el registro de trackers del layout en un window falso, con la ruta del documento.
+const registro = (pathname) => {
+  const window = {}
+  const location = { pathname }
+  new Function("window", "location", REGISTRO_SEGUIMIENTO)(window, location)
+  return { seg: window.__seguimiento, location }
+}
+
+test("REGISTRO_SEGUIMIENTO: en una página normal cada tracker corre al registrarse, una sola vez", () => {
+  const { seg } = registro("/contacto")
+  const corridas = []
+  seg.registrar("ga", () => corridas.push("ga"))
+  seg.registrar("hs", () => corridas.push("hs"))
+  seg.cargar()
+  seg.cargar()
+  assert.deepEqual(corridas, ["ga", "hs"])
+})
+
+test("REGISTRO_SEGUIMIENTO: en la espera no corre nada hasta que una navegación a otra página llama a cargar()", () => {
+  const { seg, location } = registro("/en/opportunity-report/generate")
+  const corridas = []
+  seg.registrar("ga", () => corridas.push("ga"))
+  seg.registrar("apollo", () => corridas.push("apollo"))
+  assert.deepEqual(corridas, [])
+  location.pathname = "/en/contact" // navegación con next/link: mismo documento
+  seg.cargar()
+  seg.cargar()
+  assert.deepEqual(corridas, ["ga", "apollo"])
+  // Un script que se registra después (afterInteractive) corre en el acto si la ruta ya lo permite.
+  seg.registrar("hs", () => corridas.push("hs"))
+  assert.deepEqual(corridas, ["ga", "apollo", "hs"])
+})
+
+test("REGISTRO_SEGUIMIENTO: un segundo registro del mismo documento no pisa el estado", () => {
+  const window = {}
+  const location = { pathname: "/" }
+  new Function("window", "location", REGISTRO_SEGUIMIENTO)(window, location)
+  const primero = window.__seguimiento
+  new Function("window", "location", REGISTRO_SEGUIMIENTO)(window, location)
+  assert.equal(window.__seguimiento, primero)
 })
 
 test("anuncio del paso para lectores de pantalla, en los dos idiomas", () => {
