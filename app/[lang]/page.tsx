@@ -11,7 +11,7 @@ import { Recorrido } from "@/components/home/recorrido"
 import { AgentesRubros } from "@/components/home/agentes-rubros"
 import { BandaControl } from "@/components/home/banda-control"
 import { QuienesSomos } from "@/components/home/quienes-somos"
-import { productSchema } from "@/lib/schema"
+import { faqSchema, productSchema } from "@/lib/schema"
 import { faq } from "@/content/faq"
 import { home } from "@/content/home"
 import { lang } from "next/root-params"
@@ -29,6 +29,7 @@ export default async function Home() {
   return (
     <main>
       <JsonLd data={productSchema(locale)} />
+      <JsonLd data={faqSchema(faqHome)} />
       <Hero
         eyebrow={hero.eyebrow}
         posterTitle={hero.posterTitle}

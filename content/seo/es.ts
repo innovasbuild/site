@@ -3,12 +3,12 @@ import type { SeoMeta } from "../types"
 
 export const seo: Record<RouteKey, SeoMeta> = {
   "/": {
-    title: "Empresa Coordinada con AI | INNOV.AS",
+    title: "Implementar IA en tu empresa, con permisos | Central IA",
     description:
       "Ordenamos los criterios con los que decide tu gente, los conectamos a tus sistemas y construimos los agentes que hacen el trabajo repetitivo, con permisos.",
   },
   "/central-ia": {
-    title: "Central IA: gente, agentes y herramientas | INNOV.AS",
+    title: "Central IA: gobernanza de IA para empresas | INNOV.AS",
     description:
       "Los criterios de la empresa, sus agentes y sus herramientas en un solo lugar, con permisos por persona. Se usa desde la plataforma, Claude o ChatGPT.",
   },
@@ -18,7 +18,7 @@ export const seo: Record<RouteKey, SeoMeta> = {
       "Central IA en una página: los criterios, los agentes y las herramientas de la empresa con un mismo modelo de permisos, y el equipo que la implementa por olas.",
   },
   "/servicios": {
-    title: "Servicios: IA con el criterio de tu empresa | INNOV.AS",
+    title: "Cómo implementar IA en una empresa, por olas | INNOV.AS",
     description:
       "Escribimos con tu gente los criterios con los que decide, ordenamos los datos y construimos los agentes, por olas de tres meses.",
   },

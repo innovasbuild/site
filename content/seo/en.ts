@@ -3,12 +3,12 @@ import type { SeoMeta } from "../types"
 
 export const seo: Record<RouteKey, SeoMeta> = {
   "/": {
-    title: "A Company Run on Coordinated AI | INNOV.AS",
+    title: "Implement AI across your company with control | AI Central",
     description:
       "We document how your people decide, connect it to your systems, and build the agents that take over repetitive work, on AI Central with permissions.",
   },
   "/central-ia": {
-    title: "AI Central: people, agents, and tools | INNOV.AS",
+    title: "AI Central: AI governance for companies | INNOV.AS",
     description:
       "Your company's decision criteria, agents, and tools in one place, with permissions for each person. Use it from the platform or from Claude and ChatGPT.",
   },
@@ -18,7 +18,7 @@ export const seo: Record<RouteKey, SeoMeta> = {
       "AI Central on one page: your company's decision criteria, agents, and tools under one permission model, plus the team that rolls it out wave by wave.",
   },
   "/servicios": {
-    title: "Services: AI with your company's judgment | INNOV.AS",
+    title: "How to implement AI in a company, in waves | INNOV.AS",
     description:
       "We write down with your team how it decides, organize the data, and build the agents, in three-month waves.",
   },

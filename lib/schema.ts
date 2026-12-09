@@ -54,3 +54,14 @@ export function buildServiceCatalogSchema(locale: Locale) {
     })),
   }
 }
+
+/** FAQPage con las mismas preguntas que la página muestra: Google exige que el texto sea visible. */
+export const faqSchema = (items: { question: string; answer: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+})

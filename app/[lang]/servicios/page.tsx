@@ -13,6 +13,8 @@ import { Roles } from "@/components/servicios/roles"
 import { PrimerPaso } from "@/components/servicios/primer-paso"
 import { buildMetadata } from "@/lib/metadata"
 import { faq } from "@/content/faq"
+import { JsonLd } from "@/components/json-ld"
+import { faqSchema } from "@/lib/schema"
 import { servicios } from "@/content/servicios"
 import { lang } from "next/root-params"
 import { localeOrNotFound } from "@/lib/locale"
@@ -31,8 +33,10 @@ export default async function ServiciosPage() {
   const locale = localeOrNotFound(await lang())
   const { faqMetodo, faqProducto } = faq[locale]
   const { hero, principios, faqSection, finalCta } = servicios[locale]
+  const preguntas = [...faqMetodo, ...faqProducto]
   return (
     <main>
+      <JsonLd data={faqSchema(preguntas)} />
       <HeroFoto
         eyebrow={hero.eyebrow}
         posterTitle={hero.posterTitle}
@@ -72,7 +76,7 @@ export default async function ServiciosPage() {
             <PosterHeading size="sm">{faqSection.posterTitle}</PosterHeading>
           </div>
           <div className="mt-8">
-            <Faq items={[...faqMetodo, ...faqProducto]} />
+            <Faq items={preguntas} />
           </div>
         </div>
       </section>
