@@ -77,3 +77,28 @@ export const privacidad = {
   link: "política de privacidad",
   href: "/privacidad",
 }
+
+/** Página de espera (/informe/generar): el sistema ejecutando tareas de análisis hasta abrir el informe. */
+export const generar = {
+  eyebrow: "// informe de oportunidades → en marcha",
+  title: "Estamos armando tu informe",
+  subhead:
+    "El sistema está ejecutando tareas de análisis sobre tu web y tu rubro. Cuando termine, el informe se abre solo en esta página.",
+  pasos: {
+    reading_site: "Leyendo tu web",
+    identifying: "Identificando tu rubro",
+    matching: "Cruzando con lo que vemos en empresas como la tuya",
+    drafting: "Armando las oportunidades",
+    validating: "Validando el informe",
+  },
+  estadoPaso: { hecho: "Listo", actual: "En curso", pendiente: "Pendiente" },
+  listo: "Tu informe está listo. Abriéndolo...",
+  avisoMail: "Está tardando más de lo habitual. Puedes cerrar esta página: el informe te llega por mail apenas esté listo.",
+  errores: {
+    sinLink: "Abre el link del mail en este dispositivo para generar tu informe.",
+    linkUsado: "Este link ya se usó. Si ya generaste tu informe, también te llegó por mail.",
+    noDisponible: "No pudimos arrancar tu informe. Prueba de nuevo en unos segundos.",
+    fallo: "No pudimos generar tu informe automático. Te escribimos por mail para verlo juntos.",
+  },
+  reintentar: "Reintentar",
+}

@@ -141,6 +141,13 @@ test("localeRedirect: bots y mismo idioma no redirigen", () => {
   assert.equal(localeRedirect("/foo", { enLive: true, acceptLanguage: "en-US", userAgent: BROWSER }), null)
 })
 
+test("localeRedirect: la espera del informe queda en el idioma que pidió el link del mail", () => {
+  assert.equal(localeRedirect("/en/opportunity-report/generate", { enLive: true, cookie: "es", userAgent: BROWSER }), null)
+  assert.equal(localeRedirect("/informe/generar", { enLive: true, acceptLanguage: "en-US", userAgent: BROWSER }), null)
+  // El formulario sí sigue la preferencia del visitante.
+  assert.equal(localeRedirect("/en/opportunity-report", { enLive: true, cookie: "es", userAgent: BROWSER }), "/informe")
+})
+
 test("hreflangFor: sin EN_LIVE no hay alternates; con EN_LIVE es/en/x-default (español)", () => {
   assert.equal(hreflangFor("/servicios", false), null)
   assert.deepEqual(hreflangFor("/servicios", true), {

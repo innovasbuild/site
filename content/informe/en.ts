@@ -76,3 +76,28 @@ export const privacidad = {
   link: "privacy policy",
   href: "/en/privacy",
 }
+
+/** Waiting page (/en/opportunity-report/generate): the system running analysis tasks until the report opens. */
+export const generar = {
+  eyebrow: "// opportunity report → in progress",
+  title: "We're putting your report together",
+  subhead:
+    "The system is running analysis tasks on your website and your industry. When it's done, the report opens on this page.",
+  pasos: {
+    reading_site: "Reading your website",
+    identifying: "Identifying your industry",
+    matching: "Comparing with what we see in companies like yours",
+    drafting: "Drafting the opportunities",
+    validating: "Validating the report",
+  },
+  estadoPaso: { hecho: "Done", actual: "In progress", pendiente: "Pending" },
+  listo: "Your report is ready. Opening it...",
+  avisoMail: "This is taking longer than usual. You can close this page: your report will reach you by email as soon as it's ready.",
+  errores: {
+    sinLink: "Open the link from the email on this device to generate your report.",
+    linkUsado: "This link has already been used. If you already generated your report, it was also sent to you by email.",
+    noDisponible: "We couldn't start your report. Try again in a few seconds.",
+    fallo: "We couldn't generate your report automatically. We'll email you so we can go through it together.",
+  },
+  reintentar: "Try again",
+}

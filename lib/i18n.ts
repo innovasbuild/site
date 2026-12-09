@@ -210,6 +210,8 @@ export function localeRedirect(
   if (input.preview || !(input.enLive ?? EN_LIVE)) return null
   const resolved = resolvePath(pathname)
   if (!resolved || !("key" in resolved) || esPresentacionCuenta(resolved.key)) return null
+  // La espera del informe queda en el idioma del pedido, el que trae el link del mail.
+  if (resolved.key === "/informe/generar") return null
   const detected = detectLocale(input)
   return detected && detected !== resolved.locale ? counterpart(pathname, detected) : null
 }
