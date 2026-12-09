@@ -9,14 +9,14 @@ import { INDUSTRIAS } from "../lib/i18n.ts"
 const fixture = JSON.parse(readFileSync(new URL("./fixtures/industria-valida.json", import.meta.url), "utf8"))
 
 const USD = { es: "USD 1.500", en: "USD 1,500" }
-const OLAS = { es: /Ola [012]/g, en: /Wave [012]/g }
+const OLAS = { es: /\bOla [012]\b/g, en: /\bWave [012]\b/g }
 const PROHIBIDOS = [
   [/—/u, "guion largo (—)"],
   [/\p{Extended_Pictographic}/u, "emoji"],
   [/¿/u, "¿"],
   [/¡/u, "¡"],
   [/[≈~±]/u, "símbolo ≈ ~ ±"],
-  [/Alidot|Estudio Spota|Lagomarsino|O'Keefe|Swiss Medical|Welttechnik|Prüne/u, "nombre de cliente"],
+  [/Alidot|Estudio Spota|Lagomarsino|O['’]Keefe|Swiss Medical|Welttechnik|Prüne/iu, "nombre de cliente"],
 ]
 
 function* textos(valor, ruta = "") {
@@ -78,6 +78,36 @@ test("las olas de implementación y USD 1.500 no cuentan como cifras, 30 horas s
   const mala = structuredClone(fixture)
   mala.implementacion.fases[2].texto = "Ahorra 30 horas."
   assert.ok(problemas(mala, "es").some((x) => x.includes("cifra")))
+})
+
+test("el canon marca nombres de cliente en cualquier grafía, ¡, emoji, y también dentro de la consola", () => {
+  const con = (fn) => {
+    const m = structuredClone(fixture)
+    fn(m)
+    return problemas(m, "es")
+  }
+  assert.ok(con((m) => (m.cierre.texto = "Como en ALIDOT.")).some((x) => x.includes("cliente")))
+  assert.ok(con((m) => (m.cierre.texto = "Como en lagomarsino.")).some((x) => x.includes("cliente")))
+  assert.ok(con((m) => (m.cierre.texto = "Como en O’Keefe.")).some((x) => x.includes("cliente")))
+  assert.ok(con((m) => (m.cierre.texto = "Como en O'Keefe.")).some((x) => x.includes("cliente")))
+  assert.ok(con((m) => (m.h1 = "¡Hola!")).some((x) => x.includes("¡")))
+  assert.ok(con((m) => (m.h1 = "Listo 🚀")).some((x) => x.includes("emoji")))
+  assert.ok(con((m) => (m.consola.skills[0].nombre = "Skill Alidot")).some((x) => x.includes("cliente")))
+  assert.ok(con((m) => (m.consola.titulo = "Hola ¡")).some((x) => x.includes("¡")))
+  assert.ok(con((m) => (m.consola.titulo = "Hola 🚀")).some((x) => x.includes("emoji")))
+})
+
+test("Ola y Wave solo cuentan como fase con límite de palabra", () => {
+  const m = structuredClone(fixture)
+  m.implementacion.fases[2].texto = "Cola 1 del banco."
+  assert.ok(problemas(m, "es").some((x) => x.includes("cifra")))
+  const e = structuredClone(fixture)
+  e.implementacion.texto = "A USD 1,500 wave."
+  e.implementacion.fases.forEach((f, i) => (f.titulo = `Wave ${i % 3}`))
+  const cifras = (x) => problemas(x, "en").filter((m) => m.includes("cifra"))
+  assert.deepEqual(cifras(e), [])
+  e.implementacion.fases[2].texto = "Gwave 1 hits."
+  assert.equal(cifras(e).length, 1)
 })
 
 test("el rótulo de la consola y el nombre del producto dependen del idioma", () => {
