@@ -10,7 +10,8 @@ import { localeOrNotFound } from "@/lib/locale"
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = localeOrNotFound(await lang())
-  return buildMetadata("/informe", locale)
+  // El link puede traer un código de la empresa: a la página siguiente viaja solo el origen.
+  return { ...buildMetadata("/informe", locale), referrer: "strict-origin" }
 }
 
 export default async function InformePage() {
