@@ -41,6 +41,8 @@ export function metadataPresentacion({ tipo, p }: PaginaRemota): Metadata {
     description: descripcion,
     alternates: { canonical: url },
     openGraph: { title: titulo, description: descripcion, url, siteName: "INNOV.AS", type: "website" },
+    // Sin esto se hereda la tarjeta de la home. Mismos textos que openGraph, y sin imagen: no hay una propia.
+    twitter: { card: "summary", title: titulo, description: descripcion, images: [] },
     robots: { index: false, follow: false },
     // La dirección lleva la empresa y el código: a la página siguiente, también de este sitio, viaja solo el origen.
     referrer: "strict-origin",
