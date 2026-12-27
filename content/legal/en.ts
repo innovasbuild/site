@@ -6,7 +6,7 @@ import type { LegalDocument } from "./es"
 
 export const labels = {
   eyebrow: "Legal",
-  updated: "Last updated: August 2026",
+  updated: "Last updated: December 2026",
   backHome: "← Back to home",
   seeTerms: "View Terms and Conditions",
   seePrivacy: "View Privacy Policy",
@@ -165,19 +165,24 @@ export const privacidad: LegalDocument = {
       ],
     },
     {
-      title: "13. Opportunity report",
+      title: "13. AI assessment and plan",
       blocks: [
         {
-          p: `If you request an opportunity report at **innov.as/en/opportunity-report**, we handle the data from that request as follows.`,
+          p: `This section explains what we do with your data when you request an opportunity report or an AI plan at **innov.as/en/opportunity-report**. Some parts apply only if you take the assessment, and we say so each time.`,
         },
         {
           ul: [
-            `**Data we ask for:** your name, company email, company, website, industry, size, and an optional note.`,
-            `**Reading your website:** to build the report with AI, we read the company's public website: the home page and up to two more pages.`,
-            `**Publication:** the report is published at a link, hidden from search engines, for 90 days. After that it is unpublished and the link stops working. We delete your name, email, company, website, and note from the request database. The generated content of the report stays in INNOV.AS's systems, but it is no longer public.`,
-            `**Unconfirmed and failed requests:** if you don't confirm your request, we delete it after 72 hours. Requests that end in an error are deleted after 90 days.`,
-            `**CRM:** the request data is kept in INNOV.AS's CRM as a contact, a company, and a sales opportunity, along with the message you left, and someone on the team may write to offer you a meeting. It is kept until you ask us to delete it, which you can do as explained in section 12.`,
-            `**Technical cookies:** the waiting page uses two cookies, \`informe_token\` (15 minutes) and \`informe_id\` (1 day). We don't load any measurement tools on that page.`,
+            `**Data we ask for:** your name, company email, company, website, industry, size, and an optional note. If you take the assessment, we also store your answers, the industry you type if yours isn't on the list, and where you came from.`,
+            `**Confirmation:** we send you an email with a link. Until you confirm, we don't read your website or build anything. If 4 hours go by and you haven't confirmed, we save your details and what you answered in our CRM so someone on the team can write to you. After 72 hours we delete the request from the request database, but the CRM copy stays.`,
+            `**Reading your website:** we read public pages on your company's site: the home page and up to four more.`,
+            `**Use of AI:** we use AI models from other providers. They receive your company's details, your note, and the text of your website. For the report, they also receive your name. If you take the assessment, they receive some of your answers but not your name. We don't send them your email. AI writes the report and part of the plan. If it isn't available, you get a more general version.`,
+            `**New industries:** if you take the assessment and type an industry we don't know yet, we may search the internet for public information about it. We search based on what you typed, without adding your company's name or your details. We keep what we find under that industry's name, and it may be used in other companies' plans.`,
+            `**Publication:** the report or plan is published at a link for 90 days. It carries your company's name. The plan also shows some of your answers. Anyone with the link can see it. We ask search engines not to list it.`,
+            `**What we delete after 90 days:** the link stops working, and we delete your name, email, company, website, domain, note, and any industry you typed from the request database. Requests that end in an error are deleted in full 90 days after they were made.`,
+            `**What we keep after that:** the content of the report or plan stays in INNOV.AS's systems, with your company's name, but it is no longer public. The request database keeps the industry you chose, your company's size, the dates and, if you take the assessment, the answers you picked from a list and the channel you came from. That data is not anonymous: combined with our other records, it can be linked back to your company.`,
+            `**CRM:** in INNOV.AS's CRM we keep your contact details, your company, your message, the link and, if you take the assessment, a summary of your answers. We may also open a sales opportunity. Someone on the team may write to offer you a meeting. This data is not deleted after 90 days: we keep it until you ask us to delete it, as explained in section 12.`,
+            `**Measurement:** on the form, the assessment, the plan, and presentations made for a specific company, we use only Google Analytics. We don't send it your answers, your company's name, or the code in the link. On the waiting page we don't load any measurement tools.`,
+            `**Technical cookies:** confirmation and the waiting page use two cookies: **informe_token** (up to 15 minutes) and **informe_id** (1 day).`,
           ],
         },
       ],

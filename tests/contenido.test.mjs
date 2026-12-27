@@ -68,3 +68,21 @@ test("home, servicios y faq no nombran organismos ni ministerios", () => {
     }
   }
 })
+
+test("privacidad: la sección del diagnóstico y del plan dice los plazos y la medición, en los dos idiomas", async () => {
+  const casos = [
+    ["es", /90 días/, /72 horas/, /hasta cuatro más/, /dos páginas más/],
+    ["en", /90 days/, /72 hours/, /up to four more/, /two more pages/],
+  ]
+  for (const [idioma, dias, horas, paginas, viejo] of casos) {
+    const { privacidad } = await import(`../content/legal/${idioma}.ts`)
+    const seccion = privacidad.sections.find((s) => s.title.startsWith("13."))
+    const items = seccion.blocks.flatMap((b) => ("ul" in b ? b.ul : [b.p]))
+    const texto = items.join("\n")
+    for (const re of [dias, horas, paginas, /Google Analytics/]) assert.match(texto, re, idioma)
+    assert.doesNotMatch(texto, viejo, idioma)
+    assert.doesNotMatch(texto, /—/, idioma)
+    // Un par de guiones bajos fuera de la negrita sale como cursiva y se come los guiones (components/legal-document.tsx).
+    for (const item of items) assert.doesNotMatch(item.replace(/\*\*[^*]+\*\*/g, ""), /_[^_]+_/, idioma)
+  }
+})
