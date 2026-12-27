@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs"
 import { fetchPaginaCuentaRemota, paginaCuentaSchema, CONTRACT_VERSION } from "../lib/paginas-cuenta-remotas.ts"
 
 const fixture = JSON.parse(readFileSync(new URL("./fixtures/pagina-cuenta-prune.json", import.meta.url), "utf8"))
+const planFixture = JSON.parse(readFileSync(new URL("./fixtures/plan-valido.json", import.meta.url), "utf8"))
 const clone = () => structuredClone(fixture)
 const SECRET = "secreto-de-lectura"
 
@@ -83,7 +84,7 @@ test("esquema rechaza null y strings", () => {
 test("200 válido devuelve la página, con URL, bearer y revalidate", async () => {
   const { fetchImpl, llamadas } = falso(ok())
   const p = await fetchPaginaCuentaRemota("prune", { fetchImpl })
-  assert.deepEqual(p, fixture)
+  assert.deepEqual(p, { tipo: "presentacion", p: fixture })
   assert.equal(llamadas.length, 1)
   assert.equal(llamadas[0].url, "https://plataforma.test/api/public/account-pages/innovas/prune")
   assert.equal(llamadas[0].init.headers.Authorization, `Bearer ${SECRET}`)
@@ -113,11 +114,39 @@ test("contenido inválido devuelve null y loguea el slug", async (t) => {
   assert.match(String(log.mock.calls[0].arguments[0]), /prune/)
 })
 
-test("contractVersion 2 devuelve null y loguea", async (t) => {
+test("contractVersion 1 devuelve { tipo: 'presentacion' }", async () => {
+  const { fetchImpl } = falso(ok())
+  assert.equal((await fetchPaginaCuentaRemota("prune", { fetchImpl })).tipo, "presentacion")
+})
+
+test("contractVersion 2 con un plan devuelve { tipo: 'plan' }", async () => {
+  const { fetchImpl } = falso(ok(planFixture, { contractVersion: 2 }))
+  assert.deepEqual(await fetchPaginaCuentaRemota(planFixture.slug, { fetchImpl }), { tipo: "plan", p: planFixture })
+})
+
+for (const [nombre, contenido, extra] of [
+  ["contractVersion 3", planFixture, { contractVersion: 3 }],
+  ["contractVersion 2 como texto", planFixture, { contractVersion: "2" }],
+  ["contractVersion 2 con contenido de presentación", fixture, { contractVersion: 2 }],
+  ["contractVersion 1 con contenido de plan", planFixture, { contractVersion: 1 }],
+  ["contractVersion 2 con language distinto de idioma", planFixture, { contractVersion: 2, language: "en" }],
+]) {
+  test(`${nombre} devuelve null y loguea`, async (t) => {
+    const log = sinLog(t)
+    const { fetchImpl } = falso(ok(contenido, extra))
+    assert.equal(await fetchPaginaCuentaRemota("prune", { fetchImpl }), null)
+    assert.equal(log.mock.callCount(), 1)
+  })
+}
+
+test("un plan inválido se loguea sin su contenido", async (t) => {
   const log = sinLog(t)
-  const { fetchImpl } = falso(ok(fixture, { contractVersion: 2 }))
-  assert.equal(await fetchPaginaCuentaRemota("prune", { fetchImpl }), null)
-  assert.equal(log.mock.callCount(), 1)
+  const malo = structuredClone(planFixture)
+  malo.empresa.datos = 9
+  malo.cierre.freno = "texto-privado"
+  const { fetchImpl } = falso(ok(malo, { contractVersion: 2 }))
+  assert.equal(await fetchPaginaCuentaRemota(planFixture.slug, { fetchImpl }), null)
+  assert.doesNotMatch(JSON.stringify(log.mock.calls), /texto-privado/)
 })
 
 test("language distinto de content.idioma devuelve null y loguea", async (t) => {
