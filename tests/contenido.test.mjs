@@ -69,6 +69,38 @@ test("home, servicios y faq no nombran organismos ni ministerios", () => {
   }
 })
 
+test("privacidad: dice qué queda en el CRM y qué puede salir publicado, en los dos idiomas", async () => {
+  const casos = {
+    es: {
+      sinConfirmar: [/4 horas y no confirmaste, guardamos tus datos .* CRM/, /72 horas .* la copia del CRM queda/],
+      nota: /puede incluir lo que escribiste en la nota/,
+      error: /termina con error.*CRM.*se conservan/,
+      falso: /se borran enteros|el link deja de funcionar/,
+      terceros: /modelos de IA y de búsqueda/,
+      formulario: /solo para/i,
+    },
+    en: {
+      sinConfirmar: [/4 hours go by and you haven't confirmed, we save your details .* CRM/, /72 hours .* the CRM copy stays/],
+      nota: /may include what you wrote in the note/,
+      error: /ends in an error.*CRM.*is kept/,
+      falso: /deleted in full|the link stops working/,
+      terceros: /AI model and web search providers/,
+      formulario: /only use/i,
+    },
+  }
+  for (const [idioma, c] of Object.entries(casos)) {
+    const { privacidad } = await import(`../content/legal/${idioma}.ts`)
+    const items = (n) => privacidad.sections.find((s) => s.title.startsWith(`${n}.`)).blocks.flatMap((b) => b.ul ?? [])
+    const alguno = (n, re) => assert.ok(items(n).some((i) => re.test(i)), `${idioma}: falta ${re}`)
+    for (const re of [...c.sinConfirmar, c.nota, c.error]) alguno(13, re)
+    alguno(5, c.terceros)
+    assert.doesNotMatch(items(13).join("\n"), c.falso, idioma)
+    // La línea del formulario no promete menos usos que la política.
+    const informe = readFileSync(join(ROOT, "content/informe", `${idioma}.ts`), "utf8")
+    assert.doesNotMatch(informe.match(/export const privacidad = \{[^}]*\}/)[0], c.formulario, idioma)
+  }
+})
+
 test("privacidad: la sección del diagnóstico y del plan dice los plazos y la medición, en los dos idiomas", async () => {
   const casos = [
     ["es", /90 días/, /72 horas/, /hasta cuatro más/, /dos páginas más/],

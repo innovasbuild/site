@@ -74,7 +74,7 @@ export const formErrors = {
 export const exito = (email: string) => `Te mandamos un mail a ${email}. Abre el link para generar tu informe.`
 
 export const privacidad = {
-  texto: "Usamos tus datos solo para armar el informe y conversar sobre él. Más detalle en la",
+  texto: "Usamos tus datos para armar el informe y para contactarte con fines comerciales. Más detalle en la",
   link: "política de privacidad",
   href: "/privacidad",
 }
