@@ -10,7 +10,7 @@ export const portada = {
   eyebrow: "// tus respuestas → un plan",
   /** El nombre de la empresa va después, en el mismo titular. */
   titulo: "Plan de IA para",
-  bajada: "Lo armamos a partir de tus respuestas. Es tuyo: puedes usarlo con tu equipo, trabajes con nosotros o no.",
+  bajada: "Lo armamos con tus respuestas y con información pública. Es tuyo: puedes usarlo con tu equipo, trabajes con nosotros o no.",
   nivel: "Cómo está tu empresa hoy",
   empieza: "Por dónde empezar",
   verPrimera: "Ver cómo se hace",
@@ -119,7 +119,7 @@ export const cierre = {
   kicker: "lo que falta",
   titulo: "Lo que falta saber",
   acento: "falta saber",
-  intro: "Este plan sale de tus respuestas. Hay cuatro cosas que solo se pueden definir con tu equipo.",
+  intro: "Este plan se apoya en tus respuestas y en información pública. Hay cuatro cosas que solo se pueden definir con tu equipo.",
   falta: [
     { titulo: "El orden", texto: "Qué conviene hacer primero cuando se miran todas las áreas juntas." },
     { titulo: "El impacto", texto: "Cuánto tiempo o dinero mueve cada oportunidad, con los números de tu empresa." },

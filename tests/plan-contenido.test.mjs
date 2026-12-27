@@ -35,6 +35,16 @@ for (const idioma of ["es", "en"]) {
   })
 }
 
+test("content/plan: la portada y el cierre nombran las dos fuentes del plan", () => {
+  for (const t of [plan.es.portada.bajada, plan.es.cierre.intro]) assert.match(t, /tus respuestas y .*información pública/)
+  for (const t of [plan.en.portada.bajada, plan.en.cierre.intro]) assert.match(t, /your answers and public information/)
+})
+
+test("content/plan en: el criterio se llama criteria en toda la página", () => {
+  for (const t of textos(plan.en)) assert.doesNotMatch(t, /judg/i)
+  assert.match(plan.en.empresa.dimensiones.criterio.nombre, /criteria/i)
+})
+
 test("content/plan: el nivel no se compara con la industria", () => {
   for (const c of Object.values(plan)) for (const t of textos(c.niveles)) assert.doesNotMatch(t, /industria|promedio|industry|average/i)
 })

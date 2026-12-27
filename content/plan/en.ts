@@ -9,7 +9,7 @@ export const nuevaPestana = "opens in a new tab"
 export const portada = {
   eyebrow: "// your answers → a plan",
   titulo: "AI plan for",
-  bajada: "We built it from your answers. It's yours to use with your team, whether or not you work with us.",
+  bajada: "We built it from your answers and public information. It's yours to use with your team, whether or not you work with us.",
   nivel: "Where your company is today",
   empieza: "Where to start",
   verPrimera: "See how it works",
@@ -46,8 +46,8 @@ export const empresa = {
       respuestas: ["We don't use it yet", "Some people, on their own", "With company licenses", "Connected to our systems"],
     },
     criterio: {
-      nombre: "Judgment",
-      importa: "Once it's written down, the whole team can follow it, and so can an assistant.",
+      nombre: "Decision criteria",
+      importa: "Once they're written down, the whole team can follow them, and so can an assistant.",
       respuestas: [
         "Everyone handles it their own way",
         "We ask whoever knows the most",
@@ -117,7 +117,7 @@ export const cierre = {
   kicker: "what's missing",
   titulo: "What we don't know yet",
   acento: "don't know yet",
-  intro: "This plan comes from your answers. Four things can only be worked out with your team.",
+  intro: "This plan draws on your answers and public information. Four things can only be worked out with your team.",
   falta: [
     { titulo: "The order", texto: "What to do first once you look at every area together." },
     { titulo: "The impact", texto: "How much time or money each opportunity moves, using your company's numbers." },

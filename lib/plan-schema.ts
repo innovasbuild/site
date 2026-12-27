@@ -5,24 +5,23 @@ import { z } from "zod"
 
 export const PLAN_CONTRACT_VERSION = 2
 
-const text = z.string().min(1).max(600)
+// Los largos cuentan caracteres Unicode, como zod 4 en la plataforma. El max() de zod 3 cuenta unidades UTF-16.
+const hasta = (max: number) => z.string().refine((v) => [...v].length <= max, `más de ${max} caracteres`)
+
+const text = hasta(600).refine((v) => v.length > 0, "vacío")
 const puntos = z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])
 const minusculasConGuiones = /^[a-z0-9]+(-[a-z0-9]+)*$/
 
 const hasForbiddenChar = (v: string) => [...v].some((c) => c <= " " || c === "\x7f" || c === "\\")
 
-const httpsUrl = z
-  .string()
-  .min(1)
-  .max(600)
-  .refine(
-    (v) => v.startsWith("https://") && !hasForbiddenChar(v) && !/\s/.test(v) && URL.canParse(v),
-    "url inválida: solo https://",
-  )
+const httpsUrl = text.refine(
+  (v) => v.startsWith("https://") && !hasForbiddenChar(v) && !/\s/.test(v) && URL.canParse(v),
+  "url inválida: solo https://",
+)
 
 export const planSchema = z.strictObject({
   tipo: z.literal("plan"),
-  slug: z.string().max(80).regex(minusculasConGuiones, "slug inválido"),
+  slug: hasta(80).refine((v) => minusculasConGuiones.test(v), "slug inválido"),
   idioma: z.enum(["es", "en"]),
   cuenta: text,
   portada: z.strictObject({
@@ -45,7 +44,7 @@ export const planSchema = z.strictObject({
   oportunidades: z
     .array(
       z.strictObject({
-        id: z.string().max(60).regex(minusculasConGuiones),
+        id: hasta(60).refine((v) => minusculasConGuiones.test(v), "id inválido"),
         tarea: text,
         beneficio: text,
         porque: text,

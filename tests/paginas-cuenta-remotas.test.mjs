@@ -1,5 +1,6 @@
 import { test, beforeEach, afterEach } from "node:test"
 import assert from "node:assert/strict"
+import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { fetchPaginaCuentaRemota, paginaCuentaSchema, CONTRACT_VERSION } from "../lib/paginas-cuenta-remotas.ts"
 
@@ -104,14 +105,13 @@ test("otro estado devuelve null y loguea sin el secreto", async (t) => {
   assert.equal(log.mock.callCount(), 1)
 })
 
-test("contenido inválido devuelve null y loguea el slug", async (t) => {
+test("contenido inválido devuelve null y loguea", async (t) => {
   const log = sinLog(t)
   const malo = clone()
   delete malo.consola
   const { fetchImpl } = falso(ok(malo, { language: "es" }))
   assert.equal(await fetchPaginaCuentaRemota("prune", { fetchImpl }), null)
   assert.equal(log.mock.callCount(), 1)
-  assert.match(String(log.mock.calls[0].arguments[0]), /prune/)
 })
 
 test("contractVersion 1 devuelve { tipo: 'presentacion' }", async () => {
@@ -148,6 +148,32 @@ test("un plan inválido se loguea sin su contenido", async (t) => {
   assert.equal(await fetchPaginaCuentaRemota(planFixture.slug, { fetchImpl }), null)
   assert.doesNotMatch(JSON.stringify(log.mock.calls), /texto-privado/)
 })
+
+// El slug lleva el nombre de la empresa y, en un plan, el código que protege la página.
+const huella = (slug) => createHash("sha256").update(slug).digest("hex").slice(0, 8)
+for (const [tipo, version, base] of [["presentación", 1, fixture], ["plan", 2, planFixture]]) {
+  const { slug, cuenta } = base
+  const caminos = {
+    "estado 500": () => respuesta(500, { error: slug }),
+    "versión no soportada": () => ok(base, { contractVersion: 3 }),
+    "contenido inválido": () => ok({ ...base, idioma: cuenta, [cuenta]: slug }, { contractVersion: version }),
+    "language cruzado": () => ok(base, { contractVersion: version, language: base.idioma === "es" ? "en" : "es" }),
+    "cuerpo que no es JSON": () => respuesta(200, `<html>${slug} ${cuenta}`),
+    "fetch que tira": () => new Error(`falló https://plataforma.test/${slug} ${cuenta}`),
+  }
+  for (const [camino, res] of Object.entries(caminos)) {
+    test(`log de ${tipo}, ${camino}: huella sí, slug y empresa no`, async (t) => {
+      const log = sinLog(t)
+      const { fetchImpl } = falso(res())
+      assert.equal(await fetchPaginaCuentaRemota(slug, { fetchImpl }), null)
+      assert.equal(log.mock.callCount(), 1)
+      const texto = log.mock.calls[0].arguments.map(String).join(" ")
+      assert.ok(texto.includes(huella(slug)), "falta la huella")
+      assert.ok(!texto.toLowerCase().includes(slug.toLowerCase()), "aparece el slug")
+      assert.ok(!texto.toLowerCase().includes(cuenta.toLowerCase()), "aparece la empresa")
+    })
+  }
+}
 
 test("language distinto de content.idioma devuelve null y loguea", async (t) => {
   const log = sinLog(t)
