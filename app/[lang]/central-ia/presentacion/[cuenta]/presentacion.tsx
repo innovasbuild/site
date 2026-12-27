@@ -26,7 +26,7 @@ export async function resolverPresentacion(lang: string, cuenta: string): Promis
     return { tipo: "presentacion", p: local }
   }
   const pagina = await leerRemota(cuenta)
-  if (!pagina || pagina.p.slug !== cuenta) notFound()
+  if (!pagina) notFound()
   const { p } = pagina
   if (lang === p.idioma) return pagina
   if (lang === "es" && p.idioma === "en") redirect(urlPublica(p))

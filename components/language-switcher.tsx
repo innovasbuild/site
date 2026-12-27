@@ -11,7 +11,7 @@ const NAMES: Record<Locale, string> = { es: "ES", en: "EN" }
 /** ES / EN: el idioma actual resaltado, el otro es un enlace al par de la página. Guarda la elección en la cookie. */
 export function LanguageSwitcher({ className, onDark }: { className?: string; onDark?: boolean }) {
   const locale = useLocale()
-  const pathname = usePathname()
+  const pathname = usePathname() ?? "/"
   if (!EN_LIVE) return null
 
   const current = onDark ? "text-teal-dark" : "text-teal"
