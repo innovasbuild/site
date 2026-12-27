@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { informe, informeFormSchema, RUBROS, type InformeFormValues } from "@/content/informe"
 import { contacto } from "@/content/contacto"
+import { pathFor } from "@/lib/i18n"
 import { medir } from "@/lib/medicion"
 import { cn } from "@/lib/utils"
 import { useLocale } from "@/components/locale-provider"
@@ -52,7 +53,7 @@ export function InformeForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+    <form action={pathFor("/informe", locale)} onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <Label htmlFor="nombre">{fields.nombre}</Label>

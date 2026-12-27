@@ -253,3 +253,10 @@ test("un link desde otra página del sitio no redirige por idioma; una visita de
   assert.equal((await pedir({ "Sec-Fetch-Site": "cross-site" })).status, 307)
   assert.equal((await pedir({})).status, 307)
 })
+
+test("el formulario del informe apunta a su dirección limpia aunque el link traiga parámetros", async () => {
+  for (const path of ["/informe", "/en/opportunity-report"]) {
+    const html = await (await get(`${path}?rubro=salud&origen=linkedin&c=x9`, "text/html")).text()
+    assert.equal(html.match(/<form [^>]*>/)?.[0].match(/action="([^"]*)"/)?.[1], path)
+  }
+})
