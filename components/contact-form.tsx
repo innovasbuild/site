@@ -12,12 +12,7 @@ import { directEmail, hubspotForm } from "@/content/shared"
 import { cn } from "@/lib/utils"
 import { useLocale } from "@/components/locale-provider"
 import { buildHubspotMessage } from "@/lib/hubspot-message"
-
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void
-  }
-}
+import { medir } from "@/lib/medicion"
 
 const selectClass = "mt-2 block h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm text-ink"
 
@@ -66,7 +61,7 @@ export function ContactForm() {
       )
 
       if (response.ok) {
-        window.gtag?.("event", "generate_lead", { method: "formulario" })
+        medir("generate_lead", { method: "formulario" })
         setStatus({ type: "success", message: globalMicrocopy.submitSuccess })
         reset()
         return

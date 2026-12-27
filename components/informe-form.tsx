@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { informe, informeFormSchema, RUBROS, type InformeFormValues } from "@/content/informe"
 import { contacto } from "@/content/contacto"
+import { medir } from "@/lib/medicion"
 import { cn } from "@/lib/utils"
 import { useLocale } from "@/components/locale-provider"
 import { enviarInforme } from "@/app/[lang]/informe/actions"
@@ -35,7 +36,7 @@ export function InformeForm() {
     try {
       const resultado = await enviarInforme(data, locale)
       if (resultado.ok) {
-        window.gtag?.("event", "generate_lead", { method: "informe" })
+        medir("generate_lead", { method: "informe" })
         setStatus({ type: "success", message: exito(data.email) })
         reset()
         return

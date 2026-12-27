@@ -5,8 +5,9 @@ import {
   arrancarInforme,
   vistaDelEstado,
   decidirEspera,
-  conSeguimiento,
-  GUARDA_SEGUIMIENTO,
+  nivelSeguimiento,
+  puedeCorrer,
+  hayQueRecargar,
   REGISTRO_SEGUIMIENTO,
 } from "../lib/informe-flujo.ts"
 import { informe } from "../content/informe/index.ts"
@@ -133,66 +134,151 @@ test("decidirEspera: listo y fallo mandan sobre el tiempo", () => {
   assert.deepEqual(decidirEspera(1 * MIN, { tipo: "fallo" }), { tipo: "fallo" })
 })
 
-test("conSeguimiento: la espera del informe (es y en) no carga trackers; el resto sí", () => {
-  for (const p of ["/informe/generar", "/informe/generar/", "/en/opportunity-report/generate"]) {
-    assert.equal(conSeguimiento(p), false, p)
-  }
-  for (const p of ["/", "/informe", "/en/opportunity-report", "/servicios"]) assert.equal(conSeguimiento(p), true, p)
-})
+const RUTAS = {
+  nada: [
+    "/informe/generar", "/informe/generar/", "/en/opportunity-report/generate",
+    "/es/informe/generar", "/en/informe/generar",
+  ],
+  "solo-ga": [
+    "/informe", "/informe/", "/en/opportunity-report", "/es/informe", "/en/informe",
+    "/central-ia/presentacion/estudio-ejemplo-7k2m", "/central-ia/presentacion/estudio-ejemplo-7k2m/",
+    "/en/ai-central/overview/sample-firm-7k2m",
+    "/es/central-ia/presentacion/estudio-ejemplo-7k2m", "/en/central-ia/presentacion/sample-firm-7k2m",
+    // Mal escrita responde 404, pero la dirección igual lleva la empresa.
+    "/central-ia/presentacion/Estudio-Ejemplo-7k2m", "/central-ia/presentacion/estudio/otra",
+  ],
+  todo: [
+    "/", "/en", "/servicios", "/contacto", "/en/contact", "/es/contacto", "/central-ia", "/informes",
+    "/central-ia/presentacion", "/central-ia/presentacion/", "/en/ai-central/overview", "/en/ai-central/overview/",
+  ],
+}
+const casos = Object.entries(RUTAS).flatMap(([nivel, rutas]) => rutas.map((ruta) => [ruta, nivel]))
 
-test("GUARDA_SEGUIMIENTO: el JS que va en los scripts del layout decide igual que conSeguimiento", () => {
-  const guarda = new Function("location", `return ${GUARDA_SEGUIMIENTO}`)
-  for (const p of ["/informe/generar", "/informe/generar/", "/en/opportunity-report/generate", "/", "/informe", "/en"]) {
-    assert.equal(guarda({ pathname: p }), conSeguimiento(p), p)
-  }
-})
-
-test("conSeguimiento con publicPath (lo que usa <Seguimiento />): las rutas internas de la espera tampoco cargan", async () => {
+test("nivelSeguimiento por ruta, pública e interna, en los dos idiomas", async () => {
   const { publicPath } = await import("../lib/i18n.ts")
-  for (const p of ["/es/informe/generar", "/en/informe/generar"]) assert.equal(conSeguimiento(publicPath(p)), false, p)
-  for (const p of ["/es/contacto", "/contacto", "/en/contact"]) assert.equal(conSeguimiento(publicPath(p)), true, p)
+  for (const [ruta, nivel] of casos) {
+    assert.equal(nivelSeguimiento(ruta), nivel, ruta)
+    assert.equal(nivelSeguimiento(publicPath(ruta)), nivel, `publicPath(${ruta})`)
+  }
+})
+
+const TRACKERS = ["ga", "hs", "clarity", "apollo"]
+
+test("en solo-ga corre ga y no corren hs, clarity ni apollo", () => {
+  assert.deepEqual(TRACKERS.filter((t) => puedeCorrer(t, "todo")), TRACKERS)
+  assert.deepEqual(TRACKERS.filter((t) => puedeCorrer(t, "solo-ga")), ["ga"])
+  assert.deepEqual(TRACKERS.filter((t) => puedeCorrer(t, "nada")), [])
+})
+
+test("hayQueRecargar: si ya corrió algo que la ruta nueva no permite, también en la espera", () => {
+  const plan = "/central-ia/presentacion/estudio-ejemplo-7k2m"
+  assert.equal(hayQueRecargar("/informe", { ga: true, clarity: true }), true)
+  assert.equal(hayQueRecargar(plan, { ga: true, hs: true }), true)
+  assert.equal(hayQueRecargar("/informe", { ga: true }), false)
+  assert.equal(hayQueRecargar("/informe", { ga: true, clarity: false }), false)
+  assert.equal(hayQueRecargar("/informe/generar", { ga: true }), true)
+  assert.equal(hayQueRecargar("/contacto", { ga: true, hs: true, clarity: true, apollo: true }), false)
+  for (const [ruta] of casos) assert.equal(hayQueRecargar(ruta, {}), false, ruta)
 })
 
 // Corre el registro de trackers del layout en un window falso, con la ruta del documento.
-const registro = (pathname) => {
-  const window = {}
-  const location = { pathname }
+const registro = (pathname, { registrar = true } = {}) => {
+  const oyentes = {}
+  const window = { addEventListener: (tipo, fn) => (oyentes[tipo] = fn) }
+  const location = { pathname, search: "", origin: "https://innov.as", recargas: 0, reload: () => location.recargas++ }
   new Function("window", "location", REGISTRO_SEGUIMIENTO)(window, location)
-  return { seg: window.__seguimiento, location }
+  const seg = window.__seguimiento
+  const corridas = []
+  if (registrar) for (const t of TRACKERS) seg.registrar(t, () => corridas.push(t))
+  return { seg, location, window, oyentes, corridas }
 }
 
-test("REGISTRO_SEGUIMIENTO: en una página normal cada tracker corre al registrarse, una sola vez", () => {
-  const { seg } = registro("/contacto")
-  const corridas = []
-  seg.registrar("ga", () => corridas.push("ga"))
-  seg.registrar("hs", () => corridas.push("hs"))
-  seg.cargar()
-  seg.cargar()
-  assert.deepEqual(corridas, ["ga", "hs"])
+test("el JS generado para el layout decide igual que nivelSeguimiento", () => {
+  for (const [ruta, nivel] of casos) {
+    const { seg, corridas } = registro(ruta)
+    assert.equal(seg.nivel(ruta), nivelSeguimiento(ruta), ruta)
+    assert.deepEqual(corridas, TRACKERS.filter((t) => puedeCorrer(t, nivel)), ruta)
+    // Recién cargado, un documento nunca tiene de qué recargarse: no puede haber un bucle.
+    assert.equal(hayQueRecargar(ruta, seg.hechos), false, ruta)
+  }
 })
 
-test("REGISTRO_SEGUIMIENTO: en la espera no corre nada hasta que una navegación a otra página llama a cargar()", () => {
-  const { seg, location } = registro("/en/opportunity-report/generate")
+test("REGISTRO_SEGUIMIENTO: cada tracker corre una sola vez", () => {
+  const { seg, corridas } = registro("/contacto")
+  seg.cargar()
+  seg.cargar()
+  assert.deepEqual(corridas, TRACKERS)
+})
+
+test("del quiz a /contacto con next/link se cargan los que faltaban, una vez", () => {
+  const { seg, location, corridas } = registro("/informe")
+  assert.deepEqual(corridas, ["ga"])
+  seg.cargar()
+  assert.deepEqual(corridas, ["ga"])
+  location.pathname = "/contacto"
+  seg.cargar()
+  seg.cargar()
+  assert.deepEqual(corridas, TRACKERS)
+})
+
+test("REGISTRO_SEGUIMIENTO: en la espera no corre nada hasta pasar a otra página", () => {
+  const { seg, location, corridas } = registro("/en/opportunity-report/generate")
+  assert.deepEqual(corridas, [])
+  location.pathname = "/en/contact"
+  seg.cargar()
+  assert.deepEqual(corridas, TRACKERS)
+})
+
+test("REGISTRO_SEGUIMIENTO: mientras se espera la recarga no corre ningún tracker y se recarga una vez", () => {
+  const { seg, location, window } = registro("/contacto", { registrar: false })
   const corridas = []
   seg.registrar("ga", () => corridas.push("ga"))
-  seg.registrar("apollo", () => corridas.push("apollo"))
-  assert.deepEqual(corridas, [])
-  location.pathname = "/en/contact" // navegación con next/link: mismo documento
-  seg.cargar()
-  seg.cargar()
-  assert.deepEqual(corridas, ["ga", "apollo"])
-  // Un script que se registra después (afterInteractive) corre en el acto si la ruta ya lo permite.
+  seg.recargar()
+  seg.recargar()
   seg.registrar("hs", () => corridas.push("hs"))
-  assert.deepEqual(corridas, ["ga", "apollo", "hs"])
+  seg.cargar()
+  assert.deepEqual(corridas, ["ga"])
+  assert.equal(location.recargas, 1)
+  // GA4 apagado: al cerrarse el documento mandaría la dirección de la página nueva sin limpiar.
+  assert.equal(window["ga-disable-G-K7MEG32VYH"], true)
 })
 
 test("REGISTRO_SEGUIMIENTO: un segundo registro del mismo documento no pisa el estado", () => {
-  const window = {}
-  const location = { pathname: "/" }
+  const { window, location, seg } = registro("/")
   new Function("window", "location", REGISTRO_SEGUIMIENTO)(window, location)
-  const primero = window.__seguimiento
-  new Function("window", "location", REGISTRO_SEGUIMIENTO)(window, location)
-  assert.equal(window.__seguimiento, primero)
+  assert.equal(window.__seguimiento, seg)
+})
+
+test("REGISTRO_SEGUIMIENTO: un link que entra o sale de una página restringida abre un documento nuevo", () => {
+  const plan = "/central-ia/presentacion/estudio-ejemplo-7k2m"
+  const clic = (desde, hasta, extra = {}) => {
+    const { oyentes } = registro(desde)
+    const a = { origin: "https://innov.as", pathname: hasta, search: "", target: "", ...extra }
+    oyentes.click({ target: { closest: () => a } })
+    return a.target
+  }
+  // next/link deja pasar los links con target: "_top" es una navegación común en la misma pestaña.
+  assert.equal(clic(plan, "/contacto"), "_top")
+  assert.equal(clic("/servicios", "/informe"), "_top")
+  assert.equal(clic("/informe/generar", "/contacto"), "_top")
+  assert.equal(clic("/servicios", "/contacto"), "")
+  assert.equal(clic(plan, plan), "", "un ancla de la misma página no recarga")
+  assert.equal(clic(plan, "/x", { origin: "https://example.com" }), "")
+  assert.equal(clic(plan, "/contacto", { target: "_blank" }), "_blank")
+  const { oyentes } = registro(plan)
+  oyentes.click({ target: { closest: () => null } })
+  oyentes.click({ target: {} })
+})
+
+test("REGISTRO_SEGUIMIENTO: una página restringida que vuelve de la caché del navegador se recarga", () => {
+  const vuelve = (ruta, persisted) => {
+    const { oyentes, window, location } = registro(ruta)
+    oyentes.pageshow({ persisted })
+    return [location.recargas, window["ga-disable-G-K7MEG32VYH"] === true]
+  }
+  assert.deepEqual(vuelve("/central-ia/presentacion/estudio-ejemplo-7k2m", true), [1, true])
+  assert.deepEqual(vuelve("/central-ia/presentacion/estudio-ejemplo-7k2m", false), [0, false])
+  assert.deepEqual(vuelve("/contacto", true), [0, false])
 })
 
 test("anuncio del paso para lectores de pantalla, en los dos idiomas", () => {

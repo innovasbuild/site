@@ -42,8 +42,8 @@ export function metadataPresentacion({ tipo, p }: PaginaRemota): Metadata {
     alternates: { canonical: url },
     openGraph: { title: titulo, description: descripcion, url, siteName: "INNOV.AS", type: "website" },
     robots: { index: false, follow: false },
-    // La dirección del plan lleva la empresa y el código: a otro sitio viaja solo el origen.
-    ...(tipo === "plan" && { referrer: "strict-origin" as const }),
+    // La dirección lleva la empresa y el código: a la página siguiente, también de este sitio, viaja solo el origen.
+    referrer: "strict-origin",
   }
 }
 
