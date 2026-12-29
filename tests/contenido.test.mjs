@@ -74,8 +74,8 @@ test("privacidad: dice qué queda en el CRM y qué puede salir publicado, en los
     es: {
       sinConfirmar: [/4 horas y no confirmaste, guardamos tus datos .* CRM/, /72 horas .* la copia del CRM queda/],
       nota: /puede incluir lo que escribiste en la nota/,
-      error: /termina con error.*CRM.*se conservan/,
-      falso: /se borran enteros|el link deja de funcionar/,
+      error: /termina con error.*CRM se conserva/,
+      falso: /se borran enteros|el link deja de funcionar|hasta que pidas borrarlos|contenido que se haya llegado a generar/,
       terceros: /modelos de IA y de búsqueda/,
       formulario: /solo para/i,
     },
@@ -83,7 +83,7 @@ test("privacidad: dice qué queda en el CRM y qué puede salir publicado, en los
       sinConfirmar: [/4 hours go by and you haven't confirmed, we save your details .* CRM/, /72 hours .* the CRM copy stays/],
       nota: /may include what you wrote in the note/,
       error: /ends in an error.*CRM.*is kept/,
-      falso: /deleted in full|the link stops working/,
+      falso: /deleted in full|the link stops working|until you ask us to delete it|any content already generated/,
       terceros: /AI model and web search providers/,
       formulario: /only use/i,
     },
@@ -103,15 +103,15 @@ test("privacidad: dice qué queda en el CRM y qué puede salir publicado, en los
 
 test("privacidad: la sección del diagnóstico y del plan dice los plazos y la medición, en los dos idiomas", async () => {
   const casos = [
-    ["es", /90 días/, /72 horas/, /hasta cuatro más/, /dos páginas más/],
-    ["en", /90 days/, /72 hours/, /up to four more/, /two more pages/],
+    ["es", /90 días:\*\*.*borramos su contenido/, /72 horas/, /hasta cuatro más/, /dos páginas más/],
+    ["en", /90 days:\*\*.*delete its content/, /72 hours/, /up to four more/, /two more pages/],
   ]
   for (const [idioma, dias, horas, paginas, viejo] of casos) {
     const { privacidad } = await import(`../content/legal/${idioma}.ts`)
     const seccion = privacidad.sections.find((s) => s.title.startsWith("13."))
     const items = seccion.blocks.flatMap((b) => ("ul" in b ? b.ul : [b.p]))
     const texto = items.join("\n")
-    for (const re of [dias, horas, paginas, /Google Analytics/]) assert.match(texto, re, idioma)
+    for (const re of [dias, horas, paginas, /24 (meses desde la última interacción|months after the last interaction)/, /Google Analytics/, /HubSpot/]) assert.match(texto, re, idioma)
     assert.doesNotMatch(texto, viejo, idioma)
     assert.doesNotMatch(texto, /—/, idioma)
     // Un par de guiones bajos fuera de la negrita sale como cursiva y se come los guiones (components/legal-document.tsx).
