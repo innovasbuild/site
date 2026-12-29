@@ -1,9 +1,11 @@
 // En una muestra de las cargas, gtag.js manda un diagnóstico a www.googletagmanager.com con la ruta completa de la página,
 // que en una presentación o un plan lleva la empresa y el código. Esta CSP deja salir solo los eventos de GA4 (a
 // www.google.com/g/collect los manda cuando google-analytics.com no responde). No lleva script-src a propósito: los
-// scripts inline y gtag.js siguen como en el resto del sitio.
+// scripts inline y gtag.js siguen como en el resto del sitio. HubSpot corre solo en las presentaciones, pero la ruta es la
+// misma que la de los planes y la CSP no los puede distinguir.
 const GA4 = 'https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com'
-const CSP_CUENTA = `connect-src 'self' ${GA4} https://www.google.com/g/collect; img-src 'self' data: blob: ${GA4}; frame-src 'self'`
+const HUBSPOT = 'https://track.hubspot.com https://js.hs-banner.com https://forms.hscollectedforms.net'
+const CSP_CUENTA = `connect-src 'self' ${GA4} https://www.google.com/g/collect ${HUBSPOT}; img-src 'self' data: blob: ${GA4} https://track.hubspot.com; frame-src 'self'`
 
 // Públicas e internas, en los dos idiomas. Tienen que coincidir con REGLAS_SEGUIMIENTO (lo verifica tests/csp.test.mjs).
 const RUTAS_CUENTA = [

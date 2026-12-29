@@ -7,7 +7,13 @@ import { fijarPagina } from "@/lib/medicion"
 
 declare global {
   interface Window {
-    __seguimiento?: { hechos: Record<string, boolean>; cargar: () => void; recargar: () => void }
+    __seguimiento?: {
+      hechos: Record<string, boolean>
+      conHubspot: () => boolean
+      permitirHubspot: () => void
+      cargar: () => void
+      recargar: () => void
+    }
   }
 }
 
@@ -27,7 +33,7 @@ export function Seguimiento() {
     const seguimiento = window.__seguimiento
     if (!seguimiento) return
     const ruta = window.location.pathname
-    if (hayQueRecargar(ruta, seguimiento.hechos)) return seguimiento.recargar()
+    if (hayQueRecargar(ruta, seguimiento.hechos, seguimiento.conHubspot())) return seguimiento.recargar()
     const antes = restringida.current
     restringida.current = nivelSeguimiento(ruta) !== "todo"
     if (antes || restringida.current) fijarPagina(window.location.href)

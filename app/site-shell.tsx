@@ -15,7 +15,7 @@ import { Seguimiento } from "@/components/seguimiento"
 /**
  * Documento completo del sitio (html, scripts, barra, pie). Lo usan el layout de [lang] y la página 404 global.
  * No todas las páginas llevan todos los trackers (nivelSeguimiento): el quiz y los planes solo GA4, con la dirección
- * limpia, y la espera ninguno. El layout se prerenderiza sin conocer la ruta, así que cada script se registra en
+ * limpia, las presentaciones por cuenta suman HubSpot, y la espera ninguno. El layout se prerenderiza sin conocer la ruta, así que cada script se registra en
  * window.__seguimiento (REGISTRO_SEGUIMIENTO) y corre si la ruta lo permite. <Seguimiento /> lo ajusta al navegar.
  */
 export function SiteShell({

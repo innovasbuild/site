@@ -18,13 +18,14 @@ test("la CSP va en las mismas rutas con empresa que conoce el seguimiento, y en 
   )
 })
 
-test("la CSP deja salir los eventos de GA4 y nada hacia googletagmanager.com, sin tocar los scripts", () => {
+test("la CSP deja salir los eventos de GA4 y de HubSpot, y nada hacia googletagmanager.com, sin tocar los scripts", () => {
   assert.deepEqual(Object.keys(csp).sort(), ["connect-src", "frame-src", "img-src"])
   for (const directiva of ["connect-src", "img-src"]) {
     for (const host of ["'self'", "https://*.google-analytics.com", "https://analytics.google.com", "https://*.analytics.google.com"]) {
       assert.ok(csp[directiva].includes(host), `${directiva} ${host}`)
     }
   }
+  for (const directiva of ["connect-src", "img-src"]) assert.ok(csp[directiva].includes("https://track.hubspot.com"), directiva)
   // El respaldo de GA4, solo esa ruta: otros pedidos a www.google.com llevan la dirección completa.
   assert.ok(csp["connect-src"].includes("https://www.google.com/g/collect"))
   assert.doesNotMatch(Object.values(csp).flat().join(" "), /googletagmanager|\*(?!\.)|https:(?!\/\/)/)

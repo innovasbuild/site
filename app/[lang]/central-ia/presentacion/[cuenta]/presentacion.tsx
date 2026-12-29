@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound, redirect } from "next/navigation"
 import { cache } from "react"
 import { Historia } from "@/components/cerebro-historia/historia"
+import { PermitirHubspot } from "@/components/permitir-hubspot"
 import { Plan } from "@/components/plan/plan"
 import { cuentas } from "@/content/cuentas"
 import { plan } from "@/content/plan"
@@ -50,5 +51,16 @@ export function metadataPresentacion({ tipo, p }: PaginaRemota): Metadata {
 }
 
 export function Presentacion({ tipo, p }: PaginaRemota) {
-  return <main lang={p.idioma}>{tipo === "plan" ? <Plan p={p} /> : <Historia p={p} />}</main>
+  return (
+    <main lang={p.idioma}>
+      {tipo === "plan" ? (
+        <Plan p={p} />
+      ) : (
+        <>
+          <Historia p={p} />
+          <PermitirHubspot />
+        </>
+      )}
+    </main>
+  )
 }

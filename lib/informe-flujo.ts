@@ -86,7 +86,10 @@ export function decidirEspera(transcurridoMs: number, vista: VistaEstado | null)
   return { tipo: "esperando", aviso: transcurridoMs >= AVISO_MAIL_MS }
 }
 
-/** todo: GA4, HubSpot, Clarity y Apollo. solo-ga: el quiz, los planes y las presentaciones por cuenta. nada: la espera. */
+/**
+ * todo: GA4, HubSpot, Clarity y Apollo. solo-ga: el quiz, los planes y las presentaciones por cuenta (que suman HubSpot
+ * con permitirHubspot). nada: la espera.
+ */
 export type NivelSeguimiento = "todo" | "solo-ga" | "nada"
 
 /** La URL pública y la ruta interna de una página, en los dos idiomas. */
@@ -117,8 +120,9 @@ function nivelSegun(reglas: ReglasSeguimiento, pathname: string): NivelSeguimien
   return "todo"
 }
 
-export function puedeCorrer(tracker: string, nivel: NivelSeguimiento): boolean {
-  return nivel === "todo" || (nivel === "solo-ga" && tracker === "ga")
+/** conHubspot: la página es una presentación por cuenta, no un plan. Por la ruta no se distinguen. */
+export function puedeCorrer(tracker: string, nivel: NivelSeguimiento, conHubspot: boolean): boolean {
+  return nivel === "todo" || (nivel === "solo-ga" && (tracker === "ga" || (tracker === "hs" && conHubspot)))
 }
 
 export function nivelSeguimiento(pathname: string): NivelSeguimiento {
@@ -129,9 +133,9 @@ export function nivelSeguimiento(pathname: string): NivelSeguimiento {
  * Si en este documento ya corrió un tracker que la ruta no permite. Un script no se puede descargar: hay que recargar.
  * Un documento recién cargado solo corrió lo que su ruta permite, así que nunca se recarga dos veces.
  */
-export function hayQueRecargar(pathname: string, hechos: Record<string, boolean>): boolean {
+export function hayQueRecargar(pathname: string, hechos: Record<string, boolean>, conHubspot: boolean): boolean {
   const nivel = nivelSeguimiento(pathname)
-  return Object.keys(hechos).some((tracker) => hechos[tracker] && !puedeCorrer(tracker, nivel))
+  return Object.keys(hechos).some((tracker) => hechos[tracker] && !puedeCorrer(tracker, nivel, conHubspot))
 }
 
 export const GA_ID = "G-K7MEG32VYH"
@@ -140,6 +144,9 @@ export const GA_ID = "G-K7MEG32VYH"
  * Registro de los trackers del layout, como JS para el primer script del head: el layout se prerenderiza y no conoce la
  * ruta, así que se decide en el navegador. Cada script se registra con su carga y corre en el acto si la ruta lo
  * permite, una sola vez por documento. components/seguimiento.tsx llama a cargar() o a recargar() al navegar.
+ *
+ * permitirHubspot: lo llama una presentación por cuenta (components/permitir-hubspot.tsx). Vale solo para esa dirección, y
+ * da igual si llega antes o después de que se registre el script de HubSpot.
  *
  * click: GA4 manda sola una vista en cada cambio del historial, con la dirección anterior y la nueva completas, y no
  * hay forma de limpiarla desde el sitio. Por eso un link que entra o sale de una página restringida abre un documento
@@ -156,13 +163,16 @@ export const REGISTRO_SEGUIMIENTO = `window.__seguimiento = window.__seguimiento
   var puedeCorrer = ${puedeCorrer.toString()};
   var nivel = function (ruta) { return nivelSegun(reglas, ruta); };
   var recargando = false;
+  var rutaHubspot = null;
   var s = {
     hechos: {},
     cargas: {},
     nivel: nivel,
     registrar: function (nombre, carga) { s.cargas[nombre] = carga; s.correr(nombre); },
+    conHubspot: function () { return rutaHubspot === location.pathname; },
+    permitirHubspot: function () { rutaHubspot = location.pathname; s.correr('hs'); },
     correr: function (nombre) {
-      if (recargando || s.hechos[nombre] || !puedeCorrer(nombre, nivel(location.pathname))) return;
+      if (recargando || s.hechos[nombre] || !s.cargas[nombre] || !puedeCorrer(nombre, nivel(location.pathname), s.conHubspot())) return;
       s.hechos[nombre] = true;
       s.cargas[nombre]();
     },

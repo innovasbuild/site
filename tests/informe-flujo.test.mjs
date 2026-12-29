@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import {
@@ -165,20 +166,20 @@ test("nivelSeguimiento por ruta, pública e interna, en los dos idiomas", async 
 const TRACKERS = ["ga", "hs", "clarity", "apollo"]
 
 test("en solo-ga corre ga y no corren hs, clarity ni apollo", () => {
-  assert.deepEqual(TRACKERS.filter((t) => puedeCorrer(t, "todo")), TRACKERS)
-  assert.deepEqual(TRACKERS.filter((t) => puedeCorrer(t, "solo-ga")), ["ga"])
-  assert.deepEqual(TRACKERS.filter((t) => puedeCorrer(t, "nada")), [])
+  assert.deepEqual(TRACKERS.filter((t) => puedeCorrer(t, "todo", false)), TRACKERS)
+  assert.deepEqual(TRACKERS.filter((t) => puedeCorrer(t, "solo-ga", false)), ["ga"])
+  assert.deepEqual(TRACKERS.filter((t) => puedeCorrer(t, "nada", false)), [])
 })
 
 test("hayQueRecargar: si ya corrió algo que la ruta nueva no permite, también en la espera", () => {
   const plan = "/central-ia/presentacion/estudio-ejemplo-7k2m"
-  assert.equal(hayQueRecargar("/informe", { ga: true, clarity: true }), true)
-  assert.equal(hayQueRecargar(plan, { ga: true, hs: true }), true)
-  assert.equal(hayQueRecargar("/informe", { ga: true }), false)
-  assert.equal(hayQueRecargar("/informe", { ga: true, clarity: false }), false)
-  assert.equal(hayQueRecargar("/informe/generar", { ga: true }), true)
-  assert.equal(hayQueRecargar("/contacto", { ga: true, hs: true, clarity: true, apollo: true }), false)
-  for (const [ruta] of casos) assert.equal(hayQueRecargar(ruta, {}), false, ruta)
+  assert.equal(hayQueRecargar("/informe", { ga: true, clarity: true }, false), true)
+  assert.equal(hayQueRecargar(plan, { ga: true, hs: true }, false), true)
+  assert.equal(hayQueRecargar("/informe", { ga: true }, false), false)
+  assert.equal(hayQueRecargar("/informe", { ga: true, clarity: false }, false), false)
+  assert.equal(hayQueRecargar("/informe/generar", { ga: true }, false), true)
+  assert.equal(hayQueRecargar("/contacto", { ga: true, hs: true, clarity: true, apollo: true }, false), false)
+  for (const [ruta] of casos) assert.equal(hayQueRecargar(ruta, {}, false), false, ruta)
 })
 
 // Corre el registro de trackers del layout en un window falso, con la ruta del documento.
@@ -197,9 +198,9 @@ test("el JS generado para el layout decide igual que nivelSeguimiento", () => {
   for (const [ruta, nivel] of casos) {
     const { seg, corridas } = registro(ruta)
     assert.equal(seg.nivel(ruta), nivelSeguimiento(ruta), ruta)
-    assert.deepEqual(corridas, TRACKERS.filter((t) => puedeCorrer(t, nivel)), ruta)
+    assert.deepEqual(corridas, TRACKERS.filter((t) => puedeCorrer(t, nivel, false)), ruta)
     // Recién cargado, un documento nunca tiene de qué recargarse: no puede haber un bucle.
-    assert.equal(hayQueRecargar(ruta, seg.hechos), false, ruta)
+    assert.equal(hayQueRecargar(ruta, seg.hechos, false), false, ruta)
   }
 })
 
@@ -279,6 +280,43 @@ test("REGISTRO_SEGUIMIENTO: una página restringida que vuelve de la caché del 
   assert.deepEqual(vuelve("/central-ia/presentacion/estudio-ejemplo-7k2m", true), [1, true])
   assert.deepEqual(vuelve("/central-ia/presentacion/estudio-ejemplo-7k2m", false), [0, false])
   assert.deepEqual(vuelve("/contacto", true), [0, false])
+})
+
+test("HubSpot corre en una presentación que lo habilita, antes o después de registrarse, y nada más se suma", () => {
+  const ruta = "/central-ia/presentacion/estudio-ejemplo-7k2m"
+  const despues = registro(ruta)
+  despues.seg.permitirHubspot()
+  despues.seg.cargar()
+  assert.deepEqual(despues.corridas, ["ga", "hs"])
+
+  const antes = registro(ruta, { registrar: false })
+  antes.seg.permitirHubspot()
+  for (const t of TRACKERS) antes.seg.registrar(t, () => antes.corridas.push(t))
+  assert.deepEqual(antes.corridas, ["ga", "hs"])
+
+  // Con el permiso, haber corrido HubSpot no pide recargar: sería un bucle.
+  assert.equal(hayQueRecargar(ruta, antes.seg.hechos, antes.seg.conHubspot()), false)
+  assert.equal(hayQueRecargar(ruta, { ga: true, hs: true, clarity: true }, true), true)
+})
+
+test("el permiso de HubSpot vale solo para esa dirección: un plan al que se navega recarga", () => {
+  const { seg, location } = registro("/central-ia/presentacion/estudio-ejemplo-7k2m")
+  seg.permitirHubspot()
+  location.pathname = "/central-ia/presentacion/otra-empresa-9x4p"
+  assert.equal(seg.conHubspot(), false)
+  assert.equal(hayQueRecargar(location.pathname, seg.hechos, seg.conHubspot()), true)
+})
+
+test("el permiso de HubSpot no abre la espera", () => {
+  const { seg, corridas } = registro("/informe/generar")
+  seg.permitirHubspot()
+  assert.deepEqual(corridas, [])
+})
+
+test("solo la presentación habilita HubSpot, no el plan", () => {
+  const src = readFileSync(new URL("../app/[lang]/central-ia/presentacion/[cuenta]/presentacion.tsx", import.meta.url), "utf8")
+  assert.match(src, /tipo === "plan" \? \(\s*<Plan p=\{p\} \/>\s*\) : \(\s*<>\s*<Historia p=\{p\} \/>\s*<PermitirHubspot \/>/)
+  assert.equal(src.match(/<PermitirHubspot/g).length, 1)
 })
 
 test("anuncio del paso para lectores de pantalla, en los dos idiomas", () => {
