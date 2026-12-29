@@ -9,7 +9,7 @@ export const tituloError = (idiomas: readonly Locale[]) =>
   `${idiomas.map((l) => global[l].errorContent.titulo).join(" / ")} | INNOV.AS`
 
 /**
- * Contenido de la página de error, para app/global-error.tsx y pages/500.tsx. No usa SiteShell: la dirección puede
+ * Contenido de la página de error, para app/global-error.tsx. No usa SiteShell: la dirección puede
  * llevar la empresa y el código de un plan, y acá no corre ningún tracker ni se escribe el error en la consola.
  */
 export function PaginaError({ idiomas }: { idiomas: readonly Locale[] }) {

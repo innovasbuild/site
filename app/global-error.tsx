@@ -9,8 +9,9 @@ const sinCambios = () => () => {}
 const idiomaDeLaRuta = (): Locale => (/^\/en(\/|$)/.test(window.location.pathname) ? "en" : "es")
 
 /**
- * Error al navegar o en el navegador, en cualquier página del sitio. Cuando falla el servidor, el documento es
- * pages/500.tsx.
+ * Error al navegar o en el navegador, en cualquier página del sitio. Cuando el servidor no puede armar el documento,
+ * Next (16.3.8) responde su propio 500 genérico y no este. No se resuelve con pages/500.tsx: con una carpeta pages/,
+ * Vercel sirve el 404 de esa carpeta en lugar de app/global-not-found.tsx.
  */
 export default function GlobalError() {
   const idioma = useSyncExternalStore(sinCambios, idiomaDeLaRuta, () => null)
