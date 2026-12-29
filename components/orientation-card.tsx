@@ -5,6 +5,7 @@ import { ArrowText } from "@/components/arrow"
 import { contacto } from "@/content/contacto"
 import { meetingsUrl } from "@/content/shared"
 import { useLocale } from "@/components/locale-provider"
+import { medir } from "@/lib/medicion"
 
 /**
  * La charla de orientación, sobre la foto del hero de contacto: para qué es y el link a la agenda en una
@@ -23,7 +24,7 @@ export function OrientationCard() {
         href={meetingsUrl}
         target="_blank"
         rel="noreferrer"
-        onClick={() => window.gtag?.("event", "agenda_click", { method: "charla_orientacion" })}
+        onClick={() => medir("agenda_click", { method: "charla_orientacion" })}
         className="mt-8 inline-block rounded-full border border-paper px-7 py-3 text-base font-bold text-paper transition-colors hover:bg-paper hover:text-ink"
       >
         <ArrowText>{orientacion.cta}</ArrowText>

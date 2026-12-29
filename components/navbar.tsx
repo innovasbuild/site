@@ -36,7 +36,7 @@ export function Navbar() {
   const locale = useLocale()
   const { navLinks, navCta, chrome } = global[locale]
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const pathname = usePathname()
+  const pathname = usePathname() ?? "/"
   const headerRef = useRef<HTMLElement>(null)
   const barraRef = useRef<HTMLElement>(null)
   const [oculta, setOculta] = useState(false)

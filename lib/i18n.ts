@@ -234,10 +234,11 @@ export function detectLocale(input: {
 /** Destino del redirect por idioma (307) para una URL pública conocida, o null. Sin EN_LIVE no se redirige a nadie. */
 export function localeRedirect(
   pathname: string,
-  input: Parameters<typeof detectLocale>[0] & { preview?: boolean },
+  input: Parameters<typeof detectLocale>[0] & { preview?: boolean; interna?: boolean },
 ): string | null {
   // Con vista previa (?vista) no se redirige: el borrador puede existir solo en un idioma.
-  if (input.preview || !(input.enLive ?? EN_LIVE)) return null
+  // Desde otra página del sitio tampoco: el link ya va en el idioma que la persona está leyendo.
+  if (input.preview || input.interna || !(input.enLive ?? EN_LIVE)) return null
   const resolved = resolvePath(pathname)
   if (!resolved || !("key" in resolved) || esPresentacionCuenta(resolved.key)) return null
   // La espera del informe queda en el idioma del pedido, el que trae el link del mail.

@@ -222,3 +222,41 @@ for (const path of ["/", "/servicios", "/en", "/en/services"]) {
     }
   })
 }
+
+const REFERRER = /<meta name="referrer" content="strict-origin"/
+
+test("las presentaciones por cuenta llevan la CSP que frena el diagnóstico de gtag; la general y el resto no", async () => {
+  for (const path of ["/central-ia/presentacion/demo", "/en/ai-central/overview/cooke-hellas"]) {
+    const res = await get(path, "text/html")
+    assert.equal(res.status, 200, path)
+    assert.match(res.headers.get("content-security-policy") ?? "", /connect-src 'self'/, path)
+    assert.match(await res.text(), REFERRER, path)
+  }
+  for (const path of ["/central-ia/presentacion", "/en/ai-central/overview", "/informe", "/contacto", "/"]) {
+    assert.equal((await get(path, "text/html")).headers.get("content-security-policy"), null, path)
+  }
+})
+
+test("/informe y su par en inglés mandan solo el origen como referente", async () => {
+  for (const path of ["/informe", "/en/opportunity-report"]) {
+    assert.match(await (await get(path, "text/html")).text(), REFERRER, path)
+  }
+})
+
+test("un link desde otra página del sitio no redirige por idioma; una visita de afuera sí", async () => {
+  const pedir = (sitio) =>
+    fetch(`${base}/servicios`, {
+      redirect: "manual",
+      headers: { Accept: "text/html", "Accept-Language": "en-US", "User-Agent": "Mozilla/5.0", ...sitio },
+    })
+  assert.equal((await pedir({ "Sec-Fetch-Site": "same-origin" })).status, 200)
+  assert.equal((await pedir({ "Sec-Fetch-Site": "cross-site" })).status, 307)
+  assert.equal((await pedir({})).status, 307)
+})
+
+test("el formulario del informe apunta a su dirección limpia aunque el link traiga parámetros", async () => {
+  for (const path of ["/informe", "/en/opportunity-report"]) {
+    const html = await (await get(`${path}?rubro=salud&origen=linkedin&c=x9`, "text/html")).text()
+    assert.equal(html.match(/<form [^>]*>/)?.[0].match(/action="([^"]*)"/)?.[1], path)
+  }
+})

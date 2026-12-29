@@ -15,7 +15,8 @@ const markdownHeaders = {
  * /en/servicios). Además:
  * - /es/... y /en/<slug español> redirigen (308) a la URL canónica.
  * - Con EN_LIVE, una URL se redirige (307) a su par en el otro idioma si el visitante prefiere ese idioma (cookie,
- *   Accept-Language o país). Sin EN_LIVE no se redirige a nadie. Los bots y los agentes nunca se redirigen.
+ *   Accept-Language o país). Sin EN_LIVE no se redirige a nadie. Los bots y los agentes nunca se redirigen, ni quien
+ *   llega desde otra página del sitio.
  * - Con Accept: text/markdown, el home y los 404 responden en Markdown (acceptmarkdown.com); los navegadores
  *   siguen recibiendo el HTML.
  */
@@ -84,6 +85,7 @@ export function proxy(request: NextRequest) {
       userAgent: request.headers.get("user-agent"),
       accept: request.headers.get("accept"),
       preview: request.nextUrl.searchParams.has("vista"),
+      interna: request.headers.get("sec-fetch-site") === "same-origin",
     })
     if (target) {
       const url = request.nextUrl.clone()

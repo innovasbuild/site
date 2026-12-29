@@ -1,7 +1,7 @@
 // Lógica pura del link del mail y de la espera del informe de oportunidades.
 // Sin alias "@/" ni next/*, para que node --test la cargue directo. Nunca loguea el token.
 
-import { pathFor, type Locale } from "./i18n.ts"
+import { locales, pathFor, type Locale } from "./i18n.ts"
 import type { EstadoInforme, PasoInforme } from "./informe-remoto.ts"
 
 export const COOKIE_TOKEN = "informe_token"
@@ -86,31 +86,111 @@ export function decidirEspera(transcurridoMs: number, vista: VistaEstado | null)
   return { tipo: "esperando", aviso: transcurridoMs >= AVISO_MAIL_MS }
 }
 
-/** Rutas públicas sin GA4, HubSpot ni otros trackers: la espera del informe, a la que se llega desde el link del mail. */
-export const RUTAS_SIN_SEGUIMIENTO: readonly string[] = [pathFor("/informe/generar", "es"), pathFor("/informe/generar", "en")]
+/**
+ * todo: GA4, HubSpot, Clarity y Apollo. solo-ga: el quiz, los planes y las presentaciones por cuenta (que suman HubSpot
+ * con permitirHubspot). nada: la espera.
+ */
+export type NivelSeguimiento = "todo" | "solo-ga" | "nada"
 
-const sinBarraFinal = (pathname: string) => pathname.replace(/\/+$/, "")
+/** La URL pública y la ruta interna de una página, en los dos idiomas. */
+const formas = (key: string) => locales.flatMap((l) => [pathFor(key, l), `/${l}${key}`])
 
-export function conSeguimiento(pathname: string): boolean {
-  return !RUTAS_SIN_SEGUIMIENTO.includes(sinBarraFinal(pathname))
+const PRESENTACION = "/central-ia/presentacion"
+
+/**
+ * Qué rutas no llevan todos los trackers. conSlug: lo que sigue al prefijo es la empresa y el código; publica es la
+ * dirección que se informa en su lugar.
+ */
+export const REGLAS_SEGUIMIENTO = {
+  nada: formas("/informe/generar"),
+  soloGa: formas("/informe"),
+  conSlug: locales.flatMap((l) =>
+    [pathFor(PRESENTACION, l), `/${l}${PRESENTACION}`].map((p) => ({ prefijo: `${p}/`, publica: pathFor(PRESENTACION, l) })),
+  ),
+}
+export type ReglasSeguimiento = typeof REGLAS_SEGUIMIENTO
+
+// nivelSegun y puedeCorrer también corren en los scripts inline del layout (con toString), así hay una sola regla. Por
+// eso solo pueden usar sus argumentos: nada del módulo ni de otros imports.
+function nivelSegun(reglas: ReglasSeguimiento, pathname: string): NivelSeguimiento {
+  const ruta = pathname.replace(/\/+$/, "")
+  if (reglas.nada.includes(ruta)) return "nada"
+  // Con la barra final sola (/central-ia/presentacion/) no hay empresa: es la presentación general.
+  if (reglas.soloGa.includes(ruta) || reglas.conSlug.some((r) => ruta.startsWith(r.prefijo))) return "solo-ga"
+  return "todo"
+}
+
+/** conHubspot: la página es una presentación por cuenta, no un plan. Por la ruta no se distinguen. */
+export function puedeCorrer(tracker: string, nivel: NivelSeguimiento, conHubspot: boolean): boolean {
+  return nivel === "todo" || (nivel === "solo-ga" && (tracker === "ga" || (tracker === "hs" && conHubspot)))
+}
+
+export function nivelSeguimiento(pathname: string): NivelSeguimiento {
+  return nivelSegun(REGLAS_SEGUIMIENTO, pathname)
 }
 
 /**
- * La misma condición que conSeguimiento, como expresión JS para los scripts inline del layout (que se prerenderiza y
- * no conoce la ruta). Lee location.pathname en el navegador.
+ * Si en este documento ya corrió un tracker que la ruta no permite. Un script no se puede descargar: hay que recargar.
+ * Un documento recién cargado solo corrió lo que su ruta permite, así que nunca se recarga dos veces.
  */
-export const GUARDA_SEGUIMIENTO = `${JSON.stringify(RUTAS_SIN_SEGUIMIENTO)}.indexOf(location.pathname.replace(/\\/+$/, "")) < 0`
+export function hayQueRecargar(pathname: string, hechos: Record<string, boolean>, conHubspot: boolean): boolean {
+  const nivel = nivelSeguimiento(pathname)
+  return Object.keys(hechos).some((tracker) => hechos[tracker] && !puedeCorrer(tracker, nivel, conHubspot))
+}
+
+export const GA_ID = "G-K7MEG32VYH"
 
 /**
- * Registro de los trackers del layout, como JS para el primer script del head. Cada script se registra con su carga
- * (registrar) y corre en el acto si la ruta del documento lo permite. La guarda mira la ruta una sola vez por
- * documento; si se entra por la espera y se sale con next/link, components/seguimiento.tsx llama a cargar() en la
- * nueva ruta. Cada carga corre una sola vez por documento.
+ * Registro de los trackers del layout, como JS para el primer script del head: el layout se prerenderiza y no conoce la
+ * ruta, así que se decide en el navegador. Cada script se registra con su carga y corre en el acto si la ruta lo
+ * permite, una sola vez por documento. components/seguimiento.tsx llama a cargar() o a recargar() al navegar.
+ *
+ * permitirHubspot: lo llama una presentación por cuenta (components/permitir-hubspot.tsx). Vale solo para esa dirección, y
+ * da igual si llega antes o después de que se registre el script de HubSpot.
+ *
+ * click: GA4 manda sola una vista en cada cambio del historial, con la dirección anterior y la nueva completas, y no
+ * hay forma de limpiarla desde el sitio. Por eso un link que entra o sale de una página restringida abre un documento
+ * nuevo: next/link no toca los que tienen target, y "_top" es la misma pestaña.
+ *
+ * pageshow: al volver con el botón del navegador, la página puede salir de la caché con GA4 ya corriendo, que podría
+ * mandar la dirección completa. Se recarga.
+ *
+ * recargar: apaga GA4 antes, para que al cerrarse el documento no mande la dirección de la página nueva sin limpiar.
  */
-export const REGISTRO_SEGUIMIENTO = `window.__seguimiento = window.__seguimiento || {
-  hechos: {},
-  cargas: {},
-  registrar: function (nombre, carga) { this.cargas[nombre] = carga; if (${GUARDA_SEGUIMIENTO}) this.correr(nombre); },
-  correr: function (nombre) { if (this.hechos[nombre] || !this.cargas[nombre]) return; this.hechos[nombre] = true; this.cargas[nombre](); },
-  cargar: function () { for (var nombre in this.cargas) this.correr(nombre); }
-};`
+export const REGISTRO_SEGUIMIENTO = `window.__seguimiento = window.__seguimiento || (function () {
+  var reglas = ${JSON.stringify(REGLAS_SEGUIMIENTO)};
+  var nivelSegun = ${nivelSegun.toString()};
+  var puedeCorrer = ${puedeCorrer.toString()};
+  var nivel = function (ruta) { return nivelSegun(reglas, ruta); };
+  var recargando = false;
+  var rutaHubspot = null;
+  var s = {
+    hechos: {},
+    cargas: {},
+    nivel: nivel,
+    registrar: function (nombre, carga) { s.cargas[nombre] = carga; s.correr(nombre); },
+    conHubspot: function () { return rutaHubspot === location.pathname; },
+    permitirHubspot: function () { rutaHubspot = location.pathname; s.correr('hs'); },
+    correr: function (nombre) {
+      if (recargando || s.hechos[nombre] || !s.cargas[nombre] || !puedeCorrer(nombre, nivel(location.pathname), s.conHubspot())) return;
+      s.hechos[nombre] = true;
+      s.cargas[nombre]();
+    },
+    cargar: function () { for (var nombre in s.cargas) s.correr(nombre); },
+    recargar: function () {
+      if (recargando) return;
+      recargando = true;
+      window['ga-disable-${GA_ID}'] = true;
+      location.reload();
+    }
+  };
+  window.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target || a.origin !== location.origin || a.pathname === location.pathname) return;
+    if (nivel(a.pathname) !== 'todo' || nivel(location.pathname) !== 'todo') a.target = '_top';
+  }, true);
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && nivel(location.pathname) !== 'todo') s.recargar();
+  });
+  return s;
+})();`

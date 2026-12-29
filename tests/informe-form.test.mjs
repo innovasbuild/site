@@ -1,5 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
 import { informeFormSchema, informe, RUBROS } from "../content/informe/index.ts"
 
 const valido = {
@@ -90,4 +91,9 @@ test("el campo email explica antes de enviar que tiene que ser de la empresa, de
   assert.match(informe.en.fields.emailAyuda, /company/)
   assert.match(informe.en.fields.emailAyuda, /domain/)
   assert.match(informe.en.fields.emailAyuda, /[Pp]ersonal/)
+})
+
+test("el formulario declara una action sin parámetros: GA4 la manda sola como form_destination", () => {
+  const tsx = readFileSync(new URL("../components/informe-form.tsx", import.meta.url), "utf8")
+  assert.match(tsx, /<form action=\{pathFor\("\/informe", locale\)\} onSubmit=\{handleSubmit\(onSubmit\)\}/)
 })

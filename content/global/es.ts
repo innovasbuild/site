@@ -53,6 +53,16 @@ export const notFoundContent = {
   cta: { label: "Volver al inicio", href: "/" } as Cta,
 }
 
+/** Página de error (app/global-error.tsx): vale para cualquier página que falle, así que no dice cuál. */
+export const errorContent = {
+  eyebrow: "// error",
+  titulo: "No pudimos mostrar esta página",
+  acento: "esta página",
+  texto: "Es un problema nuestro y suele resolverse en unos minutos. Prueba de nuevo o escríbenos y te ayudamos.",
+  reintentar: "Probar de nuevo",
+  contacto: { label: "Escribirnos", href: "/contacto" } as Cta,
+}
+
 /** Etiqueta accesible del selector de idioma. */
 export const languageSwitchLabel = "Cambiar idioma"
 

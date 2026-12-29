@@ -9,6 +9,7 @@ import { Presentacion, metadataPresentacion, resolverPresentacion } from "./pres
  *
  * Las cuentas en archivo (content/cuentas) se prerenderizan y ganan siempre. Cualquier otro slug se busca en la
  * plataforma al pedirlo, solo si está publicada, y queda en caché (ISR, se revalida a los 60 s, lo marca el fetch).
+ * La plataforma publica acá dos cosas: presentaciones y los planes que salen del quiz (components/plan).
  */
 export const dynamicParams = true
 
@@ -26,5 +27,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PresentacionCuentaPage({ params }: Props) {
   const { lang, cuenta } = await params
-  return <Presentacion p={await resolverPresentacion(lang, cuenta)} />
+  return <Presentacion {...await resolverPresentacion(lang, cuenta)} />
 }

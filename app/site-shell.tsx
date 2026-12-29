@@ -8,14 +8,15 @@ import { JsonLd } from "@/components/json-ld"
 import { LocaleProvider } from "@/components/locale-provider"
 import { organizationSchema } from "@/lib/schema"
 import type { Locale } from "@/lib/i18n"
-import { REGISTRO_SEGUIMIENTO } from "@/lib/informe-flujo"
+import { GA_ID, REGISTRO_SEGUIMIENTO } from "@/lib/informe-flujo"
+import { PAGINA_GA } from "@/lib/medicion"
 import { Seguimiento } from "@/components/seguimiento"
 
 /**
  * Documento completo del sitio (html, scripts, barra, pie). Lo usan el layout de [lang] y la página 404 global.
- * Los trackers (GA4, HubSpot, Clarity, Apollo) no corren en la espera del informe: el layout se prerenderiza sin conocer
- * la ruta, así que cada script se registra en window.__seguimiento (REGISTRO_SEGUIMIENTO) y corre si la ruta lo
- * permite. Si se entra por la espera y se sale con next/link, <Seguimiento /> los carga en la nueva ruta.
+ * No todas las páginas llevan todos los trackers (nivelSeguimiento): el quiz y los planes solo GA4, con la dirección
+ * limpia, las presentaciones por cuenta suman HubSpot, y la espera ninguno. El layout se prerenderiza sin conocer la ruta, así que cada script se registra en
+ * window.__seguimiento (REGISTRO_SEGUIMIENTO) y corre si la ruta lo permite. <Seguimiento /> lo ajusta al navegar.
  */
 export function SiteShell({
   locale,
@@ -32,12 +33,13 @@ export function SiteShell({
           window.__seguimiento.registrar('ga', function () {
           var ga = document.createElement('script');
           ga.async = true;
-          ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-K7MEG32VYH';
+          ga.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_ID}';
           document.head.appendChild(ga);
           window.dataLayer = window.dataLayer || [];
           window.gtag = function gtag(){dataLayer.push(arguments);};
           gtag('js', new Date());
-          gtag('config', 'G-K7MEG32VYH');
+          gtag('set', ${PAGINA_GA});
+          gtag('config', '${GA_ID}');
           });`}
         </Script>
       </head>

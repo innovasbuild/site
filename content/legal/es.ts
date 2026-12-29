@@ -19,7 +19,7 @@ export interface LegalDocument {
 
 export const labels = {
   eyebrow: "Legal",
-  updated: "Última actualización: agosto de 2026",
+  updated: "Última actualización: diciembre de 2026",
   backHome: "← Volver al inicio",
   seeTerms: "Ver Términos y Condiciones",
   seePrivacy: "Ver Política de Privacidad",
@@ -98,6 +98,7 @@ export const privacidad: LegalDocument = {
           ul: [
             `**Proveedores de infraestructura tecnológica:** hosting, bases de datos en la nube y plataformas de automatización (por ejemplo, n8n, Supabase) que operan como encargados del tratamiento bajo acuerdos de confidencialidad.`,
             `**Integraciones contratadas por el cliente:** CRMs u otras herramientas especificadas en el acuerdo de servicio.`,
+            `**Proveedores de modelos de IA y de búsqueda en internet:** cuando pides un informe o un plan, como se explica en la sección 13.`,
             `**Autoridades legales:** cuando sea requerido por ley o resolución judicial.`,
           ],
         },
@@ -178,19 +179,24 @@ export const privacidad: LegalDocument = {
       ],
     },
     {
-      title: "13. Informe de oportunidades",
+      title: "13. Diagnóstico y plan de IA",
       blocks: [
         {
-          p: `Si pides un informe de oportunidades en **innov.as/informe**, tratamos los datos de ese pedido de la siguiente manera.`,
+          p: `Esta sección explica qué hacemos con tus datos cuando pides un informe de oportunidades o un plan de IA en **innov.as/informe**. Algunas partes valen solo si respondes el diagnóstico, y lo aclaramos en cada caso.`,
         },
         {
           ul: [
-            `**Datos que pedimos:** nombre, email de la empresa, empresa, web, rubro, tamaño y una nota opcional.`,
-            `**Lectura de tu web:** para armar el informe con IA leemos la web pública de la empresa: la página de inicio y hasta dos páginas más.`,
-            `**Publicación:** el informe queda publicado en un link, fuera de los buscadores, durante 90 días. Pasado ese plazo se despublica y el link deja de funcionar. De la base de pedidos borramos tu nombre, email, empresa, web y nota. El contenido generado del informe se conserva en los sistemas de INNOV.AS, pero ya no es público.`,
-            `**Pedidos sin confirmar y pedidos con error:** si no confirmas el pedido, lo borramos a las 72 horas. Los pedidos que terminan con error se borran a los 90 días.`,
-            `**CRM:** los datos del pedido quedan en el CRM de INNOV.AS como contacto, empresa y oportunidad comercial, junto con el mensaje que dejaste, y alguien del equipo puede escribirte para ofrecerte una reunión. Se conservan hasta que pidas borrarlos; puedes hacerlo como se explica en la sección 12.`,
-            `**Cookies técnicas:** la página de espera usa dos cookies, \`informe_token\` (15 minutos) e \`informe_id\` (1 día). No cargamos herramientas de medición en esa página.`,
+            `**Datos que pedimos:** nombre, email de la empresa, empresa, web, rubro, tamaño y una nota opcional. Si respondes el diagnóstico, guardamos también tus respuestas, el rubro que escribas si el tuyo no está en la lista, el canal por el que llegaste (por ejemplo, LinkedIn o un email nuestro) y, si el link que abriste traía un código de campaña, ese código.`,
+            `**Confirmación:** te mandamos un email con un link. Hasta que abras ese link y confirmes el pedido, no leemos tu web ni armamos nada. Si pasan 4 horas y no confirmaste, guardamos tus datos y lo que respondiste en nuestro CRM, el sistema donde llevamos los contactos comerciales, para que alguien del equipo te escriba. A las 72 horas borramos el pedido de la base de pedidos, pero la copia del CRM queda.`,
+            `**Lectura de tu web:** leemos páginas públicas del sitio de tu empresa: la de inicio y hasta cuatro más.`,
+            `**Uso de IA:** usamos modelos de IA de otros proveedores. Reciben los datos de tu empresa, la nota y el texto de tu web. En el informe reciben también tu nombre. Si respondes el diagnóstico, reciben parte de tus respuestas, pero no tu nombre. No les enviamos tu email. La IA escribe el informe y una parte del plan. Si no está disponible, recibes una versión más general.`,
+            `**Rubros nuevos:** si respondes el diagnóstico y escribes un rubro que no conocemos, podemos buscar en internet información pública de esa industria. Buscamos a partir de lo que escribiste, sin agregar el nombre de tu empresa ni tus datos. Lo que encontramos queda guardado con el nombre de ese rubro y puede servir para los planes de otras empresas.`,
+            `**Publicación:** el informe o el plan se publica en un link y lo despublicamos a los 90 días. Lleva el nombre de tu empresa. El informe puede incluir lo que escribiste en la nota: no pongas ahí nada confidencial. El plan muestra además parte de tus respuestas. Cualquiera que tenga el link puede verlo. Les pedimos a los buscadores que no lo muestren.`,
+            `**Qué borramos a los 90 días:** despublicamos el informe o el plan, borramos su contenido y sacamos de la base de pedidos tu nombre, email, empresa, web, dominio, nota, el rubro que hayas escrito y el código de campaña. Si un pedido termina con error, lo borramos de la base de pedidos 90 días después de que lo hiciste. Lo que ya esté en el CRM se conserva, como explicamos abajo.`,
+            `**Qué conservamos después:** en nuestro registro interno de actividad queda la dirección del informe o del plan, que lleva el nombre de tu empresa. En la base de pedidos quedan, entre otros datos, el rubro elegido, el tamaño, el idioma, las fechas, los identificadores internos del pedido y, si respondes el diagnóstico, las respuestas que elegiste de una lista y el canal por el que llegaste. Esos datos no son anónimos: con nuestros otros registros se pueden volver a relacionar con tu empresa.`,
+            `**CRM:** guardamos en el CRM de INNOV.AS los datos de tu pedido: nombre, email, empresa, web, rubro (también el que hayas escrito), tamaño, nota y el link al informe o al plan. Si respondes el diagnóstico, también un resumen de tus respuestas. También podemos abrir una oportunidad comercial. Alguien del equipo puede escribirte para ofrecerte una reunión. Estos datos no se borran a los 90 días: los conservamos hasta 24 meses desde la última interacción. Puedes pedir que los borremos antes, como se explica en la sección 12.`,
+            `**Medición:** en el formulario, el diagnóstico y el plan usamos solo Google Analytics. En el informe y en las presentaciones hechas para una empresa usamos también HubSpot, que recibe el título y la dirección completa de la página, con el nombre de la empresa. A Google Analytics no le enviamos tus respuestas, el nombre de tu empresa ni la dirección completa de tu informe o plan. En la página de espera no cargamos ninguna herramienta de medición. Aparte de la medición, al enviar el formulario usamos un control automático contra bots.`,
+            `**Cookies técnicas:** la confirmación y la espera usan dos cookies: **informe_token** (hasta 15 minutos) e **informe_id** (1 día).`,
           ],
         },
       ],

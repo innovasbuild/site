@@ -234,6 +234,12 @@ test("localeRedirect: una URL con vista previa (?vista) no redirige por idioma",
   assert.equal(localeRedirect("/servicios", input), "/en/services")
 })
 
+test("localeRedirect: desde otra página del sitio se respeta el idioma del link", () => {
+  const input = { enLive: true, cookie: "es", userAgent: BROWSER }
+  assert.equal(localeRedirect("/en/services", { ...input, interna: true }), null)
+  assert.equal(localeRedirect("/en/services", { ...input, interna: false }), "/servicios")
+})
+
 test("rutaInternaDeAccion: un POST de server action a la URL pública se reescribe a la ruta interna", async () => {
   const { rutaInternaDeAccion } = await import("../lib/i18n.ts")
   assert.equal(rutaInternaDeAccion("POST", true, "/en/opportunity-report"), "/en/informe")
