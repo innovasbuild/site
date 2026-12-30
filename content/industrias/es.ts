@@ -383,6 +383,376 @@ export const industrias: ContenidoIndustrias = {
         titulo: "Empieza por el diagnóstico de tu empresa",
         texto: "Responde unas preguntas y mira por dónde empezar con IA en tu operación de granos. Después, si quieres, armamos gratis el plan de tu empresa. Si prefieres conversarlo, agenda una reunión."
       }
+    },
+    {
+      clave: "salud",
+      nombre: "Salud",
+      resumen: "Clínicas, sanatorios, centros de diagnóstico, laboratorios, prepagas y obras sociales: el mismo criterio administrativo en todas las sedes.",
+      meta: {
+        titulo: "IA para clínicas, sanatorios y prepagas | INNOV.AS",
+        descripcion: "IA para clínicas, sanatorios, laboratorios y prepagas: turnos, autorizaciones y facturación con un mismo criterio en cada sede, y una persona que decide."
+      },
+      h1: "IA para clínicas, sanatorios y prepagas",
+      respuesta: "En una empresa de salud, INNOV.AS escribe el criterio administrativo que hoy cambia según la sede o la persona que atiende: cómo se da un turno, qué documentación lleva cada autorización y qué se controla antes de facturar. Ese criterio queda en Central IA, y sobre él trabajan skills que preparan respuestas, revisan pedidos y separan las diferencias para que una persona las resuelva. Todo lo clínico lo decide siempre un profesional de la salud.",
+      dolores: {
+        titulo: "Dónde se va el tiempo en una empresa de salud",
+        items: [
+          {
+            titulo: "Los turnos dependen de quién atienda",
+            texto: "Cada profesional tiene sus condiciones, y suelen estar en la memoria de quien lleva la agenda. Cuando se cancela un turno, alguien llama uno por uno para ocupar el lugar mientras el teléfono sigue sonando."
+          },
+          {
+            titulo: "En la otra sede dijeron otra cosa",
+            texto: "Los requisitos y las coberturas se actualizan por mail o por circular, y es común que cada sede se entere en un momento distinto. El paciente recibe dos respuestas para la misma pregunta y vuelve a preguntar."
+          },
+          {
+            titulo: "La autorización vuelve porque falta un papel",
+            texto: "Cada práctica y cada cobertura piden documentación distinta. Si el faltante aparece recién en la revisión, el pedido se devuelve, se arma otra vez y el paciente espera sin saber en qué estado está."
+          },
+          {
+            titulo: "El error se descubre cuando llega el débito",
+            texto: "Prestaciones, autorizaciones y valores de convenio se comparan a mano antes de presentar. Lo que se escapa vuelve como débito semanas después, cuando reconstruir el caso cuesta más."
+          },
+          {
+            titulo: "El convenio lo conoce quien lo negoció",
+            texto: "Las condiciones viven entre anexos, mails y carpetas compartidas. Ante una duda se le pregunta siempre a la misma persona, y quien recién ingresa aprende los circuitos de la misma manera."
+          },
+          {
+            titulo: "Cada sede lleva sus indicadores a su modo",
+            texto: "Ocupación, ausentismo y demoras se juntan de varios sistemas para cada reunión. Si cada sede los calcula distinto, la dirección discute el número antes que la decisión."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Qué procesos administrativos se pueden automatizar en salud",
+        bajada: "Quien atiende y quien financia comparten buena parte del trabajo administrativo. Una skill lo prepara con las reglas escritas de tu institución, y una persona aprueba lo que sale. Las consultas sobre salud pasan siempre a un profesional.",
+        areas: [
+          {
+            nombre: "Turnos y admisión",
+            tareas: [
+              "Dar, confirmar y reprogramar turnos",
+              "Ofrecer los lugares que se liberan",
+              "Enviar indicaciones de preparación ya aprobadas",
+              "Avisar qué documentación hay que llevar"
+            ],
+            skill: "La skill recibe el pedido, aplica las reglas de la especialidad y de la cobertura, y propone horarios. El equipo de turnos resuelve las excepciones. Un síntoma o una urgencia pasan de inmediato a una persona."
+          },
+          {
+            nombre: "Atención a pacientes y afiliados",
+            tareas: [
+              "Consultas sobre trámites, requisitos y coberturas",
+              "Estado de un pedido o de un reintegro",
+              "Clasificación de reclamos y su responsable",
+              "Una misma respuesta para todas las sedes y canales"
+            ],
+            skill: "La skill separa lo administrativo de lo que es sobre salud, busca la información vigente y prepara la respuesta con su fuente a la vista. Una persona de atención la revisa y la envía."
+          },
+          {
+            nombre: "Autorizaciones y auditoría",
+            tareas: [
+              "Control de la documentación según práctica y cobertura",
+              "Búsqueda de la norma vigente",
+              "Resumen del pedido para quien decide",
+              "Registro del motivo de cada decisión"
+            ],
+            skill: "Quien presenta el pedido sabe qué falta antes de enviarlo, y quien lo recibe lo ve completo y con la norma al lado. Autorizar o rechazar lo decide una persona autorizada, y los casos clínicos van a auditoría médica."
+          },
+          {
+            nombre: "Facturación y convenios",
+            tareas: [
+              "Cruce de prestaciones, autorizaciones y códigos",
+              "Control de valores según el convenio vigente",
+              "Documentación que acompaña cada presentación",
+              "Seguimiento de débitos y sus motivos"
+            ],
+            skill: "Antes de cada presentación, la skill compara prestación por prestación con las condiciones del convenio y separa las que tienen diferencias, con el motivo de cada una. Facturación corrige y aprueba lo que se presenta."
+          },
+          {
+            nombre: "Dirección y sedes",
+            tareas: [
+              "Indicadores calculados igual en todas las sedes",
+              "Resumen de desvíos para cada reunión",
+              "Consulta de procedimientos y circulares vigentes",
+              "Guía de circuitos para quien ingresa"
+            ],
+            skill: "La skill reúne los totales de cada sede, los calcula con una sola definición y prepara el resumen de lo que cambió. Trabaja con totales, sin datos de pacientes, y la dirección define qué se hace y quién responde."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills en marcha",
+        titulo: "El trabajo administrativo llega preparado",
+        rotulo: "Ejemplo ilustrativo · datos inventados",
+        nota: "Y si alguien necesita algo puntual, como qué documentación pide un convenio para una práctica, se lo pregunta a Central IA.",
+        rotulos: {
+          enMarcha: "En marcha",
+          listo: "Listo",
+          antes: "Antes",
+          ahora: "Ahora"
+        },
+        skills: [
+          {
+            pestana: "Facturación",
+            nombre: "Control antes de presentar",
+            disparador: "Tres días antes de cada presentación",
+            pasos: [
+              "Toma las prestaciones del período",
+              "Las cruza con sus autorizaciones y códigos",
+              "Compara los valores con el convenio",
+              "Separa las que tienen diferencias"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "Listas para presentar",
+                    valor: 94
+                  },
+                  {
+                    etiqueta: "Con diferencia",
+                    valor: 6
+                  }
+                ]
+              },
+              {
+                texto: "72 prestaciones para corregir, con el motivo de cada una."
+              },
+              {
+                acciones: {
+                  si: "Enviar a facturación",
+                  no: "Revisar",
+                  hecho: "En manos de facturación",
+                  descartado: "Quedan para revisar"
+                }
+              },
+              {
+                fuente: "Convenio vigente, condiciones aprobadas por la gerencia"
+              }
+            ],
+            antes: "60 horas por mes",
+            ahora: "12 horas de revisión"
+          },
+          {
+            pestana: "Autorizaciones",
+            nombre: "Pedido listo para decidir",
+            disparador: "Cuando entra un pedido",
+            pasos: [
+              "Reconoce la práctica y la cobertura",
+              "Controla la documentación",
+              "Busca la norma vigente",
+              "Prepara el resumen para quien decide"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Práctica",
+                    "Resonancia de rodilla"
+                  ],
+                  [
+                    "Documentación",
+                    "3 de 4 requisitos"
+                  ],
+                  [
+                    "Falta",
+                    "Informe del estudio previo"
+                  ]
+                ]
+              },
+              {
+                acciones: {
+                  si: "Pedir lo que falta",
+                  no: "Revisar",
+                  hecho: "Pedido enviado",
+                  descartado: "Pasa a una persona del equipo"
+                }
+              },
+              {
+                fuente: "Requisitos por práctica, versión aprobada por auditoría médica"
+              }
+            ],
+            antes: "20 minutos por pedido",
+            ahora: "5 minutos de revisión"
+          },
+          {
+            pestana: "Turnos",
+            nombre: "Lugares que se liberan",
+            disparador: "Cuando se cancela un turno",
+            pasos: [
+              "Detecta el lugar libre",
+              "Lee las reglas de la especialidad",
+              "Busca en la lista de espera",
+              "Prepara el mensaje aprobado"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Lugar libre",
+                    "Jueves 10:30, cardiología"
+                  ],
+                  [
+                    "En lista de espera",
+                    "4 personas"
+                  ],
+                  [
+                    "Orden",
+                    "Por fecha de pedido"
+                  ]
+                ]
+              },
+              {
+                acciones: {
+                  si: "Ofrecer el lugar",
+                  no: "Editar",
+                  hecho: "Ofrecido a la primera persona",
+                  descartado: "En edición"
+                }
+              }
+            ],
+            antes: "15 minutos de llamados",
+            ahora: "1 minuto para aprobar"
+          },
+          {
+            pestana: "Sedes",
+            nombre: "Resumen semanal de sedes",
+            disparador: "Los lunes a las 7:00",
+            pasos: [
+              "Reúne los totales de cada sede",
+              "Controla que estén completos",
+              "Calcula con la misma definición",
+              "Señala lo que se apartó"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Sede Norte",
+                    "Ausentismo 18%, sube 5 puntos"
+                  ],
+                  [
+                    "Sede Centro",
+                    "Dentro de lo esperado"
+                  ],
+                  [
+                    "Para decidir",
+                    "Recordatorios en Sede Norte"
+                  ]
+                ]
+              },
+              {
+                archivo: "Resumen de sedes · semana 49.pdf"
+              },
+              {
+                acciones: {
+                  si: "Enviar a la dirección",
+                  no: "Editar",
+                  hecho: "Enviado",
+                  descartado: "En edición"
+                }
+              }
+            ],
+            antes: "8 horas por semana",
+            ahora: "30 minutos de lectura"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisiones que dejan de cambiar según la sede",
+        bajada: "Escuchamos a quienes resuelven estos casos todos los días. La dirección aprueba el criterio, queda escrito con un responsable y todas las sedes parten de lo mismo.",
+        rotuloHoy: "Hoy",
+        rotuloCon: "Con Central IA",
+        items: [
+          {
+            titulo: "Qué mensaje atiende una persona de inmediato",
+            hoy: "Lo reconoce quien está en el teléfono, según su experiencia.",
+            con: "La lista de casos que siempre van a una persona está escrita y la aprobó un profesional de la salud."
+          },
+          {
+            titulo: "Cuándo un pedido de autorización está completo",
+            hoy: "Cada persona controla lo que recuerda de esa cobertura.",
+            con: "Los requisitos de cada práctica están a la vista. El faltante se pide al principio y la decisión queda en quien está autorizado."
+          },
+          {
+            titulo: "Qué diferencia se corrige antes de facturar",
+            hoy: "Depende del tiempo que haya antes del cierre y de quién revise.",
+            con: "Los controles de cada convenio están escritos. Facturación recibe las diferencias explicadas y decide qué se presenta."
+          },
+          {
+            titulo: "Qué condición vale para cada convenio",
+            hoy: "Se busca el último mail o se le pregunta a quien lo negoció.",
+            con: "Hay una versión vigente, con responsable y con permisos sobre quién ve los valores."
+          },
+          {
+            titulo: "Qué desvío de una sede necesita una decisión",
+            hoy: "Se nota en la reunión mensual, si los números de las sedes se pueden comparar.",
+            con: "Cada indicador tiene una sola definición y un margen acordado. La dirección recibe lo que se salió de ese margen."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "Cómo se implementa en una institución de salud",
+        texto: "Empezamos por tareas que se pueden ordenar sin datos de pacientes: reglas de agenda, requisitos por práctica, convenios y procedimientos. Escuchamos a quienes trabajan en turnos, autorizaciones y facturación, y escribimos el criterio con ellos. La dirección aprueba lo administrativo y la dirección médica, lo que toca a la atención. Antes de conectar un sistema con datos de pacientes se definen los permisos con las áreas legal y de sistemas.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: qué área y qué sede conviene tomar primero, y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+          },
+          {
+            titulo: "Ola 0",
+            texto: "Tres meses. El brain con las reglas de un área, los permisos por persona, área y sede, y un primer circuito funcionando, por ejemplo la consulta de convenios o los turnos de una especialidad."
+          },
+          {
+            titulo: "Ola 1",
+            texto: "Tres meses más para el frente que marque el Radar, por ejemplo la documentación de las autorizaciones y el control previo de un convenio, con los débitos medidos mes a mes."
+          },
+          {
+            titulo: "Ola 2",
+            texto: "Tres meses más para llevar lo que funcionó a otras sedes y convenios, y sumar los indicadores comparables para la dirección."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Preguntas frecuentes",
+        items: [
+          {
+            pregunta: "¿Qué pasa con los datos de los pacientes?",
+            respuesta: "Los datos de salud son sensibles, y por eso el trabajo empieza por tareas que no los necesitan. Cuando un proceso los requiere, los permisos se definen antes con tus áreas legal y de sistemas. Cada persona ve solo lo que le corresponde por su rol, su área y su sede, y lo que hace cada skill queda registrado."
+          },
+          {
+            pregunta: "¿La IA diagnostica o indica tratamientos?",
+            respuesta: "Las skills se ocupan del trabajo administrativo: turnos, documentación, facturación, convenios e indicadores. El diagnóstico, el tratamiento y cualquier consulta sobre salud quedan siempre en manos de un profesional."
+          },
+          {
+            pregunta: "¿Puede aprobar o rechazar una autorización?",
+            respuesta: "La decisión la toma siempre una persona autorizada. La skill controla que el pedido esté completo, muestra la norma vigente y prepara un resumen. Los casos clínicos los ve un auditor médico, y el motivo de cada decisión queda escrito."
+          },
+          {
+            pregunta: "¿Se conecta con nuestro sistema de turnos y la historia clínica?",
+            respuesta: "Central IA trabaja con los sistemas que ya usas, como el de turnos, el de facturación, el mail y los archivos compartidos. En el Radar se revisa cuáles conviene conectar y con qué permisos. La historia clínica se conecta solo si el proceso la necesita y tu institución lo aprueba."
+          },
+          {
+            pregunta: "¿Reemplaza a las personas de recepción o de turnos?",
+            respuesta: "Las skills toman los pedidos que se resuelven con una regla, como reprogramar un turno o avisar qué documentación llevar. El equipo de recepción se dedica a las personas que necesitan ayuda y a los casos que salen de la regla."
+          },
+          {
+            pregunta: "¿Sirve para una clínica y también para una prepaga?",
+            respuesta: "Sí. Una clínica, un sanatorio o un laboratorio suele empezar por turnos o por el control antes de facturar. Una prepaga o una obra social, por las consultas de afiliados o las autorizaciones. El método es el mismo y las reglas son las de cada institución."
+          },
+          {
+            pregunta: "¿Hay que empezar en todas las sedes a la vez?",
+            respuesta: "Conviene empezar por un área, una sede o un convenio. La Ola 0 dura tres meses y termina con un primer circuito funcionando. Con ese resultado a la vista se decide a qué sede llevarlo después."
+          },
+          {
+            pregunta: "¿Cuánto cuesta empezar?",
+            respuesta: "El diagnóstico en línea es gratis. El primer paso de trabajo es el Radar: tres o cuatro horas con la dirección y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Empieza por el diagnóstico de tu institución",
+        texto: "Responde unas preguntas, sin cargar datos de pacientes, y mira por dónde empezar con IA en la gestión de tu institución. Después, si quieres, armamos gratis tu plan. Si prefieres conversarlo, agenda una reunión."
+      }
     }
   ],
 }

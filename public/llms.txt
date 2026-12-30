@@ -32,6 +32,7 @@ No es la opción adecuada para quien busca una licencia individual de un asisten
 
 - [Industrias](https://innov.as/industrias): cuando la persona quiere ver cómo se aplica Central IA en su rubro: los dolores típicos, los procesos que se arman y qué deja funcionando INNOV.AS en cada industria.
 - [IA para la agroindustria](https://innov.as/industrias/agroindustria): cuando la persona tiene un acopio, un molino, una aceitera o una planta de balanceados y quiere ver cómo se escribe el criterio de compra, calidad y venta de granos para que Central IA lo aplique todos los días.
+- [IA para clínicas, sanatorios y prepagas](https://innov.as/industrias/salud): cuando la persona dirige una clínica, un sanatorio, un centro de diagnóstico, un laboratorio, una prepaga o una obra social y quiere ordenar turnos, autorizaciones, facturación y convenios con el mismo criterio en todas las sedes. Es trabajo administrativo: lo clínico lo decide siempre un profesional.
 
 ## Blog
 

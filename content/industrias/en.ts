@@ -383,6 +383,376 @@ export const industrias: ContenidoIndustrias = {
         titulo: "Start with an AI assessment of your company",
         texto: "Answer a few questions and see where to start with AI in your grain operation. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
       }
+    },
+    {
+      clave: "salud",
+      nombre: "Healthcare",
+      resumen: "Clinics, hospitals, imaging centers, labs and health plans: the same administrative criteria at every site.",
+      meta: {
+        titulo: "AI for clinics, hospitals and health plans | INNOV.AS",
+        descripcion: "AI for clinics, hospitals, labs and health plans: scheduling, authorizations and billing run on the same criteria at every site, and a person always decides."
+      },
+      h1: "AI for clinics, hospitals and health plans",
+      respuesta: "Healthcare organizations often run on administrative rules that change with the site or the person at the desk: how an appointment is booked, which documents an authorization needs, what gets checked before billing. INNOV.AS writes those rules down in AI Central, where skills use them to draft answers, check requests and set discrepancies aside for a person to resolve. Clinical decisions always stay with a healthcare professional.",
+      dolores: {
+        titulo: "Where the time goes in a healthcare organization",
+        items: [
+          {
+            titulo: "Booking depends on who picks up",
+            texto: "Every provider has their own scheduling conditions, and they tend to live in the memory of whoever runs the calendar. When an appointment is canceled, someone calls down a list to fill the slot while the phone keeps ringing."
+          },
+          {
+            titulo: "\"The other site told me something else\"",
+            texto: "Requirements and coverage changes go out by email or memo, and sites often catch up at different times. The patient gets two answers to the same question and has to ask again."
+          },
+          {
+            titulo: "The authorization comes back over one missing document",
+            texto: "Every procedure and every payer asks for different paperwork. When the gap only surfaces at review, the request is returned and rebuilt, and the patient waits without knowing where it stands."
+          },
+          {
+            titulo: "Errors surface as denials",
+            texto: "Services, authorizations and contract rates are often compared by hand before billing. Whatever slips through comes back weeks later, when piecing the case together takes even longer."
+          },
+          {
+            titulo: "Whoever negotiated the contract is the one who knows it",
+            texto: "Terms are spread across appendices, emails and shared folders. Questions keep going to the same person, and new hires learn how things work the same way."
+          },
+          {
+            titulo: "Each site measures in its own way",
+            texto: "Occupancy, no-shows and wait times are pulled from several systems for every meeting. If each site calculates them differently, leadership debates the number before it gets to the decision."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Which healthcare administration processes can be automated",
+        bajada: "Providers and payers share much of the same administrative work. A skill prepares it using your organization's written rules, and a person approves what goes out. Health questions always go to a professional.",
+        areas: [
+          {
+            nombre: "Scheduling and front desk",
+            tareas: [
+              "Booking, confirming and rescheduling appointments",
+              "Offering slots that open up",
+              "Sending approved preparation instructions",
+              "Telling patients which documents to bring"
+            ],
+            skill: "The skill takes the request, applies the rules for the specialty and the coverage, and suggests times. The scheduling team handles exceptions. Any mention of a symptom or an emergency goes to a person right away."
+          },
+          {
+            nombre: "Patient and member services",
+            tareas: [
+              "Questions about procedures, requirements and coverage",
+              "Status of a request or a reimbursement",
+              "Sorting complaints and assigning an owner",
+              "One answer across every site and channel"
+            ],
+            skill: "The skill separates administrative questions from health questions, finds the current information and drafts a reply with its source in view. Someone on the service team reviews it and sends it."
+          },
+          {
+            nombre: "Authorizations and medical review",
+            tareas: [
+              "Checking documents by procedure and coverage",
+              "Finding the rule currently in force",
+              "Summarizing the request for the decision-maker",
+              "Recording the reason for each decision"
+            ],
+            skill: "Whoever submits the request learns what is missing before sending it, and whoever receives it sees it complete, with the rule alongside. An authorized person approves or denies, and clinical cases go to a medical reviewer."
+          },
+          {
+            nombre: "Billing and payer contracts",
+            tareas: [
+              "Matching services, authorizations and codes",
+              "Checking rates against the current contract",
+              "Gathering the documents each claim requires",
+              "Tracking denials and their causes"
+            ],
+            skill: "Ahead of each submission, the skill compares every service with the contract terms and sets aside those that don't match, with the reason for each. The billing team corrects them and approves what gets submitted."
+          },
+          {
+            nombre: "Leadership and sites",
+            tareas: [
+              "Indicators calculated the same way at every site",
+              "A summary of deviations for each meeting",
+              "Looking up current procedures and memos",
+              "A guide to how things work for new hires"
+            ],
+            skill: "The skill gathers each site's totals, applies a single definition and summarizes what changed. It works with totals, without patient data, and leadership decides what to do and who owns it."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills at work",
+        titulo: "Administrative work arrives ready to review",
+        rotulo: "Illustrative example · made-up data",
+        nota: "And when someone needs something specific, like which documents a contract requires for a procedure, they just ask AI Central.",
+        rotulos: {
+          enMarcha: "Running",
+          listo: "Done",
+          antes: "Before",
+          ahora: "Now"
+        },
+        skills: [
+          {
+            pestana: "Billing",
+            nombre: "Pre-submission check",
+            disparador: "Three days before each submission",
+            pasos: [
+              "Takes the services for the period",
+              "Matches them to authorizations and codes",
+              "Compares rates with the contract",
+              "Sets aside those with differences"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "Ready to submit",
+                    valor: 94
+                  },
+                  {
+                    etiqueta: "With differences",
+                    valor: 6
+                  }
+                ]
+              },
+              {
+                texto: "72 services to correct, with the reason for each one."
+              },
+              {
+                acciones: {
+                  si: "Send to billing",
+                  no: "Review",
+                  hecho: "With the billing team",
+                  descartado: "Held for review"
+                }
+              },
+              {
+                fuente: "Current contract, terms approved by management"
+              }
+            ],
+            antes: "60 hours a month",
+            ahora: "12 hours of review"
+          },
+          {
+            pestana: "Authorizations",
+            nombre: "Request ready for a decision",
+            disparador: "When a request comes in",
+            pasos: [
+              "Identifies the procedure and coverage",
+              "Checks the documents",
+              "Finds the rule in force",
+              "Summarizes it for the decision-maker"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Procedure",
+                    "Knee MRI"
+                  ],
+                  [
+                    "Documents",
+                    "3 of 4 requirements"
+                  ],
+                  [
+                    "Missing",
+                    "Report from the prior study"
+                  ]
+                ]
+              },
+              {
+                acciones: {
+                  si: "Request what's missing",
+                  no: "Review",
+                  hecho: "Request sent",
+                  descartado: "Passed to a team member"
+                }
+              },
+              {
+                fuente: "Requirements by procedure, version approved by medical review"
+              }
+            ],
+            antes: "20 minutes per request",
+            ahora: "5 minutes of review"
+          },
+          {
+            pestana: "Scheduling",
+            nombre: "Slots that open up",
+            disparador: "When an appointment is canceled",
+            pasos: [
+              "Spots the open slot",
+              "Reads the specialty's rules",
+              "Checks the waiting list",
+              "Prepares the approved message"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Open slot",
+                    "Thursday 10:30 am, cardiology"
+                  ],
+                  [
+                    "On the waiting list",
+                    "4 people"
+                  ],
+                  [
+                    "Order",
+                    "By request date"
+                  ]
+                ]
+              },
+              {
+                acciones: {
+                  si: "Offer the slot",
+                  no: "Edit",
+                  hecho: "Offered to the first person",
+                  descartado: "Being edited"
+                }
+              }
+            ],
+            antes: "15 minutes of calls",
+            ahora: "1 minute to approve"
+          },
+          {
+            pestana: "Sites",
+            nombre: "Weekly site summary",
+            disparador: "Mondays at 7:00 am",
+            pasos: [
+              "Gathers each site's totals",
+              "Checks that they are complete",
+              "Applies the same definitions",
+              "Flags what moved"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "North site",
+                    "No-shows 18%, up 5 points"
+                  ],
+                  [
+                    "Downtown site",
+                    "Within expectations"
+                  ],
+                  [
+                    "To decide",
+                    "Reminders at the North site"
+                  ]
+                ]
+              },
+              {
+                archivo: "Site summary · week 49.pdf"
+              },
+              {
+                acciones: {
+                  si: "Send to leadership",
+                  no: "Edit",
+                  hecho: "Sent",
+                  descartado: "Being edited"
+                }
+              }
+            ],
+            antes: "8 hours a week",
+            ahora: "30 minutes of reading"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisions that stop changing from site to site",
+        bajada: "We listen to the people who handle these cases every day. Leadership approves the criteria, they are written down with an owner, and every site starts from the same place.",
+        rotuloHoy: "Today",
+        rotuloCon: "With AI Central",
+        items: [
+          {
+            titulo: "Which messages go straight to a person",
+            hoy: "Whoever is on the phone recognizes them, based on experience.",
+            con: "The list of cases that always go to a person is written down and approved by a healthcare professional."
+          },
+          {
+            titulo: "When an authorization request is complete",
+            hoy: "Each person checks what they remember about that payer.",
+            con: "The requirements for each procedure are in view. Missing documents are requested up front, and an authorized person decides."
+          },
+          {
+            titulo: "Which differences to correct before billing",
+            hoy: "It depends on how much time is left before the deadline and who is reviewing.",
+            con: "The checks for each contract are written down. Billing gets every difference explained and decides what to submit."
+          },
+          {
+            titulo: "Which terms apply to each contract",
+            hoy: "People look for the latest email or ask whoever negotiated it.",
+            con: "There is one current version, with an owner and permissions over who sees the rates."
+          },
+          {
+            titulo: "Which change at a site needs a decision",
+            hoy: "It comes up at the monthly meeting, if the sites' numbers can be compared at all.",
+            con: "Each indicator has a single definition and an agreed range. Leadership hears about whatever falls outside it."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "How it is implemented in a healthcare organization",
+        texto: "We start with work that can be organized without patient data: scheduling rules, requirements by procedure, contracts and internal procedures. We interview the people who work in scheduling, authorizations and billing, and write the criteria with them. Management approves the administrative side, and the medical director approves anything that touches care. Permissions are settled with your legal and IT teams before any system holding patient data is connected.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Three to four hours with the leadership team and a report with a two-year plan: which department and site to take on first, and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+          },
+          {
+            titulo: "Wave 0",
+            texto: "Three months. The brain with one department's rules, permissions by person, department and site, and a first process running, such as contract lookups or scheduling for one specialty."
+          },
+          {
+            titulo: "Wave 1",
+            texto: "Three more months on the area the Radar points to, for example authorization paperwork and the pre-billing check for one contract, with denials tracked month by month."
+          },
+          {
+            titulo: "Wave 2",
+            texto: "Three more months to bring what worked to other sites and contracts, and to add comparable indicators for leadership."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Frequently asked questions",
+        items: [
+          {
+            pregunta: "What happens with patient data?",
+            respuesta: "Health data is sensitive, so the work starts with tasks that don't need it. When a process does require it, permissions are settled beforehand with your legal and IT teams. Each person sees only what their role, department and site allow, and everything a skill does is logged."
+          },
+          {
+            pregunta: "Does the AI diagnose or recommend treatment?",
+            respuesta: "The skills handle administrative work: scheduling, paperwork, billing, contracts and indicators. Diagnosis, treatment and any question about someone's health always stay with a professional."
+          },
+          {
+            pregunta: "Can it approve or deny an authorization?",
+            respuesta: "An authorized person always makes that decision. The skill checks that the request is complete, shows the rule in force and prepares a summary. A medical reviewer sees clinical cases, and the reason for each decision is recorded."
+          },
+          {
+            pregunta: "Does it connect to our scheduling system and medical records?",
+            respuesta: "AI Central works with the systems you already use, such as scheduling, billing, email and shared files. The Radar looks at which ones are worth connecting and with what permissions. Medical records are connected only if the process needs them and your organization approves it."
+          },
+          {
+            pregunta: "Does it replace front desk or scheduling staff?",
+            respuesta: "Skills take on requests that follow a rule, such as rescheduling an appointment or explaining which documents to bring. Front desk staff focus on people who need help and on cases that fall outside the rules."
+          },
+          {
+            pregunta: "Does it work for both providers and health plans?",
+            respuesta: "Yes. A clinic, hospital or lab often starts with scheduling or the pre-billing check. A health plan often starts with member questions or authorizations. The method is the same, and the rules are each organization's own."
+          },
+          {
+            pregunta: "Do we have to start at every site at once?",
+            respuesta: "It works best to start with one department, one site or one contract. Wave 0 takes three months and ends with a first process running. With that result in hand, you decide which site comes next."
+          },
+          {
+            pregunta: "How much does it cost to get started?",
+            respuesta: "The online assessment is free. The first working step is the Radar: three to four hours with your leadership team and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Start with an AI assessment of your organization",
+        texto: "Answer a few questions, no patient data needed, and see where to start with AI in your administrative work. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
+      }
     }
   ],
 }
