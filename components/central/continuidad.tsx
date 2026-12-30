@@ -12,7 +12,7 @@ const DURACION = 8000
 /** Una persona del esquema: círculo con la inicial, nombre y rol. */
 function Persona({ nombre, rol, estado }: { nombre: string; rol: string; estado: "activa" | "fuera" | "espera" }) {
   return (
-    <div className={cn("flex w-20 flex-col items-center text-center transition-opacity duration-700 sm:w-24", estado !== "activa" && "opacity-35")}>
+    <div className={cn("flex w-16 flex-col items-center text-center transition-opacity duration-700 sm:w-24", estado !== "activa" && "opacity-35")}>
       <span
         className={cn(
           "flex size-14 items-center justify-center rounded-full font-display text-2xl text-on-brand transition-colors duration-700 sm:size-16",
@@ -30,7 +30,7 @@ function Persona({ nombre, rol, estado }: { nombre: string; rol: string; estado:
 /** Tramo entre una persona y el Brain; con `fluye`, pasan puntos en el sentido de la flecha. */
 function Tramo({ fluye, cortado }: { fluye: boolean; cortado?: boolean }) {
   return (
-    <div className="relative mx-1 h-6 min-w-6 flex-1 self-start mt-5 sm:mt-6">
+    <div className="relative mx-1 h-6 w-4 shrink-0 self-start mt-5 sm:mt-6 sm:w-auto sm:min-w-6 sm:flex-1">
       <span
         className={cn(
           "absolute top-1/2 right-0 left-0 border-t transition-colors duration-700",
@@ -134,7 +134,7 @@ export function Continuidad() {
             </div>
           </div>
 
-          <div className="flex items-center rounded-[20px] border border-line bg-paper p-5 sm:p-8" aria-hidden>
+          <div className="flex items-center rounded-[20px] border border-line bg-paper p-3 sm:p-8" aria-hidden>
             <div className="flex w-full items-start">
               <Persona nombre={p.sale} rol={p.saleRol} estado={fase === 0 ? "activa" : "fuera"} />
               <Tramo fluye={fase === 0} cortado={fase > 0} />
