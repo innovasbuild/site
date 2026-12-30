@@ -1,11 +1,15 @@
 "use client"
 
 import { useEffect, useRef, useState, type MouseEvent } from "react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
 import { Arrow, ArrowText } from "@/components/arrow"
 import { ArrowList } from "@/components/arrow-list"
 import { useLocale } from "@/components/locale-provider"
+import { Contacto } from "@/components/quiz/contacto"
 import { ConAcento, Pregunta } from "@/components/quiz/pregunta"
 import { Resultado } from "@/components/quiz/resultado"
+import { contactoFormSchema, type ContactoValues } from "@/content/informe"
 import { fichaDe, quiz } from "@/content/quiz"
 import { hayQueRecargar } from "@/lib/informe-flujo"
 import { PREGUNTAS, guardar, leerLink, primeraSinResponder, recuperar, responder, type PreguntaId, type Respuestas } from "@/lib/quiz"
@@ -43,6 +47,14 @@ export function Quiz() {
   const [avanzando, setAvanzando] = useState(false)
   /** Si la persona ya cambió de pantalla: al cargar no se anima ni se mueve el foco. */
   const [movida, setMovida] = useState(false)
+  /** Solo en memoria: el contacto no se guarda con el avance. Los errores se enfocan en <Contacto />. */
+  const contacto = useForm<ContactoValues>({
+    resolver: zodResolver(contactoFormSchema(locale)),
+    defaultValues: { nombre: "", email: "", empresa: "", web: "" },
+    shouldFocusError: false,
+  })
+  const enviando = contacto.formState.isSubmitting
+  const [enviadoA, setEnviadoA] = useState<string | null>(null)
   const espera = useRef<ReturnType<typeof setTimeout> | null>(null)
   /** Cuándo y dónde fue el último clic que cambió de pantalla. */
   const ultimoClic = useRef({ t: -DOBLE_CLIC_MS, x: 0, y: 0 })
@@ -71,11 +83,12 @@ export function Quiz() {
   useEffect(() => {
     if (!listo || !respuestas.rubro) return
     try {
-      sessionStorage.setItem(CLAVE, guardar(respuestas, pantalla === "resultado" ? "nota" : pantalla))
+      if (enviadoA) sessionStorage.removeItem(CLAVE)
+      else sessionStorage.setItem(CLAVE, guardar(respuestas, pantalla === "resultado" ? "nota" : pantalla))
     } catch {
       // Sin almacenamiento el quiz funciona igual; solo no retoma al recargar.
     }
-  }, [listo, respuestas, pantalla])
+  }, [listo, respuestas, pantalla, enviadoA])
 
   useEffect(() => {
     if (!movida) return
@@ -143,7 +156,7 @@ export function Quiz() {
   }
 
   const volver = () => {
-    if (espera.current) return
+    if (espera.current || enviando) return
     marcarClic()
     ir(pantalla === "resultado" ? "nota" : PREGUNTAS[PREGUNTAS.indexOf(pantalla) - 1])
   }
@@ -154,11 +167,13 @@ export function Quiz() {
   const cabecera = (
     <div className="mb-8">
       <div className={cn("flex items-center justify-between gap-6", esPortada ? "pb-3" : "min-h-12")}>
-        {!esPortada && (
+        {/* Con el pedido enviado no hay a qué volver. */}
+        {!esPortada && !enviadoA && (
           <button
             type="button"
             onClick={volver}
-            className="-ml-2 min-h-12 px-2 text-base font-bold text-teal underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-teal"
+            disabled={enviando}
+            className="-ml-2 min-h-12 px-2 text-base font-bold text-teal underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-teal disabled:opacity-50"
           >
             <Arrow className="mr-1 rotate-180" /> {recorrido.volver}
           </button>
@@ -241,7 +256,11 @@ export function Quiz() {
       ) : (
         <div className={cn("mx-auto px-6 pt-8 pb-16 lg:pt-12 lg:pb-20", pantalla === "resultado" ? "max-w-6xl" : "min-h-[48rem] max-w-3xl")}>
           {cabecera}
-          {pregunta || <Resultado respuestas={respuestas} locale={locale} tituloRef={tituloRef} />}
+          {pregunta || (
+            <Resultado respuestas={respuestas} locale={locale} tituloRef={tituloRef}>
+              <Contacto respuestas={respuestas} locale={locale} form={contacto} enviadoA={enviadoA} onEnviado={setEnviadoA} />
+            </Resultado>
+          )}
         </div>
       )}
     </section>

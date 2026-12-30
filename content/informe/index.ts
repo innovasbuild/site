@@ -1,6 +1,7 @@
 // Con extensiones .ts y sin alias "@/": así los tests cargan el esquema directo con node.
 import { z } from "zod"
 import type { Locale } from "../../lib/i18n.ts"
+import { quiz } from "../quiz/index.ts"
 import type { Widen } from "../types.ts"
 import * as es from "./es.ts"
 import * as en from "./en.ts"
@@ -39,7 +40,9 @@ const esUrlHttp = (valor: string) => {
   }
 }
 
-const crearEsquema = (m: typeof es.formErrors) =>
+type Mensajes = typeof es.formErrors
+
+const crearContacto = (m: Pick<Mensajes, keyof Mensajes & `${"nombre" | "email" | "empresa" | "web"}${string}`>) =>
   z.object({
     nombre: z
       .string()
@@ -67,11 +70,20 @@ const crearEsquema = (m: typeof es.formErrors) =>
       .transform(normalizarWeb)
       .refine((v) => v === "" || /^https?:\/\//i.test(v), m.webHttp)
       .refine((v) => !/^https?:\/\//i.test(v) || esUrlHttp(v), m.webInvalida),
+  })
+
+const crearEsquema = (m: Mensajes) =>
+  crearContacto(m).extend({
     rubro: z.enum(RUBROS, { errorMap: () => ({ message: m.opcionRequerida }) }),
     tamano: z.string().min(1, m.opcionRequerida).max(60, m.opcionRequerida),
     nota: z.string().trim().max(500, m.notaLarga).optional().or(z.literal("")),
   })
 
 export const informeFormSchema = (locale: Locale) => crearEsquema(informe[locale].formErrors)
+
+/** Los datos de contacto del quiz: las mismas reglas, con sus mensajes. */
+export const contactoFormSchema = (locale: Locale) => crearContacto(quiz[locale].errores)
+
+export type ContactoValues = z.infer<ReturnType<typeof crearContacto>>
 
 export type InformeFormValues = z.infer<ReturnType<typeof crearEsquema>>

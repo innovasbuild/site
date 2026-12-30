@@ -74,6 +74,9 @@ export type Respuestas = Partial<{
   nota: string
 }>
 
+/** Las respuestas de un quiz terminado: solo los textos libres pueden faltar. */
+export type RespuestasCompletas = Required<Omit<Respuestas, "rubroTexto" | "nota">> & Pick<Respuestas, "rubroTexto" | "nota">
+
 const TAREA = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const CODIGO = /^[A-Za-z0-9_-]{1,64}$/
 const CON_LINK = /:\/\/|www\.|[@<>]/i
@@ -176,15 +179,47 @@ export function recuperar(
   return { respuestas, pregunta: adelantada ? falta : pregunta }
 }
 
+/**
+ * Las respuestas para el pedido, desde algo que mandó el navegador: null si falta una obligatoria o alguna no vale. Los
+ * textos libres salen recortados, sin los vacíos, y rubroTexto solo con "otro".
+ */
+export function completas(r: unknown, tareasDe: (rubro: Rubro) => readonly string[]): RespuestasCompletas | null {
+  if (!esObjeto(r)) return null
+  let limpias: Respuestas = {}
+  // En el orden de PREGUNTAS: el rubro entra antes que la tarea, así no la borra.
+  for (const id of PREGUNTAS) {
+    if (id === "nota" && r.nota === undefined) continue
+    if (!esValida(id, r[id])) return null
+    limpias = responder(limpias, id, r[id])
+  }
+  const { rubro, tarea, nota } = limpias as RespuestasCompletas
+  if (!tareasDe(rubro).includes(tarea)) return null
+  if (rubro === "otro") {
+    if (!esRubroTexto(r.rubroTexto)) return null
+    limpias.rubroTexto = r.rubroTexto.trim()
+  }
+  limpias.nota = nota?.trim()
+  if (!limpias.nota) delete limpias.nota
+  return limpias as RespuestasCompletas
+}
+
+export type Link = { origen: Origen | null; codigo: string | null }
+
+/** El origen y el código de un link, con null en lo que no se conoce. */
+export function limpiarLink(link: unknown): Link {
+  const { origen, codigo } = esObjeto(link) ? link : {}
+  return {
+    origen: esDe(ORIGENES, origen) ? origen : null,
+    codigo: typeof codigo === "string" && CODIGO.test(codigo) ? codigo : null,
+  }
+}
+
 /** Lo que trae el link de entrada. Lo desconocido se ignora y un parámetro repetido vale la primera vez. */
-export function leerLink(search: string): { rubro: Rubro | null; origen: Origen | null; codigo: string | null } {
+export function leerLink(search: string): Link & { rubro: Rubro | null } {
   const params = new URLSearchParams(search)
   const rubro = params.get("rubro")
-  const origen = params.get("origen")
-  const codigo = params.get("c")
   return {
     rubro: esDe(RUBROS, rubro) ? rubro : null,
-    origen: esDe(ORIGENES, origen) ? origen : null,
-    codigo: codigo !== null && CODIGO.test(codigo) ? codigo : null,
+    ...limpiarLink({ origen: params.get("origen"), codigo: params.get("c") }),
   }
 }

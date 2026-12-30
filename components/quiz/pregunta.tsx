@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
 
 const NOTA_MAX = 500
 
-const botonPrimario =
+export const botonPrimario =
   "min-h-12 rounded-full bg-teal px-7 py-3 text-base font-bold text-on-brand transition-transform hover:-translate-y-0.5 hover:shadow-teal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal motion-reduce:transition-none motion-reduce:hover:translate-y-0"
 
 /** Un título con su palabra o frase en itálica teal. */

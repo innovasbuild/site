@@ -3,6 +3,11 @@
 // Sin alias "@/" ni next/*, para que node --test lo cargue directo.
 // Nunca se loguea el secreto, el token ni el email: solo el estado o el nombre del error.
 
+import type { ContactoValues } from "../content/informe/index.ts"
+import { fichaDe } from "../content/quiz/index.ts"
+import type { Locale } from "./i18n.ts"
+import { completas, limpiarLink, QUIZ_VERSION, type Origen, type RespuestasCompletas } from "./quiz.ts"
+
 export type PasoInforme = "reading_site" | "identifying" | "matching" | "drafting" | "validating"
 
 export type PedidoInforme = {
@@ -14,6 +19,21 @@ export type PedidoInforme = {
   vertical: string
   size: string
   note?: string
+}
+
+/** El pedido del quiz. Sin el nivel: lo calcula la plataforma. */
+export type PedidoPlan = {
+  quizVersion: typeof QUIZ_VERSION
+  locale: Locale
+  name: string
+  email: string
+  company: string
+  website: string
+  answers: Omit<RespuestasCompletas, "rubroTexto" | "nota">
+  verticalText?: string
+  note?: string
+  source?: Origen
+  sourceCode?: string
 }
 
 export type ErrorSolicitud = "free_email" | "domain_mismatch" | "invalid" | "unavailable"
@@ -82,10 +102,37 @@ async function llamar(
 const objeto = (v: unknown): Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v) ? (v as Record<string, unknown>) : {}
 
-export async function solicitarInforme(
-  body: PedidoInforme,
-  opts: Opciones = {},
-): Promise<{ ok: true } | { ok: false; error: ErrorSolicitud }> {
+type RespuestaSolicitud = { ok: true } | { ok: false; error: ErrorSolicitud }
+
+/**
+ * El cuerpo del pedido. Las respuestas y el link vienen del navegador y se validan de nuevo: null si falta una respuesta o
+ * alguna no vale. Un link raro no frena el pedido. El contacto ya pasó por contactoFormSchema.
+ */
+export function armarPedido(r: unknown, c: ContactoValues, link: unknown, locale: Locale): PedidoPlan | null {
+  const respuestas = completas(r, (rubro) => fichaDe(rubro, locale).oportunidades.map((o) => o.id))
+  if (!respuestas) return null
+  const { rubroTexto, nota, ...answers } = respuestas
+  const { origen, codigo } = limpiarLink(link)
+  return {
+    quizVersion: QUIZ_VERSION,
+    locale,
+    name: c.nombre,
+    email: c.email,
+    company: c.empresa,
+    website: c.web,
+    answers,
+    ...(rubroTexto ? { verticalText: rubroTexto } : {}),
+    ...(nota ? { note: nota } : {}),
+    ...(origen ? { source: origen } : {}),
+    ...(codigo ? { sourceCode: codigo } : {}),
+  }
+}
+
+export const solicitarInforme = (body: PedidoInforme, opts: Opciones = {}): Promise<RespuestaSolicitud> => solicitar(body, opts)
+
+export const solicitarPlan = (body: PedidoPlan, opts: Opciones = {}): Promise<RespuestaSolicitud> => solicitar(body, opts)
+
+async function solicitar(body: PedidoInforme | PedidoPlan, opts: Opciones): Promise<RespuestaSolicitud> {
   const cfg = config()
   if (!cfg) {
     // Sin nombres ni valores: solo que falta.
