@@ -14,6 +14,13 @@ export function fichaDe(rubro: Rubro, locale: Locale): FichaQuiz {
   return quiz[locale].fichas[rubro] ?? quiz[locale].fichas.generico
 }
 
+/** La aclaración de una pregunta. En salud, la nota pide además no poner datos de pacientes. */
+export function ayudaDe(id: PreguntaId, rubro: Rubro | undefined, locale: Locale): string | undefined {
+  const { preguntas } = quiz[locale]
+  const { ayuda } = preguntas[id]
+  return id === "nota" && rubro === "salud" ? `${ayuda} ${preguntas.nota.ayudaSalud}` : ayuda
+}
+
 export type Opcion = { valor: string | number; texto: string }
 
 /** Las opciones de una pregunta, en el orden de las reglas. Las de `tarea` dependen del rubro. */

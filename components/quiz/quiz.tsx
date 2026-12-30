@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type MouseEvent } from "react"
 import { Arrow, ArrowText } from "@/components/arrow"
 import { ArrowList } from "@/components/arrow-list"
 import { useLocale } from "@/components/locale-provider"
@@ -14,8 +14,9 @@ import { cn } from "@/lib/utils"
 const CLAVE = "quiz-diagnostico"
 /** Lo que se ve la opción marcada antes de cambiar de pregunta. */
 const PAUSA_MS = 200
-/** Un segundo clic en este lapso es del doble clic y no de la pregunta nueva. */
+/** Un segundo clic en este lapso y en el mismo lugar es del doble clic, y no de la pregunta nueva. */
 const DOBLE_CLIC_MS = 500
+const DOBLE_CLIC_PX = 24
 
 type Pantalla = PreguntaId | "resultado"
 
@@ -43,7 +44,11 @@ export function Quiz() {
   /** Si la persona ya cambió de pantalla: al cargar no se anima ni se mueve el foco. */
   const [movida, setMovida] = useState(false)
   const espera = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const ultimoClic = useRef(-DOBLE_CLIC_MS)
+  /** Cuándo y dónde fue el último clic que cambió de pantalla. */
+  const ultimoClic = useRef({ t: -DOBLE_CLIC_MS, x: 0, y: 0 })
+  const posicion = useRef({ x: 0, y: 0 })
+  /** Si lo último que se usó fue el mouse o el dedo, y no una tecla. */
+  const conPuntero = useRef(false)
   const seccionRef = useRef<HTMLElement>(null)
   const tituloRef = useRef<HTMLHeadingElement>(null)
 
@@ -104,7 +109,15 @@ export function Quiz() {
     return nuevas[pantalla] === valor ? nuevas : null
   }
 
-  const esDobleClic = () => performance.now() - ultimoClic.current < DOBLE_CLIC_MS
+  // detail solo no alcanza: no todos los navegadores mandan 0 en el clic que disparan las flechas.
+  const esPuntero = (e: MouseEvent) => conPuntero.current && e.detail > 0
+  const esDobleClic = (e: MouseEvent) => {
+    const { t, x, y } = ultimoClic.current
+    return performance.now() - t < DOBLE_CLIC_MS && Math.hypot(e.clientX - x, e.clientY - y) < DOBLE_CLIC_PX
+  }
+  const marcarClic = () => {
+    ultimoClic.current = { t: performance.now(), ...posicion.current }
+  }
 
   const elegir = (valor: unknown) => {
     if (!listo || espera.current) return
@@ -112,12 +125,11 @@ export function Quiz() {
     if (nuevas) setRespuestas(nuevas)
   }
 
-  const responderYSeguir = (valor: unknown, puntero: boolean) => {
+  const responderYSeguir = (valor: unknown) => {
     if (!listo || espera.current) return
-    if (puntero && esDobleClic()) return
     const nuevas = conRespuesta(valor)
     if (!nuevas) return
-    if (puntero) ultimoClic.current = performance.now()
+    marcarClic()
     setRespuestas(nuevas)
     const destino = siguiente(nuevas)
     if (conMenosMovimiento()) return ir(destino)
@@ -126,12 +138,14 @@ export function Quiz() {
   }
 
   const seguir = () => {
-    ultimoClic.current = performance.now()
+    marcarClic()
     ir(siguiente(respuestas))
   }
 
   const volver = () => {
-    if (!espera.current) ir(pantalla === "resultado" ? "nota" : PREGUNTAS[PREGUNTAS.indexOf(pantalla) - 1])
+    if (espera.current) return
+    marcarClic()
+    ir(pantalla === "resultado" ? "nota" : PREGUNTAS[PREGUNTAS.indexOf(pantalla) - 1])
   }
 
   const esPortada = pantalla === "rubro"
@@ -165,14 +179,7 @@ export function Quiz() {
   )
 
   const pregunta = pantalla !== "resultado" && (
-    <div
-      key={pantalla}
-      className={cn(movida && "animate-[sube_300ms_var(--ease-out-quint)]")}
-      // El segundo clic de un doble clic tampoco le saca el foco al título nuevo.
-      onMouseDownCapture={(e) => {
-        if (esDobleClic()) e.preventDefault()
-      }}
-    >
+    <div key={pantalla} className={cn(movida && "animate-[sube_300ms_var(--ease-out-quint)]")}>
       <Pregunta
         id={pantalla}
         respuestas={respuestas}
@@ -180,6 +187,7 @@ export function Quiz() {
         inactiva={!listo}
         avanzando={avanzando}
         tituloRef={tituloRef}
+        esPuntero={esPuntero}
         onElegir={elegir}
         onResponder={responderYSeguir}
         onEscribir={(cambio) => setRespuestas({ ...respuestas, ...cambio })}
@@ -189,7 +197,26 @@ export function Quiz() {
   )
 
   return (
-    <section ref={seccionRef} className="scroll-mt-(--alto-nav) border-b border-line">
+    <section
+      ref={seccionRef}
+      className="scroll-mt-(--alto-nav) border-b border-line"
+      onPointerDownCapture={(e) => {
+        conPuntero.current = true
+        posicion.current = { x: e.clientX, y: e.clientY }
+      }}
+      onKeyDownCapture={() => {
+        conPuntero.current = false
+      }}
+      // El segundo clic de un doble clic no responde, no sigue ni vuelve en la pantalla nueva, ni le saca el foco al título.
+      onMouseDownCapture={(e) => {
+        if (esDobleClic(e)) e.preventDefault()
+      }}
+      onClickCapture={(e) => {
+        if (!esPuntero(e) || !esDobleClic(e)) return
+        e.preventDefault()
+        e.stopPropagation()
+      }}
+    >
       {esPortada ? (
         <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-8 px-6 pt-8 pb-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:py-20">
           <div>

@@ -138,7 +138,8 @@ const esObjeto = (v: unknown): v is Record<string, unknown> => typeof v === "obj
 
 /**
  * El avance guardado en el navegador, que puede traer cualquier cosa: null si no se entiende, sin tirar. Un texto libre
- * que ya no es válido se descarta, y la pregunta nunca queda más adelante que la primera sin responder.
+ * que ya no es válido se descarta, menos una nota demasiado larga. La pregunta nunca queda más adelante que la primera
+ * sin responder.
  */
 export function recuperar(
   texto: string | null,
@@ -163,6 +164,8 @@ export function recuperar(
     if (valor === undefined) continue
     if (esValida(id, valor)) respuestas = responder(respuestas, id, valor)
     else if (id !== "nota") return null
+    // Una nota demasiado larga vuelve entera: la persona la acorta en su pregunta, que no la deja seguir así.
+    else if (typeof valor === "string") respuestas.nota = valor
   }
   const { rubro, tarea } = respuestas
   if (tarea !== undefined && (rubro === undefined || !tareasDe(rubro).includes(tarea))) return null

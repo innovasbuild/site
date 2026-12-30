@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { fichaDe, opcionesDe, quiz } from "../content/quiz/index.ts"
+import { ayudaDe, fichaDe, opcionesDe, quiz } from "../content/quiz/index.ts"
 import { plan } from "../content/plan/index.ts"
 import { OPCIONES, PREGUNTAS, RUBROS, nivelDe, responder } from "../lib/quiz.ts"
 
@@ -107,6 +107,19 @@ test("content/quiz: la nota pide no poner datos personales y, en salud, tampoco 
   assert.match(quiz.es.preguntas.nota.ayudaSalud, /No incluyas datos de pacientes/)
   assert.match(quiz.en.preguntas.nota.ayudaSalud, /patient/)
   for (const idioma of IDIOMAS) assert.doesNotMatch(quiz[idioma].preguntas.nota.ayuda, /pacientes|patient/)
+})
+
+test("content/quiz: la frase de pacientes sale solo en la nota de salud", () => {
+  for (const idioma of IDIOMAS) {
+    const { ayudaSalud } = quiz[idioma].preguntas.nota
+    for (const rubro of [...RUBROS, undefined]) {
+      for (const id of PREGUNTAS) {
+        const sale = ayudaDe(id, rubro, idioma)?.includes(ayudaSalud) ?? false
+        assert.equal(sale, rubro === "salud" && id === "nota", `${idioma} ${rubro} ${id}`)
+      }
+      assert.ok(ayudaDe("nota", rubro, idioma).startsWith(quiz[idioma].preguntas.nota.ayuda))
+    }
+  }
 })
 
 test("content/quiz: la oferta y el contacto dicen que el plan es gratis y es suyo", () => {

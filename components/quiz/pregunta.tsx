@@ -1,10 +1,10 @@
 "use client"
 
-import { useId, useRef, useState, type FormEvent, type Ref } from "react"
+import { useId, useRef, useState, type FormEvent, type MouseEvent, type Ref } from "react"
 import { flushSync } from "react-dom"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { opcionesDe, quiz } from "@/content/quiz"
+import { ayudaDe, opcionesDe, quiz } from "@/content/quiz"
 import { pathFor, type Locale } from "@/lib/i18n"
 import { PREGUNTAS, primeraSinResponder, type PreguntaId, type Respuestas } from "@/lib/quiz"
 import { cn } from "@/lib/utils"
@@ -36,10 +36,12 @@ interface PreguntaProps {
   avanzando: boolean
   /** El título, que recibe el foco al llegar. */
   tituloRef: Ref<HTMLHeadingElement>
+  /** Si el clic es del mouse o del dedo, y no del teclado ni de un lector de pantalla. */
+  esPuntero: (e: MouseEvent) => boolean
   /** Guarda la respuesta sin cambiar de pregunta. */
   onElegir: (valor: unknown) => void
-  /** Guarda la respuesta y pasa a la siguiente. puntero: vino de un clic o un toque. */
-  onResponder: (valor: unknown, puntero: boolean) => void
+  /** Guarda la respuesta y pasa a la siguiente. */
+  onResponder: (valor: unknown) => void
   /** Guarda el rubro escrito o la nota, tal como están en el campo. */
   onEscribir: (cambio: Pick<Respuestas, "rubroTexto" | "nota">) => void
   /** Pasa a la siguiente con lo que ya está respondido. */
@@ -47,7 +49,7 @@ interface PreguntaProps {
 }
 
 /** Una pregunta con sus opciones (radios reales) o su campo de texto, y el botón para seguir sin mouse. */
-export function Pregunta({ id, respuestas, locale, inactiva, avanzando, tituloRef, onElegir, onResponder, onEscribir, onSeguir }: PreguntaProps) {
+export function Pregunta({ id, respuestas, locale, inactiva, avanzando, tituloRef, esPuntero, onElegir, onResponder, onEscribir, onSeguir }: PreguntaProps) {
   const { preguntas, recorrido, errores } = quiz[locale]
   const base = useId()
   const [error, setError] = useState<string | null>(null)
@@ -61,7 +63,7 @@ export function Pregunta({ id, respuestas, locale, inactiva, avanzando, tituloRe
   const esOtra = id === "rubro" && respuestas.rubro === "otro"
   const nota = respuestas.nota ?? ""
   const largoNota = [...nota].length
-  const ayuda = id === "nota" && respuestas.rubro === "salud" ? `${p.ayuda} ${preguntas.nota.ayudaSalud}` : p.ayuda
+  const ayuda = ayudaDe(id, respuestas.rubro, locale)
 
   const enviar = (e: FormEvent) => {
     e.preventDefault()
@@ -79,14 +81,15 @@ export function Pregunta({ id, respuestas, locale, inactiva, avanzando, tituloRe
   }
 
   /** Clic, toque o Enter. "Otra" no avanza: lleva al campo, en el mismo gesto para que el celular abra el teclado. */
-  const responder = (valor: string | number, puntero: boolean) => {
-    if (id !== "rubro" || valor !== "otro") return onResponder(valor, puntero)
+  const responder = (valor: string | number) => {
+    if (id !== "rubro" || valor !== "otro") return onResponder(valor)
     flushSync(() => onElegir(valor))
     campoRef.current?.focus()
   }
 
+  // La alerta ya lo anuncia: no describe además al campo, que recibe el foco, para que no se lea dos veces.
   const mensajeError = error && (
-    <p id={`${base}-error`} role="alert" className="mt-2 text-sm font-medium text-danger">
+    <p role="alert" className="mt-2 text-sm font-medium text-danger">
       {error}
     </p>
   )
@@ -120,7 +123,7 @@ export function Pregunta({ id, respuestas, locale, inactiva, avanzando, tituloRe
               value={nota}
               onChange={(e) => escribir({ nota: e.target.value })}
               aria-labelledby={`${base}-titulo`}
-              aria-describedby={cn(`${base}-ayuda`, error && `${base}-error`)}
+              aria-describedby={`${base}-ayuda`}
               aria-invalid={error !== null}
               className="min-h-36 border-ink-40 md:text-base"
             />
@@ -143,19 +146,20 @@ export function Pregunta({ id, respuestas, locale, inactiva, avanzando, tituloRe
                     elegida ? "z-10 font-bold text-teal ring-1 ring-teal" : "text-ink",
                   )}
                 >
-                  {/* Cubre la fila: el clic real llega directo al radio y trae detail; el que dispara el navegador con las flechas o
-                      la barra, no. Todo pasa por onClick; onChange está porque React lo pide en un campo controlado. */}
+                  {/* Cubre la fila: el clic real llega directo al radio y avanza. El que dispara el navegador con las flechas o la
+                      barra, o un lector de pantalla, solo elige, y aparece el botón para seguir. Todo pasa por onClick;
+                      onChange está porque React lo pide en un campo controlado. */}
                   <input
                     type="radio"
                     name={id}
                     value={valor}
                     checked={elegida}
                     onChange={() => {}}
-                    onClick={(e) => (e.detail > 0 ? responder(valor, true) : onElegir(valor))}
+                    onClick={(e) => (esPuntero(e) ? responder(valor) : onElegir(valor))}
                     onKeyDown={(e) => {
                       if (e.key !== "Enter") return
                       e.preventDefault()
-                      if (!e.repeat) responder(valor, false)
+                      if (!e.repeat) responder(valor)
                     }}
                     className="absolute inset-0 size-full cursor-pointer appearance-none outline-none"
                   />
@@ -184,7 +188,7 @@ export function Pregunta({ id, respuestas, locale, inactiva, avanzando, tituloRe
               autoComplete="off"
               value={respuestas.rubroTexto ?? ""}
               onChange={(e) => escribir({ rubroTexto: e.target.value })}
-              aria-describedby={cn(`${base}-otra-ayuda`, error && `${base}-error`)}
+              aria-describedby={`${base}-otra-ayuda`}
               aria-invalid={error !== null}
               className="mt-3 h-12 border-ink-40 md:text-base"
             />

@@ -195,7 +195,12 @@ test("recuperar: un texto libre inválido se descarta", () => {
     pregunta: "rubro",
   })
   assert.deepEqual(recuperar(texto({ rubro: "salud", rubroTexto: "Minería" }), tareasDe).respuestas, { rubro: "salud" })
-  assert.deepEqual(recuperar(texto({ rubroTexto: 3, nota: "a".repeat(501) }), tareasDe).respuestas, {})
+  assert.deepEqual(recuperar(texto({ rubroTexto: 3, nota: 5 }), tareasDe).respuestas, {})
+})
+
+test("recuperar: una nota demasiado larga vuelve entera, para que la persona la acorte", () => {
+  const nota = "a".repeat(501)
+  assert.deepEqual(recuperar(texto({ ...COMPLETO, nota }, "nota"), tareasDe), { respuestas: { ...COMPLETO, nota }, pregunta: "nota" })
 })
 
 test("recuperar: null con lo que no se entiende, sin tirar", () => {
