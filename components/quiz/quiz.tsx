@@ -1,0 +1,222 @@
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { Arrow, ArrowText } from "@/components/arrow"
+import { ArrowList } from "@/components/arrow-list"
+import { useLocale } from "@/components/locale-provider"
+import { ConAcento, Pregunta } from "@/components/quiz/pregunta"
+import { Resultado } from "@/components/quiz/resultado"
+import { fichaDe, quiz } from "@/content/quiz"
+import { hayQueRecargar } from "@/lib/informe-flujo"
+import { PREGUNTAS, guardar, leerLink, primeraSinResponder, recuperar, responder, type PreguntaId, type Respuestas } from "@/lib/quiz"
+import { cn } from "@/lib/utils"
+
+const CLAVE = "quiz-diagnostico"
+/** Lo que se ve la opción marcada antes de cambiar de pregunta. */
+const PAUSA_MS = 200
+/** Un segundo clic en este lapso es del doble clic y no de la pregunta nueva. */
+const DOBLE_CLIC_MS = 500
+
+type Pantalla = PreguntaId | "resultado"
+
+const conMenosMovimiento = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+function leerAvance(): string | null {
+  try {
+    return sessionStorage.getItem(CLAVE)
+  } catch {
+    return null
+  }
+}
+
+/**
+ * El quiz de diagnóstico: la oferta con la primera pregunta, las demás de a una y el resultado, todo en el navegador. El
+ * avance y el link de entrada se leen en un efecto, así la página se prerenderiza con la primera pregunta.
+ */
+export function Quiz() {
+  const locale = useLocale()
+  const { oferta, recorrido } = quiz[locale]
+  const [respuestas, setRespuestas] = useState<Respuestas>({})
+  const [pantalla, setPantalla] = useState<Pantalla>("rubro")
+  const [listo, setListo] = useState(false)
+  const [avanzando, setAvanzando] = useState(false)
+  /** Si la persona ya cambió de pantalla: al cargar no se anima ni se mueve el foco. */
+  const [movida, setMovida] = useState(false)
+  const espera = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const ultimoClic = useRef(-DOBLE_CLIC_MS)
+  const seccionRef = useRef<HTMLElement>(null)
+  const tituloRef = useRef<HTMLHeadingElement>(null)
+
+  useEffect(() => {
+    const s = window.__seguimiento
+    // <Seguimiento /> está por recargar la página: lo que se responda ahora se perdería, y podría quedar grabado.
+    if (s && hayQueRecargar(window.location.pathname, s.hechos, s.conHubspot())) return
+    const avance = recuperar(leerAvance(), (rubro) => fichaDe(rubro, locale).oportunidades.map((o) => o.id))
+    if (avance?.respuestas.rubro) {
+      setRespuestas(avance.respuestas)
+      setPantalla(avance.pregunta)
+    } else {
+      const delLink = responder({}, "rubro", leerLink(window.location.search).rubro)
+      setRespuestas(delLink)
+      setPantalla(primeraSinResponder(delLink) ?? "rubro")
+    }
+    setListo(true)
+  }, [locale])
+
+  useEffect(() => {
+    if (!listo || !respuestas.rubro) return
+    try {
+      sessionStorage.setItem(CLAVE, guardar(respuestas, pantalla === "resultado" ? "nota" : pantalla))
+    } catch {
+      // Sin almacenamiento el quiz funciona igual; solo no retoma al recargar.
+    }
+  }, [listo, respuestas, pantalla])
+
+  useEffect(() => {
+    if (!movida) return
+    seccionRef.current?.scrollIntoView({ block: "start", behavior: "instant" })
+    tituloRef.current?.focus({ preventScroll: true })
+  }, [movida, pantalla])
+
+  useEffect(
+    () => () => {
+      if (espera.current) clearTimeout(espera.current)
+      espera.current = null
+    },
+    [],
+  )
+
+  const ir = (destino: Pantalla) => {
+    espera.current = null
+    setAvanzando(false)
+    setMovida(true)
+    setPantalla(destino)
+  }
+
+  const siguiente = (r: Respuestas): Pantalla =>
+    pantalla === "nota" || pantalla === "resultado" ? (primeraSinResponder(r) ?? "resultado") : PREGUNTAS[PREGUNTAS.indexOf(pantalla) + 1]
+
+  /** Las respuestas con la de esta pantalla, o null si no es una opción de acá. */
+  const conRespuesta = (valor: unknown): Respuestas | null => {
+    if (pantalla === "resultado") return null
+    if (pantalla === "tarea" && !(respuestas.rubro && fichaDe(respuestas.rubro, locale).oportunidades.some((o) => o.id === valor))) return null
+    const nuevas = responder(respuestas, pantalla, valor)
+    return nuevas[pantalla] === valor ? nuevas : null
+  }
+
+  const esDobleClic = () => performance.now() - ultimoClic.current < DOBLE_CLIC_MS
+
+  const elegir = (valor: unknown) => {
+    if (!listo || espera.current) return
+    const nuevas = conRespuesta(valor)
+    if (nuevas) setRespuestas(nuevas)
+  }
+
+  const responderYSeguir = (valor: unknown, puntero: boolean) => {
+    if (!listo || espera.current) return
+    if (puntero && esDobleClic()) return
+    const nuevas = conRespuesta(valor)
+    if (!nuevas) return
+    if (puntero) ultimoClic.current = performance.now()
+    setRespuestas(nuevas)
+    const destino = siguiente(nuevas)
+    if (conMenosMovimiento()) return ir(destino)
+    setAvanzando(true)
+    espera.current = setTimeout(() => ir(destino), PAUSA_MS)
+  }
+
+  const seguir = () => {
+    ultimoClic.current = performance.now()
+    ir(siguiente(respuestas))
+  }
+
+  const volver = () => {
+    if (!espera.current) ir(pantalla === "resultado" ? "nota" : PREGUNTAS[PREGUNTAS.indexOf(pantalla) - 1])
+  }
+
+  const esPortada = pantalla === "rubro"
+  const numero = pantalla === "resultado" ? PREGUNTAS.length : PREGUNTAS.indexOf(pantalla) + 1
+
+  const cabecera = (
+    <div className="mb-8">
+      <div className={cn("flex items-center justify-between gap-6", esPortada ? "pb-3" : "min-h-12")}>
+        {!esPortada && (
+          <button
+            type="button"
+            onClick={volver}
+            className="-ml-2 min-h-12 px-2 text-base font-bold text-teal underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-teal"
+          >
+            <Arrow className="mr-1 rotate-180" /> {recorrido.volver}
+          </button>
+        )}
+        {/* El lector de pantalla lo lee en el título. */}
+        {pantalla !== "resultado" && (
+          <p aria-hidden className="font-mono text-sm text-ink-70">
+            {String(numero).padStart(2, "0")} / {PREGUNTAS.length}
+          </p>
+        )}
+      </div>
+      {pantalla !== "resultado" && (
+        <div aria-hidden className="h-0.5 bg-line">
+          <div className="h-full bg-teal transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${(numero / PREGUNTAS.length) * 100}%` }} />
+        </div>
+      )}
+    </div>
+  )
+
+  const pregunta = pantalla !== "resultado" && (
+    <div
+      key={pantalla}
+      className={cn(movida && "animate-[sube_300ms_var(--ease-out-quint)]")}
+      // El segundo clic de un doble clic tampoco le saca el foco al título nuevo.
+      onMouseDownCapture={(e) => {
+        if (esDobleClic()) e.preventDefault()
+      }}
+    >
+      <Pregunta
+        id={pantalla}
+        respuestas={respuestas}
+        locale={locale}
+        inactiva={!listo}
+        avanzando={avanzando}
+        tituloRef={tituloRef}
+        onElegir={elegir}
+        onResponder={responderYSeguir}
+        onEscribir={(cambio) => setRespuestas({ ...respuestas, ...cambio })}
+        onSeguir={seguir}
+      />
+    </div>
+  )
+
+  return (
+    <section ref={seccionRef} className="scroll-mt-(--alto-nav) border-b border-line">
+      {esPortada ? (
+        <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-8 px-6 pt-8 pb-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:py-20">
+          <div>
+            <p className="font-mono text-xs tracking-wider text-teal uppercase">
+              <ArrowText>{oferta.eyebrow}</ArrowText>
+            </p>
+            <h1 className="mt-4 font-display text-2xl leading-[1.05] font-bold tracking-tight text-balance text-ink lg:mt-6 lg:text-poster-sm lg:leading-[1.05]">
+              <ConAcento titulo={oferta.titulo} acento={oferta.acento} />
+            </h1>
+            <p className="mt-4 max-w-xl text-[17px] leading-[1.5] text-ink-70 lg:mt-6 lg:leading-[1.6]">{oferta.bajada}</p>
+          </div>
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            {cabecera}
+            {pregunta}
+          </div>
+          <div className="border-t border-ink pt-6">
+            <h2 className="font-mono text-xs tracking-wider text-ink-40 uppercase">{oferta.llevas}</h2>
+            <ArrowList items={oferta.items} className="mt-5" />
+            <p className="mt-6 text-[17px] font-bold text-ink">{oferta.regalo}</p>
+          </div>
+        </div>
+      ) : (
+        <div className={cn("mx-auto px-6 pt-8 pb-16 lg:pt-12 lg:pb-20", pantalla === "resultado" ? "max-w-6xl" : "min-h-[48rem] max-w-3xl")}>
+          {cabecera}
+          {pregunta || <Resultado respuestas={respuestas} locale={locale} tituloRef={tituloRef} />}
+        </div>
+      )}
+    </section>
+  )
+}
