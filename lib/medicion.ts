@@ -2,6 +2,7 @@
 // para que node --test lo cargue directo.
 
 import { nivelSeguimiento, REGLAS_SEGUIMIENTO, type ReglasSeguimiento } from "./informe-flujo.ts"
+import type { Origen, PreguntaId } from "./quiz.ts"
 
 declare global {
   interface Window {
@@ -62,4 +63,37 @@ export function medir(evento: EventoQuiz, params: { question_id?: string; method
   } catch {
     // La medición es accesoria.
   }
+}
+
+/**
+ * Los pasos del quiz para GA4: cada pantalla y el comienzo, una vez por visita. El comienzo es la primera respuesta de la
+ * persona. retomar recibe el avance guardado en la pestaña, así al recargar no se repite lo que ya pasó. Nunca lleva una
+ * respuesta.
+ */
+export function recorridoQuiz() {
+  const vistas = new Set<PreguntaId | "resultado">()
+  let empezado = false
+  return {
+    retomar(respondidas: PreguntaId[], pregunta: PreguntaId) {
+      for (const id of [...respondidas, pregunta]) vistas.add(id)
+      if (respondidas.length > 0) empezado = true
+    },
+    ver(pantalla: PreguntaId | "resultado") {
+      if (vistas.has(pantalla)) return
+      vistas.add(pantalla)
+      if (pantalla === "resultado") medir("quiz_result_view")
+      else medir("quiz_question_view", { question_id: pantalla })
+    },
+    responder(origen: Origen | null) {
+      if (empezado) return
+      empezado = true
+      medir("quiz_start", { origen: origen ?? undefined })
+    },
+  }
+}
+
+/** Una visita a un plan. Al recargar o volver con el botón del navegador, esta pestaña ya la había contado. */
+export function medirPlan(): void {
+  const [carga] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[]
+  if (carga?.type !== "reload" && carga?.type !== "back_forward") medir("plan_view")
 }

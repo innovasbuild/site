@@ -1,5 +1,6 @@
 import type { Cta, FooterColumn, NavLink } from "../types"
 import { signupHref } from "../shared"
+import { enlaceQuiz } from "@/lib/enlace-quiz"
 
 export const navLinks: NavLink[] = [
   { label: "Services", href: "/en/services" },
@@ -13,6 +14,9 @@ export const primaryCtaNote = "Set up your company's account in minutes. Nothing
 
 /** Note under "Get started" in heroes and closing banners: until signup opens, the button leads to a conversation with the team. */
 export const conversationCtaNote = "30 minutes with the team that does the implementation."
+
+/** Secondary button in closing banners: the assessment quiz. */
+export const quizCta: Cta = { label: "Take the free AI assessment", href: enlaceQuiz("en", { origen: "sitio" }) }
 
 export const navCta: Cta = primaryCta
 

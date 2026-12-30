@@ -129,3 +129,17 @@ test("privacidad: dice que el avance del diagnóstico queda en la pestaña y cu�
     assert.match(items.find((i) => /^\*\*(Cookies técnicas|Technical cookies)/.test(i)), re, idioma)
   }
 })
+
+test("privacidad: la medición nombra el diagnóstico, el plan y el informe, y el avance no promete borrarse al cerrar la pestaña", async () => {
+  for (const [idioma, medicion, viejo, avance] of [
+    ["es", /\*\* en el diagnóstico y el plan usamos solo Google Analytics\. En el informe /, /formulario/, /pestaña.*salvo que el navegador la restaure/],
+    ["en", /\*\* on the assessment and the plan, we use only Google Analytics\. On the report /, /\bform\b/, /tab.*unless your browser restores it/],
+  ]) {
+    const { privacidad } = await import(`../content/legal/${idioma}.ts`)
+    const items = privacidad.sections.find((s) => s.title.startsWith("13.")).blocks.flatMap((b) => b.ul ?? [])
+    const texto = items.join("\n")
+    assert.match(texto, medicion, idioma)
+    assert.doesNotMatch(texto, viejo, idioma)
+    assert.match(texto, avance, idioma)
+  }
+})

@@ -6,6 +6,7 @@ import { Oportunidades } from "@/components/plan/oportunidades"
 import { Portada } from "@/components/plan/portada"
 import { Primera } from "@/components/plan/primera"
 import { Semana } from "@/components/plan/semana"
+import { VistaPlan } from "@/components/plan/vista-plan"
 import type { PlanCuenta } from "@/lib/plan-schema"
 
 /**
@@ -16,6 +17,7 @@ import type { PlanCuenta } from "@/lib/plan-schema"
 export function Plan({ p }: { p: PlanCuenta }) {
   return (
     <div className="[overflow-wrap:anywhere] motion-reduce:[&_h2_span]:opacity-100! motion-reduce:[&_h2_span]:transform-none!">
+      <VistaPlan />
       <Portada p={p} />
       <Industria p={p} />
       <Empresa p={p} />

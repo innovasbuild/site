@@ -290,3 +290,21 @@ test("un link al quiz desde afuera pasa al otro idioma con sus parámetros", asy
   const { pathname, search } = new URL(res.headers.get("location"), base)
   assert.equal(pathname + search, "/en/opportunity-report?rubro=salud&origen=linkedin")
 })
+
+test("las entradas al quiz llevan su origen y, si se conoce, el rubro, en los dos idiomas", async () => {
+  const AGRO = "rubro=agroindustria-granos&amp;"
+  for (const [es, en, query, veces] of [
+    ["/", "/en", "origen=sitio", 1],
+    ["/central-ia", "/en/ai-central", "origen=sitio", 1],
+    ["/industrias", "/en/industries", "origen=industria", 1],
+    ["/industrias/agroindustria", "/en/industries/agribusiness", `${AGRO}origen=industria`, 2],
+    ["/blog/agroindustria-granos", "/en/blog/agroindustria-granos", `${AGRO}origen=blog`, 1],
+    ["/blog/transversal", "/en/blog/transversal", "origen=blog", 1],
+  ]) {
+    for (const [path, quizPath] of [[es, "/informe"], [en, "/en/opportunity-report"]]) {
+      const html = await (await get(path, "text/html")).text()
+      const links = [...html.matchAll(/<a [^>]*href="([^"]*)"/g)].map((m) => m[1]).filter((h) => h.startsWith(quizPath))
+      assert.deepEqual(links, Array(veces).fill(`${quizPath}?${query}`), path)
+    }
+  }
+})

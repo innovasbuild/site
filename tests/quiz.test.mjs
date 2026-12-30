@@ -12,6 +12,7 @@ import {
   guardar,
   recuperar,
   leerLink,
+  respondidas,
 } from "../lib/quiz.ts"
 
 const TAREAS = { salud: ["turnos", "autorizaciones"], seguros: ["siniestros"] }
@@ -249,4 +250,12 @@ test("leerLink: lo desconocido o roto da null", () => {
 test("leerLink: con un parámetro repetido usa el primero", () => {
   assert.equal(leerLink("?rubro=salud&rubro=seguros").rubro, "salud")
   assert.equal(leerLink("?origen=tiktok&origen=mail").origen, null)
+})
+
+test("respondidas: lo que contestó la persona, sin el rubro que trajo el link", () => {
+  assert.deepEqual(respondidas({}, null), [])
+  assert.deepEqual(respondidas({ rubro: "salud" }, null), ["rubro"])
+  assert.deepEqual(respondidas({ rubro: "salud" }, "salud"), [])
+  assert.deepEqual(respondidas({ rubro: "seguros" }, "salud"), ["rubro"])
+  assert.deepEqual(respondidas({ rubro: "salud", tamano: "hasta_50", uso_ia: 0 }, "salud"), ["tamano", "uso_ia"])
 })

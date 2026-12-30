@@ -1,5 +1,6 @@
 import type { Cta, FooterColumn, NavLink } from "../types"
 import { signupHref } from "../shared"
+import { enlaceQuiz } from "@/lib/enlace-quiz"
 
 export const navLinks: NavLink[] = [
   { label: "Servicios", href: "/servicios" },
@@ -13,6 +14,9 @@ export const primaryCtaNote = "Creas la cuenta de tu empresa en minutos, sin ins
 
 /** Nota bajo "Empezá ahora" en los heros y cierres: mientras el alta no está abierta, el botón lleva a la conversación con el equipo. */
 export const conversationCtaNote = "30 minutos con el equipo que después implementa."
+
+/** Botón secundario de los cierres: el quiz de diagnóstico. */
+export const quizCta: Cta = { label: "Haz el diagnóstico gratis", href: enlaceQuiz("es", { origen: "sitio" }) }
 
 export const navCta: Cta = primaryCta
 

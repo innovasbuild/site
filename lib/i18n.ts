@@ -41,7 +41,9 @@ export type RouteKey = (typeof routes)[number]["key"]
  * (por defecto INDUSTRIAS) para poder probarlas sin depender del contenido.
  */
 export type Industria = { es: string; en: string }
-export const INDUSTRIAS: readonly Industria[] = [{ es: "agroindustria", en: "agribusiness" }]
+export const INDUSTRIAS = [{ es: "agroindustria", en: "agribusiness" }] as const satisfies readonly Industria[]
+/** El slug español de una industria. */
+export type ClaveIndustria = (typeof INDUSTRIAS)[number]["es"]
 
 const PREFIJO_INDUSTRIA = "/industrias/"
 

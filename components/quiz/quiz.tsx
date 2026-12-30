@@ -12,7 +12,8 @@ import { Resultado } from "@/components/quiz/resultado"
 import { contactoFormSchema, type ContactoValues } from "@/content/informe"
 import { fichaDe, quiz } from "@/content/quiz"
 import { hayQueRecargar } from "@/lib/informe-flujo"
-import { PREGUNTAS, guardar, leerLink, primeraSinResponder, recuperar, responder, type PreguntaId, type Respuestas } from "@/lib/quiz"
+import { recorridoQuiz } from "@/lib/medicion"
+import { PREGUNTAS, guardar, leerLink, primeraSinResponder, recuperar, responder, respondidas, type PreguntaId, type Respuestas } from "@/lib/quiz"
 import { cn } from "@/lib/utils"
 
 const CLAVE = "quiz-diagnostico"
@@ -55,6 +56,7 @@ export function Quiz() {
   })
   const enviando = contacto.formState.isSubmitting
   const [enviadoA, setEnviadoA] = useState<string | null>(null)
+  const [medicion] = useState(recorridoQuiz)
   const espera = useRef<ReturnType<typeof setTimeout> | null>(null)
   /** Cuándo y dónde fue el último clic que cambió de pantalla. */
   const ultimoClic = useRef({ t: -DOBLE_CLIC_MS, x: 0, y: 0 })
@@ -69,16 +71,22 @@ export function Quiz() {
     // <Seguimiento /> está por recargar la página: lo que se responda ahora se perdería, y podría quedar grabado.
     if (s && hayQueRecargar(window.location.pathname, s.hechos, s.conHubspot())) return
     const avance = recuperar(leerAvance(), (rubro) => fichaDe(rubro, locale).oportunidades.map((o) => o.id))
+    const { rubro: rubroDelLink } = leerLink(window.location.search)
     if (avance?.respuestas.rubro) {
+      medicion.retomar(respondidas(avance.respuestas, rubroDelLink), avance.pregunta)
       setRespuestas(avance.respuestas)
       setPantalla(avance.pregunta)
     } else {
-      const delLink = responder({}, "rubro", leerLink(window.location.search).rubro)
+      const delLink = responder({}, "rubro", rubroDelLink)
       setRespuestas(delLink)
       setPantalla(primeraSinResponder(delLink) ?? "rubro")
     }
     setListo(true)
-  }, [locale])
+  }, [locale, medicion])
+
+  useEffect(() => {
+    if (listo) medicion.ver(pantalla)
+  }, [listo, pantalla, medicion])
 
   useEffect(() => {
     if (!listo || !respuestas.rubro) return
@@ -132,10 +140,15 @@ export function Quiz() {
     ultimoClic.current = { t: performance.now(), ...posicion.current }
   }
 
+  const anotar = (nuevas: Respuestas) => {
+    medicion.responder(leerLink(window.location.search).origen)
+    setRespuestas(nuevas)
+  }
+
   const elegir = (valor: unknown) => {
     if (!listo || espera.current) return
     const nuevas = conRespuesta(valor)
-    if (nuevas) setRespuestas(nuevas)
+    if (nuevas) anotar(nuevas)
   }
 
   const responderYSeguir = (valor: unknown) => {
@@ -143,7 +156,7 @@ export function Quiz() {
     const nuevas = conRespuesta(valor)
     if (!nuevas) return
     marcarClic()
-    setRespuestas(nuevas)
+    anotar(nuevas)
     const destino = siguiente(nuevas)
     if (conMenosMovimiento()) return ir(destino)
     setAvanzando(true)

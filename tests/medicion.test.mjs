@@ -1,7 +1,8 @@
 import { test, afterEach } from "node:test"
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
 import { REGISTRO_SEGUIMIENTO } from "../lib/informe-flujo.ts"
-import { fijarPagina, medir, paginaLimpia, PAGINA_GA } from "../lib/medicion.ts"
+import { fijarPagina, medir, medirPlan, paginaLimpia, PAGINA_GA, recorridoQuiz } from "../lib/medicion.ts"
 
 const ORIGEN = "https://innov.as"
 const PLAN = `${ORIGEN}/central-ia/presentacion/estudio-ejemplo-7k2m`
@@ -86,4 +87,78 @@ test("medir nunca rompe la página: sin window, sin gtag o con un gtag que falla
   medir("plan_view")
   globalThis.window = { gtag: () => { throw new Error("bloqueado") } }
   medir("plan_view")
+})
+
+/** Los eventos que recibe GA4 mientras corre fn. */
+const eventos = (fn) => {
+  const llamadas = []
+  globalThis.window = { gtag: (_, ...evento) => llamadas.push(evento) }
+  fn()
+  return llamadas
+}
+const vista = (question_id) => ["quiz_question_view", { question_id }]
+
+test("quiz: cada pantalla y el comienzo se miden una sola vez, también al volver atrás o si React repite el efecto", () => {
+  const q = recorridoQuiz()
+  assert.deepEqual(
+    eventos(() => {
+      q.ver("rubro")
+      q.ver("rubro")
+      q.responder("blog")
+      q.ver("tamano")
+      q.responder("blog")
+      q.ver("rubro")
+      q.ver("tamano")
+      q.ver("resultado")
+      q.ver("nota")
+      q.ver("resultado")
+    }),
+    [vista("rubro"), ["quiz_start", { origen: "blog" }], vista("tamano"), ["quiz_result_view", {}], vista("nota")],
+  )
+})
+
+test("quiz: al recargar no se repite lo que el avance dice que ya pasó", () => {
+  const q = recorridoQuiz()
+  assert.deepEqual(
+    eventos(() => {
+      q.retomar(["rubro", "tamano"], "rol")
+      q.ver("rol")
+      q.responder("sitio")
+      q.ver("uso_ia")
+      q.ver("tamano")
+    }),
+    [vista("uso_ia")],
+  )
+})
+
+test("quiz: al recargar antes de la primera respuesta, el comienzo todavía se mide", () => {
+  const q = recorridoQuiz()
+  assert.deepEqual(
+    eventos(() => {
+      q.retomar([], "tamano")
+      q.ver("tamano")
+      q.responder(null)
+    }),
+    [["quiz_start", {}]],
+  )
+})
+
+test("ningún evento lleva una respuesta, el rubro ni el código", () => {
+  const datos = { rubro: "salud", rubroTexto: "x", tamano: "hasta_50", uso_ia: 0, tarea: "x", nota: "x", codigo: "x9", c: "x9", nivel: "en_orden" }
+  for (const evento of ["quiz_start", "quiz_question_view", "quiz_result_view", "plan_view", "generate_lead"]) {
+    assert.deepEqual(eventos(() => medir(evento, datos)), [[evento, {}]])
+  }
+})
+
+test("plan_view: sin ningún dato, y no se repite al recargar ni al volver", (t) => {
+  let type = "navigate"
+  t.mock.method(performance, "getEntriesByType", () => [{ type }])
+  assert.deepEqual(eventos(medirPlan), [["plan_view", {}]])
+  for (type of ["reload", "back_forward"]) assert.deepEqual(eventos(medirPlan), [])
+  t.mock.method(performance, "getEntriesByType", () => [])
+  assert.deepEqual(eventos(medirPlan), [["plan_view", {}]])
+})
+
+test("plan_view: la página del plan lo mide", () => {
+  assert.match(readFileSync(new URL("../components/plan/plan.tsx", import.meta.url), "utf8"), /<VistaPlan \/>/)
 })

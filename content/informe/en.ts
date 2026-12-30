@@ -12,7 +12,7 @@ export const generar = {
     identifying: "Identifying your industry",
     matching: "Comparing with what we see in companies like yours",
     drafting: "Drafting the opportunities",
-    validating: "Validating the report",
+    validating: "Validating the plan",
   },
   estadoPaso: { hecho: "Done", actual: "In progress", pendiente: "Pending" },
   /** Screen readers only: announced when the step changes. */

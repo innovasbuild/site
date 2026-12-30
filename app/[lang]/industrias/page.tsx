@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/json-ld"
 import { PageSection } from "@/components/page-section"
 import { industrias } from "@/content/industrias"
 import { seo } from "@/content/seo"
+import { enlaceQuiz } from "@/lib/enlace-quiz"
 import { pathFor } from "@/lib/i18n"
 import { breadcrumbSchema } from "@/lib/json-ld"
 import { localeOrNotFound } from "@/lib/locale"
@@ -46,7 +47,7 @@ export default async function IndustriasIndexPage() {
         posterTitle={ui.indice.titulo}
         posterSize="sm"
         subhead={ui.indice.bajada}
-        ctaPrimary={{ label: ui.ctaInforme, href: pathFor("/informe", locale) }}
+        ctaPrimary={{ label: ui.ctaDiagnostico, href: enlaceQuiz(locale, { origen: "industria" }) }}
       />
       {lista.length > 0 && (
         <PageSection kicker={{ index: "01", label: ui.indice.titulo }} posterTitle={ui.indice.seccion} width="lg">

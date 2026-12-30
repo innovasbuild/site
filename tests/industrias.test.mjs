@@ -154,3 +154,18 @@ test("cada industria publicada cumple el canon", () => {
   for (const p of es.lista) assert.deepEqual(problemas(p, "es"), [], p.clave)
   for (const p of en.lista) assert.deepEqual(problemas(p, "en"), [], p.clave)
 })
+
+test("los botones y el cierre prometen el diagnóstico y el plan, no el informe viejo", () => {
+  for (const [{ ui, lista }, viejo, diagnostico, plan] of [
+    [es, /informe/i, /diagnóstico/, /plan/],
+    [en, /report/i, /assessment/, /plan/],
+  ]) {
+    assert.match(ui.ctaDiagnostico, diagnostico)
+    for (const { cierre } of lista) {
+      const texto = `${cierre.titulo} ${cierre.texto}`
+      assert.match(texto, diagnostico)
+      assert.match(texto, plan)
+      assert.doesNotMatch(texto, viejo)
+    }
+  }
+})

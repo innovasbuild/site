@@ -2,7 +2,7 @@ import Link from "next/link"
 import { Arrow } from "@/components/arrow"
 import type { Cta } from "@/content/types"
 
-/** Cierre de la página: título, texto, el CTA al informe, el secundario a la reunión y, si hay hub del blog, su link. */
+/** Cierre de la página: título, texto, el CTA al diagnóstico, el secundario a la reunión y, si hay hub del blog, su link. */
 export function Cierre({ titulo, texto, cta, secundario, blog }: { titulo: string; texto: string; cta: Cta; secundario: Cta; blog?: Cta }) {
   return (
     <section className="border-t border-line bg-paper-soft">

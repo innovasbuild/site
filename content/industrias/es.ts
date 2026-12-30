@@ -10,7 +10,7 @@ export const industrias: ContenidoIndustrias = {
         "Cada rubro tiene sus propias decisiones repetidas y su propio criterio. Elige el tuyo y mira cómo lo convertimos en trabajo que se hace solo, con una persona que aprueba.",
     },
     breadcrumbInicio: "Inicio",
-    ctaInforme: "Pide el informe de tu empresa",
+    ctaDiagnostico: "Haz el diagnóstico gratis",
     ctaReunion: "Agenda una conversación de 30 minutos",
     verArticulos: "Artículos del blog sobre este rubro",
     verIndustria: "Cómo trabajamos con este rubro",
@@ -380,8 +380,8 @@ export const industrias: ContenidoIndustrias = {
         ]
       },
       cierre: {
-        titulo: "Empieza por el informe de tu empresa",
-        texto: "Te mostramos dónde se repite el trabajo en tu operación de granos y qué criterio conviene escribir primero. Si prefieres conversarlo, agenda una reunión."
+        titulo: "Empieza por el diagnóstico de tu empresa",
+        texto: "Responde unas preguntas y mira por dónde empezar con IA en tu operación de granos. Después, si quieres, armamos gratis el plan de tu empresa. Si prefieres conversarlo, agenda una reunión."
       }
     }
   ],

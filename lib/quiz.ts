@@ -121,6 +121,11 @@ export function nivelDe(r: Respuestas): { puntos: number; nivel: NivelPlan } | n
   return { puntos, nivel }
 }
 
+/** Las preguntas que contestó la persona: el rubro que trajo el link no cuenta. */
+export function respondidas(r: Respuestas, rubroDelLink: Rubro | null): PreguntaId[] {
+  return PREGUNTAS.filter((id) => r[id] !== undefined && !(id === "rubro" && r.rubro === rubroDelLink))
+}
+
 /** La nota es opcional. "otro" cuenta como respondido recién con su texto. */
 export function primeraSinResponder(r: Respuestas): PreguntaId | null {
   return (

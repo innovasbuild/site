@@ -35,7 +35,10 @@ export function Contacto({ respuestas, locale, form, enviadoA, onEnviado }: Cont
   const { register, handleSubmit, setError, setFocus, formState } = form
   const { errors, isSubmitting, submitCount } = formState
   const [falla, setFalla] = useState<string | null>(null)
-  /** El primer campo con error del último envío, el único que se anuncia. envio lo vuelve a anunciar si se repite. */
+  /**
+   * El primer campo con error del último envío, el único que se anuncia. envio lo vuelve a anunciar si se repite. Al
+   * escribir deja de ser una alerta: si el mensaje cambia, no interrumpe.
+   */
   const [aviso, setAviso] = useState<{ campo: keyof ContactoValues; envio: number } | null>(null)
   /** Hay un envío en curso. Con una ref, un segundo Enter no llega a mandar otro antes de que se deshabilite el botón. */
   const enCurso = useRef(false)
@@ -124,7 +127,7 @@ export function Contacto({ respuestas, locale, form, enviadoA, onEnviado }: Cont
               <Input
                 id={id}
                 {...atributos}
-                {...register(id)}
+                {...register(id, { onChange: () => setAviso(null) })}
                 placeholder={id === "web" ? c.campos.webEjemplo : undefined}
                 required
                 aria-invalid={error !== undefined}

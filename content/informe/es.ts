@@ -12,7 +12,7 @@ export const generar = {
     identifying: "Identificando tu rubro",
     matching: "Cruzando con lo que vemos en empresas como la tuya",
     drafting: "Armando las oportunidades",
-    validating: "Validando el informe",
+    validating: "Validando el plan",
   },
   estadoPaso: { hecho: "Listo", actual: "En curso", pendiente: "Pendiente" },
   /** Solo para lectores de pantalla: se anuncia cuando cambia el paso. */

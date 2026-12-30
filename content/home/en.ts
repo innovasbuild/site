@@ -1,5 +1,5 @@
 import type { Cta, Vertical } from "../types"
-import { primaryCta, conversationCtaNote } from "../global/en"
+import { primaryCta, quizCta, conversationCtaNote } from "../global/en"
 import { imagenes, type Imagen } from "../imagenes/en"
 
 /**
@@ -315,6 +315,7 @@ export const faqSection = {
 export const finalCta = {
   title: "Let's talk about your company",
   cta: primaryCta,
+  secondary: quizCta,
   note: conversationCtaNote,
 }
 

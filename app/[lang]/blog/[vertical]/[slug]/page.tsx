@@ -9,6 +9,7 @@ import { buildBlogMetadata } from "@/lib/blog-metadata"
 import { formatearFecha } from "@/lib/blog-render"
 import { fetchBlogPost } from "@/lib/blog-remoto"
 import { isVertical, type BlogDraftPost } from "@/lib/blog-schema"
+import { RUBRO_DE_VERTICAL, enlaceQuiz } from "@/lib/enlace-quiz"
 import { pathFor, type Locale } from "@/lib/i18n"
 import { blog } from "@/content/blog"
 import { lang } from "next/root-params"
@@ -103,7 +104,12 @@ export default async function BlogArticlePage({ params, searchParams }: Props) {
           </Link>
         </p>
       </article>
-      <CtaBanner title={articulo.ctaTitulo} note={articulo.ctaTexto} cta={{ label: articulo.ctaBoton, href: pathFor("/contacto", locale) }} />
+      <CtaBanner
+        title={articulo.ctaTitulo}
+        note={articulo.ctaTexto}
+        cta={{ label: articulo.ctaBoton, href: pathFor("/contacto", locale) }}
+        secondary={{ label: articulo.ctaDiagnostico, href: enlaceQuiz(locale, { origen: "blog", rubro: RUBRO_DE_VERTICAL[post.vertical] }) }}
+      />
     </main>
   )
 }
