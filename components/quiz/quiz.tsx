@@ -13,7 +13,7 @@ import { contactoFormSchema, type ContactoValues } from "@/content/informe"
 import { fichaDe, quiz } from "@/content/quiz"
 import { hayQueRecargar } from "@/lib/informe-flujo"
 import { recorridoQuiz } from "@/lib/medicion"
-import { PREGUNTAS, guardar, leerLink, primeraSinResponder, recuperar, responder, respondidas, type PreguntaId, type Respuestas } from "@/lib/quiz"
+import { PREGUNTAS, avanceParaGuardar, leerLink, primeraSinResponder, recuperar, responder, respondidas, type PreguntaId, type Respuestas } from "@/lib/quiz"
 import { cn } from "@/lib/utils"
 
 const CLAVE = "quiz-diagnostico"
@@ -89,10 +89,12 @@ export function Quiz() {
   }, [listo, pantalla, medicion])
 
   useEffect(() => {
-    if (!listo || !respuestas.rubro) return
+    if (!listo) return
+    const { rubro: rubroDelLink } = leerLink(window.location.search)
+    const avance = enviadoA ? null : avanceParaGuardar(respuestas, pantalla === "resultado" ? "nota" : pantalla, rubroDelLink)
     try {
-      if (enviadoA) sessionStorage.removeItem(CLAVE)
-      else sessionStorage.setItem(CLAVE, guardar(respuestas, pantalla === "resultado" ? "nota" : pantalla))
+      if (avance === null) sessionStorage.removeItem(CLAVE)
+      else sessionStorage.setItem(CLAVE, avance)
     } catch {
       // Sin almacenamiento el quiz funciona igual; solo no retoma al recargar.
     }

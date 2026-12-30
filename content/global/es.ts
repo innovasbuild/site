@@ -15,6 +15,9 @@ export const primaryCtaNote = "Creas la cuenta de tu empresa en minutos, sin ins
 /** Nota bajo "Empezá ahora" en los heros y cierres: mientras el alta no está abierta, el botón lleva a la conversación con el equipo. */
 export const conversationCtaNote = "30 minutos con el equipo que después implementa."
 
+/** La misma nota en los cierres con dos botones: aclara que los 30 minutos son de la reunión, no del diagnóstico. */
+export const meetingCtaNote = "La reunión es de 30 minutos, con el equipo que después implementa."
+
 /** Botón secundario de los cierres: el quiz de diagnóstico. */
 export const quizCta: Cta = { label: "Haz el diagnóstico gratis", href: enlaceQuiz("es", { origen: "sitio" }) }
 

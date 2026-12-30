@@ -1,5 +1,5 @@
 import type { Cta, Vertical } from "../types"
-import { primaryCta, quizCta, conversationCtaNote } from "../global/es"
+import { primaryCta, quizCta, conversationCtaNote, meetingCtaNote } from "../global/es"
 import { imagenes, type Imagen } from "../imagenes/es"
 
 /**
@@ -315,7 +315,7 @@ export const finalCta = {
   title: "Hablemos de tu empresa",
   cta: primaryCta,
   secondary: quizCta,
-  note: conversationCtaNote,
+  note: meetingCtaNote,
 }
 
 /** Los tres dolores de la versión anterior del home. Los usa components/home-portada.tsx (hoy fuera del home). */

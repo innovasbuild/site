@@ -56,7 +56,6 @@ export type ContenidoQuiz = {
     | "webHttp"
     | "webInvalida"
     | "webLarga"
-    | "opcionRequerida"
     | "notaLarga"
     | "revisar"
     | "generico",

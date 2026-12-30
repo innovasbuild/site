@@ -131,9 +131,9 @@ test("privacidad: dice que el avance del diagnóstico queda en la pestaña y cu�
 })
 
 test("privacidad: la medición nombra el diagnóstico, el plan y el informe, y el avance no promete borrarse al cerrar la pestaña", async () => {
-  for (const [idioma, medicion, viejo, avance] of [
-    ["es", /\*\* en el diagnóstico y el plan usamos solo Google Analytics\. En el informe /, /formulario/, /pestaña.*salvo que el navegador la restaure/],
-    ["en", /\*\* on the assessment and the plan, we use only Google Analytics\. On the report /, /\bform\b/, /tab.*unless your browser restores it/],
+  for (const [idioma, medicion, viejo, avance, registra] of [
+    ["es", /\*\* en el diagnóstico y el plan usamos solo Google Analytics\. En el informe /, /formulario/, /pestaña.*salvo que el navegador la restaure/, /Google Analytics registra qué preguntas viste y el canal por el que llegaste, sin tus respuestas/],
+    ["en", /\*\* on the assessment and the plan, we use only Google Analytics\. On the report /, /\bform\b/, /tab.*unless your browser restores it/, /Google Analytics records which questions you saw and the channel that brought you here, without your answers/],
   ]) {
     const { privacidad } = await import(`../content/legal/${idioma}.ts`)
     const items = privacidad.sections.find((s) => s.title.startsWith("13.")).blocks.flatMap((b) => b.ul ?? [])
@@ -141,5 +141,6 @@ test("privacidad: la medición nombra el diagnóstico, el plan y el informe, y e
     assert.match(texto, medicion, idioma)
     assert.doesNotMatch(texto, viejo, idioma)
     assert.match(texto, avance, idioma)
+    assert.match(texto, registra, idioma)
   }
 })

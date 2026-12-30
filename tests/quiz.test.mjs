@@ -1,6 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import {
+  avanceParaGuardar,
   QUIZ_VERSION,
   RUBROS,
   ORIGENES,
@@ -258,4 +259,19 @@ test("respondidas: lo que contestó la persona, sin el rubro que trajo el link",
   assert.deepEqual(respondidas({ rubro: "salud" }, "salud"), [])
   assert.deepEqual(respondidas({ rubro: "seguros" }, "salud"), ["rubro"])
   assert.deepEqual(respondidas({ rubro: "salud", tamano: "hasta_50", uso_ia: 0 }, "salud"), ["tamano", "uso_ia"])
+})
+
+test("avanceParaGuardar: sin una respuesta de la persona no hay avance, y el link siguiente manda", () => {
+  assert.equal(avanceParaGuardar({}, "rubro", null), null)
+  assert.equal(avanceParaGuardar({ rubro: "salud" }, "tamano", "salud"), null)
+})
+
+test("avanceParaGuardar: con una respuesta se guarda y se recupera igual, también el rubro que trajo el link", () => {
+  for (const [respuestas, pregunta, delLink] of [
+    [{ rubro: "salud" }, "tamano", null],
+    [{ rubro: "seguros" }, "tamano", "salud"],
+    [{ rubro: "salud", tamano: "hasta_50" }, "rol", "salud"],
+  ]) {
+    assert.deepEqual(recuperar(avanceParaGuardar(respuestas, pregunta, delLink), tareasDe), { respuestas, pregunta })
+  }
 })

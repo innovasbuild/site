@@ -179,7 +179,6 @@ export const errores: ContenidoQuiz["errores"] = {
   webHttp: "The website has to start with http:// or https://.",
   webInvalida: "Check the website address.",
   webLarga: "The website address is too long.",
-  opcionRequerida: "Choose an option.",
   notaLarga: "The text is too long: it can be up to 500 characters.",
   revisar: "Check your details and your answers, and try again.",
   generico: "We couldn't send your plan request. Try again in a few minutes or write to us at hola@innov.as.",

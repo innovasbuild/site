@@ -15,6 +15,9 @@ export const primaryCtaNote = "Set up your company's account in minutes. Nothing
 /** Note under "Get started" in heroes and closing banners: until signup opens, the button leads to a conversation with the team. */
 export const conversationCtaNote = "30 minutes with the team that does the implementation."
 
+/** The same note for closing banners with two buttons: the 30 minutes are for the meeting, not the assessment. */
+export const meetingCtaNote = "The meeting takes 30 minutes, with the team that does the implementation."
+
 /** Secondary button in closing banners: the assessment quiz. */
 export const quizCta: Cta = { label: "Take the free AI assessment", href: enlaceQuiz("en", { origen: "sitio" }) }
 

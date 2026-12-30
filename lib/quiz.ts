@@ -142,6 +142,14 @@ export function guardar(r: Respuestas, pregunta: PreguntaId): string {
   return JSON.stringify({ v: QUIZ_VERSION, respuestas, pregunta })
 }
 
+/**
+ * El avance a guardar, o null si la persona todavía no contestó nada: el rubro que trajo un link no se guarda, para que
+ * no le gane al del link siguiente.
+ */
+export function avanceParaGuardar(r: Respuestas, pregunta: PreguntaId, rubroDelLink: Rubro | null): string | null {
+  return respondidas(r, rubroDelLink).length > 0 ? guardar(r, pregunta) : null
+}
+
 const esObjeto = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v)
 
 /**

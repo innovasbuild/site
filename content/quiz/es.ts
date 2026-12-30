@@ -179,7 +179,6 @@ export const errores: ContenidoQuiz["errores"] = {
   webHttp: "La web tiene que empezar con http:// o https://.",
   webInvalida: "Revisa la dirección de la web.",
   webLarga: "La dirección de la web es demasiado larga.",
-  opcionRequerida: "Elige una opción.",
   notaLarga: "El texto es demasiado largo: puede tener hasta 500 caracteres.",
   revisar: "Revisa tus datos y tus respuestas, y prueba de nuevo.",
   generico: "No pudimos enviar tu pedido del plan. Prueba de nuevo en unos minutos o escríbenos a hola@innov.as.",
