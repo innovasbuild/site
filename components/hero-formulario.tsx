@@ -5,7 +5,7 @@ import { PosterHeading } from "@/components/poster-heading"
 import type { Imagen } from "@/content/imagenes"
 
 /**
- * Hero de las páginas con formulario (informe y contacto): una sola pantalla oscura sobre una foto de la familia
+ * Hero de la página de contacto: una sola pantalla oscura sobre una foto de la familia
  * luz, con el mismo velo de tinta que /central-ia. A la izquierda el titular con acento lima y lo que la persona
  * se lleva; a la derecha el formulario en una tarjeta de papel con filete de tinta. Sube por detrás de la barra.
  */
@@ -25,7 +25,7 @@ export function HeroFormulario({
   accent?: string
   subhead: string
   foto: Imagen
-  /** Contenido debajo de la bajada, sobre la foto: lo que incluye o la charla de orientación. */
+  /** Contenido debajo de la bajada, sobre la foto: la charla de orientación. */
   aside?: ReactNode
   formTitle: string
   /** El formulario. */

@@ -3,7 +3,6 @@ import assert from "node:assert/strict"
 import { existsSync, readFileSync } from "node:fs"
 import { registerHooks } from "node:module"
 import { armarPedido, solicitarPlan } from "../lib/informe-remoto.ts"
-import { contactoFormSchema, informeFormSchema } from "../content/informe/index.ts"
 import { fichaDe, quiz } from "../content/quiz/index.ts"
 import { OPCIONES, PREGUNTAS, RUBROS } from "../lib/quiz.ts"
 
@@ -147,7 +146,7 @@ test("armarPedido: un link con valores raros no frena el pedido ni viaja", () =>
   }
 })
 
-test("solicitarPlan: misma dirección que el informe, POST con bearer y el pedido tal cual", async () => {
+test("solicitarPlan: POST con bearer y el pedido tal cual", async () => {
   const pedido = armar(ANSWERS)
   assert.deepEqual(await solicitarPlan(pedido), { ok: true })
   const { url, init, cuerpo } = llamadas[0]
@@ -165,32 +164,6 @@ test("solicitarPlan: propaga los errores del pedido y lo demás es unavailable",
   for (const status of [500, 401, new Error("red")]) {
     responde(status)
     assert.deepEqual(await solicitarPlan(armar(ANSWERS)), { ok: false, error: "unavailable" })
-  }
-})
-
-test("contactoFormSchema: las mismas reglas que el informe, con los mensajes del quiz", () => {
-  const informe = { ...CONTACTO, rubro: "seguros", tamano: "50 a 200" }
-  const resumen = (r) => (r.success ? r.data : r.error.issues.map((i) => i.path[0]))
-  const casos = [
-    {},
-    { web: "acme.com.ar" },
-    { nombre: "" },
-    { nombre: "www.acme.com" },
-    { empresa: "a".repeat(121) },
-    { email: "ana" },
-    { email: "a@b.com, c@d.com" },
-    { web: "ftp://acme.com" },
-    { web: "acme" },
-  ]
-  for (const locale of ["es", "en"]) {
-    for (const cambio of casos) {
-      const delInforme = resumen(informeFormSchema(locale).safeParse({ ...informe, ...cambio }))
-      const esperado = Array.isArray(delInforme) ? delInforme : sin(sin(delInforme, "rubro"), "tamano")
-      assert.deepEqual(resumen(contactoFormSchema(locale).safeParse({ ...CONTACTO, ...cambio })), esperado, JSON.stringify(cambio))
-    }
-    const r = contactoFormSchema(locale).safeParse({ nombre: "", email: "ana", empresa: "", web: "" })
-    const e = quiz[locale].errores
-    assert.deepEqual(r.error.issues.map((i) => i.message), [e.nombreRequerido, e.emailInvalido, e.empresaRequerida, e.webRequerida])
   }
 })
 

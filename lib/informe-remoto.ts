@@ -10,17 +10,6 @@ import { completas, limpiarLink, QUIZ_VERSION, type Origen, type RespuestasCompl
 
 export type PasoInforme = "reading_site" | "identifying" | "matching" | "drafting" | "validating"
 
-export type PedidoInforme = {
-  locale: "es" | "en"
-  name: string
-  email: string
-  company: string
-  website: string
-  vertical: string
-  size: string
-  note?: string
-}
-
 /** El pedido del quiz. Sin el nivel: lo calcula la plataforma. */
 export type PedidoPlan = {
   quizVersion: typeof QUIZ_VERSION
@@ -128,11 +117,7 @@ export function armarPedido(r: unknown, c: ContactoValues, link: unknown, locale
   }
 }
 
-export const solicitarInforme = (body: PedidoInforme, opts: Opciones = {}): Promise<RespuestaSolicitud> => solicitar(body, opts)
-
-export const solicitarPlan = (body: PedidoPlan, opts: Opciones = {}): Promise<RespuestaSolicitud> => solicitar(body, opts)
-
-async function solicitar(body: PedidoInforme | PedidoPlan, opts: Opciones): Promise<RespuestaSolicitud> {
+export async function solicitarPlan(body: PedidoPlan, opts: Opciones = {}): Promise<RespuestaSolicitud> {
   const cfg = config()
   if (!cfg) {
     // Sin nombres ni valores: solo que falta.

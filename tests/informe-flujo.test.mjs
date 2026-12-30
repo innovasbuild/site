@@ -10,6 +10,7 @@ import {
   puedeCorrer,
   hayQueRecargar,
   REGISTRO_SEGUIMIENTO,
+  PASOS,
 } from "../lib/informe-flujo.ts"
 import { informe } from "../content/informe/index.ts"
 
@@ -335,5 +336,17 @@ test("textos de link vencido y de fallo: sin promesas de mail, con link para vol
   }
   for (const t of [es.generar.errores, en.generar.errores]) {
     assert.ok(t.linkUsado.link && t.fallo.link)
+  }
+})
+
+test("la espera habla del plan, en los dos idiomas, y conserva sus cinco pasos", () => {
+  for (const [idioma, viejo, plan] of [["es", /informe/i, /plan/], ["en", /report/i, /plan/]]) {
+    const { pasos, ...resto } = informe[idioma].generar
+    assert.deepEqual(Object.keys(pasos), [...PASOS])
+    const textos = JSON.stringify(resto)
+    assert.doesNotMatch(textos, viejo, idioma)
+    for (const t of [resto.eyebrow, resto.title, resto.listo, resto.avisoMail, resto.errores.sinLink, resto.errores.linkUsado.link, resto.errores.noDisponible, resto.errores.fallo.texto]) {
+      assert.match(t, plan, idioma)
+    }
   }
 })

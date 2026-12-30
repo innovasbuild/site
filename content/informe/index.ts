@@ -8,17 +8,6 @@ import * as en from "./en.ts"
 
 export const informe = { es, en } satisfies Record<Locale, Widen<typeof es>>
 
-/** Valores de rubro que acepta la plataforma: los 6 verticales del blog sin transversal, más otro. */
-export const RUBROS = [
-  "agroindustria-granos",
-  "industria-manufacturera",
-  "servicios-profesionales",
-  "seguros",
-  "distribucion-mayorista",
-  "retail-alimenticio",
-  "otro",
-] as const
-
 // Reglas de la plataforma (agents: lib/opportunity-reports/contract.ts), para no caer en su 400 genérico.
 // El nombre y la empresa van en el mail de confirmación: sin links, direcciones ni etiquetas.
 const SIN_LINKS = /:\/\/|www\.|[@<>]/i
@@ -40,9 +29,9 @@ const esUrlHttp = (valor: string) => {
   }
 }
 
-type Mensajes = typeof es.formErrors
+type Mensajes = (typeof quiz)[Locale]["errores"]
 
-const crearContacto = (m: Pick<Mensajes, keyof Mensajes & `${"nombre" | "email" | "empresa" | "web"}${string}`>) =>
+const crearContacto = (m: Mensajes) =>
   z.object({
     nombre: z
       .string()
@@ -73,18 +62,7 @@ const crearContacto = (m: Pick<Mensajes, keyof Mensajes & `${"nombre" | "email" 
       .refine((v) => !/^https?:\/\//i.test(v) || esUrlHttp(v), m.webInvalida),
   })
 
-const crearEsquema = (m: Mensajes) =>
-  crearContacto(m).extend({
-    rubro: z.enum(RUBROS, { errorMap: () => ({ message: m.opcionRequerida }) }),
-    tamano: z.string().min(1, m.opcionRequerida).max(60, m.opcionRequerida),
-    nota: z.string().trim().max(500, m.notaLarga).optional().or(z.literal("")),
-  })
-
-export const informeFormSchema = (locale: Locale) => crearEsquema(informe[locale].formErrors)
-
-/** Los datos de contacto del quiz: las mismas reglas, con sus mensajes. */
+/** Los datos de contacto del quiz, con sus mensajes. */
 export const contactoFormSchema = (locale: Locale) => crearContacto(quiz[locale].errores)
 
 export type ContactoValues = z.infer<ReturnType<typeof crearContacto>>
-
-export type InformeFormValues = z.infer<ReturnType<typeof crearEsquema>>

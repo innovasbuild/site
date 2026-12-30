@@ -1,6 +1,6 @@
 import { test, beforeEach, afterEach } from "node:test"
 import assert from "node:assert/strict"
-import { solicitarInforme, confirmarInforme, estadoInforme } from "../lib/informe-remoto.ts"
+import { solicitarPlan, confirmarInforme, estadoInforme } from "../lib/informe-remoto.ts"
 
 const SECRET = "secreto-de-escritura"
 const TOKEN = "A".repeat(43)
@@ -37,12 +37,12 @@ const falso = (res) => {
 }
 const pedido = {
   locale: "es", name: "Ana", email: "ana@empresa.com", company: "Empresa",
-  website: "https://empresa.com", vertical: "agro", size: "11-50",
+  website: "https://empresa.com", answers: { rubro: "seguros" },
 }
 
 test("solicitar: 202 da ok, POST con bearer, JSON y no-store", async () => {
   const { fetchImpl, llamadas } = falso(respuesta(202, { ok: true }))
-  assert.deepEqual(await solicitarInforme(pedido, { fetchImpl }), { ok: true })
+  assert.deepEqual(await solicitarPlan(pedido, { fetchImpl }), { ok: true })
   const { url, init } = llamadas[0]
   assert.equal(url, "https://plataforma.test/api/public/opportunity-reports/innovas")
   assert.equal(init.method, "POST")
@@ -55,21 +55,21 @@ test("solicitar: 202 da ok, POST con bearer, JSON y no-store", async () => {
 for (const error of ["free_email", "domain_mismatch", "invalid"]) {
   test(`solicitar: 400 ${error} se propaga`, async () => {
     const { fetchImpl } = falso(respuesta(400, { error, issues: ["email"] }))
-    assert.deepEqual(await solicitarInforme(pedido, { fetchImpl }), { ok: false, error })
+    assert.deepEqual(await solicitarPlan(pedido, { fetchImpl }), { ok: false, error })
   })
 }
 
 test("solicitar: 400 con error desconocido o cuerpo roto es unavailable", async () => {
   for (const res of [respuesta(400, { error: "otra" }), respuesta(400, "no json"), respuesta(400, "null")]) {
     const { fetchImpl } = falso(res)
-    assert.deepEqual(await solicitarInforme(pedido, { fetchImpl }), { ok: false, error: "unavailable" })
+    assert.deepEqual(await solicitarPlan(pedido, { fetchImpl }), { ok: false, error: "unavailable" })
   }
 })
 
 test("solicitar: 500, 401, 503, 404, fetch que tira y 200 raro dan unavailable", async () => {
   for (const res of [respuesta(500, {}), respuesta(401, {}), respuesta(503, {}), respuesta(404, {}), new Error("red")]) {
     const { fetchImpl } = falso(res)
-    assert.deepEqual(await solicitarInforme(pedido, { fetchImpl }), { ok: false, error: "unavailable" })
+    assert.deepEqual(await solicitarPlan(pedido, { fetchImpl }), { ok: false, error: "unavailable" })
   }
 })
 
@@ -78,7 +78,7 @@ test("sin env no llama a fetch", async () => {
     const prev = process.env[k]
     delete process.env[k]
     const { fetchImpl, llamadas } = falso(respuesta(202, {}))
-    assert.deepEqual(await solicitarInforme(pedido, { fetchImpl }), { ok: false, error: "unavailable" })
+    assert.deepEqual(await solicitarPlan(pedido, { fetchImpl }), { ok: false, error: "unavailable" })
     assert.deepEqual(await confirmarInforme(TOKEN, { fetchImpl }), { ok: false, error: "unavailable" })
     assert.equal(await estadoInforme(PUBLIC_ID, { fetchImpl }), null)
     assert.equal(llamadas.length, 0, k)
@@ -89,7 +89,7 @@ test("sin env no llama a fetch", async () => {
 test("URL base inválida es unavailable sin llamar a fetch", async () => {
   process.env.ACCOUNT_PAGES_API_URL = "no es url"
   const { fetchImpl, llamadas } = falso(respuesta(202, {}))
-  assert.deepEqual(await solicitarInforme(pedido, { fetchImpl }), { ok: false, error: "unavailable" })
+  assert.deepEqual(await solicitarPlan(pedido, { fetchImpl }), { ok: false, error: "unavailable" })
   assert.equal(llamadas.length, 0)
 })
 
@@ -180,7 +180,7 @@ test("no loguea secreto, token ni email", async () => {
   try {
     for (const res of [respuesta(500, {}), new Error(`falló ${SECRET}`)]) {
       const { fetchImpl } = falso(res)
-      await solicitarInforme(pedido, { fetchImpl })
+      await solicitarPlan(pedido, { fetchImpl })
       await confirmarInforme(TOKEN, { fetchImpl })
       await estadoInforme(PUBLIC_ID, { fetchImpl })
     }
@@ -201,7 +201,7 @@ test("solicitar sin configuración: loguea que falta, sin ningún valor de env, 
     let r
     const { fetchImpl, llamadas } = falso(respuesta(202, { ok: true }))
     try {
-      r = await solicitarInforme(pedido, { fetchImpl })
+      r = await solicitarPlan(pedido, { fetchImpl })
     } finally {
       console.error = original
       process.env[falta] = valor

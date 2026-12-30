@@ -40,7 +40,7 @@ function leerAvance(): string | null {
  */
 export function Quiz() {
   const locale = useLocale()
-  const { oferta, recorrido } = quiz[locale]
+  const { oferta, recorrido, sinJs } = quiz[locale]
   const [respuestas, setRespuestas] = useState<Respuestas>({})
   const [pantalla, setPantalla] = useState<Pantalla>("rubro")
   const [listo, setListo] = useState(false)
@@ -244,8 +244,21 @@ export function Quiz() {
             <p className="mt-4 max-w-xl text-[17px] leading-[1.5] text-ink-70 lg:mt-6 lg:leading-[1.6]">{oferta.bajada}</p>
           </div>
           <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            {cabecera}
-            {pregunta}
+            {/* Sin JavaScript no se puede responder: la pregunta queda en el HTML, pero en su lugar se ve el link a contacto. */}
+            <noscript>
+              <style>{"[data-con-js]{display:none}"}</style>
+              <p className="border-t border-ink pt-6 text-[17px] leading-[1.6] text-ink">
+                {sinJs.texto}{" "}
+                <a href={sinJs.href} className="font-bold text-teal underline underline-offset-4">
+                  {sinJs.link}
+                </a>
+                .
+              </p>
+            </noscript>
+            <div data-con-js>
+              {cabecera}
+              {pregunta}
+            </div>
           </div>
           <div className="border-t border-ink pt-6">
             <h2 className="font-mono text-xs tracking-wider text-ink-40 uppercase">{oferta.llevas}</h2>

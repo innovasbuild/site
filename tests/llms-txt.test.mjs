@@ -31,11 +31,11 @@ function itemsDeSeccion(lines, titulo) {
 }
 
 const archivos = [
-  { nombre: "llms.txt", lines: read("../public/llms.txt"), seccion: "## Cuándo usar INNOV.AS", contacto: "https://innov.as/contacto", otro: "https://innov.as/en/llms.txt", blog: "https://innov.as/blog", industrias: "## Industrias", indUrl: "https://innov.as/industrias" },
-  { nombre: "en/llms.txt", lines: read("../public/en/llms.txt"), seccion: "## When to use INNOV.AS", contacto: "https://innov.as/en/contact", otro: "https://innov.as/llms.txt", blog: "https://innov.as/en/blog", industrias: "## Industries", indUrl: "https://innov.as/en/industries" },
+  { nombre: "llms.txt", lines: read("../public/llms.txt"), seccion: "## Cuándo usar INNOV.AS", contacto: "https://innov.as/contacto", otro: "https://innov.as/en/llms.txt", blog: "https://innov.as/blog", industrias: "## Industrias", indUrl: "https://innov.as/industrias", quiz: "https://innov.as/informe" },
+  { nombre: "en/llms.txt", lines: read("../public/en/llms.txt"), seccion: "## When to use INNOV.AS", contacto: "https://innov.as/en/contact", otro: "https://innov.as/llms.txt", blog: "https://innov.as/en/blog", industrias: "## Industries", indUrl: "https://innov.as/en/industries", quiz: "https://innov.as/en/opportunity-report" },
 ]
 
-for (const { nombre, lines, seccion, contacto, otro, blog, industrias, indUrl } of archivos) {
+for (const { nombre, lines, seccion, contacto, otro, blog, industrias, indUrl, quiz } of archivos) {
   test(`${nombre} enlaza el índice de industrias`, () => {
     const items = itemsDeSeccion(lines, industrias)
     assert.ok(items.length > 0, "la sección de industrias tiene ítems")
@@ -53,6 +53,10 @@ for (const { nombre, lines, seccion, contacto, otro, blog, industrias, indUrl } 
     const items = itemsDeSeccion(lines, seccion)
     assert.ok(items.length >= 3, "nombra varios casos de uso")
     assert.ok(items.some((l) => l.includes(contacto)), "dice cómo derivar al contacto")
+  })
+
+  test(`${nombre} dice cuándo derivar al diagnóstico`, () => {
+    assert.ok(itemsDeSeccion(lines, seccion).some((l) => l.includes(`(${quiz})`)), "falta el link al diagnóstico")
   })
 
   test(`${nombre} enlaza la otra versión de idioma`, () => {

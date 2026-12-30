@@ -96,8 +96,8 @@ test("privacidad: dice qué queda en el CRM y qué puede salir publicado, en los
     alguno(5, c.terceros)
     assert.doesNotMatch(items(13).join("\n"), c.falso, idioma)
     // La línea del formulario no promete menos usos que la política.
-    const informe = readFileSync(join(ROOT, "content/informe", `${idioma}.ts`), "utf8")
-    assert.doesNotMatch(informe.match(/export const privacidad = \{[^}]*\}/)[0], c.formulario, idioma)
+    const { contacto } = await import(`../content/quiz/${idioma}.ts`)
+    assert.doesNotMatch(contacto.privacidad.texto, c.formulario, idioma)
   }
 })
 
@@ -116,5 +116,16 @@ test("privacidad: la sección del diagnóstico y del plan dice los plazos y la m
     assert.doesNotMatch(texto, /—/, idioma)
     // Un par de guiones bajos fuera de la negrita sale como cursiva y se come los guiones (components/legal-document.tsx).
     for (const item of items) assert.doesNotMatch(item.replace(/\*\*[^*]+\*\*/g, ""), /_[^_]+_/, idioma)
+  }
+})
+
+test("privacidad: dice que el avance del diagnóstico queda en la pestaña y cuándo se borra", async () => {
+  for (const [idioma, re] of [
+    ["es", /avance se guarda solo en tu navegador, en esa pestaña, y se borra/],
+    ["en", /progress is stored only in your browser, in that tab, and is deleted/],
+  ]) {
+    const { privacidad } = await import(`../content/legal/${idioma}.ts`)
+    const items = privacidad.sections.find((s) => s.title.startsWith("13.")).blocks.flatMap((b) => b.ul ?? [])
+    assert.match(items.find((i) => /^\*\*(Cookies técnicas|Technical cookies)/.test(i)), re, idioma)
   }
 })
