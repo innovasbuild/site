@@ -6,6 +6,7 @@ import { enviarQuiz } from "@/app/[lang]/informe/actions"
 import { ConAcento, botonPrimario } from "@/components/quiz/pregunta"
 import { Input } from "@/components/ui/input"
 import type { ContactoValues } from "@/content/informe"
+import { plan } from "@/content/plan"
 import { quiz } from "@/content/quiz"
 import { pathFor, type Locale } from "@/lib/i18n"
 import { medir } from "@/lib/medicion"
@@ -34,6 +35,8 @@ export function Contacto({ respuestas, locale, form, enviadoA, onEnviado }: Cont
   const { register, handleSubmit, setError, setFocus, formState } = form
   const { errors, isSubmitting, submitCount } = formState
   const [falla, setFalla] = useState<string | null>(null)
+  /** El primer campo con error del último envío, el único que se anuncia. envio lo vuelve a anunciar si se repite. */
+  const [aviso, setAviso] = useState<{ campo: keyof ContactoValues; envio: number } | null>(null)
   /** Hay un envío en curso. Con una ref, un segundo Enter no llega a mandar otro antes de que se deshabilite el botón. */
   const enCurso = useRef(false)
   const botonRef = useRef<HTMLButtonElement>(null)
@@ -45,10 +48,15 @@ export function Contacto({ respuestas, locale, form, enviadoA, onEnviado }: Cont
     enCurso.current = false
     const conError = CAMPOS.find(({ id }) => errors[id])
     if (enviadoA) exitoRef.current?.focus()
-    else if (conError) setFocus(conError.id)
+    else if (conError) setAviso({ campo: conError.id, envio: submitCount })
     // El botón pierde el foco al deshabilitarse.
     else if (document.activeElement === document.body) botonRef.current?.focus()
   }, [submitCount])
+
+  // Recién con la alerta en pantalla, que ya no describe al campo: así el foco no la lee otra vez.
+  useEffect(() => {
+    if (aviso) setFocus(aviso.campo)
+  }, [aviso])
 
   const mandar = async (datos: ContactoValues) => {
     try {
@@ -72,6 +80,7 @@ export function Contacto({ respuestas, locale, form, enviadoA, onEnviado }: Cont
     if (enCurso.current) return
     enCurso.current = true
     setFalla(null)
+    setAviso(null)
     void handleSubmit(mandar)(e)
   }
 
@@ -99,7 +108,9 @@ export function Contacto({ respuestas, locale, form, enviadoA, onEnviado }: Cont
         {CAMPOS.map(({ id, ...atributos }) => {
           const error = errors[id]?.message
           const ayuda = id === "email" ? c.campos.emailAyuda : null
-          const descripcion = [ayuda && `${id}-ayuda`, error && `${id}-error`].filter(Boolean).join(" ")
+          const avisado = aviso?.campo === id
+          // La alerta ya anuncia su error. Los de los demás campos se leen al llegar a cada uno.
+          const descripcion = [ayuda && `${id}-ayuda`, error && !avisado && `${id}-error`].filter(Boolean).join(" ")
           return (
             <div key={id}>
               <label htmlFor={id} className="block text-base font-bold text-ink">
@@ -121,7 +132,7 @@ export function Contacto({ respuestas, locale, form, enviadoA, onEnviado }: Cont
                 className="mt-2 h-12 border-ink-40 md:text-base"
               />
               {error && (
-                <p id={`${id}-error`} className="mt-2 text-sm font-medium text-danger">
+                <p key={avisado ? aviso.envio : undefined} id={`${id}-error`} role={avisado ? "alert" : undefined} className="mt-2 text-sm font-medium text-danger">
                   {error}
                 </p>
               )}
@@ -140,8 +151,9 @@ export function Contacto({ respuestas, locale, form, enviadoA, onEnviado }: Cont
           )}
           <p className="mt-4 text-sm leading-[1.5] text-ink-70">
             {c.privacidad.texto}{" "}
-            <a href={c.privacidad.href} className="underline underline-offset-4 hover:text-teal">
+            <a href={c.privacidad.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-teal">
               {c.privacidad.link}
+              <span className="sr-only"> ({plan[locale].nuevaPestana})</span>
             </a>
             .
           </p>

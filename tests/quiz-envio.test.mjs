@@ -263,3 +263,9 @@ test("el formulario declara una action sin parámetros y POST: el contacto nunca
   const tsx = readFileSync(new URL("../components/quiz/contacto.tsx", import.meta.url), "utf8")
   assert.match(tsx, /<form action=\{pathFor\("\/informe", locale\)\} method="post"/)
 })
+
+test("la política de privacidad se abre en otra pestaña y lo avisa: el contacto escrito no se pierde", () => {
+  const tsx = readFileSync(new URL("../components/quiz/contacto.tsx", import.meta.url), "utf8")
+  assert.match(tsx, /<a href=\{c\.privacidad\.href\} target="_blank" rel="noopener noreferrer"/)
+  assert.match(tsx, /sr-only"> \(\{plan\[locale\]\.nuevaPestana\}\)/)
+})

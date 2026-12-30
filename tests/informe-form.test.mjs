@@ -1,7 +1,8 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { informeFormSchema, informe, RUBROS } from "../content/informe/index.ts"
+import { contactoFormSchema, informeFormSchema, informe, RUBROS } from "../content/informe/index.ts"
+import { quiz } from "../content/quiz/index.ts"
 
 const valido = {
   nombre: "Ana Pérez",
@@ -34,6 +35,20 @@ test("informeFormSchema toma una web sin esquema como https y rechaza otros esqu
   }
   assert.equal(informeFormSchema("es").safeParse({ ...valido, web: "http://acme.com.ar" }).data?.web, "http://acme.com.ar")
   assert.equal(informeFormSchema("es").safeParse({ ...valido, web: "https://acme.com.ar" }).data?.web, "https://acme.com.ar")
+})
+
+test("la web se mide como viaja, con https://: hasta 300", () => {
+  const web = (largo) => `acme.com/${"a".repeat(largo - "acme.com/".length)}`
+  for (const [esquema, errores] of [[informeFormSchema, informe], [contactoFormSchema, null]]) {
+    for (const locale of ["es", "en"]) {
+      const { webLarga } = errores ? errores[locale].formErrors : quiz[locale].errores
+      const validar = (valor) => esquema(locale).safeParse({ ...valido, web: valor })
+      assert.equal(validar(web(292)).data?.web.length, 300)
+      assert.equal(validar(`https://${web(292)}`).data?.web.length, 300)
+      assert.deepEqual(validar(web(293)).error?.issues.map((i) => i.message), [webLarga])
+      assert.deepEqual(validar(`https://${web(293)}`).error?.issues.map((i) => i.message), [webLarga])
+    }
+  }
 })
 
 test("informeFormSchema rechaza una web que no es un dominio", () => {

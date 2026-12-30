@@ -66,8 +66,9 @@ const crearContacto = (m: Pick<Mensajes, keyof Mensajes & `${"nombre" | "email" 
       .string()
       .trim()
       .min(1, m.webRequerida)
-      .max(300, m.webLarga)
       .transform(normalizarWeb)
+      // Después de completar el esquema: la plataforma mide lo que viaja.
+      .refine((v) => v.length <= 300, m.webLarga)
       .refine((v) => v === "" || /^https?:\/\//i.test(v), m.webHttp)
       .refine((v) => !/^https?:\/\//i.test(v) || esUrlHttp(v), m.webInvalida),
   })
