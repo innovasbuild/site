@@ -298,6 +298,7 @@ test("las entradas al quiz llevan su origen y, si se conoce, el rubro, en los do
     ["/central-ia", "/en/ai-central", "origen=sitio", 1],
     ["/industrias", "/en/industries", "origen=industria", 1],
     ["/industrias/agroindustria", "/en/industries/agribusiness", `${AGRO}origen=industria`, 2],
+    ["/industrias/salud", "/en/industries/healthcare", "rubro=salud&amp;origen=industria", 2],
     ["/blog/agroindustria-granos", "/en/blog/agroindustria-granos", `${AGRO}origen=blog`, 1],
     ["/blog/transversal", "/en/blog/transversal", "origen=blog", 1],
   ]) {

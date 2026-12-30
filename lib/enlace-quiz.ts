@@ -8,6 +8,7 @@ import type { Origen, Rubro } from "./quiz.ts"
 /** El rubro del quiz de cada página de industria. Una industria nueva sin rubro no compila. */
 export const RUBRO_DE_INDUSTRIA: Record<ClaveIndustria, Rubro> = {
   agroindustria: "agroindustria-granos",
+  salud: "salud",
 }
 
 /** El rubro del quiz de cada vertical del blog. transversal no es de ninguno. */
