@@ -1,4 +1,5 @@
 import type { Vertical } from "@/lib/blog-schema"
+import { quizCta } from "../global/en"
 
 export const indice = {
   titulo: "Blog",
@@ -59,6 +60,7 @@ export const articulo = {
   ctaTitulo: "Want to see this in your operation?",
   ctaTexto: "Tell us about your case and we will show you how a digital assistant with your company's knowledge would handle it.",
   ctaBoton: "Let's talk",
+  ctaDiagnostico: quizCta.label,
   plataforma:
     "This case runs on AI Central: your company's decision criteria, agents, and tools in one place, with permissions for each person.",
   plataformaLink: "See AI Central",

@@ -85,7 +85,7 @@ export default async function CentralIaPage() {
         <ArrowList items={sistemas.items} className="mt-8" />
       </PageSection>
 
-      <CtaBanner title={finalCta.title} cta={finalCta.cta} note={finalCta.note} />
+      <CtaBanner title={finalCta.title} cta={finalCta.cta} secondary={finalCta.secondary} note={finalCta.note} />
     </main>
   )
 }

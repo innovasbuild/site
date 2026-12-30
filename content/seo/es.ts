@@ -53,13 +53,13 @@ export const seo: Record<RouteKey, SeoMeta> = {
       "Escríbenos o agenda una charla de orientación de 30 minutos, sin costo: cómo es trabajar con IA coordinada y con gobernanza, con ejemplos de tu empresa.",
   },
   "/informe": {
-    title: "Informe de oportunidades con IA para tu empresa | INNOV.AS",
+    title: "Diagnóstico de IA gratis y plan para tu empresa | INNOV.AS",
     description:
-      "Una aproximación inicial a las oportunidades de IA en tu empresa: los dolores de tu rubro, qué tareas automatizar y cómo se vería con Central IA.",
+      "Responde unas preguntas y mira por dónde empezar con IA en tu empresa. Después te armamos un plan propio: tres oportunidades y los primeros 90 días, gratis.",
   },
   "/informe/generar": {
-    title: "Generando tu informe de oportunidades | INNOV.AS",
-    description: "Estamos armando tu informe de oportunidades. Te llega también por mail.",
+    title: "Armando tu plan de IA | INNOV.AS",
+    description: "Estamos armando tu plan de IA. Te llega también por mail.",
     noindex: true,
   },
   "/privacidad": {

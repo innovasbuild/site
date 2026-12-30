@@ -1,0 +1,323 @@
+import { empresa } from "../plan/es.ts"
+import type { ContenidoQuiz } from "./types.ts"
+
+export const oferta: ContenidoQuiz["oferta"] = {
+  eyebrow: "// diagnóstico → plan de IA",
+  titulo: "Por dónde empezar con IA en tu empresa",
+  acento: "Por dónde empezar",
+  bajada: "Responde unas preguntas y mira tu resultado en unos minutos. Después, si quieres, armamos el plan de tu empresa.",
+  llevas: "Qué trae el plan",
+  items: [
+    "Tres oportunidades de IA para tu empresa. La primera sale del trabajo que más tiempo les lleva.",
+    "Los primeros 90 días de esa primera oportunidad, mes a mes.",
+    "Qué puedes hacer esta semana con tu equipo, sin contratar a nadie.",
+  ],
+  regalo: "Es gratis y es tuyo, trabajes con INNOV.AS o no.",
+}
+
+export const recorrido: ContenidoQuiz["recorrido"] = {
+  volver: "Volver",
+  seguir: "Seguir",
+  verResultado: "Ver mi resultado",
+  avance: (n, total) => `Pregunta ${n} de ${total}`,
+}
+
+/** Los ids son los de lib/quiz.ts. Las cuatro dimensiones usan las respuestas del plan, para que digan lo mismo. */
+export const preguntas: ContenidoQuiz["preguntas"] = {
+  rubro: {
+    titulo: "¿A qué se dedica tu empresa?",
+    acento: "tu empresa",
+    ayuda: "Elige lo que hace tu empresa, no lo que hacen tus clientes.",
+    opciones: {
+      "servicios-profesionales": "Servicios profesionales",
+      salud: "Salud",
+      "industria-manufacturera": "Industria manufacturera",
+      "distribucion-mayorista": "Distribución mayorista",
+      "retail-alimenticio": "Retail alimenticio",
+      seguros: "Seguros",
+      "agroindustria-granos": "Agroindustria y granos",
+      otro: "Otra",
+    },
+    otra: {
+      etiqueta: "¿Cuál es tu industria?",
+      ayuda: "Con pocas palabras alcanza. Por ejemplo: hotelería.",
+      error: "Escribe tu industria en 2 a 80 caracteres, sin links, @ ni los signos < y >.",
+    },
+  },
+  tamano: {
+    titulo: "¿Cuántas personas trabajan ahí?",
+    acento: "Cuántas personas",
+    opciones: { hasta_50: "Hasta 50", "50_a_200": "50 a 200", "200_a_500": "200 a 500", mas_de_500: "Más de 500" },
+  },
+  rol: {
+    titulo: "¿Cuál es tu rol?",
+    acento: "tu rol",
+    opciones: {
+      dueno_ceo: "Dueño o CEO",
+      gerencia_general: "Gerencia general",
+      direccion_area: "Dirección o gerencia de un área",
+      otro: "Otro",
+    },
+  },
+  uso_ia: {
+    titulo: "¿Cómo usa IA hoy tu equipo?",
+    acento: "hoy",
+    opciones: empresa.dimensiones.uso_ia.respuestas,
+  },
+  criterio: {
+    titulo: "Cuando aparece un caso difícil, ¿cómo se resuelve?",
+    acento: "un caso difícil",
+    opciones: empresa.dimensiones.criterio.respuestas,
+  },
+  datos: {
+    titulo: "¿Dónde está la información con la que deciden?",
+    acento: "la información",
+    opciones: empresa.dimensiones.datos.respuestas,
+  },
+  reglas: {
+    titulo: "¿Qué reglas tienen para usar IA con información de la empresa?",
+    acento: "Qué reglas",
+    opciones: empresa.dimensiones.reglas.respuestas,
+  },
+  tarea: { titulo: "¿Qué trabajo les lleva más tiempo?", acento: "más tiempo" },
+  frecuencia: {
+    titulo: "¿Cada cuánto lo hacen?",
+    acento: "Cada cuánto",
+    opciones: {
+      diaria: "Todos los días",
+      semanal: "Todas las semanas",
+      mensual: "Todos los meses",
+      cuando_aparece: "Cuando aparece un caso",
+    },
+  },
+  freno: {
+    titulo: "¿Qué los frenó hasta ahora?",
+    acento: "hasta ahora",
+    opciones: {
+      por_donde_empezar: "No saber por dónde empezar",
+      seguridad: "La seguridad de los datos",
+      tiempo: "La falta de tiempo",
+      costo: "El costo",
+      ya_probamos: "Probamos y no funcionó",
+      dudas_equipo: "El equipo tiene dudas",
+    },
+  },
+  plazo: {
+    titulo: "¿Cuándo te gustaría ver algo funcionando?",
+    acento: "funcionando",
+    opciones: {
+      "3_meses": "En los próximos 3 meses",
+      "3_a_6_meses": "En 3 a 6 meses",
+      este_ano: "Este año",
+      explorando: "Estoy explorando",
+    },
+  },
+  decide: {
+    titulo: "¿Quién decide avanzar con un proyecto así?",
+    acento: "Quién decide",
+    opciones: {
+      yo: "Yo",
+      yo_con_socios: "Yo, con mis socios o la dirección",
+      directorio: "El directorio",
+      otra_persona: "Otra persona",
+    },
+  },
+  nota: {
+    titulo: "Opcional: ¿qué decisión de todos los días te gustaría dejar de resolver tú?",
+    acento: "dejar de resolver tú",
+    ayuda: "Hasta 500 caracteres. No incluyas datos personales.",
+    ayudaSalud: "No incluyas datos de pacientes.",
+  },
+}
+
+/** El nivel y las dimensiones salen de content/plan. */
+export const resultado: ContenidoQuiz["resultado"] = {
+  eyebrow: "// tus respuestas → tu resultado",
+  segun: "Así está tu empresa hoy, según lo que respondiste.",
+  respuestas: "Lo que respondiste",
+  industria: "Tu industria",
+  sinFicha: "Otras empresas",
+}
+
+export const contacto: ContenidoQuiz["contacto"] = {
+  titulo: "Te armamos el plan completo para tu empresa",
+  acento: "el plan completo",
+  bajada:
+    "Trae tus tres oportunidades, los primeros 90 días de la primera y qué puedes hacer esta semana. Te mandamos un mail con un link: cuando lo abres, armamos el plan.",
+  regalo: "Es gratis y es tuyo, trabajes con INNOV.AS o no.",
+  campos: {
+    nombre: "Nombre",
+    email: "Email de la empresa",
+    emailAyuda: "Tiene que ser de tu empresa, del mismo dominio que la web. Los emails personales, como Gmail, no sirven.",
+    empresa: "Empresa",
+    web: "Web de la empresa",
+    webEjemplo: "tuempresa.com",
+    enviar: "Quiero mi plan",
+    enviando: "Enviando...",
+  },
+  privacidad: {
+    texto: "Usamos tus datos y tus respuestas para armar el plan y para contactarte con fines comerciales. Más detalle en la",
+    link: "política de privacidad",
+    href: "/privacidad",
+  },
+}
+
+export const errores: ContenidoQuiz["errores"] = {
+  nombreRequerido: "Ingresa tu nombre.",
+  nombreLargo: "El nombre es demasiado largo.",
+  nombreSinLinks: "El nombre no puede llevar links, @ ni los signos < y >.",
+  emailInvalido: "Ingresa un email válido.",
+  emailUnico: "Ingresa una sola dirección de email.",
+  emailLargo: "El email es demasiado largo.",
+  emailGratuito:
+    "Necesitamos el email de tu empresa, del mismo dominio que la web. Los emails personales no sirven para el plan.",
+  emailOtroDominio: "Necesitamos el email de tu empresa, del mismo dominio que la web que cargaste.",
+  empresaRequerida: "Ingresa tu empresa.",
+  empresaLarga: "El nombre de la empresa es demasiado largo.",
+  empresaSinLinks: "El nombre de la empresa no puede llevar links, @ ni los signos < y >.",
+  webRequerida: "Ingresa la web de tu empresa.",
+  webHttp: "La web tiene que empezar con http:// o https://.",
+  webInvalida: "Revisa la dirección de la web.",
+  webLarga: "La dirección de la web es demasiado larga.",
+  notaLarga: "El texto es demasiado largo: puede tener hasta 500 caracteres.",
+  revisar: "Revisa tus datos y tus respuestas, y prueba de nuevo.",
+  generico: "No pudimos enviar tu pedido del plan. Prueba de nuevo en unos minutos o escríbenos a hola@innov.as.",
+}
+
+export const exito = (email: string) => `Te mandamos un mail a ${email}. Abre el link y armamos tu plan.`
+
+export const sinJs: ContenidoQuiz["sinJs"] = {
+  texto: "El diagnóstico necesita JavaScript, que está desactivado en tu navegador.",
+  link: "Escríbenos y lo vemos contigo",
+  href: "/contacto",
+}
+
+/** Copiadas de las fichas aprobadas en el brain. "generico" es la de toda industria que todavía no tiene una propia. */
+export const fichas: ContenidoQuiz["fichas"] = {
+  "servicios-profesionales": {
+    linea:
+      "En estudios, consultoras y agencias, la IA ya se usa para buscar, resumir y redactar. Lo que suele faltar es que trabaje con el criterio de los socios.",
+    oportunidades: [
+      {
+        id: "armar-entregables",
+        tarea: "Armar informes y documentos para clientes",
+        resumen:
+          "Cada documento arranca de un borrador armado con los trabajos anteriores del equipo, y el profesional dedica su tiempo a revisar y decidir.",
+      },
+      {
+        id: "responder-clientes",
+        tarea: "Responder consultas y pedidos de clientes",
+        resumen:
+          "Cada pedido tiene un responsable y un estado, y la respuesta llega con un borrador listo para revisar.",
+      },
+      {
+        id: "resolver-dudas",
+        tarea: "Resolver las dudas del equipo sobre cómo encarar un caso",
+        resumen:
+          "El equipo resuelve las dudas de siempre con el criterio de los socios, y ellos se concentran en los casos que de verdad los necesitan.",
+      },
+      {
+        id: "buscar-antecedentes",
+        tarea: "Buscar antecedentes de un cliente",
+        resumen:
+          "Cualquiera del equipo se pone al día con un cliente en una sola consulta, aunque quien lo atendía esté de vacaciones o ya no trabaje ahí.",
+      },
+      {
+        id: "armar-propuestas",
+        tarea: "Armar propuestas y presupuestos",
+        resumen:
+          "La propuesta sale antes, con el alcance claro y con lo que aprendieron en trabajos parecidos.",
+      },
+      {
+        id: "ver-rentabilidad",
+        tarea: "Seguir las horas y la rentabilidad de cada cliente",
+        resumen:
+          "Ves cómo viene cada cliente mientras el trabajo está en marcha, a tiempo para hablar del alcance o reordenar al equipo.",
+      },
+    ],
+  },
+  salud: {
+    linea:
+      "En salud, la IA ya se usa para ayudar a los médicos y para tareas administrativas. Lo que suele faltar es que todas las sedes y todas las áreas trabajen con el mismo criterio.",
+    oportunidades: [
+      {
+        id: "gestionar-turnos",
+        tarea: "Dar y reprogramar turnos",
+        resumen:
+          "Los pedidos simples se resuelven con reglas claras, y quien atiende tiene más tiempo para las personas que necesitan ayuda.",
+      },
+      {
+        id: "responder-pacientes",
+        tarea: "Responder consultas de pacientes y afiliados",
+        resumen:
+          "Una persona recibe la misma respuesta en cualquier sede y por cualquier canal, y el equipo deja de buscarla cada vez.",
+      },
+      {
+        id: "revisar-autorizaciones",
+        tarea: "Preparar y revisar pedidos de autorización",
+        resumen:
+          "Cada pedido llega completo a quien decide, con la norma que corresponde al lado.",
+      },
+      {
+        id: "controlar-facturacion",
+        tarea: "Controlar prestaciones antes de facturar",
+        resumen:
+          "Los errores se corrigen antes de presentar la factura, y el equipo dedica su tiempo a los casos con diferencias.",
+      },
+      {
+        id: "consultar-convenios",
+        tarea: "Consultar convenios, normas y procedimientos",
+        resumen:
+          "Todo el equipo consulta la misma versión, y quien entra nuevo encuentra cómo se trabaja desde el primer día.",
+      },
+      {
+        id: "seguir-indicadores",
+        tarea: "Seguir los indicadores de cada sede",
+        resumen:
+          "La dirección ve lo que cambió en cada sede con tiempo para actuar, y cada decisión queda con un responsable.",
+      },
+    ],
+  },
+  generico: {
+    linea:
+      "En muchas empresas ya hay personas que usan IA por su cuenta. Lo que suele faltar es que todas trabajen con el mismo criterio, el de la empresa.",
+    oportunidades: [
+      {
+        id: "responder-consultas",
+        tarea: "Responder consultas de clientes",
+        resumen:
+          "Cada consulta tiene un responsable y una respuesta preparada, y el equipo atiende más con las personas que ya tiene.",
+      },
+      {
+        id: "armar-propuestas",
+        tarea: "Armar propuestas y presupuestos",
+        resumen:
+          "Cada presupuesto sale con las reglas de la empresa aplicadas, y quien vende dedica su tiempo al cliente.",
+      },
+      {
+        id: "preparar-informes",
+        tarea: "Preparar informes y documentos",
+        resumen:
+          "Cada informe arranca de un borrador con los datos reunidos, y quien lo firma se concentra en las conclusiones.",
+      },
+      {
+        id: "controlar-documentos",
+        tarea: "Controlar facturas, pedidos y documentos",
+        resumen:
+          "Las diferencias aparecen antes de pagar, cobrar o despachar, y las personas revisan solo los casos con dudas.",
+      },
+      {
+        id: "resolver-dudas",
+        tarea: "Resolver dudas internas del equipo",
+        resumen:
+          "Cualquiera encuentra cómo se hace algo sin interrumpir a nadie, y quienes más saben recuperan tiempo.",
+      },
+      {
+        id: "seguir-numeros",
+        tarea: "Seguir los números del negocio",
+        resumen:
+          "Ves lo importante con tiempo para decidir, y en la reunión se habla de qué hacer.",
+      },
+    ],
+  },
+}

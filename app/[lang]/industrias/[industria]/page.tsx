@@ -12,6 +12,7 @@ import { Preguntas } from "@/components/industria/preguntas"
 import { Cierre } from "@/components/industria/cierre"
 import { industriaPorClave, industrias } from "@/content/industrias"
 import { buildBlogMetadata } from "@/lib/blog-metadata"
+import { RUBRO_DE_INDUSTRIA, enlaceQuiz } from "@/lib/enlace-quiz"
 import { INDUSTRIAS, pathFor } from "@/lib/i18n"
 import { breadcrumbSchema } from "@/lib/json-ld"
 import { localeOrNotFound } from "@/lib/locale"
@@ -54,14 +55,14 @@ export default async function IndustriaPage({ params }: Props) {
     { name: ui.indice.titulo, url: url("/industrias") },
     { name: p.nombre, url: url(`/industrias/${p.clave}`) },
   ])
-  const informe = { label: ui.ctaInforme, href: pathFor("/informe", locale) }
+  const diagnostico = { label: ui.ctaDiagnostico, href: enlaceQuiz(locale, { origen: "industria", rubro: RUBRO_DE_INDUSTRIA[p.clave] }) }
   const reunion = { label: ui.ctaReunion, href: pathFor("/contacto", locale) }
 
   return (
     <main>
       <JsonLd data={faqSchema(preguntas)} />
       <JsonLd data={migas} />
-      <Hero field="blocks" eyebrow={ui.indice.eyebrow} posterTitle={p.h1} posterSize="sm" subhead={p.respuesta} ctaPrimary={informe} />
+      <Hero field="blocks" eyebrow={ui.indice.eyebrow} posterTitle={p.h1} posterSize="sm" subhead={p.respuesta} ctaPrimary={diagnostico} />
       <Dolores p={p} index="01" />
       <Procesos p={p} index="02" />
       <ConsolaIndustria sistema={locale === "en" ? "AI Central" : "Central IA"} consola={p.consola} />
@@ -71,7 +72,7 @@ export default async function IndustriaPage({ params }: Props) {
       <Cierre
         titulo={p.cierre.titulo}
         texto={p.cierre.texto}
-        cta={informe}
+        cta={diagnostico}
         secundario={reunion}
         blog={p.blog ? { label: ui.verArticulos, href: pathFor(`/blog/${p.blog}`, locale) } : undefined}
       />

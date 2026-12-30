@@ -1,5 +1,5 @@
 import type { Cta, Vertical } from "../types"
-import { primaryCta, conversationCtaNote } from "../global/en"
+import { primaryCta, quizCta, conversationCtaNote, meetingCtaNote } from "../global/en"
 import { imagenes, type Imagen } from "../imagenes/en"
 
 /**
@@ -315,7 +315,8 @@ export const faqSection = {
 export const finalCta = {
   title: "Let's talk about your company",
   cta: primaryCta,
-  note: conversationCtaNote,
+  secondary: quizCta,
+  note: meetingCtaNote,
 }
 
 /** The three pain points from the previous version of the home page. Used by components/home-portada.tsx (currently not on the home page). */

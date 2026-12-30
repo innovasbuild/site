@@ -10,7 +10,7 @@ export const industrias: ContenidoIndustrias = {
         "Every industry has its own repeated decisions and its own judgment. Pick yours and see how we turn it into work that gets done on its own, with a person who approves.",
     },
     breadcrumbInicio: "Home",
-    ctaInforme: "Get the report for your company",
+    ctaDiagnostico: "Take the free AI assessment",
     ctaReunion: "Book a 30-minute conversation",
     verArticulos: "Blog articles on this industry",
     verIndustria: "How we work with this industry",
@@ -380,8 +380,8 @@ export const industrias: ContenidoIndustrias = {
         ]
       },
       cierre: {
-        titulo: "Start with a report on your company",
-        texto: "We show you where work repeats across your grain operation and which criteria are worth writing down first. If you would rather talk it through, book a meeting."
+        titulo: "Start with an AI assessment of your company",
+        texto: "Answer a few questions and see where to start with AI in your grain operation. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
       }
     }
   ],

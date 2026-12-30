@@ -1,6 +1,7 @@
 // Tests de integración contra el sitio corriendo: BASE_URL=http://localhost:3300 pnpm test:endpoints
 import { test } from "node:test"
 import assert from "node:assert/strict"
+import { quiz } from "../content/quiz/index.ts"
 
 const base = process.env.BASE_URL ?? "http://localhost:3300"
 const get = (path, accept) => fetch(`${base}${path}`, { headers: accept ? { Accept: accept } : {} })
@@ -254,9 +255,56 @@ test("un link desde otra página del sitio no redirige por idioma; una visita de
   assert.equal((await pedir({})).status, 307)
 })
 
-test("el formulario del informe apunta a su dirección limpia aunque el link traiga parámetros", async () => {
-  for (const path of ["/informe", "/en/opportunity-report"]) {
+const QUIZ = [["/informe", "es"], ["/en/opportunity-report", "en"]]
+
+test("sin JavaScript nada viaja por la dirección: los forms del quiz son POST a la dirección limpia, aunque el link traiga parámetros", async () => {
+  for (const [path] of QUIZ) {
     const html = await (await get(`${path}?rubro=salud&origen=linkedin&c=x9`, "text/html")).text()
-    assert.equal(html.match(/<form [^>]*>/)?.[0].match(/action="([^"]*)"/)?.[1], path)
+    const forms = html.match(/<form [^>]*>/g) ?? []
+    assert.ok(forms.length > 0, path)
+    for (const form of forms) {
+      assert.equal(form.match(/action="([^"]*)"/)?.[1], path)
+      assert.match(form, /method="post"/i)
+    }
+  }
+})
+
+test("el quiz trae en el HTML la oferta, la primera pregunta y, sin JavaScript, el link a contacto", async () => {
+  for (const [path, locale] of QUIZ) {
+    const { oferta, preguntas, sinJs } = quiz[locale]
+    const html = (await (await get(path, "text/html")).text()).replace(/<script\b[^>]*>.*?<\/script>/gs, "")
+    const texto = decodificar(html.replace(/<[^>]+>/g, ""))
+    const { titulo, opciones } = preguntas.rubro
+    for (const t of [oferta.titulo, oferta.bajada, ...oferta.items, oferta.regalo, titulo, ...Object.values(opciones)]) {
+      assert.ok(texto.includes(t), `${path}: falta "${t}"`)
+    }
+    const noscript = decodificar([...html.matchAll(/<noscript>(.*?)<\/noscript>/gs)].map((m) => m[1]).join(""))
+    assert.ok(noscript.includes(sinJs.texto), path)
+    assert.ok(noscript.includes(`href="${sinJs.href}"`) && noscript.includes(sinJs.link), path)
+  }
+})
+
+test("un link al quiz desde afuera pasa al otro idioma con sus parámetros", async () => {
+  const res = await manual("/informe?rubro=salud&origen=linkedin", { ...BROWSER, "Accept-Language": "en" })
+  assert.equal(res.status, 307)
+  const { pathname, search } = new URL(res.headers.get("location"), base)
+  assert.equal(pathname + search, "/en/opportunity-report?rubro=salud&origen=linkedin")
+})
+
+test("las entradas al quiz llevan su origen y, si se conoce, el rubro, en los dos idiomas", async () => {
+  const AGRO = "rubro=agroindustria-granos&amp;"
+  for (const [es, en, query, veces] of [
+    ["/", "/en", "origen=sitio", 1],
+    ["/central-ia", "/en/ai-central", "origen=sitio", 1],
+    ["/industrias", "/en/industries", "origen=industria", 1],
+    ["/industrias/agroindustria", "/en/industries/agribusiness", `${AGRO}origen=industria`, 2],
+    ["/blog/agroindustria-granos", "/en/blog/agroindustria-granos", `${AGRO}origen=blog`, 1],
+    ["/blog/transversal", "/en/blog/transversal", "origen=blog", 1],
+  ]) {
+    for (const [path, quizPath] of [[es, "/informe"], [en, "/en/opportunity-report"]]) {
+      const html = await (await get(path, "text/html")).text()
+      const links = [...html.matchAll(/<a [^>]*href="([^"]*)"/g)].map((m) => m[1]).filter((h) => h.startsWith(quizPath))
+      assert.deepEqual(links, Array(veces).fill(`${quizPath}?${query}`), path)
+    }
   }
 })

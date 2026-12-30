@@ -1,0 +1,323 @@
+import { empresa } from "../plan/en.ts"
+import type { ContenidoQuiz } from "./types.ts"
+
+export const oferta: ContenidoQuiz["oferta"] = {
+  eyebrow: "// AI assessment → AI plan",
+  titulo: "Where to start with AI at your company",
+  acento: "Where to start",
+  bajada: "Answer a few questions and see where you stand in minutes. Then, if you'd like, we'll build your company's plan.",
+  llevas: "What's in the plan",
+  items: [
+    "Three AI opportunities for your company. The first comes from the work that takes your team the most time.",
+    "The first 90 days of that first opportunity, month by month.",
+    "What you can do this week with your own team, without hiring anyone.",
+  ],
+  regalo: "It's free and it's yours, whether or not you work with INNOV.AS.",
+}
+
+export const recorrido: ContenidoQuiz["recorrido"] = {
+  volver: "Back",
+  seguir: "Continue",
+  verResultado: "See my result",
+  avance: (n, total) => `Question ${n} of ${total}`,
+}
+
+/** The ids come from lib/quiz.ts. The four dimensions use the plan's answers, so both say the same thing. */
+export const preguntas: ContenidoQuiz["preguntas"] = {
+  rubro: {
+    titulo: "What does your company do?",
+    acento: "your company",
+    ayuda: "Choose what your company does, not what your customers do.",
+    opciones: {
+      "servicios-profesionales": "Professional services",
+      salud: "Healthcare",
+      "industria-manufacturera": "Manufacturing",
+      "distribucion-mayorista": "Wholesale distribution",
+      "retail-alimenticio": "Food retail",
+      seguros: "Insurance",
+      "agroindustria-granos": "Agribusiness and grains",
+      otro: "Other",
+    },
+    otra: {
+      etiqueta: "What industry are you in?",
+      ayuda: "A few words will do. For example: hospitality.",
+      error: "Enter your industry in 2 to 80 characters, with no links, @ or the < and > signs.",
+    },
+  },
+  tamano: {
+    titulo: "How many people work there?",
+    acento: "How many people",
+    opciones: { hasta_50: "Up to 50", "50_a_200": "50 to 200", "200_a_500": "200 to 500", mas_de_500: "More than 500" },
+  },
+  rol: {
+    titulo: "What's your role?",
+    acento: "your role",
+    opciones: {
+      dueno_ceo: "Owner or CEO",
+      gerencia_general: "General manager",
+      direccion_area: "Head of a department",
+      otro: "Other",
+    },
+  },
+  uso_ia: {
+    titulo: "How does your team use AI today?",
+    acento: "today",
+    opciones: empresa.dimensiones.uso_ia.respuestas,
+  },
+  criterio: {
+    titulo: "When a difficult case comes up, how does it get resolved?",
+    acento: "a difficult case",
+    opciones: empresa.dimensiones.criterio.respuestas,
+  },
+  datos: {
+    titulo: "Where is the information you use to make decisions?",
+    acento: "the information",
+    opciones: empresa.dimensiones.datos.respuestas,
+  },
+  reglas: {
+    titulo: "What rules do you have for using AI with company information?",
+    acento: "What rules",
+    opciones: empresa.dimensiones.reglas.respuestas,
+  },
+  tarea: { titulo: "What work takes your team the most time?", acento: "the most time" },
+  frecuencia: {
+    titulo: "How often do you do it?",
+    acento: "How often",
+    opciones: {
+      diaria: "Every day",
+      semanal: "Every week",
+      mensual: "Every month",
+      cuando_aparece: "Whenever a case comes up",
+    },
+  },
+  freno: {
+    titulo: "What has held you back so far?",
+    acento: "so far",
+    opciones: {
+      por_donde_empezar: "Not knowing where to start",
+      seguridad: "Data security",
+      tiempo: "Not enough time",
+      costo: "The cost",
+      ya_probamos: "We tried it and it didn't work",
+      dudas_equipo: "The team has doubts",
+    },
+  },
+  plazo: {
+    titulo: "When would you like to see something up and running?",
+    acento: "up and running",
+    opciones: {
+      "3_meses": "In the next 3 months",
+      "3_a_6_meses": "In 3 to 6 months",
+      este_ano: "This year",
+      explorando: "I'm just exploring",
+    },
+  },
+  decide: {
+    titulo: "Who decides whether to go ahead with a project like this?",
+    acento: "Who decides",
+    opciones: {
+      yo: "I do",
+      yo_con_socios: "I do, with my partners or the leadership team",
+      directorio: "The board",
+      otra_persona: "Someone else",
+    },
+  },
+  nota: {
+    titulo: "Optional: which everyday decision would you like to stop making yourself?",
+    acento: "stop making yourself",
+    ayuda: "Up to 500 characters. Please leave out personal information.",
+    ayudaSalud: "Don't include any patient information.",
+  },
+}
+
+/** The level and the dimensions come from content/plan. */
+export const resultado: ContenidoQuiz["resultado"] = {
+  eyebrow: "// your answers → your result",
+  segun: "This is where your company is today, based on what you told us.",
+  respuestas: "What you answered",
+  industria: "Your industry",
+  sinFicha: "Other companies",
+}
+
+export const contacto: ContenidoQuiz["contacto"] = {
+  titulo: "We'll build the full plan for your company",
+  acento: "the full plan",
+  bajada:
+    "It has your three opportunities, the first 90 days of the first one, and what you can do this week. We'll email you a link: once you open it, we build the plan.",
+  regalo: "It's free and it's yours, whether or not you work with INNOV.AS.",
+  campos: {
+    nombre: "Name",
+    email: "Company email",
+    emailAyuda: "It has to be your company email, on the same domain as the website. Personal addresses like Gmail don't work.",
+    empresa: "Company",
+    web: "Company website",
+    webEjemplo: "yourcompany.com",
+    enviar: "Get my AI plan",
+    enviando: "Sending...",
+  },
+  privacidad: {
+    texto: "We use your details and your answers to build the plan and for sales follow-up. More in our",
+    link: "privacy policy",
+    href: "/en/privacy",
+  },
+}
+
+export const errores: ContenidoQuiz["errores"] = {
+  nombreRequerido: "Enter your name.",
+  nombreLargo: "The name is too long.",
+  nombreSinLinks: "The name can't include links, @ or the < and > signs.",
+  emailInvalido: "Enter a valid email address.",
+  emailUnico: "Enter a single email address.",
+  emailLargo: "The email address is too long.",
+  emailGratuito:
+    "We need your company email, on the same domain as the website. Personal email addresses don't work for the plan.",
+  emailOtroDominio: "We need your company email, on the same domain as the website you entered.",
+  empresaRequerida: "Enter your company.",
+  empresaLarga: "The company name is too long.",
+  empresaSinLinks: "The company name can't include links, @ or the < and > signs.",
+  webRequerida: "Enter your company website.",
+  webHttp: "The website has to start with http:// or https://.",
+  webInvalida: "Check the website address.",
+  webLarga: "The website address is too long.",
+  notaLarga: "The text is too long: it can be up to 500 characters.",
+  revisar: "Check your details and your answers, and try again.",
+  generico: "We couldn't send your plan request. Try again in a few minutes or write to us at hola@innov.as.",
+}
+
+export const exito = (email: string) => `We've sent an email to ${email}. Open the link and we'll build your plan.`
+
+export const sinJs: ContenidoQuiz["sinJs"] = {
+  texto: "The AI assessment needs JavaScript, which is turned off in your browser.",
+  link: "Write to us and we'll go through it with you",
+  href: "/en/contact",
+}
+
+/** Copied from the approved sheets in the brain. "generico" covers every industry that doesn't have its own yet. */
+export const fichas: ContenidoQuiz["fichas"] = {
+  "servicios-profesionales": {
+    linea:
+      "Professional firms, consultancies and agencies already use AI to search, summarize and draft. What's often missing is the partners' judgment behind that work.",
+    oportunidades: [
+      {
+        id: "armar-entregables",
+        tarea: "Preparing reports and documents for clients",
+        resumen:
+          "Every document starts from a draft built on the team's past work, so professionals spend their time reviewing and deciding.",
+      },
+      {
+        id: "responder-clientes",
+        tarea: "Answering client questions and requests",
+        resumen:
+          "Every request has an owner and a status, and each reply starts from a draft that's ready to review.",
+      },
+      {
+        id: "resolver-dudas",
+        tarea: "Helping the team decide how to handle a case",
+        resumen:
+          "The team settles everyday doubts using the partners' judgment, and partners focus on the cases that really need them.",
+      },
+      {
+        id: "buscar-antecedentes",
+        tarea: "Finding a client's background and history",
+        resumen:
+          "Anyone on the team can catch up on a client with a single question, even if the person who handled the account is on vacation or has left.",
+      },
+      {
+        id: "armar-propuestas",
+        tarea: "Writing proposals and quotes",
+        resumen:
+          "Proposals go out sooner, with a clear scope and the lessons from similar work built in.",
+      },
+      {
+        id: "ver-rentabilidad",
+        tarea: "Tracking hours and profitability by client",
+        resumen:
+          "You see how each client is doing while the work is under way, in time to discuss scope or reassign the team.",
+      },
+    ],
+  },
+  salud: {
+    linea:
+      "In healthcare, AI already supports physicians and administrative work. What's often missing is a shared set of criteria across every site and department.",
+    oportunidades: [
+      {
+        id: "gestionar-turnos",
+        tarea: "Booking and rescheduling appointments",
+        resumen:
+          "Simple requests are handled with clear rules, and front desk staff have more time for people who need help.",
+      },
+      {
+        id: "responder-pacientes",
+        tarea: "Answering questions from patients and members",
+        resumen:
+          "People get the same answer at any site and through any channel, and the team no longer has to look it up each time.",
+      },
+      {
+        id: "revisar-autorizaciones",
+        tarea: "Preparing and reviewing authorization requests",
+        resumen:
+          "Every request reaches the decision-maker complete, with the relevant rule alongside it.",
+      },
+      {
+        id: "controlar-facturacion",
+        tarea: "Checking services before billing",
+        resumen:
+          "Errors are corrected before the bill is submitted, and the team spends its time on cases with differences.",
+      },
+      {
+        id: "consultar-convenios",
+        tarea: "Looking up contracts, rules and procedures",
+        resumen:
+          "The whole team works from the same version, and new hires can find out how things are done from day one.",
+      },
+      {
+        id: "seguir-indicadores",
+        tarea: "Tracking indicators for each site",
+        resumen:
+          "Management sees what changed at each site in time to act, and every decision has an owner.",
+      },
+    ],
+  },
+  generico: {
+    linea:
+      "In many companies, people already use AI on their own. What's often missing is a shared way of working, based on the company's own judgment.",
+    oportunidades: [
+      {
+        id: "responder-consultas",
+        tarea: "Answering customer questions",
+        resumen:
+          "Every question has an owner and a prepared answer, and the team handles more with the people it already has.",
+      },
+      {
+        id: "armar-propuestas",
+        tarea: "Writing proposals and quotes",
+        resumen:
+          "Every quote goes out with your company's rules applied, and salespeople spend their time with the customer.",
+      },
+      {
+        id: "preparar-informes",
+        tarea: "Preparing reports and documents",
+        resumen:
+          "Every report starts from a draft with the data already gathered, so whoever signs it can focus on the conclusions.",
+      },
+      {
+        id: "controlar-documentos",
+        tarea: "Checking invoices, orders and documents",
+        resumen:
+          "Differences show up before you pay, bill or ship, and people review only the cases in doubt.",
+      },
+      {
+        id: "resolver-dudas",
+        tarea: "Answering the team's internal questions",
+        resumen:
+          "Anyone can find out how something is done without interrupting anybody, and your most experienced people get time back.",
+      },
+      {
+        id: "seguir-numeros",
+        tarea: "Keeping track of business numbers",
+        resumen:
+          "You see what matters in time to decide, and meetings are about what to do.",
+      },
+    ],
+  },
+}

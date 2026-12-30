@@ -9,6 +9,7 @@ import { FiltroVerticales } from "@/components/blog/filtro-verticales"
 import { buildBlogMetadata } from "@/lib/blog-metadata"
 import { fetchBlogIndex } from "@/lib/blog-remoto"
 import { isVertical } from "@/lib/blog-schema"
+import { RUBRO_DE_VERTICAL, enlaceQuiz } from "@/lib/enlace-quiz"
 import { pathFor } from "@/lib/i18n"
 import { blog } from "@/content/blog"
 import { industrias } from "@/content/industrias"
@@ -54,6 +55,7 @@ export default async function BlogVerticalPage({ params }: Props) {
         posterSize="sm"
         subhead={verticales[vertical].intro}
         ctaPrimary={{ label: articulo.ctaBoton, href: pathFor("/contacto", locale) }}
+        ctaSecondary={{ label: articulo.ctaDiagnostico, href: enlaceQuiz(locale, { origen: "blog", rubro: RUBRO_DE_VERTICAL[vertical] }) }}
       />
       {industria ? (
         <p className="mx-auto mt-8 max-w-6xl px-6">

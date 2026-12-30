@@ -53,13 +53,13 @@ export const seo: Record<RouteKey, SeoMeta> = {
       "Write to us or book a free 30-minute orientation call: what it's like to work with coordinated, governed AI, with examples from your own company.",
   },
   "/informe": {
-    title: "AI opportunity report for your company | INNOV.AS",
+    title: "Free AI assessment and AI plan for your company | INNOV.AS",
     description:
-      "A first take on where AI fits in your company: the typical pains in your industry, which tasks to automate and what it would look like with AI Central.",
+      "Answer a few questions to see where to start with AI at your company. Then get your own AI plan, free: three opportunities and the first 90 days.",
   },
   "/informe/generar": {
-    title: "Generating your opportunity report | INNOV.AS",
-    description: "We're putting your opportunity report together. It also arrives by email.",
+    title: "Building your AI plan | INNOV.AS",
+    description: "We're building your AI plan. It also arrives by email.",
     noindex: true,
   },
   "/privacidad": {

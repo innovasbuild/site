@@ -1,4 +1,5 @@
 import type { Vertical } from "@/lib/blog-schema"
+import { quizCta } from "../global/es"
 
 export const indice = {
   titulo: "Blog",
@@ -59,6 +60,7 @@ export const articulo = {
   ctaTitulo: "¿Quieres ver esto en tu operación?",
   ctaTexto: "Cuéntanos tu caso y te mostramos cómo lo resolvería un asistente digital con el conocimiento de tu empresa.",
   ctaBoton: "Hablemos",
+  ctaDiagnostico: quizCta.label,
   plataforma:
     "Este caso corre sobre Central IA: los criterios, los agentes y las herramientas de la empresa en un solo lugar, con permisos por persona.",
   plataformaLink: "Conoce Central IA",

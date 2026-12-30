@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
 const ROOT = new URL("..", import.meta.url).pathname
-const modulos = ["central-ia", "contacto", "faq", "global", "blog", "home", "imagenes", "industrias", "informe", "nosotros", "plan", "precios", "presentacion", "proyectos", "seo", "servicios"]
+const modulos = ["central-ia", "contacto", "faq", "global", "blog", "home", "imagenes", "industrias", "informe", "nosotros", "plan", "precios", "presentacion", "proyectos", "quiz", "seo", "servicios"]
 
 const hrefsInternos = (archivo) =>
   [...readFileSync(archivo, "utf8").matchAll(/href:\s*"(\/[^"]*)"/g)].map((m) => m[1])
@@ -96,8 +96,8 @@ test("privacidad: dice qué queda en el CRM y qué puede salir publicado, en los
     alguno(5, c.terceros)
     assert.doesNotMatch(items(13).join("\n"), c.falso, idioma)
     // La línea del formulario no promete menos usos que la política.
-    const informe = readFileSync(join(ROOT, "content/informe", `${idioma}.ts`), "utf8")
-    assert.doesNotMatch(informe.match(/export const privacidad = \{[^}]*\}/)[0], c.formulario, idioma)
+    const { contacto } = await import(`../content/quiz/${idioma}.ts`)
+    assert.doesNotMatch(contacto.privacidad.texto, c.formulario, idioma)
   }
 })
 
@@ -116,5 +116,31 @@ test("privacidad: la sección del diagnóstico y del plan dice los plazos y la m
     assert.doesNotMatch(texto, /—/, idioma)
     // Un par de guiones bajos fuera de la negrita sale como cursiva y se come los guiones (components/legal-document.tsx).
     for (const item of items) assert.doesNotMatch(item.replace(/\*\*[^*]+\*\*/g, ""), /_[^_]+_/, idioma)
+  }
+})
+
+test("privacidad: dice que el avance del diagnóstico queda en la pestaña y cuándo se borra", async () => {
+  for (const [idioma, re] of [
+    ["es", /avance se guarda solo en tu navegador, en esa pestaña, y se borra/],
+    ["en", /progress is stored only in your browser, in that tab, and is deleted/],
+  ]) {
+    const { privacidad } = await import(`../content/legal/${idioma}.ts`)
+    const items = privacidad.sections.find((s) => s.title.startsWith("13.")).blocks.flatMap((b) => b.ul ?? [])
+    assert.match(items.find((i) => /^\*\*(Cookies técnicas|Technical cookies)/.test(i)), re, idioma)
+  }
+})
+
+test("privacidad: la medición nombra el diagnóstico, el plan y el informe, y el avance no promete borrarse al cerrar la pestaña", async () => {
+  for (const [idioma, medicion, viejo, avance, registra] of [
+    ["es", /\*\* en el diagnóstico y el plan usamos solo Google Analytics\. En el informe /, /formulario/, /pestaña.*salvo que el navegador la restaure/, /Google Analytics registra qué preguntas viste y el canal por el que llegaste, sin tus respuestas/],
+    ["en", /\*\* on the assessment and the plan, we use only Google Analytics\. On the report /, /\bform\b/, /tab.*unless your browser restores it/, /Google Analytics records which questions you saw and the channel that brought you here, without your answers/],
+  ]) {
+    const { privacidad } = await import(`../content/legal/${idioma}.ts`)
+    const items = privacidad.sections.find((s) => s.title.startsWith("13.")).blocks.flatMap((b) => b.ul ?? [])
+    const texto = items.join("\n")
+    assert.match(texto, medicion, idioma)
+    assert.doesNotMatch(texto, viejo, idioma)
+    assert.match(texto, avance, idioma)
+    assert.match(texto, registra, idioma)
   }
 })

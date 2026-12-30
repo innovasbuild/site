@@ -11,10 +11,11 @@ import { arrancar, consultar } from "@/app/[lang]/informe/generar/acciones"
 type Fase = "arrancando" | "esperando" | "cortado" | "listo" | "fallo" | "sin_link" | "link_usado" | "unavailable"
 
 /**
- * Espera del informe: arranca el canje con la cookie del link y consulta el estado cada 2 segundos. Los pasos siguen
- * el estado real de la plataforma; el actual se anima siempre (salvo con prefers-reduced-motion). A los 3 minutos
- * avisa que el informe llega por mail y a los 10 corta: deja de consultar y de animar, y queda solo el aviso. Con el
- * informe publicado, lo abre. Qué hacer en cada vuelta lo decide decidirEspera (lib/informe-flujo).
+ * Espera del plan, o del informe para quien lo pidió antes de que existiera el quiz: arranca el canje con la cookie
+ * del link y consulta el estado cada 2 segundos. Los pasos siguen el estado real de la plataforma; el actual se
+ * anima siempre (salvo con prefers-reduced-motion). A los 3 minutos avisa que llega por mail y a los 10 corta: deja
+ * de consultar y de animar, y queda solo el aviso. Cuando está publicado, lo abre. Qué hacer en cada vuelta lo
+ * decide decidirEspera (lib/informe-flujo).
  */
 export function InformeGenerando() {
   const locale = useLocale()

@@ -1,5 +1,5 @@
 import type { Cta } from "../types"
-import { primaryCta, conversationCtaNote } from "../global/es"
+import { primaryCta, quizCta, meetingCtaNote } from "../global/es"
 import { imagenes } from "../imagenes/es"
 
 /**
@@ -172,7 +172,8 @@ export const sistemas = {
 export const finalCta = {
   title: "Conoce Central IA con tu equipo",
   cta: primaryCta,
-  note: conversationCtaNote,
+  secondary: quizCta,
+  note: meetingCtaNote,
 }
 
 /* --------------------------------------------------------------------------------------------------------
