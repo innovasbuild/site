@@ -48,6 +48,7 @@ test("constantes: los ids de la plataforma, en orden", () => {
     "seguros",
     "agroindustria-granos",
     "credito-fintech",
+    "logistica",
     "otro",
   ])
   assert.deepEqual(ORIGENES, ["sitio", "blog", "industria", "linkedin", "mail", "instagram"])

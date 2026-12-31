@@ -15,6 +15,7 @@ export const RUBROS = [
   "seguros",
   "agroindustria-granos",
   "credito-fintech",
+  "logistica",
   "otro",
 ] as const
 export type Rubro = (typeof RUBROS)[number]

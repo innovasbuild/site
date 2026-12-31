@@ -37,6 +37,7 @@ export const preguntas: ContenidoQuiz["preguntas"] = {
       seguros: "Insurance",
       "agroindustria-granos": "Agribusiness and grains",
       "credito-fintech": "Lending and fintech",
+      logistica: "Logistics and freight",
       otro: "Other",
     },
     otra: {
@@ -402,6 +403,48 @@ export const fichas: ContenidoQuiz["fichas"] = {
         tarea: "Preparing the portfolio report",
         resumen:
           "The committee gets the portfolio explained and uses the meeting to decide.",
+      },
+    ],
+  },
+  logistica: {
+    linea:
+      "In logistics, systems already show where each load is. What often goes unwritten is the judgment behind pricing a shipment, handling a disruption and knowing what to tell each customer.",
+    oportunidades: [
+      {
+        id: "cotizar-fletes",
+        tarea: "Preparing freight and service quotes",
+        resumen:
+          "Customers get a complete quote while they're still deciding, and the sales team protects the margin.",
+      },
+      {
+        id: "controlar-documentos-carga",
+        tarea: "Checking the documents for each shipment",
+        resumen:
+          "Mismatches come up before the load leaves, while they're still easy to fix.",
+      },
+      {
+        id: "informar-envios",
+        tarea: "Keeping customers informed about their shipments",
+        resumen:
+          "Customers hear about a delay from you, with a new date and enough time to adjust.",
+      },
+      {
+        id: "resolver-imprevistos",
+        tarea: "Handling disruptions with your team's judgment",
+        resumen:
+          "Whoever is on shift handles the problem with the whole team's experience in view.",
+      },
+      {
+        id: "armar-reclamos-carga",
+        tarea: "Building claims for missing or damaged goods",
+        resumen:
+          "Every claim goes out with its evidence and on time, and the team knows where it stands.",
+      },
+      {
+        id: "revisar-rentabilidad",
+        tarea: "Reviewing which trips and customers make money",
+        resumen:
+          "Leadership sees which lanes and customers to protect, and which ones call for a new conversation about price.",
       },
     ],
   },

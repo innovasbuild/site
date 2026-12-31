@@ -2101,6 +2101,443 @@ export const industrias: ContenidoIndustrias = {
         titulo: "Start with an AI assessment of your company",
         texto: "Answer a few questions about how you handle applications, collections and complaints, and see where to start with AI. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
       }
+    },
+    {
+      clave: "logistica",
+      nombre: "Logistics and freight",
+      resumen: "Trucking companies, logistics providers and freight forwarders: the judgment behind quoting, updating customers and handling disruptions, written down and at hand on every shift.",
+      meta: {
+        titulo: "AI for logistics and freight companies | INNOV.AS",
+        descripcion: "AI for logistics and freight companies: quotes, shipping documents, customer updates and claims prepared with your team's judgment and ready for review."
+      },
+      h1: "AI for logistics and freight companies",
+      respuesta: "In logistics, margins and customer trust come down to quick decisions: what price to quote, how to handle a disruption, whom to tell and when. INNOV.AS interviews your dispatch, sales, warehouse and customs teams, puts that judgment in writing and loads it into AI Central. From there, skills prepare quotes, check documents, draft customer updates and build claims. Setting the price, assigning a load and signing a document stay with the people responsible.",
+      datos: [
+        {
+          texto: "In a survey with 378 responses from companies involved in road freight in Argentina, 56.6% don't use AI at all and 29.4% are exploring it without using it in their operations. 9.8% have a basic use, such as a chatbot, and 4.2% have it built into their daily work. Percentages are based on those who answered that question.",
+          fuente: "Avancargo, Índice de Digitalización del Transporte 2026",
+          url: "https://reportes.avancargo.com/idt-2026",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "barras",
+            titulo: "AI use among the road freight companies surveyed",
+            items: [
+              {
+                etiqueta: "Not using it",
+                valor: 56.6
+              },
+              {
+                etiqueta: "Exploring it",
+                valor: 29.4
+              },
+              {
+                etiqueta: "Basic use",
+                valor: 9.8
+              },
+              {
+                etiqueta: "Built in",
+                valor: 4.2
+              }
+            ]
+          }
+        },
+        {
+          texto: "In a separate survey of 100 logistics executives in Argentina, 6% say their company uses AI in critical processes, 29% in specific areas and 18% are running pilots. That adds up to 53%. Respondents were executives invited by the business logistics association. It's a different sample from the survey of road freight companies, so the results aren't comparable.",
+          fuente: "ARLOG, Barómetro ARLOG 2026",
+          url: "https://arlog.org/el-82-de-las-empresas-logisticas-preve-invertir-en-2027-pese-a-las-dificultades-para-incorporar-talento/",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "Five in ten executives surveyed say their company already uses or is piloting AI",
+            figura: "persona",
+            cuenta: 5,
+            de: 10
+          }
+        },
+        {
+          texto: "In Spain, 14.7% of transportation and storage companies with ten or more employees used AI in 2025, up from 8.6% a year earlier. Across all the activities the survey covers, excluding the financial sector, it was 20.3%.",
+          fuente: "Eurostat, Artificial intelligence by NACE Rev. 2 activity (isoc_eb_ain2)",
+          url: "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table?lang=en",
+          anio: 2025,
+          region: "Spain",
+          grafico: {
+            tipo: "cambio",
+            titulo: "Transportation and storage companies in Spain that use AI",
+            antes: {
+              anio: 2024,
+              valor: 8.6
+            },
+            ahora: {
+              anio: 2025,
+              valor: 14.7
+            }
+          }
+        }
+      ],
+      dolores: {
+        titulo: "Where work gets stuck at a logistics company",
+        items: [
+          {
+            titulo: "The quote goes out after the customer has decided",
+            texto: "The request arrives without the weight, dimensions or hours. Between asking, looking up the rate and checking with a carrier, someone else answered first."
+          },
+          {
+            titulo: "Customers ask where their load is all day long",
+            texto: "The team checks the system, calls the driver and replies one at a time. The delay that needed a heads-up slips by in the meantime."
+          },
+          {
+            titulo: "The paperwork error shows up at the border",
+            texto: "A quantity that doesn't match between the invoice and the packing list holds up the load, and fixing it there costs far more."
+          },
+          {
+            titulo: "At night, everyone calls the same person",
+            texto: "A truck breaks down or a customer won't take the delivery. Someone knows what to do, and none of it is written down for whoever is on shift."
+          },
+          {
+            titulo: "The claim falls apart for lack of evidence",
+            texto: "The photos are on a phone, the proof of delivery is in an email and the clock is already running. By the time it all comes together, it may be too late."
+          },
+          {
+            titulo: "You know what you billed, not what each trip made",
+            texto: "Waiting time, empty returns and unbilled extras are scattered around. The answer turns up after the month has closed."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Which logistics processes can be automated with AI",
+        bajada: "Your systems record trips, stock and locations. Around them there's a lot of reading, comparing, asking and writing. A skill does that part with your company's rules, and your team reviews and decides.",
+        areas: [
+          {
+            nombre: "Sales and quoting",
+            tareas: [
+              "Details missing from the request",
+              "Current rate and extras",
+              "A quote in your format, with your terms",
+              "Follow-up on quotes with no answer"
+            ],
+            skill: "The skill builds the quote and explains where each number comes from. A person reviews the price, decides whether to improve it and sends it."
+          },
+          {
+            nombre: "Dispatch and operations",
+            tareas: [
+              "Shipments that are off plan",
+              "Vehicle or carrier options for each load",
+              "Agreed steps for a disruption",
+              "A summary for the shift handover"
+            ],
+            skill: "Whoever is on shift sees what happened, what was done in similar cases and whom to notify. Assigning loads and any safety decision belong to a person."
+          },
+          {
+            nombre: "Documents and customs",
+            tareas: [
+              "Invoice, packing list and transport document",
+              "Differences in weight, quantity or description",
+              "Permits each type of goods needs",
+              "Correction requests"
+            ],
+            skill: "The skill compares the paperwork before departure and flags what doesn't match. The customs broker or licensed professional reviews, declares and signs."
+          },
+          {
+            nombre: "Warehouse and customer service",
+            tareas: [
+              "Differences between what was ordered and what was picked",
+              "Loading and unloading appointments",
+              "Delay notices with the new date",
+              "Claims for missing or damaged goods"
+            ],
+            skill: "Every question arrives with the last confirmed information and a draft reply. Every claim is built with its evidence and deadline in view."
+          },
+          {
+            nombre: "Administration and results",
+            tareas: [
+              "Costs and revenue by trip",
+              "Extras that weren't billed",
+              "Carrier invoice checks",
+              "Changes by lane and by customer"
+            ],
+            skill: "The summary arrives with the differences flagged. Finance reviews them, and leadership decides which rates to discuss."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills at work",
+        titulo: "Your best operations people's experience, on every shift",
+        rotulo: "Illustrative example · made-up data",
+        nota: "And anyone with permission can ask AI Central how a similar case was resolved.",
+        rotulos: {
+          enMarcha: "Running",
+          listo: "Done",
+          antes: "Before",
+          ahora: "Now"
+        },
+        skills: [
+          {
+            pestana: "Quotes",
+            nombre: "Freight quote",
+            disparador: "When a request comes in by email",
+            pasos: [
+              "Reads the request",
+              "Asks for what's missing",
+              "Finds the rate and extras",
+              "Builds the quote"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Lane",
+                    "Rosario to Santiago, Chile"
+                  ],
+                  [
+                    "Load",
+                    "18 pallets, 9 metric tons"
+                  ],
+                  [
+                    "To confirm",
+                    "Unloading hours"
+                  ]
+                ]
+              },
+              {
+                archivo: "Quote 1184 · draft.pdf"
+              },
+              {
+                acciones: {
+                  si: "Send quote",
+                  no: "Edit",
+                  hecho: "Quote sent",
+                  descartado: "Being edited"
+                }
+              },
+              {
+                fuente: "Current rate sheet and terms, approved by sales"
+              }
+            ],
+            antes: "50 minutes per quote",
+            ahora: "8 minutes of review"
+          },
+          {
+            pestana: "Documents",
+            nombre: "Document check",
+            disparador: "When a shipment's file is complete",
+            pasos: [
+              "Gathers the documents",
+              "Compares quantities and weights",
+              "Checks the permits",
+              "Drafts the correction"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Invoice",
+                    "240 packages"
+                  ],
+                  [
+                    "Packing list",
+                    "236 packages"
+                  ],
+                  [
+                    "Weight",
+                    "Matches"
+                  ]
+                ]
+              },
+              {
+                texto: "Hi, the invoice lists 240 packages and the packing list shows 236. We need the corrected document before Thursday's departure."
+              },
+              {
+                acciones: {
+                  si: "Request correction",
+                  no: "Edit",
+                  hecho: "Correction requested",
+                  descartado: "Being edited"
+                }
+              }
+            ],
+            antes: "45 minutes per file",
+            ahora: "8 minutes of review"
+          },
+          {
+            pestana: "Tracking",
+            nombre: "Today's updates",
+            disparador: "Every day at 7:00 am",
+            pasos: [
+              "Checks shipments in progress",
+              "Spots the delays",
+              "Finds the latest information",
+              "Drafts the updates"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "On time",
+                    valor: 87
+                  },
+                  {
+                    etiqueta: "Delayed",
+                    valor: 13
+                  }
+                ]
+              },
+              {
+                texto: "62 shipments in progress and 8 delayed. There are 8 updates ready, and 2 are better handled by phone."
+              },
+              {
+                acciones: {
+                  si: "Hand to the team",
+                  no: "Review",
+                  hecho: "With the team",
+                  descartado: "Held for review"
+                }
+              }
+            ],
+            antes: "2 hours a day",
+            ahora: "20 minutes of review"
+          },
+          {
+            pestana: "Claims",
+            nombre: "Shortage claim",
+            disparador: "When a delivery arrives with differences",
+            pasos: [
+              "Opens the case",
+              "Gathers the evidence",
+              "Checks the deadline",
+              "Drafts the claim"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Delivered",
+                    "22 of 24 packages"
+                  ],
+                  [
+                    "Evidence",
+                    "Signed proof of delivery and 3 photos"
+                  ],
+                  [
+                    "Missing",
+                    "Invoice for the goods"
+                  ]
+                ]
+              },
+              {
+                texto: "Hi, we've recorded 2 missing packages in today's delivery. To file the claim, we need the invoice for the goods."
+              },
+              {
+                acciones: {
+                  si: "Send request",
+                  no: "Edit",
+                  hecho: "Request sent",
+                  descartado: "Being edited"
+                }
+              }
+            ],
+            antes: "3 hours per claim",
+            ahora: "20 minutes of review"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisions that depend on who is on shift",
+        bajada: "A load is the same at ten in the morning as it is at three. We write down how your most experienced people decide, and that judgment is there for every shift.",
+        rotuloHoy: "Today",
+        rotuloCon: "With AI Central",
+        items: [
+          {
+            titulo: "What price to quote a customer",
+            hoy: "It depends on who quotes and what they remember about the lane.",
+            con: "The rate, the extras and the margin to protect are in view. Discounts are authorized by the right person."
+          },
+          {
+            titulo: "Which load goes with which vehicle or carrier",
+            hoy: "The dispatcher works it out from memory.",
+            con: "The options come with your company's rules: type of load, track record, cost and return trip. Dispatch chooses."
+          },
+          {
+            titulo: "Which delays to tell the customer about",
+            hoy: "They find out when they ask.",
+            con: "Each account has its rule: how long a delay, whom to tell and through which channel."
+          },
+          {
+            titulo: "Which document mismatch stops a departure",
+            hoy: "Everyone sees it their own way, and sometimes the load leaves anyway.",
+            con: "It's written down what can be clarified later and what gets fixed first, by type of load and destination."
+          },
+          {
+            titulo: "When to pay a claim and when to dispute it",
+            hoy: "It's decided case by case, depending on the rush.",
+            con: "Past cases, evidence and the deadline are in one place. The authorized person decides, and the reason is recorded."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "How it is implemented at a logistics company",
+        texto: "We pick one service, one lane or one group of customers, and work with the people who solve things every day: dispatch, sales, warehouse, customs and administration. Conversations are short and fit around shifts. We go over real cases to write down what they look at and why, and each manager approves the criteria for their area. Your transport system, your warehouse system and your GPS stay the same.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Three to four hours with the leadership team and a report with a two-year plan: which service to start with, which process makes sense and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+          },
+          {
+            titulo: "Wave 0",
+            texto: "Three months. The brain with the judgment behind one service, permissions for each department and a first skill in use, such as quoting."
+          },
+          {
+            titulo: "Wave 1",
+            texto: "Three more months for day-to-day operations: customer updates, document checks and steps for handling a disruption."
+          },
+          {
+            titulo: "Wave 2",
+            texto: "Three more months to bring it to other lanes, warehouses or branches, and to add claims and results by trip."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Frequently asked questions",
+        items: [
+          {
+            pregunta: "Do we have to change our transport or warehouse system?",
+            respuesta: "Trips and stock are still recorded where they always were. AI Central works with that information and with each department's email, spreadsheets and documents. The Radar defines what to connect first."
+          },
+          {
+            pregunta: "Does it work if we run on spreadsheets and chat?",
+            respuesta: "Yes. It starts with what you have: the requests, spreadsheets and messages your team already uses. That's where the judgment comes from, along with which data is worth keeping better from now on."
+          },
+          {
+            pregunta: "Does AI assign the loads?",
+            respuesta: "The skill shows options based on your company's rules and the data available. The dispatcher chooses. Rest periods, driver safety and vehicle condition are always checked by a person."
+          },
+          {
+            pregunta: "Does it message customers on its own?",
+            respuesta: "The skill drafts the update or the reply with the last confirmed information, and a person reviews it before it goes out. Your team defines what to report, to whom and through which channel."
+          },
+          {
+            pregunta: "Can it file customs declarations?",
+            respuesta: "AI Central prepares and compares the documents and flags what's missing. Classification, declaration and signature belong to the customs broker or licensed professional."
+          },
+          {
+            pregunta: "Does it work for a freight forwarder or a warehouse operator?",
+            respuesta: "Yes. For a freight forwarder, quotes or documents are often the best place to start. For a warehouse, it's picking differences, appointments and claims."
+          },
+          {
+            pregunta: "What happens with our rates and customer data?",
+            respuesta: "It starts with defining who can see each piece of data. Permissions are set by person and by department: a carrier rate or a margin is visible only to those who need it. Everything a skill does is logged."
+          },
+          {
+            pregunta: "How much does it cost to get started?",
+            respuesta: "The online assessment is free. To go further, the first step is the Radar: three to four hours with your leadership team and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Start with an AI assessment of your company",
+        texto: "Answer a few questions about how you handle quotes, documents and customer updates, and see where to start with AI. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
+      }
     }
   ],
 }

@@ -47,6 +47,7 @@ export const INDUSTRIAS = [
   { es: "manufactura", en: "manufacturing" },
   { es: "seguros", en: "insurance" },
   { es: "credito-fintech", en: "lending-fintech" },
+  { es: "logistica", en: "logistics" },
 ] as const satisfies readonly Industria[]
 /** El slug español de una industria. */
 export type ClaveIndustria = (typeof INDUSTRIAS)[number]["es"]

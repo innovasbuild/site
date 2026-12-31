@@ -2101,6 +2101,443 @@ export const industrias: ContenidoIndustrias = {
         titulo: "Empieza por el diagnóstico de tu empresa",
         texto: "Responde unas preguntas sobre cómo trabajan las solicitudes, la cobranza y los reclamos, y mira por dónde empezar con IA. Después, si quieres, armamos gratis tu plan. Si prefieres conversarlo, agenda una reunión."
       }
+    },
+    {
+      clave: "logistica",
+      nombre: "Logística y transporte",
+      resumen: "Transportistas, operadores logísticos y agencias de carga: el criterio para cotizar, avisar y resolver imprevistos, escrito y a mano en cada turno.",
+      meta: {
+        titulo: "IA para empresas de logística y transporte | INNOV.AS",
+        descripcion: "IA para empresas de logística y transporte: cotizaciones, documentos, avisos a clientes y reclamos preparados con el criterio de tu equipo, listos para revisar."
+      },
+      h1: "IA para empresas de logística y transporte",
+      respuesta: "En logística, el margen y la confianza del cliente dependen de decisiones rápidas: qué precio pasar, qué hacer con un imprevisto, a quién avisar y cuándo. INNOV.AS conversa con tu gente de tráfico, comercial, almacén y comercio exterior, escribe ese criterio y lo carga en Central IA. Desde ahí, las skills preparan cotizaciones, controlan documentos, redactan avisos y arman reclamos. El precio, la asignación de un viaje y la firma de un documento siguen en manos de las personas responsables.",
+      datos: [
+        {
+          texto: "En una encuesta con 378 respuestas de empresas vinculadas al transporte terrestre de cargas en Argentina, el 56,6% no usa IA de ninguna forma y el 29,4% la explora sin usarla en la operación. El 9,8% le da un uso básico, como un chatbot, y el 4,2% la tiene integrada a su día a día. Los porcentajes se calculan sobre quienes respondieron esa pregunta.",
+          fuente: "Avancargo, Índice de Digitalización del Transporte 2026",
+          url: "https://reportes.avancargo.com/idt-2026",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "barras",
+            titulo: "Uso de IA en las empresas de transporte de cargas encuestadas",
+            items: [
+              {
+                etiqueta: "No la usa",
+                valor: 56.6
+              },
+              {
+                etiqueta: "La explora",
+                valor: 29.4
+              },
+              {
+                etiqueta: "Uso básico",
+                valor: 9.8
+              },
+              {
+                etiqueta: "Integrada",
+                valor: 4.2
+              }
+            ]
+          }
+        },
+        {
+          texto: "En otra encuesta, a 100 ejecutivos de logística de Argentina, el 6% dice que su empresa usa IA en procesos críticos, el 29% en áreas específicas y el 18% hace pruebas piloto. En total, el 53%. Respondieron ejecutivos convocados por la asociación de logística empresaria: es una muestra distinta de la que reúne a empresas de transporte, y sus resultados no se comparan.",
+          fuente: "ARLOG, Barómetro ARLOG 2026",
+          url: "https://arlog.org/el-82-de-las-empresas-logisticas-preve-invertir-en-2027-pese-a-las-dificultades-para-incorporar-talento/",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "Cinco de cada diez ejecutivos encuestados dicen que su empresa ya usa o prueba IA",
+            figura: "persona",
+            cuenta: 5,
+            de: 10
+          }
+        },
+        {
+          texto: "En España, el 14,7% de las empresas de transporte y almacenamiento con diez o más empleados usaba IA en 2025. Un año antes era el 8,6%. En el total de actividades que mide la encuesta, sin el sector financiero, fue el 20,3%.",
+          fuente: "Eurostat, Inteligencia artificial por actividad económica (isoc_eb_ain2)",
+          url: "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table?lang=en",
+          anio: 2025,
+          region: "España",
+          grafico: {
+            tipo: "cambio",
+            titulo: "Empresas de transporte y almacenamiento de España que usan IA",
+            antes: {
+              anio: 2024,
+              valor: 8.6
+            },
+            ahora: {
+              anio: 2025,
+              valor: 14.7
+            }
+          }
+        }
+      ],
+      dolores: {
+        titulo: "Dónde se frena el trabajo en una empresa de logística",
+        items: [
+          {
+            titulo: "La cotización sale cuando el cliente ya eligió",
+            texto: "El pedido llega sin peso, medidas u horarios. Entre preguntar, buscar la tarifa y consultar a un proveedor, otro contestó primero."
+          },
+          {
+            titulo: "Todo el día preguntan dónde está la carga",
+            texto: "El equipo mira el sistema, llama al conductor y responde de a uno. La demora que había que avisar se escapa en el medio."
+          },
+          {
+            titulo: "El error en un papel aparece en la frontera",
+            texto: "Una cantidad que no coincide entre la factura y la lista de empaque frena la carga, y corregirla ahí cuesta mucho más."
+          },
+          {
+            titulo: "De noche se llama siempre a la misma persona",
+            texto: "Se rompe un camión o el cliente no recibe. Hay alguien que sabe qué hacer, y ese criterio no está escrito para quien está de turno."
+          },
+          {
+            titulo: "El reclamo se pierde por falta de pruebas",
+            texto: "Las fotos están en un teléfono, el comprobante en un mail y el plazo ya corre. Cuando se junta todo, puede ser tarde."
+          },
+          {
+            titulo: "Se sabe cuánto se facturó, no cuánto dejó cada viaje",
+            texto: "Las esperas, los regresos vacíos y los adicionales sin cobrar están repartidos. La cuenta aparece cuando el mes ya cerró."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Qué procesos de logística se pueden automatizar con IA",
+        bajada: "Tus sistemas registran los viajes, el stock y las posiciones. Alrededor queda mucho trabajo de leer, comparar, preguntar y escribir. Una skill hace esa parte con las reglas de tu empresa, y tu equipo revisa y decide.",
+        areas: [
+          {
+            nombre: "Comercial y cotizaciones",
+            tareas: [
+              "Datos que faltan en el pedido",
+              "Tarifa vigente y adicionales",
+              "Cotización con tu formato y tus condiciones",
+              "Seguimiento de lo que quedó sin respuesta"
+            ],
+            skill: "La skill deja la cotización armada y explica de dónde sale cada número. Una persona revisa el precio, decide si lo mejora y la envía."
+          },
+          {
+            nombre: "Tráfico y operación",
+            tareas: [
+              "Envíos que se apartan de lo previsto",
+              "Opciones de vehículo o proveedor para cada viaje",
+              "Pasos acordados ante un imprevisto",
+              "Resumen para el cambio de turno"
+            ],
+            skill: "Quien está de turno ve qué pasó, qué se hizo en casos parecidos y a quién avisar. La asignación y cualquier decisión de seguridad son de una persona."
+          },
+          {
+            nombre: "Documentos y comercio exterior",
+            tareas: [
+              "Factura, lista de empaque y documento de transporte",
+              "Diferencias de peso, cantidad o descripción",
+              "Permisos que pide cada mercadería",
+              "Pedidos de corrección"
+            ],
+            skill: "La skill compara los papeles antes de la salida y señala lo que no coincide. El agente de aduanas o la persona habilitada revisa, declara y firma."
+          },
+          {
+            nombre: "Almacén y atención al cliente",
+            tareas: [
+              "Diferencias entre lo pedido y lo preparado",
+              "Turnos de carga y descarga",
+              "Avisos de demora con la nueva fecha",
+              "Reclamos por faltantes y daños"
+            ],
+            skill: "Cada consulta llega con el último dato confirmado y una respuesta preparada. Cada reclamo se arma con sus pruebas y su plazo a la vista."
+          },
+          {
+            nombre: "Administración y resultados",
+            tareas: [
+              "Costos e ingresos por viaje",
+              "Adicionales que faltó cobrar",
+              "Control de facturas de proveedores",
+              "Cambios por ruta y por cliente"
+            ],
+            skill: "El resumen llega con las diferencias señaladas. Finanzas las revisa, y la dirección decide qué tarifa conversar."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills en marcha",
+        titulo: "La experiencia de tu mejor gente de operaciones, en cada turno",
+        rotulo: "Ejemplo ilustrativo · datos inventados",
+        nota: "Y quien tiene permiso puede preguntarle a Central IA cómo se resolvió un caso parecido.",
+        rotulos: {
+          enMarcha: "En marcha",
+          listo: "Listo",
+          antes: "Antes",
+          ahora: "Ahora"
+        },
+        skills: [
+          {
+            pestana: "Cotizaciones",
+            nombre: "Cotización de flete",
+            disparador: "Cuando entra un pedido por mail",
+            pasos: [
+              "Lee el pedido",
+              "Pide lo que falta",
+              "Busca la tarifa y los adicionales",
+              "Arma la cotización"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Ruta",
+                    "Rosario a Santiago de Chile"
+                  ],
+                  [
+                    "Carga",
+                    "18 pallets, 9 toneladas"
+                  ],
+                  [
+                    "A confirmar",
+                    "Horario de descarga"
+                  ]
+                ]
+              },
+              {
+                archivo: "Cotización 1184 · borrador.pdf"
+              },
+              {
+                acciones: {
+                  si: "Enviar cotización",
+                  no: "Editar",
+                  hecho: "Cotización enviada",
+                  descartado: "En edición"
+                }
+              },
+              {
+                fuente: "Tarifario y condiciones vigentes, aprobados por el área comercial"
+              }
+            ],
+            antes: "50 minutos por cotización",
+            ahora: "8 minutos de revisión"
+          },
+          {
+            pestana: "Documentos",
+            nombre: "Control de documentos",
+            disparador: "Cuando se completa la carpeta de una carga",
+            pasos: [
+              "Reúne los documentos",
+              "Compara cantidades y pesos",
+              "Revisa los permisos",
+              "Prepara la corrección"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Factura",
+                    "240 bultos"
+                  ],
+                  [
+                    "Lista de empaque",
+                    "236 bultos"
+                  ],
+                  [
+                    "Peso",
+                    "Coincide"
+                  ]
+                ]
+              },
+              {
+                texto: "Hola, en la factura figuran 240 bultos y en la lista de empaque, 236. Necesitamos el documento corregido antes de la salida del jueves."
+              },
+              {
+                acciones: {
+                  si: "Pedir corrección",
+                  no: "Editar",
+                  hecho: "Corrección pedida",
+                  descartado: "En edición"
+                }
+              }
+            ],
+            antes: "45 minutos por carpeta",
+            ahora: "8 minutos de revisión"
+          },
+          {
+            pestana: "Seguimiento",
+            nombre: "Avisos del día",
+            disparador: "Cada día a las 7:00",
+            pasos: [
+              "Revisa los envíos en curso",
+              "Detecta las demoras",
+              "Busca el último dato",
+              "Prepara los avisos"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "En horario",
+                    valor: 87
+                  },
+                  {
+                    etiqueta: "Con demora",
+                    valor: 13
+                  }
+                ]
+              },
+              {
+                texto: "62 envíos en curso y 8 con demora. Hay 8 avisos preparados, y 2 conviene hacerlos por teléfono."
+              },
+              {
+                acciones: {
+                  si: "Pasar al equipo",
+                  no: "Revisar",
+                  hecho: "Con el equipo",
+                  descartado: "En revisión"
+                }
+              }
+            ],
+            antes: "2 horas por día",
+            ahora: "20 minutos de revisión"
+          },
+          {
+            pestana: "Reclamos",
+            nombre: "Reclamo por faltante",
+            disparador: "Cuando una entrega llega con diferencias",
+            pasos: [
+              "Abre el caso",
+              "Reúne las pruebas",
+              "Controla el plazo",
+              "Prepara el reclamo"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Entrega",
+                    "22 de 24 bultos"
+                  ],
+                  [
+                    "Pruebas",
+                    "Comprobante firmado y 3 fotos"
+                  ],
+                  [
+                    "Falta",
+                    "Factura de la mercadería"
+                  ]
+                ]
+              },
+              {
+                texto: "Hola, registramos el faltante de 2 bultos en la entrega de hoy. Para presentar el reclamo necesitamos la factura de la mercadería."
+              },
+              {
+                acciones: {
+                  si: "Enviar pedido",
+                  no: "Editar",
+                  hecho: "Pedido enviado",
+                  descartado: "En edición"
+                }
+              }
+            ],
+            antes: "3 horas por reclamo",
+            ahora: "20 minutos de revisión"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisiones que hoy dependen de quién está de turno",
+        bajada: "La carga es la misma a las diez de la mañana que a las tres de la madrugada. Escribimos cómo decide tu gente con más oficio, y ese criterio acompaña a todos los turnos.",
+        rotuloHoy: "Hoy",
+        rotuloCon: "Con Central IA",
+        items: [
+          {
+            titulo: "Qué precio se le pasa a un cliente",
+            hoy: "Depende de quién cotiza y de lo que recuerda de la ruta.",
+            con: "La tarifa, los adicionales y el margen que se cuida están a la vista. El descuento lo autoriza quien corresponde."
+          },
+          {
+            titulo: "Qué viaje va con cada vehículo o proveedor",
+            hoy: "Lo resuelve de memoria la persona de tráfico.",
+            con: "Las opciones llegan con las reglas de la empresa: tipo de carga, historial, costo y regreso. Tráfico elige."
+          },
+          {
+            titulo: "Qué demora se le avisa al cliente",
+            hoy: "Se avisa cuando el cliente pregunta.",
+            con: "Cada cuenta tiene su regla: desde cuánta demora, a quién y por qué canal."
+          },
+          {
+            titulo: "Qué diferencia en un documento frena la salida",
+            hoy: "Cada uno lo ve a su manera, y a veces la carga sale igual.",
+            con: "Está escrito qué se aclara después y qué se corrige antes, por tipo de carga y destino."
+          },
+          {
+            titulo: "Cuándo se paga un reclamo y cuándo se discute",
+            hoy: "Se decide caso por caso, según el apuro.",
+            con: "Los antecedentes, las pruebas y el plazo están juntos. Decide la persona autorizada, y queda el motivo."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "Cómo se implementa en una empresa de logística",
+        texto: "Elegimos un servicio, una ruta o un grupo de clientes, y trabajamos con quienes resuelven todos los días: tráfico, comercial, almacén, comercio exterior y administración. Las conversaciones son cortas y se acomodan a los turnos. Repasamos casos reales para escribir qué miran y por qué, y cada responsable aprueba los criterios de su área. Tu sistema de transporte, el de almacén y el GPS siguen siendo los mismos.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: por qué servicio empezar, qué proceso conviene y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+          },
+          {
+            titulo: "Ola 0",
+            texto: "Tres meses. El brain con el criterio de un servicio, los permisos de cada área y una primera skill en uso, por ejemplo la cotización."
+          },
+          {
+            titulo: "Ola 1",
+            texto: "Tres meses más para el día a día de la operación: avisos a clientes, control de documentos y pasos ante un imprevisto."
+          },
+          {
+            titulo: "Ola 2",
+            texto: "Tres meses más para llevarlo a otras rutas, almacenes o sucursales, y sumar reclamos y resultados por viaje."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Preguntas frecuentes",
+        items: [
+          {
+            pregunta: "¿Hay que cambiar el sistema de transporte o el de almacén?",
+            respuesta: "Los viajes y el stock se siguen registrando donde siempre. Central IA trabaja con esa información y con los mails, planillas y documentos de cada área. En el Radar se define qué conectar primero."
+          },
+          {
+            pregunta: "¿Sirve si trabajamos con planillas y chats?",
+            respuesta: "Sí. Se empieza con lo que existe: los pedidos, las planillas y los mensajes que tu equipo ya usa. De ahí sale el criterio, y también qué dato conviene empezar a guardar mejor."
+          },
+          {
+            pregunta: "¿La IA asigna los viajes?",
+            respuesta: "La skill muestra opciones con las reglas de tu empresa y los datos disponibles. La persona de tráfico elige. Los descansos, la seguridad del conductor y el estado del vehículo los controla siempre una persona."
+          },
+          {
+            pregunta: "¿Les escribe sola a los clientes?",
+            respuesta: "La skill prepara el aviso o la respuesta con el último dato confirmado, y una persona lo revisa antes de enviarlo. Tu equipo define qué se avisa, a quién y por qué canal."
+          },
+          {
+            pregunta: "¿Puede hacer las declaraciones de aduana?",
+            respuesta: "Central IA prepara y compara los documentos, y señala lo que falta. La clasificación, la declaración y la firma son del agente de aduanas o del profesional habilitado."
+          },
+          {
+            pregunta: "¿Sirve para una agencia de carga o un operador de almacén?",
+            respuesta: "Sí. En una agencia de carga suele convenir empezar por las cotizaciones o los documentos. En un almacén, por las diferencias de preparación, los turnos y los reclamos."
+          },
+          {
+            pregunta: "¿Qué pasa con las tarifas y los datos de los clientes?",
+            respuesta: "Se empieza por definir quién puede ver cada dato. Los permisos son por persona y por área: una tarifa de proveedor o un margen quedan solo para quien los necesita. Lo que hace cada skill queda registrado."
+          },
+          {
+            pregunta: "¿Cuánto cuesta empezar?",
+            respuesta: "El diagnóstico en línea es gratis. Para avanzar, el primer paso es el Radar: tres o cuatro horas con la dirección y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Empieza por el diagnóstico de tu empresa",
+        texto: "Responde unas preguntas sobre cómo trabajan las cotizaciones, los documentos y los avisos a clientes, y mira por dónde empezar con IA. Después, si quieres, armamos gratis tu plan. Si prefieres conversarlo, agenda una reunión."
+      }
     }
   ],
 }
