@@ -14,6 +14,9 @@ export const industrias: ContenidoIndustrias = {
     ctaReunion: "Agenda una conversación de 30 minutos",
     verArticulos: "Artículos del blog sobre este rubro",
     verIndustria: "Cómo trabajamos con este rubro",
+    datosTitulo: "Cómo se usa la IA en tu industria",
+    fuente: "Fuente",
+    nuevaPestana: "se abre en otra pestaña",
   },
   lista: [
     {
@@ -394,6 +397,36 @@ export const industrias: ContenidoIndustrias = {
       },
       h1: "IA para clínicas, sanatorios y prepagas",
       respuesta: "En una empresa de salud, INNOV.AS escribe el criterio administrativo que hoy cambia según la sede o la persona que atiende: cómo se da un turno, qué documentación lleva cada autorización y qué se controla antes de facturar. Ese criterio queda en Central IA, y sobre él trabajan skills que preparan respuestas, revisan pedidos y separan las diferencias para que una persona las resuelva. Todo lo clínico lo decide siempre un profesional de la salud.",
+      datos: [
+        {
+          texto: "De 2.506 hospitales que respondieron una encuesta en 2025, el 58% usó IA en al menos una tarea de facturación o de pedidos de autorización. Lo más común fue simplificar o automatizar la facturación, con el 54%.",
+          fuente: "KFF, con datos de la encuesta de la American Hospital Association",
+          url: "https://www.kff.org/health-costs/about-six-in-ten-surveyed-hospitals-used-ai-for-billing-or-claims-purposes-in-2025/",
+          anio: 2026,
+          region: "Estados Unidos",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "En Estados Unidos, seis de cada diez hospitales encuestados usan IA para facturar o pedir autorizaciones",
+            figura: "hospital",
+            cuenta: 6,
+            de: 10
+          }
+        },
+        {
+          texto: "Más de 4.200 médicos de México, Colombia, Perú, Chile y Argentina respondieron una encuesta. Tres de cada diez usan IA con frecuencia como apoyo para investigar, enseñar o diagnosticar.",
+          fuente: "FUNSALUD y Central Media, Médico Digital en Latinoamérica 2026, publicado por Saludiario",
+          url: "https://www.saludiario.com/medico-digital-en-latinoamerica-2026-resultados-del-primer-estudio-regional-realizado-por-funsalud-y-central-media/",
+          anio: 2026,
+          region: "Latinoamérica",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "Tres de cada diez médicos encuestados usan IA con frecuencia",
+            figura: "persona",
+            cuenta: 3,
+            de: 10
+          }
+        }
+      ],
       dolores: {
         titulo: "Dónde se va el tiempo en una empresa de salud",
         items: [
@@ -765,6 +798,72 @@ export const industrias: ContenidoIndustrias = {
       },
       h1: "IA para la industria manufacturera",
       respuesta: "Una fábrica que produce a pedido aprende algo con cada trabajo: qué material funcionó, a qué costo salió, qué exigió el cliente. INNOV.AS conversa con quienes guardan esa experiencia, la escribe y la carga en Central IA. Desde ahí, las skills preparan cotizaciones, completan cuestionarios de homologación y reúnen la historia de un lote. El área técnica aprueba lo que es técnico, y cada precio, respuesta o envío lo decide una persona.",
+      datos: [
+        {
+          texto: "Sin contar a las empresas de software, el 36,4% de las pymes industriales encuestadas a fines de 2025 usa al menos una tecnología de IA. De las que la usan, el 55,9% la aplica en marketing y ventas, el 38,6% en administración y el 28,3% en producción y servicios.",
+          fuente: "CEPE Di Tella y Fundar, Encuesta nacional sobre adopción de IA en Pequeñas y Medianas Empresas de la Argentina",
+          url: "https://nadia.ar/extras/nadia_encuesta_pymesARG2026.pdf",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "barras",
+            titulo: "Ventas y administración van delante de la planta",
+            items: [
+              {
+                etiqueta: "Marketing y ventas",
+                valor: 55.9
+              },
+              {
+                etiqueta: "Administración",
+                valor: 38.6
+              },
+              {
+                etiqueta: "Producción y servicios",
+                valor: 28.3
+              }
+            ]
+          }
+        },
+        {
+          texto: "Una de cada tres empresas industriales encuestadas en 2025 invierte en IA, sobre todo en aplicaciones básicas. Ocho de cada diez planean invertir de manera regular en los próximos cinco años.",
+          fuente: "Unión Industrial Argentina y Accenture, Reinventarse con Inteligencia: cómo construir la Fábrica 2030",
+          url: "https://www.accenture.com/content/dam/accenture/final/accenture-com/document-fy26/q3/Reinventarse-Con-Inteligencia-Como-Construir-La-Fabrica-2030.pdf",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "Una de cada tres empresas industriales invierte en IA",
+            figura: "fabrica",
+            cuenta: 1,
+            de: 3
+          }
+        },
+        {
+          texto: "En una encuesta a más de 140 empresas manufactureras, el área donde más se usa IA es calidad, con el 62%. Le siguen producción, con el 57%, y logística y cadena de suministro, con el 49%.",
+          fuente: "Deloitte, AI in Manufacturing 2026",
+          url: "https://www.deloitte.com/ch/en/Industries/industrial-construction/perspectives/ai-in-manufacturing.html",
+          anio: 2026,
+          region: "Varias regiones",
+          grafico: {
+            tipo: "barras",
+            titulo: "En una encuesta internacional, calidad es el área con más uso",
+            items: [
+              {
+                etiqueta: "Calidad",
+                valor: 62
+              },
+              {
+                etiqueta: "Producción",
+                valor: 57
+              },
+              {
+                etiqueta: "Logística y cadena de suministro",
+                valor: 49
+              }
+            ]
+          }
+        }
+      ],
       dolores: {
         titulo: "Dónde se va el tiempo en una fábrica que produce a pedido",
         items: [
@@ -1139,6 +1238,70 @@ export const industrias: ContenidoIndustrias = {
       },
       h1: "IA para aseguradoras y brokers de seguros",
       respuesta: "En una aseguradora, buena parte del resultado depende de cómo se analiza un riesgo y cómo se resuelve un siniestro. INNOV.AS conversa con tus suscriptores y liquidadores, escribe ese criterio y lo carga en Central IA. Desde ahí, las skills arman legajos, preparan cotizaciones, ordenan renovaciones y dejan lista la respuesta a cada productor. La cobertura, el precio y el pago los decide siempre una persona autorizada.",
+      datos: [
+        {
+          texto: "De 72 ejecutivos del sector encuestados a comienzos de 2026, el 51% dice que su organización usa IA en casos específicos y el 11%, en usos avanzados. La atención al cliente es el área más mencionada, con el 76%. Le siguen siniestros, con el 47%, prospección, con el 36%, y suscripción, con el 26%.",
+          fuente: "EY Argentina y CIDeS, Radar estratégico del ecosistema asegurador 2026",
+          url: "https://www.ey.com/content/dam/ey-unified-site/ey-com/es-ar/insights/insurance/documents/ey-radar-estrategico-ecosistema-asegurador-2026.pdf",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "barras",
+            titulo: "Atención al cliente, donde más se usa o se prueba la IA",
+            items: [
+              {
+                etiqueta: "Atención al cliente",
+                valor: 76
+              },
+              {
+                etiqueta: "Siniestros",
+                valor: 47
+              },
+              {
+                etiqueta: "Prospección",
+                valor: 36
+              },
+              {
+                etiqueta: "Suscripción",
+                valor: 26
+              }
+            ]
+          }
+        },
+        {
+          texto: "El 44% de las aseguradoras relevadas dice tener casos de éxito con IA en siniestros. Un año antes era el 13%. Más de la mitad menciona la falta de tiempo como limitación, y solo el 11%, la falta de presupuesto.",
+          fuente: "AACS y CESSI, Índice de Maduración Digital 2026, según iProUP",
+          url: "https://www.iproup.com/economia-digital/73255-seguros-de-auto-con-ia-pagos-mas-rapidos-y-ahorro-por-poliza-a-medida",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "cambio",
+            titulo: "Más compañías cuentan casos de éxito en siniestros",
+            antes: {
+              anio: 2025,
+              valor: 13
+            },
+            ahora: {
+              anio: 2026,
+              valor: 44
+            }
+          }
+        },
+        {
+          texto: "En una encuesta a 53 aseguradoras y reaseguradoras, seis de cada diez ya tienen agentes de IA en producción o los están extendiendo. Entre las que los adoptaron, el 71% no va más allá de un sistema que necesita la aprobación de una persona en puntos definidos.",
+          fuente: "The Geneva Association, Navigating Agentic AI Adoption in Insurance",
+          url: "https://www.genevaassociation.org/sites/default/files/2026-12/agentic_ai_summary.pdf",
+          anio: 2026,
+          region: "Varias regiones",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "Seis de cada diez ya usan agentes de IA",
+            figura: "escudo",
+            cuenta: 6,
+            de: 10
+          }
+        }
+      ],
       dolores: {
         titulo: "Dónde se frena el trabajo en una aseguradora o un broker",
         items: [

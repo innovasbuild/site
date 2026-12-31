@@ -5,6 +5,7 @@ import { industrias as es } from "../content/industrias/es.ts"
 import { industrias as en } from "../content/industrias/en.ts"
 import { ROTULO_CONSOLA as ROTULO } from "../content/industrias/types.ts"
 import { INDUSTRIAS } from "../lib/i18n.ts"
+import { graficoSchema, numerosEnTexto } from "../lib/grafico.ts"
 
 const fixture = JSON.parse(readFileSync(new URL("./fixtures/industria-valida.json", import.meta.url), "utf8"))
 
@@ -41,7 +42,19 @@ function problemas(p, idioma) {
   const largo = p.meta.descripcion.length
   if (largo < 150 || largo > 160) out.push(`meta.descripcion: ${largo} caracteres, debe tener de 150 a 160`)
 
-  const { consola, ...resto } = p
+  // "datos" es el único lugar, además de la consola, donde van cifras: a cambio, cada una con su fuente.
+  const { consola, datos, ...resto } = p
+  if (datos) {
+    rango("datos", datos.length, 2, 4)
+    datos.forEach((d, i) => {
+      for (const campo of ["texto", "fuente", "region"]) if (!d[campo]) out.push(`datos[${i}].${campo}: falta`)
+      if (!Number.isInteger(d.anio)) out.push(`datos[${i}].anio: falta`)
+      if (!d.url?.startsWith("https://")) out.push(`datos[${i}].url: debe empezar con https://`)
+      const g = graficoSchema.safeParse(d.grafico)
+      if (!g.success) out.push(`datos[${i}].grafico: inválido`)
+      else if (!numerosEnTexto(g.data, d.texto ?? "", idioma)) out.push(`datos[${i}].grafico: un valor no está en el texto`)
+    })
+  }
   // "¿" solo se permite como primer carácter de faq.items[].pregunta en español.
   const esPregunta = (ruta) => /^faq\.items\[\d+\]\.pregunta$/.test(ruta)
   for (const [ruta, t] of textos(p)) {
@@ -168,4 +181,63 @@ test("los botones y el cierre prometen el diagnóstico y el plan, no el informe 
       assert.doesNotMatch(texto, viejo)
     }
   }
+})
+
+const dato = {
+  texto: "El 76% usa IA en atención y el 47% en siniestros.",
+  fuente: "Una encuesta",
+  url: "https://ejemplo.org/informe",
+  anio: 2026,
+  region: "Argentina",
+  grafico: {
+    tipo: "barras",
+    titulo: "Dónde se usa",
+    items: [
+      { etiqueta: "Atención", valor: 76 },
+      { etiqueta: "Siniestros", valor: 47 },
+    ],
+  },
+}
+
+const conDatos = (fn = () => {}) => {
+  const m = structuredClone(fixture)
+  m.datos = [structuredClone(dato), structuredClone(dato)]
+  fn(m)
+  return problemas(m, "es")
+}
+
+test("las cifras se permiten en datos y siguen prohibidas en el resto", () => {
+  assert.deepEqual(conDatos(), [])
+  assert.ok(conDatos((m) => (m.dolores.items[0].texto = "Tarda 30 horas.")).some((x) => x.includes("dolores") && x.includes("cifra")))
+})
+
+test("un dato necesita fuente, link https, año, región y un gráfico válido", () => {
+  const falla = (fn, frag) => assert.ok(conDatos((m) => fn(m.datos[0])).some((x) => x.includes(frag)), frag)
+  falla((d) => delete d.fuente, "datos[0].fuente")
+  falla((d) => delete d.region, "datos[0].region")
+  falla((d) => delete d.anio, "datos[0].anio")
+  falla((d) => (d.url = "http://ejemplo.org"), "datos[0].url")
+  falla((d) => delete d.grafico, "datos[0].grafico: inválido")
+  falla((d) => (d.grafico.items[0].valor = 101), "datos[0].grafico: inválido")
+  falla((d) => (d.grafico.items[0].valor = 77), "un valor no está en el texto")
+})
+
+test("en datos van de 2 a 4, y del canon solo se exceptúan las cifras", () => {
+  assert.ok(conDatos((m) => m.datos.pop()).some((x) => x.startsWith("datos: 1 elementos")))
+  assert.ok(conDatos((m) => m.datos.push(dato, dato, dato)).some((x) => x.startsWith("datos: 5 elementos")))
+  assert.ok(conDatos((m) => (m.datos[0].grafico.titulo = "Uso — hoy")).some((x) => x.includes("guion largo")))
+  assert.ok(conDatos((m) => (m.datos[0].texto += " ≈")).some((x) => x.includes("≈")))
+  assert.ok(conDatos((m) => (m.datos[0].fuente = "AI Central")).some((x) => x.includes("Central IA")))
+})
+
+test("seguros, salud y manufactura tienen datos, iguales en los dos idiomas; agroindustria no", () => {
+  // Lo que se dibuja, sin los textos que cambian con el idioma.
+  const dibujo = ({ url, anio, grafico: { titulo, items, ...g } }) => ({ url, anio, ...g, valores: items?.map((i) => i.valor) })
+  const de = (lista, clave) => lista.find((p) => p.clave === clave).datos
+  for (const clave of ["seguros", "salud", "manufactura"]) {
+    assert.ok(de(es.lista, clave)?.length >= 2, clave)
+    assert.deepEqual(de(en.lista, clave)?.map(dibujo), de(es.lista, clave).map(dibujo), clave)
+  }
+  assert.equal(de(es.lista, "agroindustria"), undefined)
+  assert.equal(de(en.lista, "agroindustria"), undefined)
 })

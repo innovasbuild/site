@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { lang } from "next/root-params"
 import { Hero } from "@/components/hero"
 import { JsonLd } from "@/components/json-ld"
+import { Datos } from "@/components/industria/datos"
 import { Dolores } from "@/components/industria/dolores"
 import { Procesos } from "@/components/industria/procesos"
 import { ConsolaIndustria } from "@/components/industria/consola-industria"
@@ -57,18 +58,22 @@ export default async function IndustriaPage({ params }: Props) {
   ])
   const diagnostico = { label: ui.ctaDiagnostico, href: enlaceQuiz(locale, { origen: "industria", rubro: RUBRO_DE_INDUSTRIA[p.clave] }) }
   const reunion = { label: ui.ctaReunion, href: pathFor("/contacto", locale) }
+  // La sección de datos es opcional: los números de las secciones se cuentan sobre las que se muestran.
+  let seccion = 0
+  const indice = () => String(++seccion).padStart(2, "0")
 
   return (
     <main>
       <JsonLd data={faqSchema(preguntas)} />
       <JsonLd data={migas} />
       <Hero field="blocks" eyebrow={ui.indice.eyebrow} posterTitle={p.h1} posterSize="sm" subhead={p.respuesta} ctaPrimary={diagnostico} />
-      <Dolores p={p} index="01" />
-      <Procesos p={p} index="02" />
+      {p.datos && <Datos p={p} datos={p.datos} ui={ui} idioma={locale} index={indice()} />}
+      <Dolores p={p} index={indice()} />
+      <Procesos p={p} index={indice()} />
       <ConsolaIndustria sistema={locale === "en" ? "AI Central" : "Central IA"} consola={p.consola} />
-      <Decisiones p={p} index="03" />
-      <Implementacion p={p} index="04" />
-      <Preguntas titulo={p.faq.titulo} label={p.nombre} index="05" items={preguntas} />
+      <Decisiones p={p} index={indice()} />
+      <Implementacion p={p} index={indice()} />
+      <Preguntas titulo={p.faq.titulo} label={p.nombre} index={indice()} items={preguntas} />
       <Cierre
         titulo={p.cierre.titulo}
         texto={p.cierre.texto}
