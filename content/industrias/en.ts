@@ -1127,6 +1127,380 @@ export const industrias: ContenidoIndustrias = {
         titulo: "Start with an AI assessment of your plant",
         texto: "Answer a few questions about how you quote, check and deliver, and see where to start with AI. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
       }
+    },
+    {
+      clave: "seguros",
+      blog: "seguros",
+      nombre: "Insurance",
+      resumen: "Insurers and brokerages: claims and underwriting judgment, written down and applied to every case, with a person making the decision.",
+      meta: {
+        titulo: "AI for insurance companies and brokers | INNOV.AS",
+        descripcion: "AI for insurers and brokers: claims, underwriting, renewals and agent questions prepared with your team's own judgment, and a person makes every decision."
+      },
+      h1: "AI for insurance companies and brokers",
+      respuesta: "An insurer's results depend heavily on how it reads a risk and how it settles a claim. INNOV.AS interviews your underwriters and adjusters, puts that judgment in writing and loads it into AI Central. From there, skills build claim files, prepare quotes, organize renewals and draft the answer to each agent. An authorized person always decides on coverage, price and payment.",
+      dolores: {
+        titulo: "Where work gets stuck at an insurer or brokerage",
+        items: [
+          {
+            titulo: "The claim is waiting on paperwork",
+            texto: "First notices often come in incomplete. The analyst asks for one document, then another, and the policyholder feels that nobody is handling the case."
+          },
+          {
+            titulo: "The hard cases always go to the same person",
+            texto: "They have years of experience and know what to look for. When they're out, the case waits or gets handled differently, and none of that judgment is written down for anyone else."
+          },
+          {
+            titulo: "The special risk takes too long and the agent goes elsewhere",
+            texto: "Anything outside the standard rates needs an underwriter's eye. Between missing details and internal questions, the answer can come too late."
+          },
+          {
+            titulo: "The same question comes in all day long",
+            texto: "How's the claim going, was the policy issued, when does it expire. Agents ask through whatever channel is handy, and someone drops their work to look it up."
+          },
+          {
+            titulo: "Renewals get attention when it's already too late",
+            texto: "Expirations and overdue payments live in spreadsheets that get checked when there's time. Sometimes the client has already picked another insurer."
+          },
+          {
+            titulo: "At the brokerage, comparing means copy and paste",
+            texto: "Every insurer has its own portal and its own format. The same details get typed in several times, and coverage differences are left to explain over the phone."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Which insurance processes can be automated with AI",
+        bajada: "Most insurance work comes down to reading, comparing and replying. A skill can do that groundwork with your company's rules, so your team gets a case that's ready to decide.",
+        areas: [
+          {
+            nombre: "Claims",
+            tareas: [
+              "Reading the notice and checking the policy",
+              "A file built for each type of claim",
+              "Requests for missing documents",
+              "Similar past claims and signs to review"
+            ],
+            skill: "The skill builds the file and shows which criteria apply. Analysts see what needs attention first. An authorized person decides on coverage, amount and payment."
+          },
+          {
+            nombre: "Underwriting and quotes",
+            tareas: [
+              "A summary of the risk and its missing details",
+              "Similar risks and how they turned out",
+              "Terms based on company guidelines",
+              "A draft proposal"
+            ],
+            skill: "A risk outside the standard rates reaches the underwriter already analyzed. They accept it, decline it or change the terms, and their reasoning is kept for the next one."
+          },
+          {
+            nombre: "Agents and policyholders",
+            tareas: [
+              "Status of policies, quotes and claims",
+              "Terms and paperwork",
+              "Endorsements and changes of details",
+              "Complaints, routed to the right department"
+            ],
+            skill: "The skill finds the information, checks what the person asking is allowed to see and prepares the answer. A person sends it. Your agents still look after the client, with better information."
+          },
+          {
+            nombre: "Renewals and collections",
+            tareas: [
+              "Expirations sorted by priority",
+              "A renewal proposal for the agent",
+              "Overdue payments and reminders",
+              "The reasons clients leave"
+            ],
+            skill: "Every day the skill reviews the book and prepares the cases worth attention. Your team approves each proposal and decides the exceptions."
+          },
+          {
+            nombre: "Brokerages and agencies",
+            tareas: [
+              "Quotes from several insurers in one format",
+              "Differences in coverage, deductibles and exclusions",
+              "A proposal for the client",
+              "Tracking the book of business"
+            ],
+            skill: "The comparison comes out ready, with the differences explained. The account manager chooses what to recommend and talks it over with the client."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills at work",
+        titulo: "Your best analysts' judgment, on every case that comes in",
+        rotulo: "Illustrative example · made-up data",
+        nota: "And when someone needs to know how a similar case was settled, they ask AI Central and see the precedent.",
+        rotulos: {
+          enMarcha: "Running",
+          listo: "Done",
+          antes: "Before",
+          ahora: "Now"
+        },
+        skills: [
+          {
+            pestana: "Claims",
+            nombre: "Claim file",
+            disparador: "When a notice comes in",
+            pasos: [
+              "Reads the notice and photos",
+              "Checks dates and coverage",
+              "Builds the file for that line",
+              "Prepares the request for what's missing"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Claim",
+                    "4471, partial auto damage"
+                  ],
+                  [
+                    "Policy",
+                    "Active, with a deductible"
+                  ],
+                  [
+                    "Missing",
+                    "Repair shop estimate"
+                  ]
+                ]
+              },
+              {
+                texto: "Hi, to move your claim forward we just need the repair shop's estimate. You can reply to this message with a photo."
+              },
+              {
+                acciones: {
+                  si: "Send request",
+                  no: "Edit",
+                  hecho: "Request sent",
+                  descartado: "Being edited"
+                }
+              }
+            ],
+            antes: "50 minutes per notice",
+            ahora: "8 minutes of review"
+          },
+          {
+            pestana: "Underwriting",
+            nombre: "Non-standard risk",
+            disparador: "When an agent asks for a special quote",
+            pasos: [
+              "Summarizes the risk",
+              "Finds similar cases",
+              "Applies underwriting guidelines",
+              "Prepares the proposal"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Risk",
+                    "Furniture warehouse, 19,000 sq ft"
+                  ],
+                  [
+                    "Similar cases",
+                    "4, one with a claim"
+                  ],
+                  [
+                    "To decide",
+                    "Require a sprinkler system"
+                  ]
+                ]
+              },
+              {
+                archivo: "Warehouse proposal · draft.docx"
+              },
+              {
+                acciones: {
+                  si: "Hand to underwriter",
+                  no: "Review",
+                  hecho: "With the underwriter",
+                  descartado: "Held for review"
+                }
+              },
+              {
+                fuente: "Fire underwriting guidelines, approved by the chief underwriter"
+              }
+            ],
+            antes: "3 hours per analysis",
+            ahora: "35 minutes of review"
+          },
+          {
+            pestana: "Renewals",
+            nombre: "This week's expirations",
+            disparador: "Every Monday at 8:00 am",
+            pasos: [
+              "Checks expirations",
+              "Adds claims and payments",
+              "Sorts by priority",
+              "Prepares the proposal"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "Ready",
+                    valor: 88
+                  },
+                  {
+                    etiqueta: "To decide",
+                    valor: 12
+                  }
+                ]
+              },
+              {
+                texto: "50 policies expire within 30 days. 6 need a decision because of this year's claims."
+              },
+              {
+                acciones: {
+                  si: "Send to agents",
+                  no: "Review",
+                  hecho: "Proposals sent",
+                  descartado: "Held for review"
+                }
+              }
+            ],
+            antes: "7 hours a week",
+            ahora: "1 hour of review"
+          },
+          {
+            pestana: "Comparison",
+            nombre: "Compare insurers",
+            disparador: "When the quotes arrive",
+            pasos: [
+              "Gathers the quotes",
+              "Puts them in one format",
+              "Marks differences and exclusions",
+              "Builds the proposal"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Insurers",
+                    "4 quotes"
+                  ],
+                  [
+                    "Key difference",
+                    "One excludes hail"
+                  ],
+                  [
+                    "Missing",
+                    "One insurer's deductible"
+                  ]
+                ]
+              },
+              {
+                archivo: "Fleet comparison · 12 vehicles.xlsx"
+              },
+              {
+                acciones: {
+                  si: "Hand to account manager",
+                  no: "Edit",
+                  hecho: "With the account manager",
+                  descartado: "Being edited"
+                }
+              }
+            ],
+            antes: "2 hours per comparison",
+            ahora: "15 minutes of review"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisions that depend on who picks up the case",
+        bajada: "Two similar cases deserve the same look. We write down how your company decides, with the people who do it best, and that judgment is there for the whole team.",
+        rotuloHoy: "Today",
+        rotuloCon: "With AI Central",
+        items: [
+          {
+            titulo: "When a claim needs a second look",
+            hoy: "Someone experienced notices, if the case reaches them.",
+            con: "The signs your adjusters look for are written down and checked on every case. A person decides whether to investigate."
+          },
+          {
+            titulo: "Which special risks to accept, and on what terms",
+            hoy: "People ask the usual underwriter.",
+            con: "The guidelines and similar cases are in view. Anything above a limit goes to someone who can authorize it."
+          },
+          {
+            titulo: "Which documents to ask the policyholder for",
+            hoy: "Every analyst has their own list.",
+            con: "There's one list per type of claim, and everything is requested at once. Whatever isn't needed is no longer asked for."
+          },
+          {
+            titulo: "Which renewals deserve the time",
+            hoy: "The team starts with whichever expires first.",
+            con: "Priority combines expiration, history and client value, using the rule set by the head of sales."
+          },
+          {
+            titulo: "What to tell an agent",
+            hoy: "It depends on who picks up.",
+            con: "The answer comes from the real status and current terms. Sensitive matters are answered by the department responsible."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "How it is implemented at an insurer or brokerage",
+        texto: "We pick one line of business and one process, and work with the people who make the calls every day: adjusters, underwriters and account managers. We go back over closed cases to write down what they looked at and why. Each owner approves their part, and legal and IT define who sees what. Your policy and claims system stays the same.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Three to four hours with the leadership team and a report with a two-year plan: which line to start with, which process makes sense and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+          },
+          {
+            titulo: "Wave 0",
+            texto: "Three months. The brain with the judgment behind one line of business, permissions for each department and a first skill in use, such as the claim file."
+          },
+          {
+            titulo: "Wave 1",
+            texto: "Three more months for underwriting and agent support: special risks with the analysis ready, and questions answered with the real status."
+          },
+          {
+            titulo: "Wave 2",
+            texto: "Three more months to bring it to other lines or offices, and to add renewals, collections and closing reports."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Frequently asked questions",
+        items: [
+          {
+            pregunta: "Does AI decide whether a claim gets paid?",
+            respuesta: "An authorized person always makes that decision. The skill gathers the information, shows which criteria apply and points out anything missing or unusual. Whoever decides records their reason."
+          },
+          {
+            pregunta: "Does it replace agents?",
+            respuesta: "Agents are still the ones who know and advise the client. They get faster answers, early notice of expirations and proposals ready to discuss."
+          },
+          {
+            pregunta: "Do we have to change our core system?",
+            respuesta: "Policies and claims are still recorded where they always were. AI Central works with that information and with each department's documents, email and spreadsheets. The Radar defines what to connect first."
+          },
+          {
+            pregunta: "What happens with policyholders' personal data?",
+            respuesta: "It starts with defining who can see each piece of data, together with your legal and IT teams. Permissions are set by person and by department, and everything a skill does is logged. The first stage can leave health data out."
+          },
+          {
+            pregunta: "Can it detect fraud?",
+            respuesta: "It helps every case go through the same review. Your adjusters define which signs matter, and the skill looks for them and shows them. A sign opens a review by a person, who draws the conclusions."
+          },
+          {
+            pregunta: "Does it work for a brokerage or agency?",
+            respuesta: "Yes. The best starting point there is often comparing insurers or handling renewals, the tasks that take the most time away from clients."
+          },
+          {
+            pregunta: "Is it a chatbot for policyholders?",
+            respuesta: "It's a tool for your team. It prepares the work, finds information and leaves drafts for a person to review and send. What gets written down with your analysts also improves any service channel you already have."
+          },
+          {
+            pregunta: "How much does it cost to get started?",
+            respuesta: "The online assessment is free. To go further, the first step is the Radar: three to four hours with your leadership team and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Start with an AI assessment of your company",
+        texto: "Answer a few questions about how you handle claims, quotes and your book of business, and see where to start with AI. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
+      }
     }
   ],
 }

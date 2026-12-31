@@ -320,6 +320,48 @@ export const fichas: ContenidoQuiz["fichas"] = {
       },
     ],
   },
+  seguros: {
+    linea:
+      "En seguros, la IA suele entrar por la atención al cliente. Donde más pesa el criterio, en siniestros y suscripción, todavía depende de unas pocas personas con años de oficio.",
+    oportunidades: [
+      {
+        id: "preparar-siniestros",
+        tarea: "Preparar el legajo de cada siniestro",
+        resumen:
+          "El analista abre un siniestro con el legajo completo y dedica su tiempo a resolverlo.",
+      },
+      {
+        id: "aplicar-criterio-siniestros",
+        tarea: "Aplicar el criterio de siniestros en cada caso",
+        resumen:
+          "Todo el equipo analiza con el criterio de tus mejores liquidadores, y ellos se dedican a los casos difíciles.",
+      },
+      {
+        id: "cotizar-riesgos-especiales",
+        tarea: "Cotizar riesgos fuera de tarifa",
+        resumen:
+          "El suscriptor recibe el riesgo analizado y la propuesta armada, y dedica su tiempo a decidir.",
+      },
+      {
+        id: "atender-productores",
+        tarea: "Responder consultas de productores y asegurados",
+        resumen:
+          "Cada consulta tiene una respuesta preparada con el estado real, y el productor puede atender mejor a su cliente.",
+      },
+      {
+        id: "seguir-renovaciones",
+        tarea: "Seguir renovaciones y pagos pendientes",
+        resumen:
+          "Cada vencimiento aparece con tiempo para actuar, y el productor llega a su cliente con una propuesta.",
+      },
+      {
+        id: "comparar-coberturas",
+        tarea: "Comparar coberturas entre compañías",
+        resumen:
+          "El productor recibe la comparación armada y usa su tiempo para asesorar al cliente.",
+      },
+    ],
+  },
   generico: {
     linea:
       "En muchas empresas ya hay personas que usan IA por su cuenta. Lo que suele faltar es que todas trabajen con el mismo criterio, el de la empresa.",

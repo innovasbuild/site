@@ -320,6 +320,48 @@ export const fichas: ContenidoQuiz["fichas"] = {
       },
     ],
   },
+  seguros: {
+    linea:
+      "In insurance, AI often comes in through customer service. Where judgment matters most, in claims and underwriting, the work still depends on a few people with years of experience.",
+    oportunidades: [
+      {
+        id: "preparar-siniestros",
+        tarea: "Preparing each claim file",
+        resumen:
+          "Analysts open a claim with a complete file and spend their time resolving it.",
+      },
+      {
+        id: "aplicar-criterio-siniestros",
+        tarea: "Applying your claims criteria to every case",
+        resumen:
+          "The whole team works with your best adjusters' judgment, and the adjusters focus on the hard cases.",
+      },
+      {
+        id: "cotizar-riesgos-especiales",
+        tarea: "Quoting risks outside the standard rates",
+        resumen:
+          "Underwriters receive the risk already analyzed and a draft proposal, so they can spend their time deciding.",
+      },
+      {
+        id: "atender-productores",
+        tarea: "Answering agents and policyholders",
+        resumen:
+          "Every question gets a prepared answer with the real status, so agents can take better care of their clients.",
+      },
+      {
+        id: "seguir-renovaciones",
+        tarea: "Tracking renewals and overdue payments",
+        resumen:
+          "Every expiration shows up in time to act, and agents reach their clients with a proposal.",
+      },
+      {
+        id: "comparar-coberturas",
+        tarea: "Comparing coverage across insurers",
+        resumen:
+          "The agent gets the comparison ready-made and spends the time advising the client.",
+      },
+    ],
+  },
   generico: {
     linea:
       "In many companies, people already use AI on their own. What's often missing is a shared way of working, based on the company's own judgment.",
