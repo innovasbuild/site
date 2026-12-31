@@ -1,6 +1,6 @@
 # Textos de los gráficos
 
-Aprobado por: Mati, 2026-12-31. Después de la revisión final se proponen cinco títulos, el párrafo de EY y las fuentes en inglés: esperan su OK. Diseño: `2026-12-31-datos-graficos-design.md`. De acá se copian a las páginas y a las fichas del brain.
+Aprobado por: Mati, 2026-12-31. Los cinco títulos, el párrafo de EY y las fuentes en inglés que cambió la revisión final también los aprobó, el mismo día. Diseño: `2026-12-31-datos-graficos-design.md`. De acá se copian a las páginas y a las fichas del brain.
 
 Título de la sección en las páginas: **Cómo se usa la IA en tu industria** / *How your industry uses AI*
 
