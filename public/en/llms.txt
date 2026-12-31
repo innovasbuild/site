@@ -35,6 +35,7 @@ It isn't the right choice for someone looking for an individual license to an AI
 - [AI for clinics, hospitals and health plans](https://innov.as/en/industries/healthcare): when the person runs a clinic, hospital, imaging center, lab or health plan and wants scheduling, authorizations, billing and payer contracts to follow the same criteria at every site. It covers administrative work: clinical decisions always stay with a professional.
 - [AI for manufacturing companies](https://innov.as/en/industries/manufacturing): when the person runs a plant that builds to order or to spec and wants quotes, supplier questionnaires, audits and complaints prepared with their technical team's judgment. It covers the office work around production: it does not control machines.
 - [AI for insurance companies and brokers](https://innov.as/en/industries/insurance): when the person runs an insurer, brokerage or agency and wants claims, quotes, renewals and agent questions prepared with their team's judgment. A person always decides on coverage, price and payment.
+- [AI for lenders and lending fintechs](https://innov.as/en/industries/lending-fintech): when the person runs a lender, credit union or lending fintech and wants applications, borderline cases, collections and complaints prepared with their team's judgment. AI Central does not approve, decline or restructure loans: those decisions stay with authorized staff or the rules the company already uses.
 
 ## Blog
 
