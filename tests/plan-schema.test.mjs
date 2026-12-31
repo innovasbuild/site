@@ -71,3 +71,49 @@ test("sin IA, el plan no repite textos: cambia igual a beneficio y porque igual 
 test("con textos distintos, las oportunidades quedan completas", () => {
   assert.deepEqual(oportunidadesSinRepetir(fixture), fixture.oportunidades)
 })
+
+const conGraficos = JSON.parse(readFileSync(new URL("./fixtures/plan-con-graficos.json", import.meta.url), "utf8"))
+const validaGrafico = (mutar) => {
+  const p = structuredClone(conGraficos)
+  const [barras, cambio, proporcion] = p.industria.adopcion.map((d) => d.grafico)
+  mutar({ barras, cambio, proporcion })
+  return planSchema.safeParse(p).success
+}
+const aceptaGrafico = (nombre, mutar) => test(`acepta gráfico: ${nombre}`, () => assert.equal(validaGrafico(mutar), true))
+const rechazaGrafico = (nombre, mutar) => test(`rechaza gráfico: ${nombre}`, () => assert.equal(validaGrafico(mutar), false))
+
+test("el plan con gráficos valida, sin cambios", () => {
+  assert.deepEqual(planSchema.parse(conGraficos), conGraficos)
+})
+
+for (const valor of [0, 100, 55.9, 0.7]) aceptaGrafico(`valor ${valor}`, (g) => { g.barras.items[0].valor = valor })
+aceptaGrafico("dos ítems", (g) => { g.barras.items.length = 2 })
+aceptaGrafico("cinco ítems", (g) => { g.barras.items.push(g.barras.items[0]) })
+aceptaGrafico("título de 120 emojis", (g) => { g.barras.titulo = "😀".repeat(120) })
+aceptaGrafico("etiqueta de 60 emojis", (g) => { g.barras.items[0].etiqueta = "😀".repeat(60) })
+aceptaGrafico("1 de 3", (g) => { g.proporcion.cuenta = 1; g.proporcion.de = 3 })
+aceptaGrafico("10 de 10", (g) => { g.proporcion.cuenta = 10 })
+for (const figura of ["persona", "edificio", "escudo", "fabrica", "hospital"]) aceptaGrafico(`figura ${figura}`, (g) => { g.proporcion.figura = figura })
+
+for (const valor of [101, -1, 55.95]) {
+  rechazaGrafico(`valor ${valor}`, (g) => { g.barras.items[0].valor = valor })
+  rechazaGrafico(`valor anterior ${valor}`, (g) => { g.cambio.antes.valor = valor })
+}
+rechazaGrafico("un solo ítem", (g) => { g.barras.items.length = 1 })
+rechazaGrafico("seis ítems", (g) => { g.barras.items.push(g.barras.items[0], g.barras.items[0]) })
+rechazaGrafico("cuenta 11 de 10", (g) => { g.proporcion.cuenta = 11 })
+rechazaGrafico("cuenta 0", (g) => { g.proporcion.cuenta = 0 })
+rechazaGrafico("cuenta 1.5", (g) => { g.proporcion.cuenta = 1.5 })
+rechazaGrafico("de 2", (g) => { g.proporcion.cuenta = 1; g.proporcion.de = 2 })
+rechazaGrafico("de 11", (g) => { g.proporcion.de = 11 })
+rechazaGrafico("figura robot", (g) => { g.proporcion.figura = "robot" })
+rechazaGrafico("tipo torta", (g) => { g.barras.tipo = "torta" })
+rechazaGrafico("un campo de más", (g) => { g.barras.extra = "x" })
+rechazaGrafico("un campo de más en un ítem", (g) => { g.barras.items[0].extra = "x" })
+rechazaGrafico("un campo de más en antes", (g) => { g.cambio.antes.extra = "x" })
+rechazaGrafico("antes y ahora del mismo año", (g) => { g.cambio.antes.anio = g.cambio.ahora.anio })
+rechazaGrafico("antes posterior a ahora", (g) => { g.cambio.antes.anio = 2027 })
+rechazaGrafico("año con decimales", (g) => { g.cambio.antes.anio = 2025.5 })
+rechazaGrafico("título vacío", (g) => { g.barras.titulo = "" })
+rechazaGrafico("título de 121", (g) => { g.barras.titulo = "a".repeat(121) })
+rechazaGrafico("etiqueta de 61", (g) => { g.barras.items[0].etiqueta = "a".repeat(61) })
