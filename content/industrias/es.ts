@@ -406,7 +406,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Estados Unidos",
           grafico: {
             tipo: "proporcion",
-            titulo: "En Estados Unidos, seis de cada diez hospitales encuestados usan IA para facturar o pedir autorizaciones",
+            titulo: "En Estados Unidos, seis de cada diez hospitales encuestados usaron IA para facturar o pedir autorizaciones",
             figura: "hospital",
             cuenta: 6,
             de: 10
@@ -807,7 +807,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Argentina",
           grafico: {
             tipo: "barras",
-            titulo: "Ventas y administración van delante de la planta",
+            titulo: "Entre las pymes que usan IA, ventas y administración van delante de la planta",
             items: [
               {
                 etiqueta: "Marketing y ventas",
@@ -832,7 +832,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Argentina",
           grafico: {
             tipo: "proporcion",
-            titulo: "Una de cada tres empresas industriales invierte en IA",
+            titulo: "Una de cada tres empresas industriales encuestadas invierte en IA",
             figura: "fabrica",
             cuenta: 1,
             de: 3
@@ -1240,7 +1240,7 @@ export const industrias: ContenidoIndustrias = {
       respuesta: "En una aseguradora, buena parte del resultado depende de cómo se analiza un riesgo y cómo se resuelve un siniestro. INNOV.AS conversa con tus suscriptores y liquidadores, escribe ese criterio y lo carga en Central IA. Desde ahí, las skills arman legajos, preparan cotizaciones, ordenan renovaciones y dejan lista la respuesta a cada productor. La cobertura, el precio y el pago los decide siempre una persona autorizada.",
       datos: [
         {
-          texto: "De 72 ejecutivos del sector encuestados a comienzos de 2026, el 51% dice que su organización usa IA en casos específicos y el 11%, en usos avanzados. La atención al cliente es el área más mencionada, con el 76%. Le siguen siniestros, con el 47%, prospección, con el 36%, y suscripción, con el 26%.",
+          texto: "De 72 ejecutivos del sector encuestados a comienzos de 2026, el 51% dice que su organización usa IA en casos específicos y el 11%, en usos avanzados. Entre las áreas donde la usan o la prueban, la atención al cliente es la más mencionada, con el 76%. Le siguen siniestros, con el 47%, prospección, con el 36%, y suscripción, con el 26%.",
           fuente: "EY Argentina y CIDeS, Radar estratégico del ecosistema asegurador 2026",
           url: "https://www.ey.com/content/dam/ey-unified-site/ey-com/es-ar/insights/insurance/documents/ey-radar-estrategico-ecosistema-asegurador-2026.pdf",
           anio: 2026,
@@ -1276,7 +1276,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Argentina",
           grafico: {
             tipo: "cambio",
-            titulo: "Más compañías cuentan casos de éxito en siniestros",
+            titulo: "Crece la proporción de aseguradoras que cuentan casos de éxito en siniestros",
             antes: {
               anio: 2025,
               valor: 13
@@ -1295,7 +1295,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Varias regiones",
           grafico: {
             tipo: "proporcion",
-            titulo: "Seis de cada diez ya usan agentes de IA",
+            titulo: "Seis de cada diez aseguradoras encuestadas ya usan agentes de IA",
             figura: "escudo",
             cuenta: 6,
             de: 10

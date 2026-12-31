@@ -238,6 +238,14 @@ test("seguros, salud y manufactura tienen datos, iguales en los dos idiomas; agr
     assert.ok(de(es.lista, clave)?.length >= 2, clave)
     assert.deepEqual(de(en.lista, clave)?.map(dibujo), de(es.lista, clave).map(dibujo), clave)
   }
+  // El dibujo va oculto al lector de pantalla y nada lo compara con las palabras: las proporciones se fijan acá.
+  const proporciones = { seguros: [[6, 10]], manufactura: [[1, 3]], salud: [[6, 10], [3, 10]] }
+  for (const [clave, esperadas] of Object.entries(proporciones)) {
+    for (const { lista } of [es, en]) {
+      const dibujadas = de(lista, clave).flatMap(({ grafico: g }) => (g.tipo === "proporcion" ? [[g.cuenta, g.de]] : []))
+      assert.deepEqual(dibujadas, esperadas, clave)
+    }
+  }
   assert.equal(de(es.lista, "agroindustria"), undefined)
   assert.equal(de(en.lista, "agroindustria"), undefined)
 })

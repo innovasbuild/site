@@ -22,7 +22,7 @@ El brain se usa con las herramientas MCP del brain de INNOV.AS (`brain_search`, 
 2. **Investigar el rubro** con búsqueda web: cómo gana plata, procesos y tareas clave por área, qué se repite, qué depende del criterio de alguien, regulación, y cómo lo busca la gente (términos y preguntas, en español y en inglés). Anotar las fuentes.
 3. **Páginas del brain.** Escribir `comercial/verticales/<vertical>` (solo si no existe; si existe no se toca) y `marketing/industrias/<vertical>`. Mostrarlas y subirlas con `brain_upsert` **solo con el OK de Mati**.
 4. **Ficha del diagnóstico.** Escribir `marketing/diagnosticos/<vertical>` (ver "La ficha del diagnóstico"). Mostrarla y subirla con `brain_upsert` **solo con el OK de Mati**. Con el OK, copiar los textos a `content/quiz/es.ts` y `en.ts`.
-5. **Contenido del sitio** en `content/industrias/es.ts` y `en.ts`, contra el spec y el canon. Tipo `PaginaIndustria` (`content/industrias/types.ts`).
+5. **Contenido del sitio** en `content/industrias/es.ts` y `en.ts`, contra el spec y el canon. Tipo `PaginaIndustria` (`content/industrias/types.ts`). Si la ficha tiene datos con `grafico`, se suma el campo opcional `datos` (ver "Datos con gráfico").
 6. **Verificar:** `pnpm test`, `pnpm build`, y abrir en el navegador `/industrias/<es>` y `/en/industries/<en>`. El botón del diagnóstico tiene que abrir el quiz en la pregunta 2, y la pregunta 8 tiene que mostrar las tareas de la ficha.
 7. **Mostrar los textos** en español, en orden legible, y ajustar hasta el **OK de Mati**.
 8. **Rama y PR:** rama `feat/industria-<slug>`, commit `feat: página de industria <rubro>`, PR contra `main` con el link a la página del brain en la descripción. Nunca merge.
@@ -81,14 +81,16 @@ grafico:
 | --- | --- |
 | `barras` | Comparar de 2 a 5 porcentajes de una misma encuesta, de mayor a menor o en su orden natural. Nunca cifras de encuestas distintas |
 | `cambio` | Un porcentaje antes y ahora |
-| `proporcion` | "Seis de cada diez": de 3 a 10 figuras (`persona`, `edificio`, `escudo`, `fabrica` u `hospital`); `cuenta` es mayor que cero y no supera a `de` |
+| `proporcion` | "Seis de cada diez": de 3 a 10 figuras (`persona`, `edificio`, `escudo`, `fabrica` u `hospital`); `cuenta` es mayor que cero y no supera a `de`. Se redondea a la décima más cercana (58% es 6 de 10) y el `texto` da la cifra exacta cuando la fuente la tiene |
 
 - `valor` va de 0 a 100, con un decimal como máximo. Los de `barras` y `cambio` tienen que estar también en el `texto`, en los dos idiomas.
 - El título dice qué muestra el dato, sin afirmar causas. El dibujo no puede sugerir algo que la encuesta no dice.
+- Si el porcentaje es sobre una parte de los encuestados, el título lo dice. Si es una muestra, el título dice "encuestados".
+- `fuente` en inglés traduce las palabras que unen y conserva el título del informe.
 - Sin cifra, el dato queda solo como texto, sin `grafico`.
 - **Una ficha con `grafico` no se carga en el brain hasta que la plataforma lo acepte en producción:** antes de eso la ficha deja de valer y el plan sale con la genérica; si la que falla es la genérica, no sale ningún plan. Parar y avisarle a Mati.
 
-**En la página.** `datos` (en `content/industrias/{es,en}.ts`) es una copia de la ficha: los ítems de `adopcion` que tienen `grafico`, de 2 a 4, con `texto`, `fuente`, `url`, `anio`, `region` y `grafico` en el idioma del archivo. Es opcional; sin datos la sección no aparece. Es el único lugar fuera de la consola donde van cifras, siempre con fuente, link https, año y región.
+**En la página.** `datos` (en `content/industrias/{es,en}.ts`) es una copia de la ficha: los ítems de `adopcion` que tienen `grafico`, de 2 a 4, con `texto`, `fuente`, `url`, `anio`, `region` y `grafico` en el idioma del archivo (`fuente` en inglés se traduce como dice arriba). Es opcional; sin datos la sección no aparece. Es el único lugar fuera de la consola donde van cifras, siempre con fuente, link https, año y región.
 
 ## Cuándo parar y esperar a Mati
 

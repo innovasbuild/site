@@ -400,13 +400,13 @@ export const industrias: ContenidoIndustrias = {
       datos: [
         {
           texto: "Of 2,506 hospitals that answered a 2025 survey, 58% used AI for at least one billing or claims task. The most common was simplifying or automating billing, at 54%.",
-          fuente: "KFF, con datos de la encuesta de la American Hospital Association",
+          fuente: "KFF, with data from the American Hospital Association survey",
           url: "https://www.kff.org/health-costs/about-six-in-ten-surveyed-hospitals-used-ai-for-billing-or-claims-purposes-in-2025/",
           anio: 2026,
           region: "United States",
           grafico: {
             tipo: "proporcion",
-            titulo: "Six in ten US hospitals surveyed use AI for billing or claims",
+            titulo: "Six in ten US hospitals surveyed used AI for billing or claims",
             figura: "hospital",
             cuenta: 6,
             de: 10
@@ -414,7 +414,7 @@ export const industrias: ContenidoIndustrias = {
         },
         {
           texto: "More than 4,200 physicians in Mexico, Colombia, Peru, Chile and Argentina answered a survey. Three in ten frequently use AI to support research, teaching or diagnosis.",
-          fuente: "FUNSALUD y Central Media, Médico Digital en Latinoamérica 2026, publicado por Saludiario",
+          fuente: "FUNSALUD and Central Media, Médico Digital en Latinoamérica 2026, published by Saludiario",
           url: "https://www.saludiario.com/medico-digital-en-latinoamerica-2026-resultados-del-primer-estudio-regional-realizado-por-funsalud-y-central-media/",
           anio: 2026,
           region: "Latin America",
@@ -801,13 +801,13 @@ export const industrias: ContenidoIndustrias = {
       datos: [
         {
           texto: "Leaving out software companies, 36.4% of the manufacturing SMEs surveyed in late 2025 use at least one AI technology. Of those that do, 55.9% apply it in marketing and sales, 38.6% in administration and 28.3% in production and services.",
-          fuente: "CEPE Di Tella y Fundar, Encuesta nacional sobre adopción de IA en Pequeñas y Medianas Empresas de la Argentina",
+          fuente: "CEPE Di Tella and Fundar, Encuesta nacional sobre adopción de IA en Pequeñas y Medianas Empresas de la Argentina",
           url: "https://nadia.ar/extras/nadia_encuesta_pymesARG2026.pdf",
           anio: 2026,
           region: "Argentina",
           grafico: {
             tipo: "barras",
-            titulo: "Sales and administration are ahead of the plant",
+            titulo: "Among SMEs that use AI, sales and administration are ahead of the plant",
             items: [
               {
                 etiqueta: "Marketing and sales",
@@ -826,13 +826,13 @@ export const industrias: ContenidoIndustrias = {
         },
         {
           texto: "One in three industrial companies surveyed in 2025 invests in AI, mostly in basic applications. Eight in ten plan to invest regularly over the next five years.",
-          fuente: "Unión Industrial Argentina y Accenture, Reinventarse con Inteligencia: cómo construir la Fábrica 2030",
+          fuente: "Unión Industrial Argentina and Accenture, Reinventarse con Inteligencia: cómo construir la Fábrica 2030",
           url: "https://www.accenture.com/content/dam/accenture/final/accenture-com/document-fy26/q3/Reinventarse-Con-Inteligencia-Como-Construir-La-Fabrica-2030.pdf",
           anio: 2026,
           region: "Argentina",
           grafico: {
             tipo: "proporcion",
-            titulo: "One in three industrial companies invests in AI",
+            titulo: "One in three industrial companies surveyed invests in AI",
             figura: "fabrica",
             cuenta: 1,
             de: 3
@@ -1240,8 +1240,8 @@ export const industrias: ContenidoIndustrias = {
       respuesta: "An insurer's results depend heavily on how it reads a risk and how it settles a claim. INNOV.AS interviews your underwriters and adjusters, puts that judgment in writing and loads it into AI Central. From there, skills build claim files, prepare quotes, organize renewals and draft the answer to each agent. An authorized person always decides on coverage, price and payment.",
       datos: [
         {
-          texto: "Of 72 industry executives surveyed in early 2026, 51% say their organization uses AI in specific cases and 11% report advanced uses. Customer service is the area mentioned most, at 76%, followed by claims at 47%, lead generation at 36% and underwriting at 26%.",
-          fuente: "EY Argentina y CIDeS, Radar estratégico del ecosistema asegurador 2026",
+          texto: "Of 72 industry executives surveyed in early 2026, 51% say their organization uses AI in specific cases and 11% report advanced uses. Among the areas where they use or test it, customer service is mentioned most, at 76%, followed by claims at 47%, lead generation at 36% and underwriting at 26%.",
+          fuente: "EY Argentina and CIDeS, Radar estratégico del ecosistema asegurador 2026",
           url: "https://www.ey.com/content/dam/ey-unified-site/ey-com/es-ar/insights/insurance/documents/ey-radar-estrategico-ecosistema-asegurador-2026.pdf",
           anio: 2026,
           region: "Argentina",
@@ -1270,13 +1270,13 @@ export const industrias: ContenidoIndustrias = {
         },
         {
           texto: "44% of the insurers surveyed say they have successful AI use cases in claims, up from 13% a year earlier. More than half name lack of time as a constraint, and only 11% name lack of budget.",
-          fuente: "AACS y CESSI, Índice de Maduración Digital 2026, según iProUP",
+          fuente: "AACS and CESSI, Índice de Maduración Digital 2026, as reported by iProUP",
           url: "https://www.iproup.com/economia-digital/73255-seguros-de-auto-con-ia-pagos-mas-rapidos-y-ahorro-por-poliza-a-medida",
           anio: 2026,
           region: "Argentina",
           grafico: {
             tipo: "cambio",
-            titulo: "More insurers report AI success in claims",
+            titulo: "A larger share of insurers report AI success in claims",
             antes: {
               anio: 2025,
               valor: 13
@@ -1295,7 +1295,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Several regions",
           grafico: {
             tipo: "proporcion",
-            titulo: "Six in ten already use AI agents",
+            titulo: "Six in ten insurers surveyed already use AI agents",
             figura: "escudo",
             cuenta: 6,
             de: 10
