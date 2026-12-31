@@ -2121,7 +2121,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Argentina",
           grafico: {
             tipo: "barras",
-            titulo: "Uso de IA en las empresas de transporte de cargas encuestadas",
+            titulo: "Uso de IA en las empresas encuestadas, vinculadas al transporte de cargas",
             items: [
               {
                 etiqueta: "No la usa",
@@ -2143,7 +2143,7 @@ export const industrias: ContenidoIndustrias = {
           }
         },
         {
-          texto: "En otra encuesta, a 100 ejecutivos de logística de Argentina, el 6% dice que su empresa usa IA en procesos críticos, el 29% en áreas específicas y el 18% hace pruebas piloto. En total, el 53%. Respondieron ejecutivos convocados por la asociación de logística empresaria: es una muestra distinta de la que reúne a empresas de transporte, y sus resultados no se comparan.",
+          texto: "En otra encuesta, a 100 ejecutivos de logística de Argentina, el 6% dice que su empresa usa IA en procesos críticos, el 29% en áreas específicas y el 18% hace pruebas piloto. En total, el 53%. Respondieron ejecutivos convocados por la asociación de logística empresaria: es una muestra distinta de la que reúne a empresas vinculadas al transporte, y sus resultados no se comparan.",
           fuente: "ARLOG, Barómetro ARLOG 2026",
           url: "https://arlog.org/el-82-de-las-empresas-logisticas-preve-invertir-en-2027-pese-a-las-dificultades-para-incorporar-talento/",
           anio: 2026,

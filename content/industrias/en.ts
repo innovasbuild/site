@@ -2121,7 +2121,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Argentina",
           grafico: {
             tipo: "barras",
-            titulo: "AI use among the road freight companies surveyed",
+            titulo: "AI use among the companies surveyed, all involved in road freight",
             items: [
               {
                 etiqueta: "Not using it",
@@ -2143,7 +2143,7 @@ export const industrias: ContenidoIndustrias = {
           }
         },
         {
-          texto: "In a separate survey of 100 logistics executives in Argentina, 6% say their company uses AI in critical processes, 29% in specific areas and 18% are running pilots. That adds up to 53%. Respondents were executives invited by the business logistics association. It's a different sample from the survey of road freight companies, so the results aren't comparable.",
+          texto: "In a separate survey of 100 logistics executives in Argentina, 6% say their company uses AI in critical processes, 29% in specific areas and 18% are running pilots. That adds up to 53%. Respondents were executives invited by the business logistics association. It's a different sample from the survey of companies involved in road freight, so the results aren't comparable.",
           fuente: "ARLOG, Barómetro ARLOG 2026",
           url: "https://arlog.org/el-82-de-las-empresas-logisticas-preve-invertir-en-2027-pese-a-las-dificultades-para-incorporar-talento/",
           anio: 2026,
@@ -2444,7 +2444,7 @@ export const industrias: ContenidoIndustrias = {
       },
       decisiones: {
         titulo: "Decisions that depend on who is on shift",
-        bajada: "A load is the same at ten in the morning as it is at three. We write down how your most experienced people decide, and that judgment is there for every shift.",
+        bajada: "A load is the same at ten in the morning as it is at three in the morning. We write down how your most experienced people decide, and that judgment is there for every shift.",
         rotuloHoy: "Today",
         rotuloCon: "With AI Central",
         items: [
