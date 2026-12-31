@@ -13,6 +13,30 @@ async function abrir(plan) {
   return res.text()
 }
 
+// Los tres dibujos, cada uno dentro de su tarjeta. Las marcas data-* separan la grilla de la leyenda y del texto.
+const tarjetas = (html) => html.match(/<figure.*?<\/figure>/gs) ?? []
+const veces = (html, patron) => html.match(new RegExp(patron, "g"))?.length ?? 0
+const puntos = (html) => [veces(html, 'data-punto="lleno"'), veces(html, 'data-punto="anillo"'), veces(html, 'data-punto="vacio"')]
+const marcas = (html) => [...html.matchAll(/data-marca="(\w+)".*?(\d+)%/g)].map((m) => `${m[2]} ${m[1]}`)
+
+test("los dibujos: barras a su ancho, puntos, figuras y todo oculto al lector de pantalla", async () => {
+  const [barras, cambio, figuras] = tarjetas(await abrir(fixture("plan-con-graficos.json")))
+  for (const t of [barras, cambio, figuras]) assert.match(t, /<div[^>]*aria-hidden="true"[^>]*data-dibujo=/)
+  for (const ancho of [76, 47, 36, 26]) assert.ok(barras.includes(`style="width:${ancho}%"`), `barra ${ancho}`)
+  assert.deepEqual(puntos(cambio), [13, 31, 56])
+  assert.deepEqual(marcas(cambio), ["44 anillo", "13 lleno"])
+  assert.deepEqual([veces(figuras, 'data-llena="true"'), veces(figuras, 'data-llena="false"')], [6, 4])
+  assert.equal(veces(barras + cambio + figuras, "<h4"), 3)
+})
+
+test("bordes: barra en 0 y en 100, y un valor que baja", async () => {
+  const [barras, cambio] = tarjetas(await abrir({ slug: "bordes-ejemplo" }))
+  for (const ancho of [100, 0]) assert.ok(barras.includes(`style="width:${ancho}%"`), `barra ${ancho}`)
+  assert.equal(veces(barras, "data-pista"), 4)
+  assert.deepEqual(puntos(cambio), [13, 31, 56])
+  assert.deepEqual(marcas(cambio), ["13 lleno", "44 anillo"])
+})
+
 test("el plan con gráficos muestra las tres tarjetas y el dato sin gráfico como texto", async () => {
   const plan = fixture("plan-con-graficos.json")
   const html = await abrir(plan)

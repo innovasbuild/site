@@ -49,12 +49,11 @@ export function porcentaje(valor: number, idioma: Locale): string {
 }
 
 /**
- * Los cien puntos de un "antes y ahora": llenos hasta el valor anterior y anillos hasta el actual. Si el valor bajó no
- * hay anillos. Redondea al entero más cercano; el número escrito conserva el decimal.
+ * Los cien puntos de un "antes y ahora": llenos hasta el valor menor y anillos hasta el mayor, así una baja no se lee
+ * como si lo lleno fuera lo actual. Redondea al entero más cercano; el número escrito conserva el decimal.
  */
 export function puntosDeCambio(antes: number, ahora: number): ("lleno" | "anillo" | "vacio")[] {
-  const llenos = Math.round(antes)
-  const marcados = Math.round(ahora)
+  const [llenos, marcados] = [Math.round(antes), Math.round(ahora)].sort((a, b) => a - b)
   return Array.from({ length: 100 }, (_, i) => (i < llenos ? "lleno" : i < marcados ? "anillo" : "vacio"))
 }
 

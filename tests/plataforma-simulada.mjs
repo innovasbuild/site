@@ -13,6 +13,16 @@ const planes = new Map(
   }),
 )
 
+// Los bordes de los dibujos, armados sobre la fixture: una barra en 100, otra en 0 y un valor que baja.
+const bordes = structuredClone(planes.get("seguros-ejemplo-4h9p"))
+bordes.slug = "bordes-ejemplo"
+const [barras, cambio] = bordes.industria.adopcion.map((d) => d.grafico)
+barras.items[0].valor = 100
+barras.items[1].valor = 0
+cambio.antes.valor = 44
+cambio.ahora.valor = 13
+planes.set(bordes.slug, bordes)
+
 createServer((req, res) => {
   const slug = req.url.match(/^\/api\/public\/account-pages\/[^/]+\/([^/?]+)$/)?.[1]
   const plan = planes.get(slug)

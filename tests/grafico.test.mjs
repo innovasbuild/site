@@ -15,9 +15,10 @@ test("porcentaje: coma en español, punto en inglés", () => {
 
 const cuenta = (a, b) => ["lleno", "anillo", "vacio"].map((t) => puntosDeCambio(a, b).filter((x) => x === t).length)
 
-test("puntosDeCambio: cien puntos, llenos hasta el anterior y anillos hasta el actual", () => {
+test("puntosDeCambio: cien puntos, llenos hasta el valor menor y anillos hasta el mayor", () => {
   assert.deepEqual(cuenta(13, 44), [13, 31, 56])
-  assert.deepEqual(cuenta(44, 13), [44, 0, 56]) // baja: la leyenda da los totales
+  assert.deepEqual(cuenta(44, 13), [13, 31, 56]) // baja: llenos hasta el actual, anillos hasta el anterior
+  assert.deepEqual(cuenta(20, 20), [20, 0, 80])
   assert.deepEqual(cuenta(0, 100), [0, 100, 0])
   assert.equal(puntosDeCambio(13, 44).length, 100)
   assert.deepEqual(puntosDeCambio(1, 2).slice(0, 3), ["lleno", "anillo", "vacio"])

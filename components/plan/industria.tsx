@@ -1,4 +1,5 @@
 import { Arrow } from "@/components/arrow"
+import { Fuente } from "@/components/datos/fuente"
 import { TarjetasDatos } from "@/components/datos/tarjetas"
 import { PageSection } from "@/components/page-section"
 import { plan } from "@/content/plan"
@@ -18,17 +19,7 @@ export function Industria({ p }: { p: PlanCuenta }) {
         <li key={i} className="border-t border-line py-5">
           <p className="text-[17px] leading-[1.55] text-ink">{a.texto}</p>
           <p className="mt-2 text-sm leading-relaxed text-ink-70">
-            {c.fuente}:{" "}
-            <a
-              href={a.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-teal underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
-            >
-              {a.fuente}
-              <span className="sr-only"> ({nuevaPestana})</span>
-            </a>
-            {` · ${a.anio} · ${a.region}`}
+            <Fuente dato={a} fuente={c.fuente} nuevaPestana={nuevaPestana} />
           </p>
         </li>
       ))}
@@ -69,7 +60,7 @@ export function Industria({ p }: { p: PlanCuenta }) {
         <div className="mt-12">
           {tituloAdopcion}
           <div className="mt-6">
-            <TarjetasDatos datos={conGrafico} idioma={p.idioma} fuente={c.fuente} nuevaPestana={nuevaPestana} />
+            <TarjetasDatos datos={conGrafico} idioma={p.idioma} fuente={c.fuente} nuevaPestana={nuevaPestana} nivel={4} />
           </div>
           {sinGrafico.length > 0 && lista(sinGrafico)}
           <div className="mt-12">{queFrena}</div>
