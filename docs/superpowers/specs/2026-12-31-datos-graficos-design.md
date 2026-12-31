@@ -43,7 +43,7 @@ Mati vio la muestra del enfoque A con los datos de seguros y eligió dónde se m
 | `proporcion` | "Seis de cada diez", con figuras | Aseguradoras con agentes de IA |
 
 - `barras`: horizontales, desde cero, de mayor a menor o en su orden natural (tamaño de empresa). La escala es siempre de 0 a 100.
-- `cambio`: cien puntos. Los llenos llegan al valor anterior y los anillos, al actual: se distinguen por la forma, no solo por el color. La leyenda da los dos totales con su año. No dice "se sumaron", porque no sabemos si respondieron las mismas empresas. La muestra que vio Mati decía "Se sumó en 2026" y se corrige.
+- `cambio`: cien puntos. Los llenos llegan al valor anterior y los anillos, al actual: se distinguen por la forma, no solo por el color. Si el valor bajó, los llenos llegan al actual y los anillos, al anterior. La leyenda da los dos totales con su año. No dice "se sumaron", porque no sabemos si respondieron las mismas empresas. La muestra que vio Mati decía "Se sumó en 2026" y se corrige.
 - `proporcion`: de 3 a 10 figuras, llenas o en contorno. La ficha elige la figura de una lista corta: `persona`, `edificio`, `escudo`, `fabrica`, `hospital`.
 - El número siempre está escrito. El color nunca es la única pista. El verde claro de la muestra tenía un contraste de 2,69 contra el fondo y no se usa.
 

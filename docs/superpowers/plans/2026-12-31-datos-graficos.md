@@ -66,7 +66,7 @@ assert.equal(porcentaje(55.9, "es"), "55,9%")
 assert.equal(porcentaje(55.9, "en"), "55.9%")
 const cuenta = (a, b) => ["lleno", "anillo", "vacio"].map((t) => puntosDeCambio(a, b).filter((x) => x === t).length)
 assert.deepEqual(cuenta(13, 44), [13, 31, 56])
-assert.deepEqual(cuenta(44, 13), [44, 0, 56]) // baja: la leyenda da los totales
+assert.deepEqual(cuenta(44, 13), [13, 31, 56]) // baja: llenos hasta el menor, anillos hasta el mayor
 assert.deepEqual(cuenta(0, 100), [0, 100, 0])
 const barra = (valor) => ({ tipo: "barras", titulo: "T", items: [{ etiqueta: "A", valor }, { etiqueta: "B", valor: 50 }] })
 assert.equal(numerosEnTexto(barra(6), "El 36% y el 50%", "es"), false)
@@ -99,8 +99,8 @@ Decisiones:
 - Cada tarjeta es un `<figure>`: título en `h3`, dibujo, `texto` y fuente con año y región en `figcaption`. El dibujo lleva `aria-hidden`; el texto de abajo dice lo mismo.
 - Fondo `bg-paper`, borde `border-line`. Relleno `teal`. Números y etiquetas en `ink`, nunca en verde.
 - Grilla de dos columnas desde `md`. La primera tarjeta ocupa las dos si es `barras`. Si queda una sola al final, también las ocupa.
-- `barras`: escala fija de 0 a 100, base recta y punta con radio de 4 px. En el teléfono la etiqueta va arriba.
-- `cambio`: grilla de 10 por 10. Lleno, anillo de 2 px o punto pálido. Leyenda con los dos totales y su año; el actual, grande.
+- `barras`: escala fija de 0 a 100, base recta y punta con radio de 4 px, sobre una pista pálida que llega a 100. En el teléfono la etiqueta va arriba.
+- `cambio`: grilla de 10 por 10. Lleno, anillo de 2 px o punto pálido. Leyenda con los dos totales y su año; el actual, grande. Si el valor baja, los llenos llegan al actual y los anillos al anterior, y la leyenda lo sigue.
 - `proporcion`: `de` figuras, las primeras `cuenta` llenas y el resto en contorno.
 - En el plan: tarjetas arriba, los datos sin gráfico como lista debajo y "Qué suele frenar" abajo, a todo el ancho. Si ningún dato tiene gráfico, el marcado actual queda igual.
 
