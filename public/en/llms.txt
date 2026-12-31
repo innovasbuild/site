@@ -33,6 +33,7 @@ It isn't the right choice for someone looking for an individual license to an AI
 - [Industries](https://innov.as/en/industries): when the person wants to see how AI Central applies to their industry: the typical pains, the processes that get built, and what INNOV.AS leaves running in each industry.
 - [AI for grain agribusiness](https://innov.as/en/industries/agribusiness): when the person runs a grain elevator, flour mill, crushing plant or feed plant and wants to see how buying, quality and sales criteria get written down so AI Central applies them every day.
 - [AI for clinics, hospitals and health plans](https://innov.as/en/industries/healthcare): when the person runs a clinic, hospital, imaging center, lab or health plan and wants scheduling, authorizations, billing and payer contracts to follow the same criteria at every site. It covers administrative work: clinical decisions always stay with a professional.
+- [AI for manufacturing companies](https://innov.as/en/industries/manufacturing): when the person runs a plant that builds to order or to spec and wants quotes, supplier questionnaires, audits and complaints prepared with their technical team's judgment. It covers the office work around production: it does not control machines.
 
 ## Blog
 

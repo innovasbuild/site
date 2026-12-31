@@ -278,6 +278,48 @@ export const fichas: ContenidoQuiz["fichas"] = {
       },
     ],
   },
+  "industria-manufacturera": {
+    linea:
+      "En la industria, la IA suele entrar por ventas y administración. Lo que suele faltar es que trabaje con el criterio técnico de quienes conocen el producto y la planta.",
+    oportunidades: [
+      {
+        id: "cotizar-a-medida",
+        tarea: "Cotizar pedidos a medida",
+        resumen:
+          "Cada cotización parte de los trabajos parecidos que ya hiciste, y quien cotiza dedica su tiempo a lo que el pedido tiene de nuevo.",
+      },
+      {
+        id: "consultar-criterio-tecnico",
+        tarea: "Definir qué producto va para cada uso",
+        resumen:
+          "Ventas y planta resuelven las consultas de siempre con el criterio de tus técnicos, y ellos dedican su tiempo a los casos nuevos.",
+      },
+      {
+        id: "responder-homologaciones",
+        tarea: "Responder cuestionarios de homologación de clientes",
+        resumen:
+          "Cada cuestionario empieza casi completo, con respuestas vigentes, y calidad revisa solo lo que cambió.",
+      },
+      {
+        id: "preparar-auditorias",
+        tarea: "Preparar auditorías y certificaciones",
+        resumen:
+          "Los registros se controlan durante el año, y la auditoría encuentra al equipo con la carpeta armada.",
+      },
+      {
+        id: "investigar-reclamos",
+        tarea: "Reconstruir un lote ante un reclamo",
+        resumen:
+          "Calidad recibe la historia del lote ya reunida y se concentra en encontrar la causa y responderle al cliente.",
+      },
+      {
+        id: "controlar-pedidos",
+        tarea: "Controlar y seguir los pedidos",
+        resumen:
+          "Las diferencias se aclaran antes de fabricar, y ventas sabe cómo viene cada pedido sin llamar a planta.",
+      },
+    ],
+  },
   generico: {
     linea:
       "En muchas empresas ya hay personas que usan IA por su cuenta. Lo que suele faltar es que todas trabajen con el mismo criterio, el de la empresa.",
