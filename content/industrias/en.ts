@@ -14,6 +14,9 @@ export const industrias: ContenidoIndustrias = {
     ctaReunion: "Book a 30-minute conversation",
     verArticulos: "Blog articles on this industry",
     verIndustria: "How we work with this industry",
+    datosTitulo: "How your industry uses AI",
+    fuente: "Source",
+    nuevaPestana: "opens in a new tab",
   },
   lista: [
     {
@@ -394,6 +397,36 @@ export const industrias: ContenidoIndustrias = {
       },
       h1: "AI for clinics, hospitals and health plans",
       respuesta: "Healthcare organizations often run on administrative rules that change with the site or the person at the desk: how an appointment is booked, which documents an authorization needs, what gets checked before billing. INNOV.AS writes those rules down in AI Central, where skills use them to draft answers, check requests and set discrepancies aside for a person to resolve. Clinical decisions always stay with a healthcare professional.",
+      datos: [
+        {
+          texto: "Of 2,506 hospitals that answered a 2025 survey, 58% used AI for at least one billing or claims task. The most common was simplifying or automating billing, at 54%.",
+          fuente: "KFF, with data from the American Hospital Association survey",
+          url: "https://www.kff.org/health-costs/about-six-in-ten-surveyed-hospitals-used-ai-for-billing-or-claims-purposes-in-2025/",
+          anio: 2026,
+          region: "United States",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "Six in ten US hospitals surveyed used AI for billing or claims",
+            figura: "hospital",
+            cuenta: 6,
+            de: 10
+          }
+        },
+        {
+          texto: "More than 4,200 physicians in Mexico, Colombia, Peru, Chile and Argentina answered a survey. Three in ten frequently use AI to support research, teaching or diagnosis.",
+          fuente: "FUNSALUD and Central Media, Médico Digital en Latinoamérica 2026, published by Saludiario",
+          url: "https://www.saludiario.com/medico-digital-en-latinoamerica-2026-resultados-del-primer-estudio-regional-realizado-por-funsalud-y-central-media/",
+          anio: 2026,
+          region: "Latin America",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "Three in ten physicians surveyed use AI frequently",
+            figura: "persona",
+            cuenta: 3,
+            de: 10
+          }
+        }
+      ],
       dolores: {
         titulo: "Where the time goes in a healthcare organization",
         items: [
@@ -765,6 +798,72 @@ export const industrias: ContenidoIndustrias = {
       },
       h1: "AI for manufacturing companies",
       respuesta: "Every custom job teaches a manufacturer something: which material held up, what it really cost, what the customer insisted on. INNOV.AS interviews the people who carry that experience, writes it down and loads it into AI Central. From there, skills prepare quotes, fill in supplier questionnaires and pull together the history of a batch. Your technical team signs off on technical matters, and a person decides every price, reply and shipment.",
+      datos: [
+        {
+          texto: "Leaving out software companies, 36.4% of the manufacturing SMEs surveyed in late 2025 use at least one AI technology. Of those that do, 55.9% apply it in marketing and sales, 38.6% in administration and 28.3% in production and services.",
+          fuente: "CEPE Di Tella and Fundar, Encuesta nacional sobre adopción de IA en Pequeñas y Medianas Empresas de la Argentina",
+          url: "https://nadia.ar/extras/nadia_encuesta_pymesARG2026.pdf",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "barras",
+            titulo: "Among SMEs that use AI, sales and administration are ahead of the plant",
+            items: [
+              {
+                etiqueta: "Marketing and sales",
+                valor: 55.9
+              },
+              {
+                etiqueta: "Administration",
+                valor: 38.6
+              },
+              {
+                etiqueta: "Production and services",
+                valor: 28.3
+              }
+            ]
+          }
+        },
+        {
+          texto: "One in three industrial companies surveyed in 2025 invests in AI, mostly in basic applications. Eight in ten plan to invest regularly over the next five years.",
+          fuente: "Unión Industrial Argentina and Accenture, Reinventarse con Inteligencia: cómo construir la Fábrica 2030",
+          url: "https://www.accenture.com/content/dam/accenture/final/accenture-com/document-fy26/q3/Reinventarse-Con-Inteligencia-Como-Construir-La-Fabrica-2030.pdf",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "One in three industrial companies surveyed invests in AI",
+            figura: "fabrica",
+            cuenta: 1,
+            de: 3
+          }
+        },
+        {
+          texto: "In a survey of more than 140 manufacturers, quality is the area where AI is used most, at 62%. Production follows at 57%, and logistics and supply chain at 49%.",
+          fuente: "Deloitte, AI in Manufacturing 2026",
+          url: "https://www.deloitte.com/ch/en/Industries/industrial-construction/perspectives/ai-in-manufacturing.html",
+          anio: 2026,
+          region: "Several regions",
+          grafico: {
+            tipo: "barras",
+            titulo: "Quality leads in an international survey",
+            items: [
+              {
+                etiqueta: "Quality",
+                valor: 62
+              },
+              {
+                etiqueta: "Production",
+                valor: 57
+              },
+              {
+                etiqueta: "Logistics and supply chain",
+                valor: 49
+              }
+            ]
+          }
+        }
+      ],
       dolores: {
         titulo: "Where the time goes in a made-to-order plant",
         items: [
@@ -1139,6 +1238,70 @@ export const industrias: ContenidoIndustrias = {
       },
       h1: "AI for insurance companies and brokers",
       respuesta: "An insurer's results depend heavily on how it reads a risk and how it settles a claim. INNOV.AS interviews your underwriters and adjusters, puts that judgment in writing and loads it into AI Central. From there, skills build claim files, prepare quotes, organize renewals and draft the answer to each agent. An authorized person always decides on coverage, price and payment.",
+      datos: [
+        {
+          texto: "Of 72 industry executives surveyed in early 2026, 51% say their organization uses AI in specific cases and 11% report advanced uses. Among the areas where they use or test it, customer service is mentioned most, at 76%, followed by claims at 47%, lead generation at 36% and underwriting at 26%.",
+          fuente: "EY Argentina and CIDeS, Radar estratégico del ecosistema asegurador 2026",
+          url: "https://www.ey.com/content/dam/ey-unified-site/ey-com/es-ar/insights/insurance/documents/ey-radar-estrategico-ecosistema-asegurador-2026.pdf",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "barras",
+            titulo: "Customer service is where AI is used or tested most",
+            items: [
+              {
+                etiqueta: "Customer service",
+                valor: 76
+              },
+              {
+                etiqueta: "Claims",
+                valor: 47
+              },
+              {
+                etiqueta: "Lead generation",
+                valor: 36
+              },
+              {
+                etiqueta: "Underwriting",
+                valor: 26
+              }
+            ]
+          }
+        },
+        {
+          texto: "44% of the insurers surveyed say they have successful AI use cases in claims, up from 13% a year earlier. More than half name lack of time as a constraint, and only 11% name lack of budget.",
+          fuente: "AACS and CESSI, Índice de Maduración Digital 2026, as reported by iProUP",
+          url: "https://www.iproup.com/economia-digital/73255-seguros-de-auto-con-ia-pagos-mas-rapidos-y-ahorro-por-poliza-a-medida",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "cambio",
+            titulo: "A larger share of insurers report AI success in claims",
+            antes: {
+              anio: 2025,
+              valor: 13
+            },
+            ahora: {
+              anio: 2026,
+              valor: 44
+            }
+          }
+        },
+        {
+          texto: "In a survey of 53 insurers and reinsurers, six in ten already run AI agents in production or are scaling them. Among adopters, 71% go no further than systems that need human approval at set checkpoints.",
+          fuente: "The Geneva Association, Navigating Agentic AI Adoption in Insurance",
+          url: "https://www.genevaassociation.org/sites/default/files/2026-12/agentic_ai_summary.pdf",
+          anio: 2026,
+          region: "Several regions",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "Six in ten insurers surveyed already use AI agents",
+            figura: "escudo",
+            cuenta: 6,
+            de: 10
+          }
+        }
+      ],
       dolores: {
         titulo: "Where work gets stuck at an insurer or brokerage",
         items: [

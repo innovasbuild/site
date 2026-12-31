@@ -1,0 +1,159 @@
+{
+	"tipo": "plan",
+	"slug": "seguros-ejemplo-4h9p",
+	"idioma": "es",
+	"cuenta": "Estudio Ejemplo",
+	"portada": {
+		"queHace": "Asesoramiento contable, impositivo y legal para empresas medianas.",
+		"nivel": "uso_suelto",
+		"puntos": 5
+	},
+	"industria": {
+		"nombre": "Servicios profesionales",
+		"evidencia": "hipotesis",
+		"adopcion": [
+			{
+				"texto": "De 72 ejecutivos del sector encuestados a comienzos de 2026, el 51% dice que su organización usa IA en casos específicos y el 11%, en usos avanzados. Entre las áreas donde la usan o la prueban, la atención al cliente es la más mencionada, con el 76%. Le siguen siniestros, con el 47%, prospección, con el 36%, y suscripción, con el 26%.",
+				"fuente": "EY Argentina y CIDeS, Radar estratégico del ecosistema asegurador 2026",
+				"url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/es-ar/insights/insurance/documents/ey-radar-estrategico-ecosistema-asegurador-2026.pdf",
+				"anio": 2026,
+				"region": "Argentina",
+				"grafico": {
+					"tipo": "barras",
+					"titulo": "Atención al cliente, donde más se usa o se prueba la IA",
+					"items": [
+						{
+							"etiqueta": "Atención al cliente",
+							"valor": 76
+						},
+						{
+							"etiqueta": "Siniestros",
+							"valor": 47
+						},
+						{
+							"etiqueta": "Prospección",
+							"valor": 36
+						},
+						{
+							"etiqueta": "Suscripción",
+							"valor": 26
+						}
+					]
+				}
+			},
+			{
+				"texto": "El 44% de las aseguradoras relevadas dice tener casos de éxito con IA en siniestros. Un año antes era el 13%. Más de la mitad menciona la falta de tiempo como limitación, y solo el 11%, la falta de presupuesto.",
+				"fuente": "AACS y CESSI, Índice de Maduración Digital 2026, según iProUP",
+				"url": "https://www.iproup.com/economia-digital/73255-seguros-de-auto-con-ia-pagos-mas-rapidos-y-ahorro-por-poliza-a-medida",
+				"anio": 2026,
+				"region": "Argentina",
+				"grafico": {
+					"tipo": "cambio",
+					"titulo": "Crece la proporción de aseguradoras que cuentan casos de éxito en siniestros",
+					"antes": {
+						"anio": 2025,
+						"valor": 13
+					},
+					"ahora": {
+						"anio": 2026,
+						"valor": 44
+					}
+				}
+			},
+			{
+				"texto": "En una encuesta a 53 aseguradoras y reaseguradoras, seis de cada diez ya tienen agentes de IA en producción o los están extendiendo. Entre las que los adoptaron, el 71% no va más allá de un sistema que necesita la aprobación de una persona en puntos definidos.",
+				"fuente": "The Geneva Association, Navigating Agentic AI Adoption in Insurance",
+				"url": "https://www.genevaassociation.org/sites/default/files/2026-12/agentic_ai_summary.pdf",
+				"anio": 2026,
+				"region": "Varias regiones",
+				"grafico": {
+					"tipo": "proporcion",
+					"titulo": "Seis de cada diez aseguradoras encuestadas ya usan agentes de IA",
+					"figura": "escudo",
+					"cuenta": 6,
+					"de": 10
+				}
+			},
+			{
+				"texto": "Los estudios profesionales empiezan a usar IA para preparar borradores y ordenar documentación.",
+				"fuente": "Informe de ejemplo sobre servicios profesionales",
+				"url": "https://example.com/informe-servicios-profesionales",
+				"anio": 2026,
+				"region": "América Latina"
+			}
+		],
+		"frenos": [
+			"El criterio para revisar un trabajo está en la cabeza de pocas personas.",
+			"La confidencialidad de los datos de los clientes genera dudas."
+		]
+	},
+	"empresa": {
+		"uso_ia": 2,
+		"criterio": 1,
+		"datos": 1,
+		"reglas": 1
+	},
+	"oportunidades": [
+		{
+			"id": "propuestas",
+			"tarea": "Armar propuestas para nuevos clientes",
+			"beneficio": "Llegas antes con una propuesta que suena a tu estudio.",
+			"porque": "Es la tarea que marcaste como la que más tiempo te lleva.",
+			"cambia": "Dejas de empezar desde un documento viejo y pasas a revisar un borrador armado con tus criterios."
+		},
+		{
+			"id": "consultas-internas",
+			"tarea": "Responder las consultas repetidas del equipo",
+			"beneficio": "El equipo encuentra la respuesta sin esperar a un socio.",
+			"porque": "Las mismas preguntas vuelven cada semana y las responden las personas más ocupadas.",
+			"cambia": "La respuesta sale de lo que el estudio ya decidió, con la fuente a la vista."
+		},
+		{
+			"id": "revision-de-documentos",
+			"tarea": "Revisar documentos antes de enviarlos",
+			"beneficio": "Los errores aparecen antes de que los vea el cliente.",
+			"porque": "Hoy la revisión depende de quién esté disponible.",
+			"cambia": "Cada documento pasa por la misma lista de criterios antes de la firma."
+		}
+	],
+	"primera": {
+		"hoy": "Alguien busca una propuesta parecida, la adapta a mano y un socio la corrige cuando puede.",
+		"conCentral": "Central IA prepara el borrador a partir del pedido del cliente y de las propuestas que el estudio dio por buenas.",
+		"criterio": "Qué se incluye en cada servicio, qué queda afuera y cuándo hace falta que opine un socio.",
+		"pasos": [
+			"Cargas el pedido del cliente con tus palabras.",
+			"El asistente busca propuestas y criterios parecidos.",
+			"Arma un borrador y marca lo que no pudo resolver.",
+			"Un socio revisa, corrige y aprueba el envío."
+		],
+		"aprueba": "El socio responsable de la cuenta.",
+		"datos": [
+			"Propuestas anteriores que el estudio considera buenas.",
+			"Descripción de cada servicio.",
+			"Condiciones que se repiten en todas las propuestas."
+		]
+	},
+	"meses": [
+		{
+			"hace": "Juntamos las propuestas buenas y escribimos los criterios con los socios.",
+			"queda": "Una guía de propuestas que cualquiera del equipo puede consultar."
+		},
+		{
+			"hace": "El equipo usa el asistente en propuestas reales y anota las correcciones.",
+			"queda": "Un borrador confiable que mejora con cada revisión."
+		},
+		{
+			"hace": "Sumamos las consultas internas sobre la misma base.",
+			"queda": "Un lugar donde el criterio del estudio queda escrito y con responsable."
+		}
+	],
+	"semana": [
+		"Elige tres propuestas que te hayan quedado bien.",
+		"Anota qué corriges casi siempre antes de enviar una.",
+		"Define quién aprueba cuando el socio responsable no está."
+	],
+	"cierre": {
+		"freno": "tiempo",
+		"reunion": "https://example.com/reunion"
+	}
+}

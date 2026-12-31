@@ -1,4 +1,5 @@
 import type { Vertical } from "../../lib/blog-schema.ts"
+import type { DatoIndustria, Grafico } from "../../lib/grafico.ts"
 import type { ClaveIndustria } from "../../lib/i18n.ts"
 import type { PresentacionCuenta } from "../cuentas/types.ts"
 
@@ -13,7 +14,10 @@ export const ROTULO_CONSOLA = {
 
 export type ItemTexto = { titulo: string; texto: string }
 
-/** Una página de industria. Los textos de una industria no llevan cifras: los números viven solo en `consola` (datos inventados). */
+/**
+ * Una página de industria. Los textos de una industria no llevan cifras: los números viven solo en `consola` (datos
+ * inventados) y en `datos` (cada uno con su fuente).
+ */
 export type PaginaIndustria = {
   clave: ClaveIndustria // = slug español de INDUSTRIAS, igual en es.ts y en.ts
   blog?: Vertical // vertical del hub del blog del mismo rubro
@@ -22,6 +26,7 @@ export type PaginaIndustria = {
   meta: { titulo: string; descripcion: string } // descripción de 150 a 160 caracteres
   h1: string
   respuesta: string // párrafo citable, 2 o 3 frases; no empieza con "IA"/"AI"
+  datos?: (DatoIndustria & { grafico: Grafico })[] // 2 a 4, copiados de la ficha del diagnóstico
   dolores: { titulo: string; items: ItemTexto[] } // 4 a 6
   procesos: { titulo: string; bajada?: string; areas: { nombre: string; tareas: string[]; skill: string }[] } // 2 a 5 áreas
   consola: ConsolaCuenta // 3 o 4 skills
@@ -44,6 +49,9 @@ export type UiIndustrias = {
   ctaReunion: string
   verArticulos: string // link de la industria al hub del blog
   verIndustria: string // link del hub del blog a la industria
+  datosTitulo: string // título de la sección de datos
+  fuente: string // rótulo que antecede a la fuente de un dato
+  nuevaPestana: string // aviso para lectores de pantalla en el link de la fuente
 }
 
 export type ContenidoIndustrias = { ui: UiIndustrias; lista: PaginaIndustria[] }

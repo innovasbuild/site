@@ -311,3 +311,23 @@ test("las entradas al quiz llevan su origen y, si se conoce, el rubro, en los do
     }
   }
 })
+
+test("las páginas de industria muestran la sección de datos, y sin datos la numeración se corre sola", async () => {
+  const paginas = [
+    ["/industrias/seguros", "/en/industries/insurance", 3, "06"],
+    ["/industrias/manufactura", "/en/industries/manufacturing", 3, "06"],
+    ["/industrias/salud", "/en/industries/healthcare", 2, "06"],
+    ["/industrias/agroindustria", "/en/industries/agribusiness", 0, "05"],
+  ]
+  for (const [es, en, figuras, ultima] of paginas) {
+    for (const path of [es, en]) {
+      const res = await get(path, "text/html")
+      assert.equal(res.status, 200, path)
+      const html = await res.text()
+      assert.equal(html.match(/<figure[ >]/g)?.length ?? 0, figuras, path)
+      // Los números de los rótulos de sección, "// 01" en adelante.
+      const secciones = [...html.matchAll(/>\/\/ (?:<!-- -->)?(\d\d)</g)].map((m) => m[1])
+      assert.equal(secciones.at(-1), ultima, path)
+    }
+  }
+})

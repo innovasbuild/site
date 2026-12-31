@@ -2,11 +2,9 @@
 // (agents: lib/account-pages/plan-contract.ts); acepta y rechaza lo mismo.
 // Sin alias "@/" ni next/*, para que node --test lo cargue directo.
 import { z } from "zod"
+import { graficoSchema, hasta } from "./grafico.ts"
 
 export const PLAN_CONTRACT_VERSION = 2
-
-// Los largos cuentan caracteres Unicode, como zod 4 en la plataforma. El max() de zod 3 cuenta unidades UTF-16.
-const hasta = (max: number) => z.string().refine((v) => [...v].length <= max, `más de ${max} caracteres`)
 
 const text = hasta(600).refine((v) => v.length > 0, "vacío")
 const puntos = z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])
@@ -35,7 +33,16 @@ export const planSchema = z.strictObject({
     nombre: text.nullable(),
     evidencia: z.enum(["hipotesis", "confirmada"]),
     adopcion: z
-      .array(z.strictObject({ texto: text, fuente: text, url: httpsUrl, anio: z.number().int().safe(), region: text }))
+      .array(
+        z.strictObject({
+          texto: text,
+          fuente: text,
+          url: httpsUrl,
+          anio: z.number().int().safe(),
+          region: text,
+          grafico: graficoSchema.optional(),
+        }),
+      )
       .min(2)
       .max(4),
     frenos: z.array(text).min(2).max(3),
