@@ -37,6 +37,7 @@ export const preguntas: ContenidoQuiz["preguntas"] = {
       seguros: "Seguros",
       "agroindustria-granos": "Agroindustria y granos",
       "credito-fintech": "Crédito y fintech",
+      logistica: "Logística y transporte",
       otro: "Otra",
     },
     otra: {
@@ -402,6 +403,48 @@ export const fichas: ContenidoQuiz["fichas"] = {
         tarea: "Preparar el informe de cartera",
         resumen:
           "El comité recibe la cartera explicada y usa la reunión para decidir.",
+      },
+    ],
+  },
+  logistica: {
+    linea:
+      "En logística, los sistemas ya muestran dónde está cada carga. Lo que suele quedar sin escribir es el criterio para cotizar, para resolver un imprevisto y para saber qué avisarle a cada cliente.",
+    oportunidades: [
+      {
+        id: "cotizar-fletes",
+        tarea: "Preparar cotizaciones de fletes y servicios",
+        resumen:
+          "El cliente recibe una cotización completa mientras todavía está decidiendo, y el equipo comercial cuida el margen.",
+      },
+      {
+        id: "controlar-documentos-carga",
+        tarea: "Controlar los documentos de cada carga",
+        resumen:
+          "Las diferencias aparecen antes de que la carga salga, cuando todavía son fáciles de corregir.",
+      },
+      {
+        id: "informar-envios",
+        tarea: "Informar a los clientes cómo viene su envío",
+        resumen:
+          "El cliente se entera de una demora por ti, con una nueva fecha y a tiempo para reorganizarse.",
+      },
+      {
+        id: "resolver-imprevistos",
+        tarea: "Resolver imprevistos con el criterio del equipo",
+        resumen:
+          "Quien está de turno resuelve con la experiencia de todo el equipo a la vista.",
+      },
+      {
+        id: "armar-reclamos-carga",
+        tarea: "Armar los reclamos por faltantes y daños",
+        resumen:
+          "Cada reclamo sale con sus pruebas y dentro del plazo, y el equipo sabe en qué estado está.",
+      },
+      {
+        id: "revisar-rentabilidad",
+        tarea: "Revisar qué viajes y clientes dejan ganancia",
+        resumen:
+          "La dirección ve qué rutas y clientes conviene cuidar, y cuáles piden otra conversación sobre el precio.",
       },
     ],
   },

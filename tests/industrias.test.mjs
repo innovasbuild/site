@@ -230,16 +230,16 @@ test("en datos van de 2 a 4, y del canon solo se exceptúan las cifras", () => {
   assert.ok(conDatos((m) => (m.datos[0].fuente = "AI Central")).some((x) => x.includes("Central IA")))
 })
 
-test("seguros, salud, manufactura y crédito tienen datos, iguales en los dos idiomas; agroindustria no", () => {
+test("seguros, salud, manufactura, crédito y logística tienen datos, iguales en los dos idiomas; agroindustria no", () => {
   // Lo que se dibuja, sin los textos que cambian con el idioma.
   const dibujo = ({ url, anio, grafico: { titulo, items, ...g } }) => ({ url, anio, ...g, valores: items?.map((i) => i.valor) })
   const de = (lista, clave) => lista.find((p) => p.clave === clave).datos
-  for (const clave of ["seguros", "salud", "manufactura", "credito-fintech"]) {
+  for (const clave of ["seguros", "salud", "manufactura", "credito-fintech", "logistica"]) {
     assert.ok(de(es.lista, clave)?.length >= 2, clave)
     assert.deepEqual(de(en.lista, clave)?.map(dibujo), de(es.lista, clave).map(dibujo), clave)
   }
   // El dibujo va oculto al lector de pantalla y nada lo compara con las palabras: las proporciones se fijan acá.
-  const proporciones = { seguros: [[6, 10]], manufactura: [[1, 3]], salud: [[6, 10], [3, 10]], "credito-fintech": [[8, 10]] }
+  const proporciones = { seguros: [[6, 10]], manufactura: [[1, 3]], salud: [[6, 10], [3, 10]], "credito-fintech": [[8, 10]], logistica: [[5, 10]] }
   for (const [clave, esperadas] of Object.entries(proporciones)) {
     for (const { lista } of [es, en]) {
       const dibujadas = de(lista, clave).flatMap(({ grafico: g }) => (g.tipo === "proporcion" ? [[g.cuenta, g.de]] : []))
