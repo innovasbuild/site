@@ -1127,6 +1127,380 @@ export const industrias: ContenidoIndustrias = {
         titulo: "Empieza por el diagnóstico de tu fábrica",
         texto: "Responde unas preguntas sobre cómo cotizan, controlan y entregan, y mira por dónde empezar con IA. Después, si quieres, armamos gratis tu plan. Si prefieres conversarlo, agenda una reunión."
       }
+    },
+    {
+      clave: "seguros",
+      blog: "seguros",
+      nombre: "Seguros",
+      resumen: "Aseguradoras y brokers: el criterio de siniestros y suscripción, escrito y aplicado a cada caso, con una persona que decide.",
+      meta: {
+        titulo: "IA para aseguradoras y brokers de seguros | INNOV.AS",
+        descripcion: "IA para aseguradoras y brokers: siniestros, suscripción, renovaciones y consultas de productores preparados con el criterio de tu equipo, que siempre decide."
+      },
+      h1: "IA para aseguradoras y brokers de seguros",
+      respuesta: "En una aseguradora, buena parte del resultado depende de cómo se analiza un riesgo y cómo se resuelve un siniestro. INNOV.AS conversa con tus suscriptores y liquidadores, escribe ese criterio y lo carga en Central IA. Desde ahí, las skills arman legajos, preparan cotizaciones, ordenan renovaciones y dejan lista la respuesta a cada productor. La cobertura, el precio y el pago los decide siempre una persona autorizada.",
+      dolores: {
+        titulo: "Dónde se frena el trabajo en una aseguradora o un broker",
+        items: [
+          {
+            titulo: "El siniestro espera papeles",
+            texto: "La denuncia suele llegar incompleta. El analista pide un documento, después otro, y el asegurado siente que nadie se ocupa de su caso."
+          },
+          {
+            titulo: "Los casos difíciles van siempre a la misma persona",
+            texto: "Tiene años de oficio y sabe qué mirar. Cuando no está, el caso espera o se resuelve de otra manera, y ese criterio no queda escrito para nadie más."
+          },
+          {
+            titulo: "El riesgo especial tarda y el productor busca otra compañía",
+            texto: "Lo que se sale de la tarifa necesita la mirada de un suscriptor. Entre los datos que faltan y las consultas internas, la respuesta puede llegar tarde."
+          },
+          {
+            titulo: "La misma consulta entra todo el día",
+            texto: "Cómo va el siniestro, si se emitió la póliza, cuándo vence. Los productores preguntan por el canal que tienen a mano, y alguien deja su tarea para buscar el dato."
+          },
+          {
+            titulo: "La renovación se trabaja cuando ya es tarde",
+            texto: "Vencimientos y pagos pendientes se siguen en planillas que se miran cuando hay tiempo. A veces el cliente ya eligió otra compañía."
+          },
+          {
+            titulo: "En el broker, comparar es copiar y pegar",
+            texto: "Cada compañía tiene su portal y su formato. Se cargan los mismos datos varias veces, y las diferencias de cobertura quedan para explicar por teléfono."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Qué procesos de seguros se pueden automatizar con IA",
+        bajada: "Casi todo el trabajo de seguros pasa por leer, comparar y responder. Una skill puede hacer esa preparación con las reglas de tu compañía, y tu equipo recibe el caso listo para decidir.",
+        areas: [
+          {
+            nombre: "Siniestros",
+            tareas: [
+              "Lectura de la denuncia y control de la póliza",
+              "Legajo según el tipo de siniestro",
+              "Pedido de la documentación que falta",
+              "Antecedentes parecidos y señales para revisar"
+            ],
+            skill: "La skill arma el legajo y muestra qué criterio aplica. El analista ve primero lo que necesita atención. La cobertura, el monto y el pago los decide una persona autorizada."
+          },
+          {
+            nombre: "Suscripción y cotizaciones",
+            tareas: [
+              "Resumen del riesgo y datos que faltan",
+              "Riesgos parecidos y cómo resultaron",
+              "Condiciones según las políticas de la compañía",
+              "Borrador de la propuesta"
+            ],
+            skill: "Un riesgo fuera de tarifa llega al suscriptor con el análisis hecho. Él acepta, rechaza o cambia las condiciones, y su motivo queda guardado para el próximo."
+          },
+          {
+            nombre: "Productores y asegurados",
+            tareas: [
+              "Estado de pólizas, cotizaciones y siniestros",
+              "Condiciones y trámites",
+              "Endosos y cambios de datos",
+              "Reclamos, derivados al área responsable"
+            ],
+            skill: "La skill busca el dato, controla qué puede ver quien pregunta y prepara la respuesta. Una persona la envía. Tu productor sigue siendo quien atiende al cliente, con mejor información."
+          },
+          {
+            nombre: "Renovaciones y cobranzas",
+            tareas: [
+              "Vencimientos ordenados por prioridad",
+              "Propuesta de renovación para el productor",
+              "Pagos pendientes y avisos",
+              "Motivos por los que se va un cliente"
+            ],
+            skill: "Todos los días la skill revisa la cartera y prepara los casos que conviene atender. El equipo aprueba cada propuesta y decide las excepciones."
+          },
+          {
+            nombre: "Brokers y sociedades de productores",
+            tareas: [
+              "Cotizaciones de varias compañías en un mismo formato",
+              "Diferencias de cobertura, franquicia y exclusiones",
+              "Propuesta para el cliente",
+              "Seguimiento de la cartera"
+            ],
+            skill: "La comparación sale armada y con las diferencias explicadas. Quien atiende la cuenta elige qué recomendar y conversa con su cliente."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills en marcha",
+        titulo: "El criterio de tus mejores analistas, en cada caso que entra",
+        rotulo: "Ejemplo ilustrativo · datos inventados",
+        nota: "Y si alguien necesita saber cómo se resolvió un caso parecido, se lo pregunta a Central IA y ve el antecedente.",
+        rotulos: {
+          enMarcha: "En marcha",
+          listo: "Listo",
+          antes: "Antes",
+          ahora: "Ahora"
+        },
+        skills: [
+          {
+            pestana: "Siniestros",
+            nombre: "Legajo de siniestro",
+            disparador: "Cuando entra una denuncia",
+            pasos: [
+              "Lee la denuncia y las fotos",
+              "Revisa vigencia y coberturas",
+              "Arma el legajo del ramo",
+              "Prepara el pedido de lo que falta"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Siniestro",
+                    "4471, daño parcial de auto"
+                  ],
+                  [
+                    "Póliza",
+                    "Vigente, con franquicia"
+                  ],
+                  [
+                    "Falta",
+                    "Presupuesto del taller"
+                  ]
+                ]
+              },
+              {
+                texto: "Hola, para avanzar con tu siniestro nos falta el presupuesto del taller. Puedes responder este mensaje con una foto."
+              },
+              {
+                acciones: {
+                  si: "Enviar pedido",
+                  no: "Editar",
+                  hecho: "Pedido enviado",
+                  descartado: "En edición"
+                }
+              }
+            ],
+            antes: "50 minutos por denuncia",
+            ahora: "8 minutos de revisión"
+          },
+          {
+            pestana: "Suscripción",
+            nombre: "Riesgo fuera de tarifa",
+            disparador: "Cuando un productor pide una cotización especial",
+            pasos: [
+              "Resume el riesgo",
+              "Busca casos parecidos",
+              "Aplica las políticas de suscripción",
+              "Prepara la propuesta"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Riesgo",
+                    "Depósito de muebles, 1.800 m²"
+                  ],
+                  [
+                    "Casos parecidos",
+                    "4, uno con siniestro"
+                  ],
+                  [
+                    "A definir",
+                    "Exigir red de incendio"
+                  ]
+                ]
+              },
+              {
+                archivo: "Propuesta depósito · borrador.docx"
+              },
+              {
+                acciones: {
+                  si: "Pasar al suscriptor",
+                  no: "Revisar",
+                  hecho: "En manos del suscriptor",
+                  descartado: "Queda para revisar"
+                }
+              },
+              {
+                fuente: "Políticas de suscripción de incendio, aprobadas por la dirección técnica"
+              }
+            ],
+            antes: "3 horas por análisis",
+            ahora: "35 minutos de revisión"
+          },
+          {
+            pestana: "Renovaciones",
+            nombre: "Vencimientos de la semana",
+            disparador: "Todos los lunes a las 8:00",
+            pasos: [
+              "Revisa los vencimientos",
+              "Suma siniestros y pagos",
+              "Ordena por prioridad",
+              "Prepara la propuesta"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "Listas",
+                    valor: 88
+                  },
+                  {
+                    etiqueta: "A decidir",
+                    valor: 12
+                  }
+                ]
+              },
+              {
+                texto: "50 pólizas vencen en 30 días. 6 necesitan una decisión por siniestros del año."
+              },
+              {
+                acciones: {
+                  si: "Enviar a productores",
+                  no: "Revisar",
+                  hecho: "Propuestas enviadas",
+                  descartado: "Quedan para revisar"
+                }
+              }
+            ],
+            antes: "7 horas por semana",
+            ahora: "1 hora de revisión"
+          },
+          {
+            pestana: "Comparación",
+            nombre: "Comparar compañías",
+            disparador: "Cuando llegan las cotizaciones",
+            pasos: [
+              "Reúne las cotizaciones",
+              "Las pasa a un mismo formato",
+              "Marca diferencias y exclusiones",
+              "Arma la propuesta"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Compañías",
+                    "4 cotizaciones"
+                  ],
+                  [
+                    "Diferencia clave",
+                    "Una excluye granizo"
+                  ],
+                  [
+                    "Falta",
+                    "Franquicia de una compañía"
+                  ]
+                ]
+              },
+              {
+                archivo: "Comparación flota · 12 vehículos.xlsx"
+              },
+              {
+                acciones: {
+                  si: "Pasar al ejecutivo",
+                  no: "Editar",
+                  hecho: "En manos del ejecutivo",
+                  descartado: "En edición"
+                }
+              }
+            ],
+            antes: "2 horas por comparación",
+            ahora: "15 minutos de revisión"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisiones que hoy dependen de quién toma el caso",
+        bajada: "Dos casos parecidos merecen la misma mirada. Escribimos cómo decide la compañía, con quienes mejor lo hacen, y ese criterio acompaña a todo el equipo.",
+        rotuloHoy: "Hoy",
+        rotuloCon: "Con Central IA",
+        items: [
+          {
+            titulo: "Cuándo un siniestro necesita otra revisión",
+            hoy: "Lo nota quien tiene experiencia, si el caso le llega.",
+            con: "Las señales que miran tus liquidadores están escritas y se controlan en todos los casos. Una persona decide si hay que investigar."
+          },
+          {
+            titulo: "Qué riesgo especial se acepta y con qué condiciones",
+            hoy: "Se le pregunta al suscriptor de siempre.",
+            con: "La política y los casos parecidos están a la vista. Lo que supera un límite pasa a quien puede autorizarlo."
+          },
+          {
+            titulo: "Qué documentación se le pide al asegurado",
+            hoy: "Cada analista tiene su lista.",
+            con: "Hay una lista por tipo de siniestro, y se pide todo junto. Lo que sobra deja de pedirse."
+          },
+          {
+            titulo: "A qué renovación dedicarle tiempo",
+            hoy: "Se empieza por la que vence primero.",
+            con: "La prioridad combina vencimiento, historia y valor del cliente, con la regla que definió la dirección comercial."
+          },
+          {
+            titulo: "Qué se le responde a un productor",
+            hoy: "Depende de quién atiende.",
+            con: "La respuesta sale del estado real y de las condiciones vigentes. Lo sensible lo contesta el área responsable."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "Cómo se implementa en una aseguradora o un broker",
+        texto: "Elegimos un ramo y un proceso, y trabajamos con quienes deciden todos los días: liquidadores, suscriptores y ejecutivos de cuentas. Repasamos casos cerrados para escribir qué miraron y por qué. Cada responsable aprueba su parte, y con legales y sistemas se define quién ve cada dato. Tu sistema de emisión y siniestros sigue siendo el mismo.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: por qué ramo empezar, qué proceso conviene y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+          },
+          {
+            titulo: "Ola 0",
+            texto: "Tres meses. El brain con el criterio de un ramo, los permisos de cada área y una primera skill en uso, por ejemplo el legajo de siniestros."
+          },
+          {
+            titulo: "Ola 1",
+            texto: "Tres meses más para suscripción y atención a productores: riesgos especiales con el análisis preparado y consultas respondidas con el estado real."
+          },
+          {
+            titulo: "Ola 2",
+            texto: "Tres meses más para llevarlo a otros ramos o sucursales, y sumar renovaciones, cobranzas e informes de cierre."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Preguntas frecuentes",
+        items: [
+          {
+            pregunta: "¿La IA decide si se paga un siniestro?",
+            respuesta: "Esa decisión es siempre de una persona autorizada. La skill reúne la información, muestra qué criterio aplica y señala lo que falta o llama la atención. Quien decide deja escrito su motivo."
+          },
+          {
+            pregunta: "¿Reemplaza a los productores?",
+            respuesta: "El productor sigue siendo quien conoce y asesora al cliente. Recibe respuestas más rápido, vencimientos con tiempo y propuestas ya preparadas para conversar."
+          },
+          {
+            pregunta: "¿Hay que cambiar el sistema de la compañía?",
+            respuesta: "Las pólizas y los siniestros se siguen registrando donde siempre. Central IA trabaja con esa información y con los documentos, mails y planillas de cada área. En el Radar se define qué conectar primero."
+          },
+          {
+            pregunta: "¿Qué pasa con los datos personales de los asegurados?",
+            respuesta: "Se empieza por definir quién puede ver cada dato, junto con tus áreas legal y de sistemas. Los permisos son por persona y por área, y queda registro de lo que hace cada skill. La primera etapa puede evitar los datos de salud."
+          },
+          {
+            pregunta: "¿Sirve para detectar fraude?",
+            respuesta: "Ayuda a que todos los casos pasen por la misma revisión. Tus liquidadores definen qué señales importan, y la skill las busca y las muestra. Una señal abre una revisión a cargo de una persona, que es quien saca las conclusiones."
+          },
+          {
+            pregunta: "¿Funciona para un broker o una sociedad de productores?",
+            respuesta: "Sí. Ahí suele convenir empezar por la comparación entre compañías o por las renovaciones, que son las tareas que más tiempo le quitan a la atención del cliente."
+          },
+          {
+            pregunta: "¿Es un chatbot para asegurados?",
+            respuesta: "Es una herramienta para tu equipo. Prepara el trabajo, busca información y deja borradores para que una persona revise y envíe. Lo que se escribe con los analistas también mejora cualquier canal de atención que ya tengas."
+          },
+          {
+            pregunta: "¿Cuánto cuesta empezar?",
+            respuesta: "El diagnóstico en línea es gratis. Para avanzar, el primer paso es el Radar: tres o cuatro horas con la dirección y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Empieza por el diagnóstico de tu compañía",
+        texto: "Responde unas preguntas sobre cómo trabajan los siniestros, las cotizaciones y la cartera, y mira por dónde empezar con IA. Después, si quieres, armamos gratis tu plan. Si prefieres conversarlo, agenda una reunión."
+      }
     }
   ],
 }
