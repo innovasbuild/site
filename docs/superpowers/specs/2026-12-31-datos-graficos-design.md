@@ -43,9 +43,9 @@ Mati vio la muestra del enfoque A con los datos de seguros y eligió dónde se m
 | `proporcion` | "Seis de cada diez", con figuras | Aseguradoras con agentes de IA |
 
 - `barras`: horizontales, desde cero, de mayor a menor o en su orden natural (tamaño de empresa). La escala es siempre de 0 a 100.
-- `cambio`: cien puntos. Los llenos oscuros llegan al valor anterior y los medios, al actual. La leyenda da los dos totales con su año. No dice "se sumaron", porque no sabemos si respondieron las mismas empresas. La muestra que vio Mati decía "Se sumó en 2026" y se corrige.
+- `cambio`: cien puntos. Los llenos llegan al valor anterior y los anillos, al actual: se distinguen por la forma, no solo por el color. La leyenda da los dos totales con su año. No dice "se sumaron", porque no sabemos si respondieron las mismas empresas. La muestra que vio Mati decía "Se sumó en 2026" y se corrige.
 - `proporcion`: de 3 a 10 figuras, llenas o en contorno. La ficha elige la figura de una lista corta: `persona`, `edificio`, `escudo`, `fabrica`, `hospital`.
-- El número siempre está escrito. El color nunca es la única pista. El verde claro de la muestra tiene un contraste de 2,69 contra el fondo; se usa uno de al menos 3.
+- El número siempre está escrito. El color nunca es la única pista. El verde claro de la muestra tenía un contraste de 2,69 contra el fondo y no se usa.
 
 ## El dato
 
@@ -86,12 +86,12 @@ Las páginas de industria siguen sin cifras en los textos. Se permiten en un sol
 | Ficha | Datos |
 | --- | --- |
 | Seguros | Barras por área (76, 47, 36, 26) · cambio en siniestros (13 a 44) · 6 de 10 con agentes |
-| Industria manufacturera | Barras por área en Argentina (55,9 y 28,3) · 1 de 3 invierte en IA · barras de Deloitte (62, 57, 49) |
+| Industria manufacturera | Barras por área en Argentina (55,9, 38,6 y 28,3) · 1 de 3 invierte en IA · barras de Deloitte (62, 57, 49) |
 | Salud | 6 de 10 hospitales de EE. UU. · 3 de 10 médicos de la región · el tercero queda como texto, porque no tiene cifra |
 | Servicios profesionales | Cambio 22 a 40 · 7 de 10 estudios de Chile · barras de contadores (36 y 54) · barras de España (58,7 y 33,6) |
 | Genérica | Barras por tamaño en la región (27,6, 12,8, 6,8) · 4 de 10 pymes · barras de España (29,1 y 48,9) |
 
-En seguros hay que sumar prospección (36%) al párrafo, después de controlarlo otra vez en el informe de EY. Los otros párrafos no cambian.
+En seguros se suma prospección (36%) al párrafo y en manufactura, administración (38,6%). Las dos cifras están controladas en su informe. Los otros párrafos no cambian. Los textos están en `2026-12-31-datos-graficos-textos.md`.
 
 Llevan la sección nueva las páginas de seguros, manufactura y salud. Agroindustria no, porque no tiene ficha propia. Servicios profesionales no tiene página todavía.
 
@@ -118,4 +118,4 @@ La skill `industria-nueva` se actualiza en el paso 2, con la aclaración de que 
 
 ## A criterio de quien lo construye
 
-El dibujo de las figuras, los tamaños, el verde medio y los nombres de los componentes, dentro del diseño del sitio. Todo se dibuja en el servidor con HTML y SVG, sin JavaScript ni dependencias nuevas.
+El dibujo de las figuras, los tamaños y los nombres de los componentes, dentro del diseño del sitio. Todo se dibuja en el servidor con HTML y SVG, sin JavaScript ni dependencias nuevas.
