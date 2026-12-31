@@ -1664,6 +1664,443 @@ export const industrias: ContenidoIndustrias = {
         titulo: "Start with an AI assessment of your company",
         texto: "Answer a few questions about how you handle claims, quotes and your book of business, and see where to start with AI. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
       }
+    },
+    {
+      clave: "credito-fintech",
+      nombre: "Lending and fintech",
+      resumen: "Lenders, credit unions and fintechs: the judgment behind lending, collecting and restructuring, written down and applied to every case, so your team decides with everything in view.",
+      meta: {
+        titulo: "AI for lenders and lending fintechs | INNOV.AS",
+        descripcion: "AI for lenders and lending fintechs: applications, borderline cases, collections and complaints prepared with your team's judgment and ready to decide."
+      },
+      h1: "AI for lenders and lending fintechs",
+      respuesta: "A lender's results come down to whom it lends to, on what terms, and how it treats customers who fall behind. INNOV.AS interviews your analysts and collectors, puts that judgment in writing and loads it into AI Central. From there, skills build loan files, prepare cases for the committee, organize collections and draft the answer to each customer. AI Central doesn't approve, decline or restructure loans. That stays with your authorized staff or the rules you already use.",
+      datos: [
+        {
+          texto: "Of 112 fintech companies surveyed in Argentina, 79% already use AI and another 19% plan to in the short term. 68% describe their implementations as one-off or area-level. Most of the challenges they name are internal, such as a lack of specialized talent and data management. Payment services and software are the most common activities in the sample.",
+          fuente: "Cámara Argentina Fintech, IA en la Industria Fintech",
+          url: "https://camarafintech.org/wp-content/uploads/2026/01/Informe-CAF-l-IA-en-la-Industria-Fintech-1.pdf",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "Eight in ten fintechs surveyed already use AI",
+            figura: "edificio",
+            cuenta: 8,
+            de: 10
+          }
+        },
+        {
+          texto: "In a global survey of 352 fintechs and financial institutions, 79% are using, piloting or developing AI for process automation and 73% for customer support. For fraud detection it's 57%, and for credit risk, 54%.",
+          fuente: "Cambridge Centre for Alternative Finance, The 2026 Global AI in Financial Services Report",
+          url: "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/05/ccaf-2026-04-28-global-ai-in-financial-services-report-2.pdf",
+          anio: 2026,
+          region: "Several regions",
+          grafico: {
+            tipo: "barras",
+            titulo: "Selected AI uses among the financial firms surveyed",
+            items: [
+              {
+                etiqueta: "Process automation",
+                valor: 79
+              },
+              {
+                etiqueta: "Customer support",
+                valor: 73
+              },
+              {
+                etiqueta: "Fraud detection",
+                valor: 57
+              },
+              {
+                etiqueta: "Credit risk",
+                valor: 54
+              }
+            ]
+          }
+        },
+        {
+          texto: "Of the fintechs surveyed in Mexico, 77% use AI, up from 60% a year earlier. 45% already build it into their core processes and products.",
+          fuente: "Finnovista, Fintech Radar México 2026",
+          url: "https://www.finnosummit.com/wp-content/uploads/2026/02/Finnovista_Fintech_Radar_Mexico_2026.pdf",
+          anio: 2026,
+          region: "Mexico",
+          grafico: {
+            tipo: "cambio",
+            titulo: "AI use is growing among the fintechs surveyed in Mexico",
+            antes: {
+              anio: 2025,
+              valor: 60
+            },
+            ahora: {
+              anio: 2026,
+              valor: 77
+            }
+          }
+        }
+      ],
+      dolores: {
+        titulo: "Where work gets stuck at a lending company",
+        items: [
+          {
+            titulo: "The application comes back over one document",
+            texto: "Something is missing or a detail doesn't match. You ask, wait and ask again, and the customer finds the money elsewhere."
+          },
+          {
+            titulo: "Borderline cases always go to the same person",
+            texto: "The score settles the clear ones. Whatever falls in between goes to the most experienced analyst, and none of that judgment is written down for anyone else."
+          },
+          {
+            titulo: "Someone who forgot and someone who can't pay get the same message",
+            texto: "The list is sorted by days past due and everyone hears the same thing. The customer who needed a different conversation stops answering."
+          },
+          {
+            titulo: "Every collector offers a different plan",
+            texto: "When a customer asks to restructure, one collector checks, another improvises and another says no. Two customers in the same situation get different answers."
+          },
+          {
+            titulo: "The same question comes in all day long",
+            texto: "How much do I owe, how do I pay it off early, why was I charged this. Answering means checking the system, the contract and sometimes another department."
+          },
+          {
+            titulo: "The committee debates the numbers instead of deciding",
+            texto: "The portfolio report is built by hand and arrives at the last minute. Much of the meeting goes into working out why an indicator moved."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Which lending and collections processes can be automated with AI",
+        bajada: "Between the score and the decision there's a lot of reading, comparing and writing. A skill can do that groundwork with your company's rules, so your team gets a case that's ready to resolve.",
+        areas: [
+          {
+            nombre: "Applications and analysis",
+            tareas: [
+              "Reading the application and documents",
+              "Details that are missing or don't match",
+              "Similar cases and how they turned out",
+              "A summary for the analyst or committee"
+            ],
+            skill: "The skill builds the file and shows which criteria apply. The analyst approves, declines or asks for more, and the reasoning is kept for the next case."
+          },
+          {
+            nombre: "Collections",
+            tareas: [
+              "The day's cases sorted by priority",
+              "Payment history and promises",
+              "A message that fits the situation",
+              "Payment plan options"
+            ],
+            skill: "Each collector gets their cases with the history in view and a message ready. A person approves the contact and decides what to offer."
+          },
+          {
+            nombre: "Service and complaints",
+            tareas: [
+              "Balances, installments and early payoff",
+              "Explaining a charge",
+              "Questions and complaints with their deadlines in view",
+              "Routing to the right department"
+            ],
+            skill: "The skill finds the information, checks what the person asking is allowed to see and prepares an answer in plain language. A person reviews and sends it."
+          },
+          {
+            nombre: "Compliance and prevention",
+            tareas: [
+              "Expired documents in customer files",
+              "Transactions that need a review",
+              "Background for the analyst",
+              "A record of what was reviewed"
+            ],
+            skill: "The skill prepares the case using the red flags your team defined. The compliance officer analyzes it, decides and reports when required."
+          },
+          {
+            nombre: "Portfolio and reporting",
+            tareas: [
+              "Data from several systems in one report",
+              "Checks on totals and differences",
+              "Changes by product and by vintage",
+              "Material for the committee and investors"
+            ],
+            skill: "The report arrives with the checks done and the changes flagged. Risk completes the explanation, and the meeting is used to decide."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills at work",
+        titulo: "Your best analysts' judgment, on every case that comes in",
+        rotulo: "Illustrative example · made-up data",
+        nota: "And anyone with permission can ask AI Central how a similar case was resolved.",
+        rotulos: {
+          enMarcha: "Running",
+          listo: "Done",
+          antes: "Before",
+          ahora: "Now"
+        },
+        skills: [
+          {
+            pestana: "Applications",
+            nombre: "Loan file",
+            disparador: "When an application comes in",
+            pasos: [
+              "Reads the application and documents",
+              "Cross-checks the details",
+              "Builds the file for that product",
+              "Prepares the request for what's missing"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Application",
+                    "2086, working capital"
+                  ],
+                  [
+                    "Details",
+                    "All match except the address"
+                  ],
+                  [
+                    "Missing",
+                    "November bank statement"
+                  ]
+                ]
+              },
+              {
+                texto: "Hi, to move your application forward we just need your November bank statement. Could you also confirm your current address?"
+              },
+              {
+                acciones: {
+                  si: "Send request",
+                  no: "Edit",
+                  hecho: "Request sent",
+                  descartado: "Being edited"
+                }
+              }
+            ],
+            antes: "40 minutes per application",
+            ahora: "7 minutes of review"
+          },
+          {
+            pestana: "Analysis",
+            nombre: "Case for the committee",
+            disparador: "When a case lands in the gray area",
+            pasos: [
+              "Summarizes the customer's situation",
+              "Finds similar cases",
+              "Applies the credit policy",
+              "Prepares the summary"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Customer",
+                    "Distributor, 6 years in business"
+                  ],
+                  [
+                    "Similar cases",
+                    "5, one with late payments"
+                  ],
+                  [
+                    "To decide",
+                    "Ask for collateral or lower the amount"
+                  ]
+                ]
+              },
+              {
+                archivo: "Committee summary · draft.docx"
+              },
+              {
+                acciones: {
+                  si: "Hand to analyst",
+                  no: "Review",
+                  hecho: "With the analyst",
+                  descartado: "Held for review"
+                }
+              },
+              {
+                fuente: "Business lending policy, approved by the head of risk"
+              }
+            ],
+            antes: "2 hours per case",
+            ahora: "25 minutes of review"
+          },
+          {
+            pestana: "Collections",
+            nombre: "Today's cases",
+            disparador: "Every business day at 8:00 am",
+            pasos: [
+              "Checks payments and promises",
+              "Sorts by priority",
+              "Summarizes each history",
+              "Prepares the messages"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "Ready",
+                    valor: 85
+                  },
+                  {
+                    etiqueta: "To decide",
+                    valor: 15
+                  }
+                ]
+              },
+              {
+                texto: "40 customers to contact today. 6 asked for a payment plan and need a decision."
+              },
+              {
+                acciones: {
+                  si: "Hand to the team",
+                  no: "Review",
+                  hecho: "With the team",
+                  descartado: "Held for review"
+                }
+              }
+            ],
+            antes: "2 hours a day",
+            ahora: "20 minutes of review"
+          },
+          {
+            pestana: "Complaints",
+            nombre: "Disputed charge",
+            disparador: "When a complaint comes in",
+            pasos: [
+              "Identifies the loan and the charge",
+              "Checks the transactions",
+              "Finds the terms that apply",
+              "Prepares the answer"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Complaint",
+                    "Installment charged twice"
+                  ],
+                  [
+                    "Transactions",
+                    "2 debits on December 5"
+                  ],
+                  [
+                    "Proposed",
+                    "Refund one debit"
+                  ]
+                ]
+              },
+              {
+                texto: "Hi, we looked into your complaint and you're right: your December installment was charged twice. We'll refund one of the charges."
+              },
+              {
+                acciones: {
+                  si: "Send answer",
+                  no: "Edit",
+                  hecho: "Answer sent",
+                  descartado: "Being edited"
+                }
+              }
+            ],
+            antes: "35 minutes per complaint",
+            ahora: "5 minutes of review"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisions that depend on who picks up the case",
+        bajada: "Two customers in the same situation deserve the same consideration. We write down how your company decides, with the people who do it best, and that judgment is there for the whole team.",
+        rotuloHoy: "Today",
+        rotuloCon: "With AI Central",
+        items: [
+          {
+            titulo: "What to do with a case in the gray area",
+            hoy: "People ask the usual analyst.",
+            con: "The policy and similar cases are in view, along with their outcome. Anything above a limit goes to someone who can authorize it."
+          },
+          {
+            titulo: "Which document is good enough",
+            hoy: "Each analyst accepts what seems reasonable.",
+            con: "There's one list per product, with the accepted alternatives. Whatever is missing is requested at once."
+          },
+          {
+            titulo: "Whom to contact first in collections",
+            hoy: "The team starts with the most past-due accounts or the largest balances.",
+            con: "Priority combines days past due, history and the last thing the customer said, using the rule set by collections."
+          },
+          {
+            titulo: "Which payment plan to offer",
+            hoy: "It depends on the collector.",
+            con: "The options come from your policy and from agreements that worked. Exceptions are authorized by risk."
+          },
+          {
+            titulo: "When a question is really a complaint",
+            hoy: "Someone experienced notices.",
+            con: "The signs are written down. The case reaches the department responsible with the deadline in view."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "How it is implemented at a lending company",
+        texto: "We pick one product and one process, and work with the people who make the calls every day: analysts, collectors and customer service. We go back over closed cases to write down what they looked at and why. Risk approves the criteria, and legal, compliance and IT define who sees what. Your loan system and your scoring model stay the same.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Three to four hours with the leadership team and a report with a two-year plan: which product to start with, which process makes sense and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+          },
+          {
+            titulo: "Wave 0",
+            texto: "Three months. The brain with the judgment behind one product, permissions for each department and a first skill in use, such as the loan file."
+          },
+          {
+            titulo: "Wave 1",
+            texto: "Three more months for collections and payment plans: cases sorted every morning, messages prepared and options that follow your policy."
+          },
+          {
+            titulo: "Wave 2",
+            texto: "Three more months to bring it to other products or branches, and to add complaints, compliance and portfolio reports."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Frequently asked questions",
+        items: [
+          {
+            pregunta: "Does AI approve or decline loans?",
+            respuesta: "That decision stays with your authorized staff or the rules already in your system. The skill gathers the information, shows which criteria apply and points out what's missing. Whoever decides records their reason."
+          },
+          {
+            pregunta: "Does it replace our scoring model?",
+            respuesta: "Your model keeps doing its job. AI Central works on what comes before and after: making sure the application is complete, that a borderline case is analyzed with the same criteria and that the reason is written down."
+          },
+          {
+            pregunta: "Does it contact past-due customers on its own?",
+            respuesta: "The skill sorts the cases and prepares the messages, and a person approves what goes out. Your team sets the hours, the channels and how customers are treated. Delicate cases are always handled by a person."
+          },
+          {
+            pregunta: "Do we have to change our loan system?",
+            respuesta: "Loans and payments are still recorded where they always were. AI Central works with that information and with each department's documents, email and spreadsheets. The Radar defines what to connect first."
+          },
+          {
+            pregunta: "What happens with customers' personal and financial data?",
+            respuesta: "It starts with defining who can see each piece of data, together with your legal, compliance and IT teams. Permissions are set by person and by department, and everything a skill does is logged."
+          },
+          {
+            pregunta: "Does it help explain a decision to a customer or a regulator?",
+            respuesta: "There's a record of what information was reviewed, which criteria were applied and who decided. With that, your team can reconstruct a case. Your legal and compliance teams define what has to be disclosed and, together with risk, which data must not influence a decision."
+          },
+          {
+            pregunta: "Does it work for a credit union or cooperative?",
+            respuesta: "Yes. The best starting point there is often applications or collections, where a small team looks after many members and each person knows part of the story."
+          },
+          {
+            pregunta: "How much does it cost to get started?",
+            respuesta: "The online assessment is free. To go further, the first step is the Radar: three to four hours with your leadership team and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Start with an AI assessment of your company",
+        texto: "Answer a few questions about how you handle applications, collections and complaints, and see where to start with AI. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
+      }
     }
   ],
 }

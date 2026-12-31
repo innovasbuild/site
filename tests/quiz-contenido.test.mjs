@@ -22,7 +22,7 @@ const forma = (v) => (v && typeof v === "object" ? Object.fromEntries(Object.key
 test("content/quiz: los dos idiomas tienen las mismas claves y los mismos ids", () => {
   assert.deepEqual(forma(quiz.en), forma(quiz.es))
   assert.deepEqual(Object.keys(quiz.es.preguntas), [...PREGUNTAS])
-  assert.deepEqual(Object.keys(quiz.es.fichas).sort(), ["generico", "industria-manufacturera", "salud", "seguros", "servicios-profesionales"])
+  assert.deepEqual(Object.keys(quiz.es.fichas).sort(), ["credito-fintech", "generico", "industria-manufacturera", "salud", "seguros", "servicios-profesionales"])
   for (const ficha of Object.keys(quiz.es.fichas)) {
     const ids = (idioma) => quiz[idioma].fichas[ficha].oportunidades.map((o) => o.id)
     assert.deepEqual(ids("en"), ids("es"), ficha)

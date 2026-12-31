@@ -301,6 +301,7 @@ test("las entradas al quiz llevan su origen y, si se conoce, el rubro, en los do
     ["/industrias/salud", "/en/industries/healthcare", "rubro=salud&amp;origen=industria", 2],
     ["/industrias/manufactura", "/en/industries/manufacturing", "rubro=industria-manufacturera&amp;origen=industria", 2],
     ["/industrias/seguros", "/en/industries/insurance", "rubro=seguros&amp;origen=industria", 2],
+    ["/industrias/credito-fintech", "/en/industries/lending-fintech", "rubro=credito-fintech&amp;origen=industria", 2],
     ["/blog/agroindustria-granos", "/en/blog/agroindustria-granos", `${AGRO}origen=blog`, 1],
     ["/blog/transversal", "/en/blog/transversal", "origen=blog", 1],
   ]) {
@@ -315,6 +316,7 @@ test("las entradas al quiz llevan su origen y, si se conoce, el rubro, en los do
 test("las páginas de industria muestran la sección de datos, y sin datos la numeración se corre sola", async () => {
   const paginas = [
     ["/industrias/seguros", "/en/industries/insurance", 3, "06"],
+    ["/industrias/credito-fintech", "/en/industries/lending-fintech", 3, "06"],
     ["/industrias/manufactura", "/en/industries/manufacturing", 3, "06"],
     ["/industrias/salud", "/en/industries/healthcare", 2, "06"],
     ["/industrias/agroindustria", "/en/industries/agribusiness", 0, "05"],

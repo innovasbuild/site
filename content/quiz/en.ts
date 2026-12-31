@@ -36,6 +36,7 @@ export const preguntas: ContenidoQuiz["preguntas"] = {
       "retail-alimenticio": "Food retail",
       seguros: "Insurance",
       "agroindustria-granos": "Agribusiness and grains",
+      "credito-fintech": "Lending and fintech",
       otro: "Other",
     },
     otra: {
@@ -359,6 +360,48 @@ export const fichas: ContenidoQuiz["fichas"] = {
         tarea: "Comparing coverage across insurers",
         resumen:
           "The agent gets the comparison ready-made and spends the time advising the client.",
+      },
+    ],
+  },
+  "credito-fintech": {
+    linea:
+      "In lending, models already help score a customer. What often goes unwritten is the judgment behind borderline cases, collections and payment plans.",
+    oportunidades: [
+      {
+        id: "preparar-solicitudes",
+        tarea: "Preparing each credit application",
+        resumen:
+          "Analysts open a complete, organized application and spend their time evaluating it.",
+      },
+      {
+        id: "aplicar-criterio-credito",
+        tarea: "Applying your credit criteria to borderline cases",
+        resumen:
+          "The whole team works with your best analysts' judgment, and those analysts focus on the hard cases.",
+      },
+      {
+        id: "priorizar-cobranzas",
+        tarea: "Deciding whom to contact first in collections",
+        resumen:
+          "Every collector starts the day with the cases worth attention and each customer's history.",
+      },
+      {
+        id: "proponer-planes-pago",
+        tarea: "Putting together payment plans",
+        resumen:
+          "Customers get a proposal that follows your rules, and collectors negotiate with the options in front of them.",
+      },
+      {
+        id: "atender-clientes-credito",
+        tarea: "Answering customer questions and complaints",
+        resumen:
+          "Every customer gets a clear answer, with their loan details and current terms.",
+      },
+      {
+        id: "preparar-informe-cartera",
+        tarea: "Preparing the portfolio report",
+        resumen:
+          "The committee gets the portfolio explained and uses the meeting to decide.",
       },
     ],
   },

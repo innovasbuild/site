@@ -1664,6 +1664,443 @@ export const industrias: ContenidoIndustrias = {
         titulo: "Empieza por el diagnóstico de tu compañía",
         texto: "Responde unas preguntas sobre cómo trabajan los siniestros, las cotizaciones y la cartera, y mira por dónde empezar con IA. Después, si quieres, armamos gratis tu plan. Si prefieres conversarlo, agenda una reunión."
       }
+    },
+    {
+      clave: "credito-fintech",
+      nombre: "Crédito y fintech",
+      resumen: "Financieras, cooperativas de crédito y fintech: el criterio para otorgar, cobrar y refinanciar, escrito y aplicado a cada caso, para que tu equipo decida con todo a la vista.",
+      meta: {
+        titulo: "IA para financieras y fintech de crédito | INNOV.AS",
+        descripcion: "IA para financieras y fintech de crédito: solicitudes, casos dudosos, cobranzas y reclamos preparados con el criterio de tu equipo y listos para decidir."
+      },
+      h1: "IA para financieras y fintech de crédito",
+      respuesta: "En una empresa de crédito, el resultado depende de a quién le prestas, en qué condiciones y cómo acompañas a quien se atrasa. INNOV.AS conversa con tus analistas y gestores de cobranza, escribe ese criterio y lo carga en Central IA. Desde ahí, las skills arman legajos, preparan casos para el comité, ordenan la cobranza y dejan lista la respuesta a cada cliente. Central IA no aprueba, rechaza ni refinancia: eso lo deciden las personas autorizadas o las reglas que ya usa tu empresa.",
+      datos: [
+        {
+          texto: "De 112 empresas fintech relevadas en Argentina, el 79% ya usa IA y otro 19% planea hacerlo a corto plazo. El 68% describe sus implementaciones como puntuales o por área. La mayoría de los desafíos que mencionan son internos, como la falta de talento especializado y la gestión de los datos. Las actividades más frecuentes en la muestra son los servicios de pago y el software.",
+          fuente: "Cámara Argentina Fintech, IA en la Industria Fintech",
+          url: "https://camarafintech.org/wp-content/uploads/2026/01/Informe-CAF-l-IA-en-la-Industria-Fintech-1.pdf",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "Ocho de cada diez fintech encuestadas ya usan IA",
+            figura: "edificio",
+            cuenta: 8,
+            de: 10
+          }
+        },
+        {
+          texto: "En una encuesta mundial a 352 fintech y entidades financieras, el 79% usa, prueba o desarrolla IA para automatizar procesos y el 73%, para atención al cliente. En detección de fraude es el 57% y en riesgo crediticio, el 54%.",
+          fuente: "Cambridge Centre for Alternative Finance, The 2026 Global AI in Financial Services Report",
+          url: "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/05/ccaf-2026-04-28-global-ai-in-financial-services-report-2.pdf",
+          anio: 2026,
+          region: "Varias regiones",
+          grafico: {
+            tipo: "barras",
+            titulo: "Algunos usos de la IA en las empresas financieras encuestadas",
+            items: [
+              {
+                etiqueta: "Automatizar procesos",
+                valor: 79
+              },
+              {
+                etiqueta: "Atención al cliente",
+                valor: 73
+              },
+              {
+                etiqueta: "Detección de fraude",
+                valor: 57
+              },
+              {
+                etiqueta: "Riesgo crediticio",
+                valor: 54
+              }
+            ]
+          }
+        },
+        {
+          texto: "De las fintech relevadas en México, el 77% usa IA. Un año antes era el 60%. El 45% ya la integra en sus procesos centrales y en sus productos.",
+          fuente: "Finnovista, Fintech Radar México 2026",
+          url: "https://www.finnosummit.com/wp-content/uploads/2026/02/Finnovista_Fintech_Radar_Mexico_2026.pdf",
+          anio: 2026,
+          region: "México",
+          grafico: {
+            tipo: "cambio",
+            titulo: "Crece el uso de IA entre las fintech relevadas en México",
+            antes: {
+              anio: 2025,
+              valor: 60
+            },
+            ahora: {
+              anio: 2026,
+              valor: 77
+            }
+          }
+        }
+      ],
+      dolores: {
+        titulo: "Dónde se frena el trabajo en una empresa de crédito",
+        items: [
+          {
+            titulo: "La solicitud vuelve por un documento",
+            texto: "Falta un comprobante o un dato no coincide. Se pide, se espera, se vuelve a pedir, y el cliente consigue el dinero en otro lado."
+          },
+          {
+            titulo: "Los casos dudosos van siempre a la misma persona",
+            texto: "El puntaje resuelve lo claro. Lo que queda en el medio lo mira quien tiene más oficio, y ese criterio no está escrito para nadie más."
+          },
+          {
+            titulo: "Se cobra igual a quien se olvidó y a quien no puede pagar",
+            texto: "La lista se ordena por días de atraso y el mensaje es el mismo. El que necesitaba otra conversación deja de contestar."
+          },
+          {
+            titulo: "Cada gestor ofrece un plan distinto",
+            texto: "Ante un pedido de refinanciación, uno consulta, otro improvisa y otro dice que no. Dos clientes en la misma situación reciben respuestas diferentes."
+          },
+          {
+            titulo: "La misma pregunta entra todo el día",
+            texto: "Cuánto debo, cómo cancelo antes, por qué me cobraron esto. Para responder hay que mirar el sistema, el contrato y a veces preguntarle a otra área."
+          },
+          {
+            titulo: "El comité discute los números en vez de decidir",
+            texto: "El informe de cartera se arma a mano y llega sobre la hora. Buena parte de la reunión se va en entender por qué cambió un indicador."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Qué procesos de crédito y cobranza se pueden automatizar con IA",
+        bajada: "Entre el puntaje y la decisión hay mucho trabajo de leer, comparar y escribir. Una skill puede hacer esa preparación con las reglas de tu empresa, y tu equipo recibe el caso listo para resolver.",
+        areas: [
+          {
+            nombre: "Solicitudes y análisis",
+            tareas: [
+              "Lectura de la solicitud y los documentos",
+              "Datos que faltan o no coinciden",
+              "Casos parecidos y cómo resultaron",
+              "Resumen para el analista o el comité"
+            ],
+            skill: "La skill arma el legajo y muestra qué criterio aplica. El analista aprueba, rechaza o pide algo más, y su motivo queda guardado para el próximo caso."
+          },
+          {
+            nombre: "Cobranzas",
+            tareas: [
+              "Casos del día ordenados por prioridad",
+              "Historia de pagos y promesas",
+              "Mensaje según la situación",
+              "Opciones de plan de pago"
+            ],
+            skill: "Cada gestor recibe sus casos con la historia a la vista y un mensaje preparado. Una persona aprueba el contacto y decide qué se ofrece."
+          },
+          {
+            nombre: "Atención y reclamos",
+            tareas: [
+              "Saldos, cuotas y cancelación anticipada",
+              "Explicación de un cargo",
+              "Consultas y reclamos con su plazo a la vista",
+              "Derivación al área responsable"
+            ],
+            skill: "La skill busca el dato, controla qué puede ver quien pregunta y prepara la respuesta en palabras simples. Una persona la revisa y la envía."
+          },
+          {
+            nombre: "Cumplimiento y prevención",
+            tareas: [
+              "Documentos vencidos en los legajos",
+              "Operaciones que piden una revisión",
+              "Antecedentes para el analista",
+              "Registro de lo que se revisó"
+            ],
+            skill: "La skill prepara el caso con las señales que definió tu equipo. La persona a cargo de cumplimiento analiza, decide e informa cuando corresponde."
+          },
+          {
+            nombre: "Cartera e informes",
+            tareas: [
+              "Datos de varios sistemas en un solo informe",
+              "Control de totales y diferencias",
+              "Cambios por producto y por cosecha",
+              "Material para el comité y los inversores"
+            ],
+            skill: "El informe llega con los controles hechos y los cambios señalados. Riesgos completa la explicación, y la reunión se usa para decidir."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills en marcha",
+        titulo: "El criterio de tus mejores analistas, en cada caso que entra",
+        rotulo: "Ejemplo ilustrativo · datos inventados",
+        nota: "Y quien tiene permiso puede preguntarle a Central IA cómo se resolvió un caso parecido.",
+        rotulos: {
+          enMarcha: "En marcha",
+          listo: "Listo",
+          antes: "Antes",
+          ahora: "Ahora"
+        },
+        skills: [
+          {
+            pestana: "Solicitudes",
+            nombre: "Legajo de crédito",
+            disparador: "Cuando entra una solicitud",
+            pasos: [
+              "Lee la solicitud y los documentos",
+              "Compara los datos entre sí",
+              "Arma el legajo del producto",
+              "Prepara el pedido de lo que falta"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Solicitud",
+                    "2086, capital de trabajo"
+                  ],
+                  [
+                    "Datos",
+                    "Coinciden, salvo el domicilio"
+                  ],
+                  [
+                    "Falta",
+                    "Extracto bancario de noviembre"
+                  ]
+                ]
+              },
+              {
+                texto: "Hola, para avanzar con tu solicitud nos falta el extracto bancario de noviembre. Confirma también tu domicilio actual, por favor."
+              },
+              {
+                acciones: {
+                  si: "Enviar pedido",
+                  no: "Editar",
+                  hecho: "Pedido enviado",
+                  descartado: "En edición"
+                }
+              }
+            ],
+            antes: "40 minutos por solicitud",
+            ahora: "7 minutos de revisión"
+          },
+          {
+            pestana: "Análisis",
+            nombre: "Caso para el comité",
+            disparador: "Cuando un caso queda en zona gris",
+            pasos: [
+              "Resume la situación del cliente",
+              "Busca casos parecidos",
+              "Aplica la política de créditos",
+              "Prepara el resumen"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Cliente",
+                    "Distribuidora, 6 años de actividad"
+                  ],
+                  [
+                    "Casos parecidos",
+                    "5, uno con atrasos"
+                  ],
+                  [
+                    "A definir",
+                    "Pedir garantía o bajar el monto"
+                  ]
+                ]
+              },
+              {
+                archivo: "Resumen comité · borrador.docx"
+              },
+              {
+                acciones: {
+                  si: "Pasar al analista",
+                  no: "Revisar",
+                  hecho: "Con el analista",
+                  descartado: "En revisión"
+                }
+              },
+              {
+                fuente: "Política de créditos a empresas, aprobada por la gerencia de riesgos"
+              }
+            ],
+            antes: "2 horas por caso",
+            ahora: "25 minutos de revisión"
+          },
+          {
+            pestana: "Cobranzas",
+            nombre: "Casos del día",
+            disparador: "Cada día hábil a las 8:00",
+            pasos: [
+              "Revisa pagos y promesas",
+              "Ordena por prioridad",
+              "Resume cada historia",
+              "Prepara los mensajes"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "Listos",
+                    valor: 85
+                  },
+                  {
+                    etiqueta: "A decidir",
+                    valor: 15
+                  }
+                ]
+              },
+              {
+                texto: "40 clientes para contactar hoy. 6 pidieron un plan de pago y necesitan una decisión."
+              },
+              {
+                acciones: {
+                  si: "Pasar al equipo",
+                  no: "Revisar",
+                  hecho: "Con el equipo",
+                  descartado: "En revisión"
+                }
+              }
+            ],
+            antes: "2 horas por día",
+            ahora: "20 minutos de revisión"
+          },
+          {
+            pestana: "Reclamos",
+            nombre: "Reclamo por un cargo",
+            disparador: "Cuando entra un reclamo",
+            pasos: [
+              "Identifica el crédito y el cargo",
+              "Revisa los movimientos",
+              "Busca la condición que aplica",
+              "Prepara la respuesta"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Reclamo",
+                    "Cuota debitada dos veces"
+                  ],
+                  [
+                    "Movimientos",
+                    "2 débitos el 5 de diciembre"
+                  ],
+                  [
+                    "Propuesta",
+                    "Devolver un débito"
+                  ]
+                ]
+              },
+              {
+                texto: "Hola, revisamos tu reclamo y tienes razón: la cuota de diciembre se debitó dos veces. Vamos a devolverte uno de los débitos."
+              },
+              {
+                acciones: {
+                  si: "Enviar respuesta",
+                  no: "Editar",
+                  hecho: "Respuesta enviada",
+                  descartado: "En edición"
+                }
+              }
+            ],
+            antes: "35 minutos por reclamo",
+            ahora: "5 minutos de revisión"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisiones que hoy dependen de quién toma el caso",
+        bajada: "Dos clientes en la misma situación merecen la misma mirada. Escribimos cómo decide tu empresa, con quienes mejor lo hacen, y ese criterio acompaña a todo el equipo.",
+        rotuloHoy: "Hoy",
+        rotuloCon: "Con Central IA",
+        items: [
+          {
+            titulo: "Qué se hace con un caso en zona gris",
+            hoy: "Se le pregunta al analista de siempre.",
+            con: "La política y los casos parecidos están a la vista, con su resultado. Lo que supera un límite pasa a quien puede autorizarlo."
+          },
+          {
+            titulo: "Qué documento alcanza y cuál no",
+            hoy: "Cada analista acepta lo que le parece razonable.",
+            con: "Hay una lista por producto, con las alternativas aceptadas. Lo que falta se pide todo junto."
+          },
+          {
+            titulo: "A quién se contacta primero en la cobranza",
+            hoy: "Se empieza por el atraso más largo o el saldo más alto.",
+            con: "La prioridad combina atraso, historia y lo último que dijo el cliente, con la regla que definió cobranzas."
+          },
+          {
+            titulo: "Qué plan de pago se ofrece",
+            hoy: "Depende del gestor que atiende.",
+            con: "Las opciones salen de la política y de los acuerdos que funcionaron. Las excepciones las autoriza riesgos."
+          },
+          {
+            titulo: "Cuándo una consulta es un reclamo",
+            hoy: "Lo nota quien atiende, si tiene experiencia.",
+            con: "Las señales están escritas. El caso llega al área responsable con el plazo a la vista."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "Cómo se implementa en una empresa de crédito",
+        texto: "Elegimos un producto y un proceso, y trabajamos con quienes deciden todos los días: analistas, gestores de cobranza y atención al cliente. Repasamos casos cerrados para escribir qué miraron y por qué. Riesgos aprueba los criterios, y con legales, cumplimiento y sistemas se define quién ve cada dato. Tu sistema de préstamos y tu modelo de scoring siguen siendo los mismos.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: por qué producto empezar, qué proceso conviene y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+          },
+          {
+            titulo: "Ola 0",
+            texto: "Tres meses. El brain con el criterio de un producto, los permisos de cada área y una primera skill en uso, por ejemplo el legajo de crédito."
+          },
+          {
+            titulo: "Ola 1",
+            texto: "Tres meses más para cobranzas y planes de pago: casos ordenados cada mañana, mensajes preparados y opciones que siguen tu política."
+          },
+          {
+            titulo: "Ola 2",
+            texto: "Tres meses más para llevarlo a otros productos o sucursales, y sumar reclamos, cumplimiento e informes de cartera."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Preguntas frecuentes",
+        items: [
+          {
+            pregunta: "¿La IA aprueba o rechaza créditos?",
+            respuesta: "Esa decisión sigue siendo de las personas autorizadas o de las reglas que ya tienes en tu sistema. La skill reúne la información, muestra qué criterio aplica y señala lo que falta. Quien decide deja escrito su motivo."
+          },
+          {
+            pregunta: "¿Reemplaza nuestro modelo de scoring?",
+            respuesta: "Tu modelo sigue haciendo lo suyo. Central IA trabaja con lo que viene antes y después: que la solicitud esté completa, que un caso dudoso se analice con el mismo criterio y que el motivo quede escrito."
+          },
+          {
+            pregunta: "¿Contacta sola a los clientes con atraso?",
+            respuesta: "La skill ordena los casos y prepara los mensajes, y una persona aprueba lo que se envía. Tu equipo define los horarios, los canales y el trato. Los casos delicados los atiende siempre una persona."
+          },
+          {
+            pregunta: "¿Hay que cambiar el sistema de préstamos?",
+            respuesta: "Los créditos y los pagos se siguen registrando donde siempre. Central IA trabaja con esa información y con los documentos, mails y planillas de cada área. En el Radar se define qué conectar primero."
+          },
+          {
+            pregunta: "¿Qué pasa con los datos personales y financieros de los clientes?",
+            respuesta: "Se empieza por definir quién puede ver cada dato, junto con tus áreas de legales, cumplimiento y sistemas. Los permisos son por persona y por área, y queda registro de lo que hace cada skill."
+          },
+          {
+            pregunta: "¿Ayuda a explicar una decisión ante un cliente o un regulador?",
+            respuesta: "Queda registrado qué información se miró, qué criterio se aplicó y quién decidió. Con eso, tu equipo puede reconstruir un caso. Tus áreas de legales y cumplimiento definen qué hay que informar, y junto con riesgos, qué datos no pueden influir en una decisión."
+          },
+          {
+            pregunta: "¿Sirve para una cooperativa o una mutual?",
+            respuesta: "Sí. Ahí suele convenir empezar por las solicitudes o por la cobranza, donde un equipo chico atiende a muchos asociados y cada persona conoce una parte de la historia."
+          },
+          {
+            pregunta: "¿Cuánto cuesta empezar?",
+            respuesta: "El diagnóstico en línea es gratis. Para avanzar, el primer paso es el Radar: tres o cuatro horas con la dirección y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Empieza por el diagnóstico de tu empresa",
+        texto: "Responde unas preguntas sobre cómo trabajan las solicitudes, la cobranza y los reclamos, y mira por dónde empezar con IA. Después, si quieres, armamos gratis tu plan. Si prefieres conversarlo, agenda una reunión."
+      }
     }
   ],
 }

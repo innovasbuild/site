@@ -36,6 +36,7 @@ export const preguntas: ContenidoQuiz["preguntas"] = {
       "retail-alimenticio": "Retail alimenticio",
       seguros: "Seguros",
       "agroindustria-granos": "Agroindustria y granos",
+      "credito-fintech": "Crédito y fintech",
       otro: "Otra",
     },
     otra: {
@@ -359,6 +360,48 @@ export const fichas: ContenidoQuiz["fichas"] = {
         tarea: "Comparar coberturas entre compañías",
         resumen:
           "El productor recibe la comparación armada y usa su tiempo para asesorar al cliente.",
+      },
+    ],
+  },
+  "credito-fintech": {
+    linea:
+      "En crédito, los modelos ya ayudan a puntuar a un cliente. Lo que suele quedar sin escribir es el criterio para los casos dudosos, para cobrar y para acordar un plan de pago.",
+    oportunidades: [
+      {
+        id: "preparar-solicitudes",
+        tarea: "Preparar cada solicitud de crédito",
+        resumen:
+          "El analista abre una solicitud completa y ordenada, y dedica su tiempo a evaluarla.",
+      },
+      {
+        id: "aplicar-criterio-credito",
+        tarea: "Aplicar el criterio de crédito en los casos dudosos",
+        resumen:
+          "Todo el equipo analiza con el criterio de tus mejores analistas, y ellos se dedican a los casos difíciles.",
+      },
+      {
+        id: "priorizar-cobranzas",
+        tarea: "Decidir a quién contactar primero en la cobranza",
+        resumen:
+          "Cada gestor empieza el día con los casos que conviene atender y con la historia de cada cliente.",
+      },
+      {
+        id: "proponer-planes-pago",
+        tarea: "Armar propuestas de planes de pago",
+        resumen:
+          "El cliente recibe una propuesta que sigue tus reglas, y el gestor negocia con las opciones a la vista.",
+      },
+      {
+        id: "atender-clientes-credito",
+        tarea: "Responder consultas y reclamos de clientes",
+        resumen:
+          "Cada cliente recibe una respuesta clara, con los datos de su crédito y las condiciones vigentes.",
+      },
+      {
+        id: "preparar-informe-cartera",
+        tarea: "Preparar el informe de cartera",
+        resumen:
+          "El comité recibe la cartera explicada y usa la reunión para decidir.",
       },
     ],
   },
