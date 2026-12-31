@@ -753,6 +753,380 @@ export const industrias: ContenidoIndustrias = {
         titulo: "Empieza por el diagnóstico de tu institución",
         texto: "Responde unas preguntas, sin cargar datos de pacientes, y mira por dónde empezar con IA en la gestión de tu institución. Después, si quieres, armamos gratis tu plan. Si prefieres conversarlo, agenda una reunión."
       }
+    },
+    {
+      clave: "manufactura",
+      blog: "industria-manufacturera",
+      nombre: "Industria manufacturera",
+      resumen: "Fábricas que producen a pedido o a especificación: el criterio técnico y comercial, escrito y a mano de ventas, calidad y planta.",
+      meta: {
+        titulo: "IA para la industria manufacturera | INNOV.AS",
+        descripcion: "IA para fábricas que producen a pedido: cotizaciones, homologaciones, auditorías y reclamos preparados con el criterio de tus técnicos, que siempre deciden."
+      },
+      h1: "IA para la industria manufacturera",
+      respuesta: "Una fábrica que produce a pedido aprende algo con cada trabajo: qué material funcionó, a qué costo salió, qué exigió el cliente. INNOV.AS conversa con quienes guardan esa experiencia, la escribe y la carga en Central IA. Desde ahí, las skills preparan cotizaciones, completan cuestionarios de homologación y reúnen la historia de un lote. El área técnica aprueba lo que es técnico, y cada precio, respuesta o envío lo decide una persona.",
+      dolores: {
+        titulo: "Dónde se va el tiempo en una fábrica que produce a pedido",
+        items: [
+          {
+            titulo: "Qué producto va para cada uso lo saben dos personas",
+            texto: "Ventas consulta, planta consulta y el cliente espera. La respuesta suele estar en la experiencia de alguien que ya vio ese caso, y rara vez queda anotada para el siguiente."
+          },
+          {
+            titulo: "La cotización a medida empieza en una hoja en blanco",
+            texto: "Es común haber fabricado algo muy parecido el año pasado y no encontrarlo. Se vuelven a pedir los costos, se vuelve a discutir el margen y el cliente recibe el precio cuando ya comparó otros."
+          },
+          {
+            titulo: "Otro cliente, otro cuestionario de homologación",
+            texto: "Piden certificados, políticas y datos de proceso que ya se le mandaron a otro cliente, en un formulario distinto. Alguien de calidad lo completa a mano entre sus otras tareas."
+          },
+          {
+            titulo: "La auditoría se prepara a último momento",
+            texto: "Los registros existen, repartidos entre carpetas, planillas y papel. En las semanas previas el área deja otras cosas para juntar firmas y evidencias."
+          },
+          {
+            titulo: "Un reclamo obliga a rearmar el lote",
+            texto: "Materia prima, máquina, turno, controles y despacho suelen estar en lugares distintos. Antes de buscar la causa hay que reconstruir qué pasó, y el cliente quiere una respuesta."
+          },
+          {
+            titulo: "Se suma una línea y la oficina sigue igual",
+            texto: "Cada producto nuevo trae más órdenes de compra, más fechas y más consultas sobre el estado de un pedido. Las atiende el mismo equipo administrativo, con las mismas planillas."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Qué procesos de una fábrica se pueden automatizar con IA",
+        bajada: "Hablamos del trabajo que rodea a la producción: el que pasa por mails, planillas, formularios y documentos. Ahí una skill puede leer, comparar y preparar, y el equipo recibe algo listo para revisar.",
+        areas: [
+          {
+            nombre: "Cotizaciones y oficina técnica",
+            tareas: [
+              "Lectura del pedido, sus planos y sus especificaciones",
+              "Preguntas al cliente por los datos que faltan",
+              "Búsqueda de trabajos parecidos y su resultado",
+              "Borrador de la cotización con costos y márgenes vigentes"
+            ],
+            skill: "La skill arma el borrador a partir de lo que ya fabricaste. El área técnica confirma que se puede hacer, ventas define el precio y recién entonces la cotización sale."
+          },
+          {
+            nombre: "Homologaciones y auditorías",
+            tareas: [
+              "Respuestas a cuestionarios de clientes",
+              "Certificados y sus vencimientos",
+              "Evidencias por requisito de la norma",
+              "Seguimiento de acciones pendientes"
+            ],
+            skill: "Cada respuesta aprobada queda guardada con el documento que la respalda y sirve para el próximo formulario. La skill avisa con tiempo qué está por vencer. Calidad revisa y firma."
+          },
+          {
+            nombre: "Calidad y reclamos",
+            tareas: [
+              "Registro del reclamo y del lote",
+              "Historia de materia prima, producción y despacho",
+              "Otros lotes con el mismo origen",
+              "Borrador del informe para el cliente"
+            ],
+            skill: "Cuando entra un reclamo, la skill reúne lo que se registró del lote y señala los huecos. La causa, la respuesta y la decisión de retener un producto son de calidad."
+          },
+          {
+            nombre: "Pedidos y entregas",
+            tareas: [
+              "Órdenes de compra comparadas con lo cotizado",
+              "Fechas prometidas contra materiales disponibles",
+              "Lista de pedidos en riesgo",
+              "Borrador de aviso al cliente"
+            ],
+            skill: "La skill encuentra las diferencias de precio, cantidad o fecha antes de que el pedido entre a producción. Planta y ventas acuerdan las prioridades mirando la misma lista."
+          },
+          {
+            nombre: "Compras y proveedores",
+            tareas: [
+              "Pedidos de precio a proveedores",
+              "Comparación de ofertas con las condiciones acordadas",
+              "Seguimiento de entregas pendientes",
+              "Reclamos por materia prima fuera de especificación"
+            ],
+            skill: "La skill ordena las ofertas con los criterios que compras definió y sigue lo que cada proveedor prometió. A quién comprarle lo decide la persona a cargo."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills en marcha",
+        titulo: "Lo que tu fábrica ya sabe, aplicado al pedido de hoy",
+        rotulo: "Ejemplo ilustrativo · datos inventados",
+        nota: "Y si ventas necesita algo puntual, como qué material se recomendó para un uso parecido, se lo pregunta a Central IA.",
+        rotulos: {
+          enMarcha: "En marcha",
+          listo: "Listo",
+          antes: "Antes",
+          ahora: "Ahora"
+        },
+        skills: [
+          {
+            pestana: "Cotizaciones",
+            nombre: "Cotización a medida",
+            disparador: "Cuando entra un pedido de precio",
+            pasos: [
+              "Lee el pedido y su plano",
+              "Busca trabajos parecidos",
+              "Toma los costos vigentes",
+              "Aplica la regla de margen"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Pedido",
+                    "Bandeja termoformada, 20.000 unidades"
+                  ],
+                  [
+                    "Trabajos parecidos",
+                    "3, el último en octubre"
+                  ],
+                  [
+                    "Falta preguntar",
+                    "Temperatura de uso"
+                  ]
+                ]
+              },
+              {
+                archivo: "Cotización 1184 · borrador.docx"
+              },
+              {
+                acciones: {
+                  si: "Enviar al área técnica",
+                  no: "Editar",
+                  hecho: "En revisión técnica",
+                  descartado: "En edición"
+                }
+              },
+              {
+                fuente: "Regla de margen por familia, aprobada por la dirección comercial"
+              }
+            ],
+            antes: "2 días por cotización",
+            ahora: "40 minutos de revisión"
+          },
+          {
+            pestana: "Homologaciones",
+            nombre: "Cuestionario de un cliente",
+            disparador: "Cuando llega un formulario",
+            pasos: [
+              "Separa las preguntas",
+              "Busca la respuesta aprobada",
+              "Adjunta el respaldo vigente",
+              "Marca lo que falta"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "Respondidas",
+                    valor: 85
+                  },
+                  {
+                    etiqueta: "Pendientes",
+                    valor: 15
+                  }
+                ]
+              },
+              {
+                texto: "9 de 60 preguntas para completar. Un certificado vence en 40 días."
+              },
+              {
+                acciones: {
+                  si: "Pasar a calidad",
+                  no: "Revisar",
+                  hecho: "En manos de calidad",
+                  descartado: "Queda para revisar"
+                }
+              }
+            ],
+            antes: "12 horas por formulario",
+            ahora: "2 horas de revisión"
+          },
+          {
+            pestana: "Reclamos",
+            nombre: "Historia del lote",
+            disparador: "Cuando se registra un reclamo",
+            pasos: [
+              "Identifica el lote despachado",
+              "Reúne materia prima y controles",
+              "Busca lotes con el mismo origen",
+              "Prepara el borrador del informe"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Lote",
+                    "L-2291, turno tarde"
+                  ],
+                  [
+                    "Dato que falta",
+                    "Control de espesor de las 16:00"
+                  ],
+                  [
+                    "Mismo origen",
+                    "2 lotes, 1 en depósito"
+                  ]
+                ]
+              },
+              {
+                acciones: {
+                  si: "Avisar a calidad",
+                  no: "Revisar",
+                  hecho: "Calidad avisada",
+                  descartado: "Queda para revisar"
+                }
+              },
+              {
+                fuente: "Procedimiento de reclamos, versión aprobada por calidad"
+              }
+            ],
+            antes: "6 horas para reunir los datos",
+            ahora: "30 minutos de lectura"
+          },
+          {
+            pestana: "Entregas",
+            nombre: "Pedidos en riesgo",
+            disparador: "Todos los días a las 7:00",
+            pasos: [
+              "Lee los pedidos confirmados",
+              "Revisa materiales y fechas",
+              "Ordena según la prioridad acordada",
+              "Prepara los avisos"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "En fecha",
+                    "46 pedidos"
+                  ],
+                  [
+                    "En riesgo",
+                    "3, por materia prima"
+                  ],
+                  [
+                    "Para decidir",
+                    "Prioridad del pedido 5120"
+                  ]
+                ]
+              },
+              {
+                archivo: "Pedidos en riesgo · 3 de diciembre.xlsx"
+              },
+              {
+                acciones: {
+                  si: "Llevar a la reunión",
+                  no: "Editar",
+                  hecho: "En la agenda de hoy",
+                  descartado: "En edición"
+                }
+              }
+            ],
+            antes: "1 hora por día de llamados",
+            ahora: "10 minutos de lectura"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisiones que tu fábrica ya tomó alguna vez",
+        bajada: "Casi todas tienen un antecedente: otro cliente, otro lote, otro año. Recuperamos ese motivo con quienes estuvieron ahí y lo dejamos a la vista de quien tiene que decidir ahora.",
+        rotuloHoy: "Hoy",
+        rotuloCon: "Con Central IA",
+        items: [
+          {
+            titulo: "Qué material o producto recomendar",
+            hoy: "Se espera a que el técnico tenga un rato.",
+            con: "Las recomendaciones por uso están escritas, con sus límites. El técnico ve los casos nuevos, y su respuesta suma a la guía."
+          },
+          {
+            titulo: "Con qué margen cotizar",
+            hoy: "Se toma la última cotización que alguien recuerda.",
+            con: "La regla de cada familia está a la vista, junto a lo que se ganó y se perdió. La excepción la autoriza quien corresponde."
+          },
+          {
+            titulo: "Qué se le puede afirmar a un cliente que audita",
+            hoy: "Lo define quien completa el formulario ese día.",
+            con: "Cada afirmación tiene un documento vigente detrás. Un compromiso nuevo pasa por la dirección."
+          },
+          {
+            titulo: "Cuándo un reclamo alcanza a otros lotes",
+            hoy: "Depende de lo que se recuerde de esa semana de producción.",
+            con: "Los lotes con el mismo origen aparecen junto al reclamo. Calidad decide si retiene alguno."
+          },
+          {
+            titulo: "Qué pedido va primero cuando no llegan todos",
+            hoy: "Suele ganar el cliente que llamó último.",
+            con: "La prioridad sigue una regla acordada entre ventas y planta, y el cambio queda registrado con su motivo."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "Cómo se implementa en una fábrica",
+        texto: "Elegimos una familia de productos y nos sentamos con quienes la conocen: el área técnica, ventas y calidad. Usamos cotizaciones, reclamos y cuestionarios reales para que cuenten cómo decidieron y por qué. Eso se escribe, lo aprueba cada responsable y se carga con sus permisos. Tu sistema de gestión sigue siendo el mismo.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: qué familia de productos y qué proceso tomar primero, y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+          },
+          {
+            titulo: "Ola 0",
+            texto: "Tres meses. El brain con el criterio técnico y comercial de una familia de productos, los permisos de cada área y una primera skill en uso, por ejemplo la cotización a medida."
+          },
+          {
+            titulo: "Ola 1",
+            texto: "Tres meses más para calidad: respuestas de homologación con su respaldo, evidencias de auditoría y la historia del lote cuando entra un reclamo."
+          },
+          {
+            titulo: "Ola 2",
+            texto: "Tres meses más para sumar otras familias o líneas, y conectar pedidos, compras y entregas en un mismo seguimiento."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Preguntas frecuentes",
+        items: [
+          {
+            pregunta: "¿Hay que cambiar el ERP o el sistema de producción?",
+            respuesta: "Tu sistema sigue siendo el lugar donde se registran pedidos, stock y producción. Central IA trabaja con lo que ya usas, incluidos el mail, las planillas y los archivos compartidos. En el Radar se revisa qué conviene conectar primero."
+          },
+          {
+            pregunta: "¿La IA reemplaza a nuestros técnicos?",
+            respuesta: "Su criterio es lo que hace útil a todo lo demás. Al quedar escrito y aprobado por ellos, el resto del equipo resuelve las consultas de siempre y los técnicos se dedican a los casos nuevos, los ensayos y los clientes difíciles."
+          },
+          {
+            pregunta: "¿Sirve si cada pedido es distinto?",
+            respuesta: "Sí. Aunque el pedido cambie, se repiten las preguntas, los materiales, los controles y las reglas de margen. La skill trae los trabajos parecidos y muestra qué tiene de nuevo este."
+          },
+          {
+            pregunta: "¿Puede enviar una cotización sin que nadie la vea?",
+            respuesta: "La skill deja el borrador listo y señala lo que se aparta de las reglas. El área técnica confirma la parte técnica, ventas define el precio y una persona aprueba el envío."
+          },
+          {
+            pregunta: "¿Qué pasa con los planos, las fórmulas y los datos de nuestros clientes?",
+            respuesta: "Antes de cargar un documento se define quién puede verlo. Los permisos se asignan por persona y por área, así que una fórmula puede quedar solo para el área técnica. Lo que hace cada skill queda registrado."
+          },
+          {
+            pregunta: "¿Controla máquinas o hace mantenimiento predictivo?",
+            respuesta: "Trabajamos sobre la oficina de la fábrica: cotizaciones, calidad, pedidos, compras y documentación. Las máquinas y sus controles siguen como están. Si tus sistemas de planta ya guardan datos de cada lote, se pueden usar para responder un reclamo."
+          },
+          {
+            pregunta: "¿Y si nuestros registros están en papel o incompletos?",
+            respuesta: "Se empieza con lo que hay. Reconstruir unos pocos reclamos o cotizaciones muestra qué registros faltan y cuáles vale la pena mejorar. El criterio de las personas se puede escribir desde el primer día."
+          },
+          {
+            pregunta: "¿Cuánto cuesta empezar?",
+            respuesta: "El diagnóstico en línea es gratis. El primer paso de trabajo es el Radar: tres o cuatro horas con la dirección y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Empieza por el diagnóstico de tu fábrica",
+        texto: "Responde unas preguntas sobre cómo cotizan, controlan y entregan, y mira por dónde empezar con IA. Después, si quieres, armamos gratis tu plan. Si prefieres conversarlo, agenda una reunión."
+      }
     }
   ],
 }

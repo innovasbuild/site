@@ -753,6 +753,380 @@ export const industrias: ContenidoIndustrias = {
         titulo: "Start with an AI assessment of your organization",
         texto: "Answer a few questions, no patient data needed, and see where to start with AI in your administrative work. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
       }
+    },
+    {
+      clave: "manufactura",
+      blog: "industria-manufacturera",
+      nombre: "Manufacturing",
+      resumen: "Manufacturers that build to order or to spec: technical and commercial judgment, written down and within reach of sales, quality and the plant.",
+      meta: {
+        titulo: "AI for manufacturing companies | INNOV.AS",
+        descripcion: "AI for made-to-order manufacturers: quotes, supplier questionnaires, audits and complaints prepared with your experts' judgment, and a person always decides."
+      },
+      h1: "AI for manufacturing companies",
+      respuesta: "Every custom job teaches a manufacturer something: which material held up, what it really cost, what the customer insisted on. INNOV.AS interviews the people who carry that experience, writes it down and loads it into AI Central. From there, skills prepare quotes, fill in supplier questionnaires and pull together the history of a batch. Your technical team signs off on technical matters, and a person decides every price, reply and shipment.",
+      dolores: {
+        titulo: "Where the time goes in a made-to-order plant",
+        items: [
+          {
+            titulo: "Two people know which product fits which use",
+            texto: "Sales asks, the plant asks, and the customer waits. The answer often sits with someone who has seen that case before, and it rarely gets written down for the next one."
+          },
+          {
+            titulo: "Every custom quote starts from a blank page",
+            texto: "You may well have made something very similar last year, but nobody can find it. Costs get requested again, the margin gets debated again, and the price arrives after the customer has compared others."
+          },
+          {
+            titulo: "New customer, new supplier questionnaire",
+            texto: "They want certificates, policies and process data you already sent to someone else, in a different form. Someone in quality fills it in by hand between other tasks."
+          },
+          {
+            titulo: "Audit prep happens at the last minute",
+            texto: "The records exist, scattered across folders, spreadsheets and paper. In the weeks before the audit, the team drops other work to chase signatures and evidence."
+          },
+          {
+            titulo: "One complaint means piecing the batch back together",
+            texto: "Raw material, machine, shift, checks and shipping often live in different places. Before anyone can look for the cause, someone has to work out what happened, and the customer wants an answer."
+          },
+          {
+            titulo: "A new line starts up and the office stays the same size",
+            texto: "Each new product brings more purchase orders, more dates and more \"where's my order?\" calls. The same office team handles them, with the same spreadsheets."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Which manufacturing processes can be automated with AI",
+        bajada: "This is the work around production, the kind that runs on emails, spreadsheets, forms and documents. A skill can read, compare and prepare it, so your team gets something ready to review.",
+        areas: [
+          {
+            nombre: "Quoting and engineering",
+            tareas: [
+              "Reading the request, its drawings and its specs",
+              "Asking the customer for missing details",
+              "Finding similar jobs and how they turned out",
+              "Drafting the quote with current costs and margins"
+            ],
+            skill: "The skill builds the draft from work you've already done. Engineering confirms it can be made, sales sets the price, and only then does the quote go out."
+          },
+          {
+            nombre: "Supplier approval and audits",
+            tareas: [
+              "Answers to customer questionnaires",
+              "Certificates and their expiration dates",
+              "Evidence for each requirement of the standard",
+              "Follow-up on open actions"
+            ],
+            skill: "Each approved answer is stored with the document behind it, ready for the next form. The skill gives early notice of anything about to expire. The quality team reviews and signs."
+          },
+          {
+            nombre: "Quality and complaints",
+            tareas: [
+              "Logging the complaint and the batch",
+              "Raw material, production and shipping history",
+              "Other batches from the same source",
+              "A draft report for the customer"
+            ],
+            skill: "When a complaint comes in, the skill gathers what was recorded about the batch and points out the gaps. The cause, the reply and any decision to hold product belong to the quality team."
+          },
+          {
+            nombre: "Orders and deliveries",
+            tareas: [
+              "Purchase orders compared with the quote",
+              "Promised dates checked against available materials",
+              "A list of orders at risk",
+              "A draft update for the customer"
+            ],
+            skill: "The skill catches differences in price, quantity or date before an order reaches production. Sales and the plant agree on priorities from the same list."
+          },
+          {
+            nombre: "Purchasing and suppliers",
+            tareas: [
+              "Price requests to suppliers",
+              "Offers compared with agreed terms",
+              "Follow-up on pending deliveries",
+              "Claims over out-of-spec raw material"
+            ],
+            skill: "The skill ranks offers by the criteria your purchasing team set and keeps track of what each supplier promised. The buyer decides who gets the order."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills at work",
+        titulo: "What your plant already knows, applied to today's order",
+        rotulo: "Illustrative example · made-up data",
+        nota: "And when sales needs something specific, like which material was recommended for a similar use, they just ask AI Central.",
+        rotulos: {
+          enMarcha: "Running",
+          listo: "Done",
+          antes: "Before",
+          ahora: "Now"
+        },
+        skills: [
+          {
+            pestana: "Quotes",
+            nombre: "Custom quote",
+            disparador: "When a price request comes in",
+            pasos: [
+              "Reads the request and its drawing",
+              "Finds similar jobs",
+              "Pulls current costs",
+              "Applies the margin rule"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Request",
+                    "Thermoformed tray, 20,000 units"
+                  ],
+                  [
+                    "Similar jobs",
+                    "3, the latest in October"
+                  ],
+                  [
+                    "Still to ask",
+                    "Operating temperature"
+                  ]
+                ]
+              },
+              {
+                archivo: "Quote 1184 · draft.docx"
+              },
+              {
+                acciones: {
+                  si: "Send to engineering",
+                  no: "Edit",
+                  hecho: "Under technical review",
+                  descartado: "Being edited"
+                }
+              },
+              {
+                fuente: "Margin rule by product family, approved by the head of sales"
+              }
+            ],
+            antes: "2 days per quote",
+            ahora: "40 minutes of review"
+          },
+          {
+            pestana: "Questionnaires",
+            nombre: "Customer questionnaire",
+            disparador: "When a form arrives",
+            pasos: [
+              "Splits it into questions",
+              "Finds the approved answer",
+              "Attaches current evidence",
+              "Marks what's missing"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "Answered",
+                    valor: 85
+                  },
+                  {
+                    etiqueta: "Pending",
+                    valor: 15
+                  }
+                ]
+              },
+              {
+                texto: "9 of 60 questions to complete. One certificate expires in 40 days."
+              },
+              {
+                acciones: {
+                  si: "Hand to quality",
+                  no: "Review",
+                  hecho: "With the quality team",
+                  descartado: "Held for review"
+                }
+              }
+            ],
+            antes: "12 hours per form",
+            ahora: "2 hours of review"
+          },
+          {
+            pestana: "Complaints",
+            nombre: "Batch history",
+            disparador: "When a complaint is logged",
+            pasos: [
+              "Identifies the shipped batch",
+              "Gathers raw material and checks",
+              "Finds batches from the same source",
+              "Drafts the report"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Batch",
+                    "L-2291, afternoon shift"
+                  ],
+                  [
+                    "Missing record",
+                    "4:00 pm thickness check"
+                  ],
+                  [
+                    "Same source",
+                    "2 batches, 1 in the warehouse"
+                  ]
+                ]
+              },
+              {
+                acciones: {
+                  si: "Notify quality",
+                  no: "Review",
+                  hecho: "Quality notified",
+                  descartado: "Held for review"
+                }
+              },
+              {
+                fuente: "Complaints procedure, version approved by the quality team"
+              }
+            ],
+            antes: "6 hours gathering data",
+            ahora: "30 minutes of reading"
+          },
+          {
+            pestana: "Deliveries",
+            nombre: "Orders at risk",
+            disparador: "Every day at 7:00 am",
+            pasos: [
+              "Reads confirmed orders",
+              "Checks materials and dates",
+              "Sorts by the agreed priority",
+              "Prepares the updates"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "On time",
+                    "46 orders"
+                  ],
+                  [
+                    "At risk",
+                    "3, waiting on raw material"
+                  ],
+                  [
+                    "To decide",
+                    "Priority of order 5120"
+                  ]
+                ]
+              },
+              {
+                archivo: "Orders at risk · December 3.xlsx"
+              },
+              {
+                acciones: {
+                  si: "Take to the meeting",
+                  no: "Edit",
+                  hecho: "On today's agenda",
+                  descartado: "Being edited"
+                }
+              }
+            ],
+            antes: "1 hour a day of calls",
+            ahora: "10 minutes of reading"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisions your plant has already made before",
+        bajada: "Almost all of them have a precedent: another customer, another batch, another year. We recover the reasoning with the people who were there and put it in front of whoever has to decide now.",
+        rotuloHoy: "Today",
+        rotuloCon: "With AI Central",
+        items: [
+          {
+            titulo: "Which material or product to recommend",
+            hoy: "Everyone waits until the expert has a moment.",
+            con: "Recommendations by use are written down, with their limits. The expert sees the new cases, and each answer adds to the guide."
+          },
+          {
+            titulo: "What margin to quote",
+            hoy: "Someone goes by the last quote they remember.",
+            con: "The rule for each product family is in view, next to what was won and lost. Exceptions are authorized by the right person."
+          },
+          {
+            titulo: "What you can tell a customer who audits you",
+            hoy: "It's up to whoever fills in the form that day.",
+            con: "Every statement has a current document behind it. New commitments go through management."
+          },
+          {
+            titulo: "When a complaint reaches other batches",
+            hoy: "It depends on what people remember about that week's production.",
+            con: "Batches from the same source show up next to the complaint. The quality team decides whether to hold any."
+          },
+          {
+            titulo: "Which order goes first when they can't all make it",
+            hoy: "It often goes to the last customer who called.",
+            con: "Priority follows a rule agreed between sales and the plant, and any change is recorded with its reason."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "How it is implemented in a manufacturing company",
+        texto: "We pick one product family and sit down with the people who know it: engineering, sales and quality. We go through real quotes, complaints and questionnaires so they can explain what they decided and why. That gets written down, approved by each owner and loaded with the right permissions. Your ERP stays exactly where it is.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Three to four hours with the leadership team and a report with a two-year plan: which product family and process to take on first, and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+          },
+          {
+            titulo: "Wave 0",
+            texto: "Three months. The brain with the technical and commercial judgment behind one product family, permissions for each department and a first skill in use, such as custom quoting."
+          },
+          {
+            titulo: "Wave 1",
+            texto: "Three more months on quality: questionnaire answers with their evidence, audit files and the batch history whenever a complaint comes in."
+          },
+          {
+            titulo: "Wave 2",
+            texto: "Three more months to add other product families or lines, and to track orders, purchasing and deliveries together."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Frequently asked questions",
+        items: [
+          {
+            pregunta: "Do we have to replace our ERP or production system?",
+            respuesta: "Your system remains the place where orders, stock and production are recorded. AI Central works with what you already use, including email, spreadsheets and shared files. The Radar looks at what is worth connecting first."
+          },
+          {
+            pregunta: "Does AI replace our technical experts?",
+            respuesta: "Their judgment is what makes everything else useful. Once they have approved it in writing, the rest of the team can settle everyday questions, and the experts spend their time on new cases, testing and demanding customers."
+          },
+          {
+            pregunta: "Does it work if every order is different?",
+            respuesta: "Yes. Orders change, but the questions, materials, checks and margin rules repeat. The skill brings up similar jobs and shows what's new about this one."
+          },
+          {
+            pregunta: "Can it send a quote without anyone seeing it?",
+            respuesta: "The skill leaves the draft ready and points out anything outside the rules. Engineering confirms the technical side, sales sets the price and a person approves sending it."
+          },
+          {
+            pregunta: "What happens with our drawings, formulas and customer data?",
+            respuesta: "Before any document is loaded, you define who can see it. Permissions are set by person and by department, so a formula can stay with the technical team alone. Everything a skill does is logged."
+          },
+          {
+            pregunta: "Does it control machines or do predictive maintenance?",
+            respuesta: "Our work is in the plant's office: quoting, quality, orders, purchasing and documentation. Machines and their controls stay as they are. If your plant systems already store data for each batch, it can be used to answer a complaint."
+          },
+          {
+            pregunta: "What if our records are on paper or incomplete?",
+            respuesta: "We start with what you have. Tracing a handful of complaints or quotes shows which records are missing and which are worth improving. People's judgment can be written down from day one."
+          },
+          {
+            pregunta: "How much does it cost to get started?",
+            respuesta: "The online assessment is free. The first working step is the Radar: three to four hours with your leadership team and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Start with an AI assessment of your plant",
+        texto: "Answer a few questions about how you quote, check and deliver, and see where to start with AI. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
+      }
     }
   ],
 }

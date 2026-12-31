@@ -278,6 +278,48 @@ export const fichas: ContenidoQuiz["fichas"] = {
       },
     ],
   },
+  "industria-manufacturera": {
+    linea:
+      "In manufacturing, AI often comes in through sales and administration. What's often missing is the technical judgment of the people who know the product and the plant.",
+    oportunidades: [
+      {
+        id: "cotizar-a-medida",
+        tarea: "Quoting custom orders",
+        resumen:
+          "Every quote starts from similar jobs you've already done, so estimators spend their time on what's new about the request.",
+      },
+      {
+        id: "consultar-criterio-tecnico",
+        tarea: "Matching the right product to each use",
+        resumen:
+          "Sales and the plant settle everyday questions using your experts' judgment, and the experts focus on new cases.",
+      },
+      {
+        id: "responder-homologaciones",
+        tarea: "Answering customers' supplier questionnaires",
+        resumen:
+          "Every questionnaire starts mostly filled in with current answers, and the quality team reviews only what changed.",
+      },
+      {
+        id: "preparar-auditorias",
+        tarea: "Preparing for audits and certifications",
+        resumen:
+          "Records are checked throughout the year, so the team goes into the audit with its file ready.",
+      },
+      {
+        id: "investigar-reclamos",
+        tarea: "Tracing a batch after a complaint",
+        resumen:
+          "The quality team gets the batch history already gathered, so it can focus on finding the cause and answering the customer.",
+      },
+      {
+        id: "controlar-pedidos",
+        tarea: "Checking and tracking orders",
+        resumen:
+          "Differences get settled before production starts, and sales knows where each order stands without calling the plant.",
+      },
+    ],
+  },
   generico: {
     linea:
       "In many companies, people already use AI on their own. What's often missing is a shared way of working, based on the company's own judgment.",
