@@ -2983,6 +2983,438 @@ export const industrias: ContenidoIndustrias = {
         titulo: "Start with an AI assessment of your company",
         texto: "Answer a few questions about how you handle bids, purchasing and progress billings, and see where to start with AI. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
       }
+    },
+    {
+      clave: "servicios-profesionales",
+      blog: "servicios-profesionales",
+      nombre: "Professional services",
+      resumen: "Accounting and law firms, consultancies and agencies: the partners' judgment, written down and within reach of the whole team.",
+      meta: {
+        titulo: "AI for professional services firms | INNOV.AS",
+        descripcion: "AI for accounting firms, law firms, consultancies and agencies: reports, client replies and proposals prepared with your partners' judgment, ready to review."
+      },
+      h1: "AI for professional services firms",
+      respuesta: "A professional firm sells judgment: knowing what to look for in a set of financials, which clause to push back on or what to recommend to a client. That judgment takes years of cases to build, and it often stays with the partners. INNOV.AS interviews them, writes down how they decide and loads it into AI Central. From there, skills prepare reports, replies and proposals for a professional to review. The advice, the signature and the client relationship stay with your people.",
+      datos: [
+        {
+          texto: "Of 561 accountants who answered a survey, 36% use AI for some of their firm's work. At firms with more than 10 employees, 54% do; at smaller firms and solo practices, 34%.",
+          fuente: "Thomson Reuters, Inteligencia Artificial en los estudios contables en Argentina 2025",
+          url: "https://www.thomsonreuters.com.ar/content/dam/ewp-m/documents/argentina/es/pdf/white-papers/informe-inteligencia-artificial-en-la-contabilidad-en-argentina-2025.pdf",
+          anio: 2025,
+          region: "Argentina",
+          grafico: {
+            tipo: "barras",
+            titulo: "Accountants surveyed who use AI, by firm size",
+            items: [
+              {
+                etiqueta: "More than 10 employees",
+                valor: 54
+              },
+              {
+                etiqueta: "Smaller firms and solo practices",
+                valor: 34
+              }
+            ]
+          }
+        },
+        {
+          texto: "Among the 72 law firms that responded, 68.1% use AI regularly, mainly to review contracts, search case law and write first drafts. Half have formal policies governing that use.",
+          fuente: "Universidad del Desarrollo, Inteligencia Artificial en los Estudios de Abogados de Chile 2026",
+          url: "https://www.udd.cl/noticias/2026/12/22/estudio-del-cdre-udd-revelo-que-casi-siete-de-cada-diez-estudios-de-abogados-utilizan-ia/",
+          anio: 2026,
+          region: "Chile",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "Seven in ten law firms surveyed use AI regularly",
+            figura: "edificio",
+            cuenta: 7,
+            de: 10
+          }
+        },
+        {
+          texto: "In Spain, 58.7% of professional, scientific and technical firms with 10 or more employees and an internet connection used AI in the first quarter of 2026. Across all companies of that size with an internet connection, the figure was 33.6%.",
+          fuente: "Instituto Nacional de Estadística (INE), encuesta sobre el uso de TIC en las empresas",
+          url: "https://www.ine.es/jaxi/Tabla.htm?L=0&tpx=83040",
+          anio: 2026,
+          region: "Spain",
+          grafico: {
+            tipo: "barras",
+            titulo: "Companies in Spain with 10 or more employees that use AI",
+            items: [
+              {
+                etiqueta: "Professional services",
+                valor: 58.7
+              },
+              {
+                etiqueta: "All companies",
+                valor: 33.6
+              }
+            ]
+          }
+        }
+      ],
+      dolores: {
+        titulo: "Where the time goes at a professional firm",
+        items: [
+          {
+            titulo: "Everything ends up on a partner's desk",
+            texto: "The team moves along until a question comes up. The answer takes two minutes, but it has to wait until that person is out of a meeting."
+          },
+          {
+            titulo: "The report gets copied from the last similar one",
+            texto: "Someone remembers a comparable job, opens it and changes the details. What was corrected back then isn't always in the version they found."
+          },
+          {
+            titulo: "The client wrote to just one person",
+            texto: "The request landed on someone's phone. If they're traveling, nobody else knows there's something to answer."
+          },
+          {
+            titulo: "The client's history leaves with whoever handled the account",
+            texto: "The agreements, the exceptions and the sensitive topics live in that person's memory and inbox. Whoever takes over starts by asking around."
+          },
+          {
+            titulo: "Hours get logged on Friday, from memory",
+            texto: "That record decides what to bill and where to add people. A client who keeps asking for more only stands out when the retainer comes up for renewal."
+          },
+          {
+            titulo: "The proposal waits for a partner's free afternoon",
+            texto: "The meeting went well and the client is interested. Working out the scope and the hours takes days, and the enthusiasm fades."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Which tasks at a professional firm can be automated with AI",
+        bajada: "Professional work is part judgment and part preparation: gathering facts, finding past work, organizing and drafting. Skills handle the preparation, following your team's rules.",
+        areas: [
+          {
+            nombre: "Reports and deliverables",
+            tareas: [
+              "Drafts in your firm's structure",
+              "Client information gathered in one place",
+              "A checklist before delivery",
+              "A plain-language summary for the client"
+            ],
+            skill: "The draft arrives with the gaps flagged and the source of each fact. The professional corrects it, decides and signs."
+          },
+          {
+            nombre: "Client service",
+            tareas: [
+              "Requests from every channel in one list",
+              "An owner and a due date for each",
+              "Replies based on what the team has answered before",
+              "Reminders about missing documents"
+            ],
+            skill: "The skill prepares the reply and shows what it's based on. Whoever looks after that client sends it, and sensitive matters go through a partner."
+          },
+          {
+            nombre: "Team knowledge",
+            tareas: [
+              "Common questions with your firm's answer",
+              "Similar cases and how they were resolved",
+              "A client brief before every meeting",
+              "Handing an account to someone else"
+            ],
+            skill: "The team asks and gets the written criteria, with their source. When nothing written covers it, the question reaches the partner with the case already laid out."
+          },
+          {
+            nombre: "Proposals and engagements",
+            tareas: [
+              "Scope drawn from the meeting notes",
+              "Similar jobs and the hours they took",
+              "Exclusions in writing",
+              "Follow-up on proposals you've sent"
+            ],
+            skill: "The proposal goes out in your firm's format and on its terms. A partner sets the price."
+          },
+          {
+            nombre: "Running the firm",
+            tareas: [
+              "Suggested time entries from the calendar",
+              "Results by client",
+              "Deadlines and deliveries for the week",
+              "How work is spread across the team"
+            ],
+            skill: "Each person confirms their own hours. Partners see which client is drifting from plan while there's still time to talk about it."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills at work",
+        titulo: "Your partners' judgment in everyone's work",
+        rotulo: "Illustrative example · made-up data",
+        nota: "And anyone with permission can ask AI Central how the team resolved a similar case.",
+        rotulos: {
+          enMarcha: "Running",
+          listo: "Done",
+          antes: "Before",
+          ahora: "Now"
+        },
+        skills: [
+          {
+            pestana: "Reports",
+            nombre: "Monthly client report",
+            disparador: "On the third business day of each month",
+            pasos: [
+              "Gathers the month's numbers",
+              "Compares them with last month",
+              "Writes the draft",
+              "Runs the checklist"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Sales",
+                    "Up 6% from last month"
+                  ],
+                  [
+                    "Expenses",
+                    "Up 11%, driven by fees"
+                  ],
+                  [
+                    "To confirm",
+                    "Two uncategorized invoices"
+                  ]
+                ]
+              },
+              {
+                archivo: "March report · draft.docx"
+              },
+              {
+                acciones: {
+                  si: "Send for review",
+                  no: "Edit",
+                  hecho: "In review",
+                  descartado: "Being edited"
+                }
+              },
+              {
+                fuente: "Report template and checklist approved by the partners"
+              }
+            ],
+            antes: "5 hours per client",
+            ahora: "40 minutes of review"
+          },
+          {
+            pestana: "Questions",
+            nombre: "Reply to a client",
+            disparador: "When a request comes in",
+            pasos: [
+              "Identifies the client and topic",
+              "Finds the firm's criteria",
+              "Suggests an owner",
+              "Prepares the reply"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Topic",
+                    "Hiring someone in another state"
+                  ],
+                  [
+                    "Owner",
+                    "Employment team"
+                  ],
+                  [
+                    "Reply by",
+                    "Today, before 5:00 pm"
+                  ]
+                ]
+              },
+              {
+                texto: "Hi, yes, you can. Before anything is signed we need to confirm the work address and the start date. Once we have those, we'll send you the steps and the timeline."
+              },
+              {
+                acciones: {
+                  si: "Send reply",
+                  no: "Edit",
+                  hecho: "Reply sent",
+                  descartado: "Being edited"
+                }
+              }
+            ],
+            antes: "1 day of waiting",
+            ahora: "10 minutes of review"
+          },
+          {
+            pestana: "Proposals",
+            nombre: "Proposal after a meeting",
+            disparador: "When the meeting notes are added",
+            pasos: [
+              "Summarizes what the client asked for",
+              "Finds similar jobs",
+              "Defines the scope",
+              "Builds the proposal"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Work",
+                    "Process assessment, 2 offices"
+                  ],
+                  [
+                    "Similar jobs",
+                    "3, from 90 to 130 hours"
+                  ],
+                  [
+                    "Not included",
+                    "Training and implementation"
+                  ]
+                ]
+              },
+              {
+                archivo: "Assessment proposal · draft.pdf"
+              },
+              {
+                acciones: {
+                  si: "Send to partner",
+                  no: "Edit",
+                  hecho: "With the partner",
+                  descartado: "Being edited"
+                }
+              }
+            ],
+            antes: "4 days to send",
+            ahora: "1 day, with the partner's price"
+          },
+          {
+            pestana: "Clients",
+            nombre: "Results by client",
+            disparador: "Every Monday at 8:00 am",
+            pasos: [
+              "Gathers confirmed hours",
+              "Compares them with the retainer",
+              "Looks for what caused the gap",
+              "Prepares the summary"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "Month elapsed",
+                    valor: 60
+                  },
+                  {
+                    etiqueta: "Retainer hours used",
+                    valor: 84
+                  }
+                ]
+              },
+              {
+                texto: "This client asked for three reports that weren't in scope. It's worth raising before the May renewal."
+              },
+              {
+                acciones: {
+                  si: "Send to partner",
+                  no: "Review",
+                  hecho: "Sent",
+                  descartado: "Held for review"
+                }
+              }
+            ],
+            antes: "Once a year",
+            ahora: "Every week"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisions that go through a partner today",
+        bajada: "Some of them should keep going there. Others come up every week and can be written down, so the team settles them the way the partners would.",
+        rotuloHoy: "Today",
+        rotuloCon: "With AI Central",
+        items: [
+          {
+            titulo: "Which cases need a partner",
+            hoy: "When in doubt, people ask about almost everything.",
+            con: "It's written down what the team settles and what moves up. Partners get fewer questions, each with its context prepared."
+          },
+          {
+            titulo: "When a report is ready",
+            hoy: "Each reviewer looks at different things.",
+            con: "One checklist for everyone, including the mistakes the team has already corrected."
+          },
+          {
+            titulo: "Which work to take on",
+            hoy: "It depends on the calendar and on who brought it in.",
+            con: "The request is compared with your firm's rules: type of client, scope, timeline and possible conflicts of interest. The partners choose."
+          },
+          {
+            titulo: "When a request is out of scope",
+            hoy: "It gets done anyway, to avoid an awkward conversation.",
+            con: "The request is compared with what was agreed, and whoever handles the account knows how to raise it."
+          },
+          {
+            titulo: "What each client can be told",
+            hoy: "Whoever has always handled the account knows.",
+            con: "The client's page says what's confidential, what to check first and how they like to be addressed."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "How it is implemented at a professional firm",
+        texto: "We start with one practice area or one type of work, with one or two partners and the people who do it every day. Conversations are short, based on real cases, and put in writing what they look at and why. Each partner approves the criteria for their area. Before any document is loaded, you define which client information is used and who can see it. Your accounting software, your case management system and your email stay the same.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Three to four hours with the partners and a report with a two-year plan: which area to start with, which task makes sense and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+          },
+          {
+            titulo: "Wave 0",
+            texto: "Three months. The brain with the criteria for one practice area, permissions by client and a first skill in use, such as drafting a report."
+          },
+          {
+            titulo: "Wave 1",
+            texto: "Three more months for day-to-day work: client replies, a page for each account and proposals."
+          },
+          {
+            titulo: "Wave 2",
+            texto: "Three more months to add other practice areas and track hours and results by client."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Frequently asked questions",
+        items: [
+          {
+            pregunta: "What happens with confidential client information?",
+            respuesta: "Before anything is loaded, you define which information is used, under what authorization and who can see it. Permissions are set by person and by client, and everything a skill does is logged. Professional secrecy and your agreements with each client set the limit."
+          },
+          {
+            pregunta: "Can AI sign documents or give a professional opinion?",
+            respuesta: "The opinion and the signature belong to the professional. AI Central prepares the draft, shows where each fact comes from and flags what it couldn't confirm."
+          },
+          {
+            pregunta: "How do you keep it from making up a law or a ruling?",
+            respuesta: "Every draft shows its sources, and a citation without one is flagged for review. Mistakes are still possible, which is why a professional checks every citation before the document goes out."
+          },
+          {
+            pregunta: "Do we have to change our accounting or practice management software?",
+            respuesta: "You keep using the same systems. AI Central works with that information and with the team's documents, email and spreadsheets. The Radar defines what to connect first."
+          },
+          {
+            pregunta: "Does it work for a small firm?",
+            respuesta: "Yes. When partners handle clients themselves, writing down their judgment takes the repeat questions off their plate. You start with a single task, the one that comes up most."
+          },
+          {
+            pregunta: "What if every client is different?",
+            respuesta: "The case and the facts change. How you analyze it, what you check and how you present it repeat, and that's what gets written down."
+          },
+          {
+            pregunta: "What about junior staff?",
+            respuesta: "They keep learning on real cases. They have the partners' criteria and the reason behind each correction at hand, and partners spend their time teaching what isn't written down."
+          },
+          {
+            pregunta: "How much does it cost to get started?",
+            respuesta: "The online assessment is free. To go further, the first step is the Radar: three to four hours with the partners and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Start with an AI assessment of your firm",
+        texto: "Answer a few questions about how your team handles documents, clients and proposals, and see where to start with AI. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
+      }
     }
   ],
 }
