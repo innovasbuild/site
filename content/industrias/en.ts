@@ -30,6 +30,74 @@ export const industrias: ContenidoIndustrias = {
       },
       h1: "AI for grain agribusiness",
       respuesta: "For companies that buy, store, process and sell grain, INNOV.AS writes down the buying, quality and commercial criteria that usually live in two or three people's heads, and loads them into AI Central. Skills built on that brain reconcile the paperwork for every truck, draft the weekly buying plan and the morning desk report, and leave each one ready for a person to approve. Your team stops rebuilding spreadsheets, and the business stops depending on whoever happens to know.",
+      datos: [
+        {
+          texto: "In Argentina, 29.9% of the food SMEs surveyed use at least one AI technology. Across the whole survey, which covers manufacturing and software, it's 41.6%. It reached 402 companies with 10 to 249 people in late 2025. With fewer companies in each sector, the food figure is less precise than the total.",
+          fuente: "CEPE Di Tella and Fundar, Encuesta nacional sobre adopción de IA en Pequeñas y Medianas Empresas de la Argentina",
+          url: "https://nadia.ar/extras/nadia_encuesta_pymesARG2026.pdf",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "barras",
+            dibujo: "silos",
+            titulo: "SMEs surveyed in Argentina that use AI",
+            items: [
+              {
+                etiqueta: "Food",
+                valor: 29.9
+              },
+              {
+                etiqueta: "All SMEs surveyed",
+                valor: 41.6
+              }
+            ]
+          }
+        },
+        {
+          texto: "On the farm side, 16% of the Argentine growers surveyed already use AI, and another 29% plan to. Universidad Austral conducted the interviews in 2025, and the report doesn't say what counts as using AI.",
+          fuente: "Universidad Austral, Encuesta sobre las Necesidades del Productor Agropecuario (ENPA) 2025",
+          url: "https://www.austral.edu.ar/wp-content/uploads/2026/11/Informe-y-presentaciones-ENPA-2025.pdf",
+          anio: 2025,
+          region: "Argentina",
+          grafico: {
+            tipo: "barras",
+            dibujo: "espigas",
+            titulo: "Growers surveyed in Argentina, by use of AI",
+            items: [
+              {
+                etiqueta: "Already use it",
+                valor: 16
+              },
+              {
+                etiqueta: "Plan to use it",
+                valor: 29
+              }
+            ]
+          }
+        },
+        {
+          texto: "In the European Union, 12.5% of food, beverage and tobacco manufacturers with ten or more people employed used AI in 2025. Across all companies of that size, it was 20%.",
+          fuente: "Eurostat, Artificial intelligence by NACE Rev. 2 activity",
+          url: "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table?lang=en",
+          anio: 2025,
+          region: "European Union",
+          grafico: {
+            tipo: "barras",
+            dibujo: "bolsas",
+            titulo: "Companies in the European Union with ten or more people employed that use AI",
+            items: [
+              {
+                etiqueta: "Food, beverages and tobacco",
+                valor: 12.5
+              },
+              {
+                etiqueta: "All companies",
+                valor: 20
+              }
+            ]
+          }
+        }
+      ],
       dolores: {
         titulo: "Where the time goes in a grain business",
         items: [

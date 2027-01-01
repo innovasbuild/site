@@ -533,6 +533,48 @@ export const fichas: ContenidoQuiz["fichas"] = {
       },
     ],
   },
+  "agroindustria-granos": {
+    linea:
+      "En una empresa de granos, el sistema registra camiones, kilos y liquidaciones. Lo que suele quedar sin escribir es el criterio para decidir qué comprar, qué lote va a cada destino y qué diferencia se acepta.",
+    oportunidades: [
+      {
+        id: "proponer-compra-grano",
+        tarea: "Preparar la propuesta de compra de grano",
+        resumen:
+          "Quien compra decide con la posición, la calidad y los compromisos a la vista, y su criterio queda escrito para el resto.",
+      },
+      {
+        id: "conciliar-camiones",
+        tarea: "Conciliar los documentos de cada camión",
+        resumen:
+          "Las diferencias aparecen el mismo día, con el detalle a mano para hablarlas con el productor.",
+      },
+      {
+        id: "preparar-informe-mesa",
+        tarea: "Armar el informe diario de la mesa comercial",
+        resumen:
+          "La mañana empieza leyendo el informe, y quien lo armaba dedica ese rato a pensar.",
+      },
+      {
+        id: "cargar-pedidos-credito",
+        tarea: "Cargar pedidos y revisar el crédito de cada cliente",
+        resumen:
+          "El pedido entra una sola vez, y quien autoriza recibe solo los casos que necesitan una decisión.",
+      },
+      {
+        id: "unificar-calidad-lotes",
+        tarea: "Reunir la calidad de cada lote en un solo lugar",
+        resumen:
+          "Calidad responde un reclamo con la historia del lote a la vista, y las plantas hablan el mismo idioma.",
+      },
+      {
+        id: "conciliar-cobranzas-exterior",
+        tarea: "Conciliar las cobranzas de exportación",
+        resumen:
+          "Tesorería sabe qué se cobró y qué falta, sin perseguir el dato entre el mail y el papel.",
+      },
+    ],
+  },
   generico: {
     linea:
       "En muchas empresas ya hay personas que usan IA por su cuenta. Lo que suele faltar es que todas trabajen con el mismo criterio, el de la empresa.",

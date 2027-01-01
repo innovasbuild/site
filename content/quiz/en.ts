@@ -533,6 +533,48 @@ export const fichas: ContenidoQuiz["fichas"] = {
       },
     ],
   },
+  "agroindustria-granos": {
+    linea:
+      "At a grain company, the system records trucks, weights and settlements. What often goes unwritten is the judgment behind what to buy, which lot goes to which destination and which differences to accept.",
+    oportunidades: [
+      {
+        id: "proponer-compra-grano",
+        tarea: "Preparing the grain purchase proposal",
+        resumen:
+          "Your buyer decides with position, quality and commitments in view, and their judgment is written down for everyone else.",
+      },
+      {
+        id: "conciliar-camiones",
+        tarea: "Matching the paperwork for each truck",
+        resumen:
+          "Differences show up the same day, with the details at hand to talk them through with the grower.",
+      },
+      {
+        id: "preparar-informe-mesa",
+        tarea: "Putting together the trading desk's daily report",
+        resumen:
+          "The morning starts with reading the report, and whoever used to build it spends that time thinking.",
+      },
+      {
+        id: "cargar-pedidos-credito",
+        tarea: "Entering orders and checking each customer's credit",
+        resumen:
+          "Each order is entered once, and whoever approves credit sees only the cases that need a decision.",
+      },
+      {
+        id: "unificar-calidad-lotes",
+        tarea: "Bringing each lot's quality data into one place",
+        resumen:
+          "Your quality team answers a complaint with the lot's history in view, and every plant speaks the same language.",
+      },
+      {
+        id: "conciliar-cobranzas-exterior",
+        tarea: "Reconciling export payments",
+        resumen:
+          "Treasury knows what's been paid and what's outstanding, without chasing it between email and paper.",
+      },
+    ],
+  },
   generico: {
     linea:
       "In many companies, people already use AI on their own. What's often missing is a shared way of working, based on the company's own judgment.",

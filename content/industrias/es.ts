@@ -30,6 +30,74 @@ export const industrias: ContenidoIndustrias = {
       },
       h1: "IA para la agroindustria",
       respuesta: "En una empresa que compra, acopia, transforma y vende granos, INNOV.AS escribe el criterio de compra, calidad y condiciones comerciales que hoy vive en dos o tres personas, y lo carga en Central IA. Sobre ese brain trabajan skills que concilian los documentos de cada camión, arman la propuesta de compra y el informe de la mesa, y dejan cada cosa lista para que una persona la apruebe. El equipo deja de rearmar planillas y la empresa deja de depender de quien sabe.",
+      datos: [
+        {
+          texto: "En Argentina, el 29,9% de las pymes de alimentos encuestadas usa al menos una tecnología de IA. En el total de la encuesta, que cubre industria y software, es el 41,6%. Respondieron 402 empresas de 10 a 249 personas a fines de 2025. Con menos empresas por sector, la cifra de alimentos es menos precisa que la del total.",
+          fuente: "CEPE Di Tella y Fundar, Encuesta nacional sobre adopción de IA en Pequeñas y Medianas Empresas de la Argentina",
+          url: "https://nadia.ar/extras/nadia_encuesta_pymesARG2026.pdf",
+          anio: 2026,
+          region: "Argentina",
+          grafico: {
+            tipo: "barras",
+            dibujo: "silos",
+            titulo: "Pymes encuestadas en Argentina que usan IA",
+            items: [
+              {
+                etiqueta: "Alimentos",
+                valor: 29.9
+              },
+              {
+                etiqueta: "Total de la encuesta",
+                valor: 41.6
+              }
+            ]
+          }
+        },
+        {
+          texto: "Del lado del campo, el 16% de los productores argentinos encuestados ya usa IA y otro 29% planea usarla. Son entrevistas de la Universidad Austral hechas en 2025, y el informe no detalla qué cuenta como uso de IA.",
+          fuente: "Universidad Austral, Encuesta sobre las Necesidades del Productor Agropecuario (ENPA) 2025",
+          url: "https://www.austral.edu.ar/wp-content/uploads/2026/11/Informe-y-presentaciones-ENPA-2025.pdf",
+          anio: 2025,
+          region: "Argentina",
+          grafico: {
+            tipo: "barras",
+            dibujo: "espigas",
+            titulo: "Productores encuestados en Argentina, según su uso de IA",
+            items: [
+              {
+                etiqueta: "Ya la usa",
+                valor: 16
+              },
+              {
+                etiqueta: "Planea usarla",
+                valor: 29
+              }
+            ]
+          }
+        },
+        {
+          texto: "En la Unión Europea, el 12,5% de las empresas que fabrican alimentos, bebidas y tabaco, con diez o más personas ocupadas, usaba IA en 2025. En el total de las empresas de ese tamaño fue el 20%.",
+          fuente: "Eurostat, Inteligencia artificial por actividad económica (en inglés)",
+          url: "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table?lang=en",
+          anio: 2025,
+          region: "Unión Europea",
+          grafico: {
+            tipo: "barras",
+            dibujo: "bolsas",
+            titulo: "Empresas de la Unión Europea con diez o más personas ocupadas que usan IA",
+            items: [
+              {
+                etiqueta: "Alimentos, bebidas y tabaco",
+                valor: 12.5
+              },
+              {
+                etiqueta: "Total de las empresas",
+                valor: 20
+              }
+            ]
+          }
+        }
+      ],
       dolores: {
         titulo: "Dónde se va el tiempo en la agroindustria de granos",
         items: [
