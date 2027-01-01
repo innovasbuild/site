@@ -52,6 +52,7 @@ export type UiIndustrias = {
   datosTitulo: string // título de la sección de datos
   fuente: string // rótulo que antecede a la fuente de un dato
   nuevaPestana: string // aviso para lectores de pantalla en el link de la fuente
+  invitacion: { titulo: string; acento: string; texto: string; oportunidades: string } // invitación al quiz a mitad de página
 }
 
 export type ContenidoIndustrias = { ui: UiIndustrias; lista: PaginaIndustria[] }

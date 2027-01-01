@@ -9,9 +9,11 @@ import { Procesos } from "@/components/industria/procesos"
 import { ConsolaIndustria } from "@/components/industria/consola-industria"
 import { Decisiones } from "@/components/industria/decisiones"
 import { Implementacion } from "@/components/industria/implementacion"
+import { InvitacionQuiz } from "@/components/industria/invitacion-quiz"
 import { Preguntas } from "@/components/industria/preguntas"
 import { Cierre } from "@/components/industria/cierre"
 import { industriaPorClave, industrias } from "@/content/industrias"
+import { fichaDe } from "@/content/quiz"
 import { buildBlogMetadata } from "@/lib/blog-metadata"
 import { RUBRO_DE_INDUSTRIA, enlaceQuiz } from "@/lib/enlace-quiz"
 import { INDUSTRIAS, pathFor } from "@/lib/i18n"
@@ -56,7 +58,8 @@ export default async function IndustriaPage({ params }: Props) {
     { name: ui.indice.titulo, url: url("/industrias") },
     { name: p.nombre, url: url(`/industrias/${p.clave}`) },
   ])
-  const diagnostico = { label: ui.ctaDiagnostico, href: enlaceQuiz(locale, { origen: "industria", rubro: RUBRO_DE_INDUSTRIA[p.clave] }) }
+  const rubro = RUBRO_DE_INDUSTRIA[p.clave]
+  const diagnostico = { label: ui.ctaDiagnostico, href: enlaceQuiz(locale, { origen: "industria", rubro }) }
   const reunion = { label: ui.ctaReunion, href: pathFor("/contacto", locale) }
   // La sección de datos es opcional: los números de las secciones se cuentan sobre las que se muestran.
   let seccion = 0
@@ -68,6 +71,7 @@ export default async function IndustriaPage({ params }: Props) {
       <JsonLd data={migas} />
       <Hero field="blocks" eyebrow={ui.indice.eyebrow} posterTitle={p.h1} posterSize="sm" subhead={p.respuesta} ctaPrimary={diagnostico} />
       {p.datos && <Datos p={p} datos={p.datos} ui={ui} idioma={locale} index={indice()} />}
+      <InvitacionQuiz textos={ui.invitacion} oportunidades={fichaDe(rubro, locale).oportunidades.map((o) => o.tarea)} cta={diagnostico} />
       <Dolores p={p} index={indice()} />
       <Procesos p={p} index={indice()} />
       <ConsolaIndustria sistema={locale === "en" ? "AI Central" : "Central IA"} consola={p.consola} />

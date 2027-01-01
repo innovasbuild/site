@@ -55,9 +55,11 @@ En este orden:
 4. **H2 «Qué procesos se pueden automatizar»**, por área del rubro (por ejemplo siniestros, suscripción, comercial). Cada área: las tareas concretas y cómo las toma una skill, con la persona que aprueba lo que sale hacia afuera.
 5. **Consola de skills**, el componente animado de las páginas de cuenta, con 3 o 4 skills del rubro. Rotulada «Ejemplo ilustrativo · datos inventados».
 6. **H2 de decisiones**: 3 a 5 decisiones de hoy contra con Central IA, las que dependen del criterio de alguien y se resuelven solas cuando ese criterio queda escrito.
-7. **H2 «Cómo se implementa»**: el brain, las entrevistas para escribir el criterio, la normalización de datos, y las fases Radar, Ola 0, 1 y 2. El Radar se nombra con su precio público (USD 1.500, bonificado al implementar), el único número permitido.
+7. **H2 «Cómo se implementa»**: el brain, las entrevistas para escribir el criterio, la normalización de datos, y las fases Radar, Ola 0, 1 y 2. Se cuenta el proceso, sin valores: el precio del Radar no va en estas páginas (decisión de Mati, 2027-01-01).
 8. **H2 «Preguntas frecuentes»**: 6 a 8 preguntas reales del rubro, que salen de la investigación (cómo lo pregunta la gente), con respuestas cortas que se sostienen solas.
 9. **Cierre** con el CTA al informe y el secundario a la reunión.
+
+Después de los datos del rubro va la invitación al quiz: en qué punto está la empresa y qué oportunidad tomar primero, con las oportunidades de la ficha de ese rubro.
 
 Los títulos de las secciones dicen lo que se busca; la bajada puede tener el tono del relato. Visualmente sigue el sistema de innov.as (skill `innov-design-system`) y reusa lo que haya en `components/cerebro-historia` (la consola; el bloque de hoy contra Central IA si sirve).
 
@@ -76,7 +78,7 @@ Reglas de texto (canon de `marketing/mensajes-innovas` y del sitio):
 
 - Español neutro con tuteo; inglés escrito como original; en inglés el producto es AI Central.
 - Sin guion largo, sin emojis, sin ¿ ni ¡, sin símbolos de aproximación, en afirmativo.
-- Ninguna cifra salvo el precio del Radar. Ningún cliente ni prospect nombrado. Ningún sistema por marca en los dolores (ERP, CRM, core en genérico).
+- Ninguna cifra, tampoco el precio del Radar. Ningún cliente ni prospect nombrado. Ningún sistema por marca en los dolores (ERP, CRM, core en genérico).
 - Lo que se afirma es lo que hace INNOV.AS. Lo del rubro se dice como lo que suele pasar.
 - La palabra IA no abre el párrafo de respuesta.
 

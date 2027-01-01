@@ -164,7 +164,7 @@
   },
   "implementacion": {
     "titulo": "Cómo se implementa",
-    "texto": "Se empieza chico y se crece por olas. Una ola de USD 1.500 puede cerrar el alcance.",
+    "texto": "Se empieza chico y se crece por olas. Cada ola tiene un alcance cerrado.",
     "fases": [
       {
         "titulo": "Radar",
