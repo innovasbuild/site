@@ -37,7 +37,7 @@ El brain se usa con las herramientas MCP del brain de INNOV.AS (`brain_search`, 
 5. `content/quiz/es.ts` y `en.ts`: la ficha en `fichas`, con la clave del rubro.
 6. `public/llms.txt` y `public/en/llms.txt`: un ítem en la sección "## Industrias" / "## Industries".
 
-`tests/industrias.test.mjs` hace cumplir el canon: rangos de cantidad por sección, caracteres prohibidos (¿ solo al inicio de las preguntas del faq en español, que deben empezar con ¿ y terminar con ?), sin cifras fuera de la consola y de `datos` (ver "Datos con gráfico") salvo USD 1.500 y Ola 0/1/2, rótulo de consola "Ejemplo ilustrativo · datos inventados", sin nombres de clientes. Si falla, se corrige el texto, no el test.
+`tests/industrias.test.mjs` hace cumplir el canon: rangos de cantidad por sección, caracteres prohibidos (¿ solo al inicio de las preguntas del faq en español, que deben empezar con ¿ y terminar con ?), sin cifras fuera de la consola y de `datos` (ver "Datos con gráfico") salvo Ola 0/1/2 (tampoco el precio del Radar: se cuenta el proceso, sin valores), rótulo de consola "Ejemplo ilustrativo · datos inventados", sin nombres de clientes. Si falla, se corrige el texto, no el test.
 
 ## La ficha del diagnóstico
 

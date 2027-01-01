@@ -9,7 +9,6 @@ import { graficoSchema, numerosEnTexto } from "../lib/grafico.ts"
 
 const fixture = JSON.parse(readFileSync(new URL("./fixtures/industria-valida.json", import.meta.url), "utf8"))
 
-const USD = { es: "USD 1.500", en: "USD 1,500" }
 const OLAS = { es: /\bOla [012]\b/g, en: /\bWave [012]\b/g }
 const PROHIBIDOS = [
   [/—/u, "guion largo (—)"],
@@ -68,7 +67,7 @@ function problemas(p, idioma) {
     })
   }
   for (const [ruta, t] of textos(resto)) {
-    const sinPermitidos = t.replaceAll(USD[idioma], "").replace(OLAS[idioma], "")
+    const sinPermitidos = t.replace(OLAS[idioma], "")
     if (/\d/.test(sinPermitidos)) out.push(`${ruta}: cifra fuera de la consola`)
   }
   if (consola.rotulo !== ROTULO[idioma]) out.push(`consola.rotulo: debe ser "${ROTULO[idioma]}"`)
@@ -107,12 +106,14 @@ test("¿ solo se permite al inicio de una pregunta del faq en español", () => {
   assert.ok(con((m) => (m.faq.items[0].pregunta = "¿Is it safe?"), "en").some((x) => x.includes("¿")))
 })
 
-test("las olas de implementación y USD 1.500 no cuentan como cifras, 30 horas sí", () => {
+test("las olas de implementación no cuentan como cifras; 30 horas y el precio del Radar, sí", () => {
   const ok = structuredClone(fixture)
   ok.implementacion.fases[2].texto = "En la Ola 1 se suman los primeros flujos."
   assert.deepEqual(problemas(ok, "es"), [])
   const mala = structuredClone(fixture)
   mala.implementacion.fases[2].texto = "Ahorra 30 horas."
+  assert.ok(problemas(mala, "es").some((x) => x.includes("cifra")))
+  mala.implementacion.fases[2].texto = "Cuesta USD 1.500."
   assert.ok(problemas(mala, "es").some((x) => x.includes("cifra")))
 })
 
@@ -138,7 +139,7 @@ test("Ola y Wave solo cuentan como fase con límite de palabra", () => {
   m.implementacion.fases[2].texto = "Cola 1 del banco."
   assert.ok(problemas(m, "es").some((x) => x.includes("cifra")))
   const e = structuredClone(fixture)
-  e.implementacion.texto = "A USD 1,500 wave."
+  e.implementacion.texto = "A short wave."
   e.implementacion.fases.forEach((f, i) => (f.titulo = `Wave ${i % 3}`))
   const cifras = (x) => problemas(x, "en").filter((m) => m.includes("cifra"))
   assert.deepEqual(cifras(e), [])

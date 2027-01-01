@@ -17,6 +17,13 @@ export const industrias: ContenidoIndustrias = {
     datosTitulo: "How your industry uses AI",
     fuente: "Source",
     nuevaPestana: "opens in a new tab",
+    invitacion: {
+      titulo: "See where your company stands",
+      acento: "your company",
+      texto:
+        "Answer a few questions and, in a few minutes, see where your company stands with AI and which opportunity to take on first. Then, if you want it, we build your plan for free.",
+      oportunidades: "Opportunities we look at in your industry",
+    },
   },
   lista: [
     {
@@ -397,7 +404,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Three to four hours with the leadership team and a report with a two-year plan: which processes to take on first and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+            texto: "Three to four hours with the leadership team and a report with a two-year plan: which processes to take on first and what each wave delivers."
           },
           {
             titulo: "Wave 0",
@@ -437,8 +444,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "That is exactly the risk this approach reduces. What that person knows is written down while they are still there, using real past decisions, and stays available to whoever takes over. The skill keeps proposing with the same criteria."
           },
           {
-            pregunta: "How much does it cost to get started?",
-            respuesta: "The first step is the Radar: three to four hours with your leadership team and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+            pregunta: "How do we get started?",
+            respuesta: "With the free online assessment: you answer a few questions and see where your company stands and where to start. The next step is the Radar, three to four hours with your leadership team and a report with a two-year plan. From there, we implement in three-month waves. The Radar has a fixed price, and each wave is quoted with a fixed scope before it starts."
           },
           {
             pregunta: "Does it replace our merchandisers or quality team?",
@@ -797,7 +804,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Three to four hours with the leadership team and a report with a two-year plan: which department and site to take on first, and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+            texto: "Three to four hours with the leadership team and a report with a two-year plan: which department and site to take on first, and what each wave delivers."
           },
           {
             titulo: "Wave 0",
@@ -845,8 +852,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "It works best to start with one department, one site or one contract. Wave 0 takes three months and ends with a first process running. With that result in hand, you decide which site comes next."
           },
           {
-            pregunta: "How much does it cost to get started?",
-            respuesta: "The online assessment is free. The first working step is the Radar: three to four hours with your leadership team and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+            pregunta: "How do we get started?",
+            respuesta: "With the free online assessment: you answer a few questions and see where your company stands and where to start. The next step is the Radar, three to four hours with your leadership team and a report with a two-year plan. From there, we implement in three-month waves. The Radar has a fixed price, and each wave is quoted with a fixed scope before it starts."
           }
         ]
       },
@@ -1237,7 +1244,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Three to four hours with the leadership team and a report with a two-year plan: which product family and process to take on first, and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+            texto: "Three to four hours with the leadership team and a report with a two-year plan: which product family and process to take on first, and what each wave delivers."
           },
           {
             titulo: "Wave 0",
@@ -1285,8 +1292,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "We start with what you have. Tracing a handful of complaints or quotes shows which records are missing and which are worth improving. People's judgment can be written down from day one."
           },
           {
-            pregunta: "How much does it cost to get started?",
-            respuesta: "The online assessment is free. The first working step is the Radar: three to four hours with your leadership team and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+            pregunta: "How do we get started?",
+            respuesta: "With the free online assessment: you answer a few questions and see where your company stands and where to start. The next step is the Radar, three to four hours with your leadership team and a report with a two-year plan. From there, we implement in three-month waves. The Radar has a fixed price, and each wave is quoted with a fixed scope before it starts."
           }
         ]
       },
@@ -1675,7 +1682,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Three to four hours with the leadership team and a report with a two-year plan: which line to start with, which process makes sense and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+            texto: "Three to four hours with the leadership team and a report with a two-year plan: which line to start with, which process makes sense and what each wave delivers."
           },
           {
             titulo: "Wave 0",
@@ -1723,8 +1730,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "It's a tool for your team. It prepares the work, finds information and leaves drafts for a person to review and send. What gets written down with your analysts also improves any service channel you already have."
           },
           {
-            pregunta: "How much does it cost to get started?",
-            respuesta: "The online assessment is free. To go further, the first step is the Radar: three to four hours with your leadership team and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+            pregunta: "How do we get started?",
+            respuesta: "With the free online assessment: you answer a few questions and see where your company stands and where to start. The next step is the Radar, three to four hours with your leadership team and a report with a two-year plan. From there, we implement in three-month waves. The Radar has a fixed price, and each wave is quoted with a fixed scope before it starts."
           }
         ]
       },
@@ -2112,7 +2119,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Three to four hours with the leadership team and a report with a two-year plan: which product to start with, which process makes sense and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+            texto: "Three to four hours with the leadership team and a report with a two-year plan: which product to start with, which process makes sense and what each wave delivers."
           },
           {
             titulo: "Wave 0",
@@ -2160,8 +2167,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "Yes. The best starting point there is often applications or collections, where a small team looks after many members and each person knows part of the story."
           },
           {
-            pregunta: "How much does it cost to get started?",
-            respuesta: "The online assessment is free. To go further, the first step is the Radar: three to four hours with your leadership team and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+            pregunta: "How do we get started?",
+            respuesta: "With the free online assessment: you answer a few questions and see where your company stands and where to start. The next step is the Radar, three to four hours with your leadership team and a report with a two-year plan. From there, we implement in three-month waves. The Radar has a fixed price, and each wave is quoted with a fixed scope before it starts."
           }
         ]
       },
@@ -2553,7 +2560,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Three to four hours with the leadership team and a report with a two-year plan: which service to start with, which process makes sense and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+            texto: "Three to four hours with the leadership team and a report with a two-year plan: which service to start with, which process makes sense and what each wave delivers."
           },
           {
             titulo: "Wave 0",
@@ -2601,8 +2608,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "It starts with defining who can see each piece of data. Permissions are set by person and by department: a carrier rate or a margin is visible only to those who need it. Everything a skill does is logged."
           },
           {
-            pregunta: "How much does it cost to get started?",
-            respuesta: "The online assessment is free. To go further, the first step is the Radar: three to four hours with your leadership team and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+            pregunta: "How do we get started?",
+            respuesta: "With the free online assessment: you answer a few questions and see where your company stands and where to start. The next step is the Radar, three to four hours with your leadership team and a report with a two-year plan. From there, we implement in three-month waves. The Radar has a fixed price, and each wave is quoted with a fixed scope before it starts."
           }
         ]
       },
@@ -2998,7 +3005,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Three to four hours with the leadership team and a report with a two-year plan: which job to start with, which process makes sense and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+            texto: "Three to four hours with the leadership team and a report with a two-year plan: which job to start with, which process makes sense and what each wave delivers."
           },
           {
             titulo: "Wave 0",
@@ -3046,8 +3053,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "You define that at the start. Permissions are set by person and by department: a margin or a supplier's price is visible only to those who need it. Everything a skill does is logged."
           },
           {
-            pregunta: "How much does it cost to get started?",
-            respuesta: "The online assessment is free. To go further, the first step is the Radar: three to four hours with your leadership team and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+            pregunta: "How do we get started?",
+            respuesta: "With the free online assessment: you answer a few questions and see where your company stands and where to start. The next step is the Radar, three to four hours with your leadership team and a report with a two-year plan. From there, we implement in three-month waves. The Radar has a fixed price, and each wave is quoted with a fixed scope before it starts."
           }
         ]
       },
@@ -3430,7 +3437,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Three to four hours with the partners and a report with a two-year plan: which area to start with, which task makes sense and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+            texto: "Three to four hours with the partners and a report with a two-year plan: which area to start with, which task makes sense and what each wave delivers."
           },
           {
             titulo: "Wave 0",
@@ -3478,8 +3485,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "They keep learning on real cases. They have the partners' criteria and the reason behind each correction at hand, and partners spend their time teaching what isn't written down."
           },
           {
-            pregunta: "How much does it cost to get started?",
-            respuesta: "The online assessment is free. To go further, the first step is the Radar: three to four hours with the partners and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+            pregunta: "How do we get started?",
+            respuesta: "With the free online assessment: you answer a few questions and see where your company stands and where to start. The next step is the Radar, three to four hours with the partners and a report with a two-year plan. From there, we implement in three-month waves. The Radar has a fixed price, and each wave is quoted with a fixed scope before it starts."
           }
         ]
       },
@@ -3893,7 +3900,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Three to four hours with leadership and a report with a two-year plan: which task to start with, what data it needs and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+            texto: "Three to four hours with leadership and a report with a two-year plan: which task to start with, what data it needs and what each wave delivers."
           },
           {
             titulo: "Wave 0",
@@ -3941,8 +3948,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "Yes. You start with one product line or one group of customers, clean up those names and codes, and add the rest once that's working."
           },
           {
-            pregunta: "How much does it cost to get started?",
-            respuesta: "The online assessment is free. The first paid step is the Radar: three to four hours with leadership and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+            pregunta: "How do we get started?",
+            respuesta: "With the free online assessment: you answer a few questions and see where your company stands and where to start. The next step is the Radar, three to four hours with leadership and a report with a two-year plan. From there, we implement in three-month waves. The Radar has a fixed price, and each wave is quoted with a fixed scope before it starts."
           }
         ]
       },

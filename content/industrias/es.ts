@@ -17,6 +17,13 @@ export const industrias: ContenidoIndustrias = {
     datosTitulo: "Cómo se usa la IA en tu industria",
     fuente: "Fuente",
     nuevaPestana: "se abre en otra pestaña",
+    invitacion: {
+      titulo: "Mira dónde está tu empresa",
+      acento: "tu empresa",
+      texto:
+        "Responde unas preguntas y en unos minutos ves en qué punto está tu empresa con la IA y qué oportunidad conviene tomar primero. Después, si quieres, armamos gratis tu plan.",
+      oportunidades: "Oportunidades que evaluamos en tu rubro",
+    },
   },
   lista: [
     {
@@ -397,7 +404,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: qué procesos conviene tomar primero y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: qué procesos conviene tomar primero y qué deja cada ola."
           },
           {
             titulo: "Ola 0",
@@ -437,8 +444,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "Es justo el riesgo que el método reduce. Lo que sabe esa persona se escribe mientras está, con ejemplos de decisiones reales, y queda disponible para quien la reemplace. La skill sigue proponiendo con el mismo criterio."
           },
           {
-            pregunta: "¿Cuánto cuesta empezar?",
-            respuesta: "El primer paso es el Radar: tres o cuatro horas con la dirección y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+            pregunta: "¿Cómo se empieza?",
+            respuesta: "Con el diagnóstico en línea, que es gratis: respondes unas preguntas y ves en qué punto está tu empresa y por dónde conviene empezar. Para avanzar sigue el Radar, tres o cuatro horas con la dirección y un informe con el plan a dos años. Después se implementa por olas de tres meses. El Radar tiene precio fijo y cada ola se cotiza con alcance cerrado antes de empezar."
           },
           {
             pregunta: "¿Reemplaza al comprador o al equipo de calidad?",
@@ -797,7 +804,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: qué área y qué sede conviene tomar primero, y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: qué área y qué sede conviene tomar primero, y qué deja cada ola."
           },
           {
             titulo: "Ola 0",
@@ -845,8 +852,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "Conviene empezar por un área, una sede o un convenio. La Ola 0 dura tres meses y termina con un primer circuito funcionando. Con ese resultado a la vista se decide a qué sede llevarlo después."
           },
           {
-            pregunta: "¿Cuánto cuesta empezar?",
-            respuesta: "El diagnóstico en línea es gratis. El primer paso de trabajo es el Radar: tres o cuatro horas con la dirección y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+            pregunta: "¿Cómo se empieza?",
+            respuesta: "Con el diagnóstico en línea, que es gratis: respondes unas preguntas y ves en qué punto está tu empresa y por dónde conviene empezar. Para avanzar sigue el Radar, tres o cuatro horas con la dirección y un informe con el plan a dos años. Después se implementa por olas de tres meses. El Radar tiene precio fijo y cada ola se cotiza con alcance cerrado antes de empezar."
           }
         ]
       },
@@ -1237,7 +1244,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: qué familia de productos y qué proceso tomar primero, y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: qué familia de productos y qué proceso tomar primero, y qué deja cada ola."
           },
           {
             titulo: "Ola 0",
@@ -1285,8 +1292,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "Se empieza con lo que hay. Reconstruir unos pocos reclamos o cotizaciones muestra qué registros faltan y cuáles vale la pena mejorar. El criterio de las personas se puede escribir desde el primer día."
           },
           {
-            pregunta: "¿Cuánto cuesta empezar?",
-            respuesta: "El diagnóstico en línea es gratis. El primer paso de trabajo es el Radar: tres o cuatro horas con la dirección y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+            pregunta: "¿Cómo se empieza?",
+            respuesta: "Con el diagnóstico en línea, que es gratis: respondes unas preguntas y ves en qué punto está tu empresa y por dónde conviene empezar. Para avanzar sigue el Radar, tres o cuatro horas con la dirección y un informe con el plan a dos años. Después se implementa por olas de tres meses. El Radar tiene precio fijo y cada ola se cotiza con alcance cerrado antes de empezar."
           }
         ]
       },
@@ -1675,7 +1682,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: por qué ramo empezar, qué proceso conviene y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: por qué ramo empezar, qué proceso conviene y qué deja cada ola."
           },
           {
             titulo: "Ola 0",
@@ -1723,8 +1730,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "Es una herramienta para tu equipo. Prepara el trabajo, busca información y deja borradores para que una persona revise y envíe. Lo que se escribe con los analistas también mejora cualquier canal de atención que ya tengas."
           },
           {
-            pregunta: "¿Cuánto cuesta empezar?",
-            respuesta: "El diagnóstico en línea es gratis. Para avanzar, el primer paso es el Radar: tres o cuatro horas con la dirección y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+            pregunta: "¿Cómo se empieza?",
+            respuesta: "Con el diagnóstico en línea, que es gratis: respondes unas preguntas y ves en qué punto está tu empresa y por dónde conviene empezar. Para avanzar sigue el Radar, tres o cuatro horas con la dirección y un informe con el plan a dos años. Después se implementa por olas de tres meses. El Radar tiene precio fijo y cada ola se cotiza con alcance cerrado antes de empezar."
           }
         ]
       },
@@ -2112,7 +2119,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: por qué producto empezar, qué proceso conviene y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: por qué producto empezar, qué proceso conviene y qué deja cada ola."
           },
           {
             titulo: "Ola 0",
@@ -2160,8 +2167,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "Sí. Ahí suele convenir empezar por las solicitudes o por la cobranza, donde un equipo chico atiende a muchos asociados y cada persona conoce una parte de la historia."
           },
           {
-            pregunta: "¿Cuánto cuesta empezar?",
-            respuesta: "El diagnóstico en línea es gratis. Para avanzar, el primer paso es el Radar: tres o cuatro horas con la dirección y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+            pregunta: "¿Cómo se empieza?",
+            respuesta: "Con el diagnóstico en línea, que es gratis: respondes unas preguntas y ves en qué punto está tu empresa y por dónde conviene empezar. Para avanzar sigue el Radar, tres o cuatro horas con la dirección y un informe con el plan a dos años. Después se implementa por olas de tres meses. El Radar tiene precio fijo y cada ola se cotiza con alcance cerrado antes de empezar."
           }
         ]
       },
@@ -2553,7 +2560,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: por qué servicio empezar, qué proceso conviene y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: por qué servicio empezar, qué proceso conviene y qué deja cada ola."
           },
           {
             titulo: "Ola 0",
@@ -2601,8 +2608,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "Se empieza por definir quién puede ver cada dato. Los permisos son por persona y por área: una tarifa de proveedor o un margen quedan solo para quien los necesita. Lo que hace cada skill queda registrado."
           },
           {
-            pregunta: "¿Cuánto cuesta empezar?",
-            respuesta: "El diagnóstico en línea es gratis. Para avanzar, el primer paso es el Radar: tres o cuatro horas con la dirección y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+            pregunta: "¿Cómo se empieza?",
+            respuesta: "Con el diagnóstico en línea, que es gratis: respondes unas preguntas y ves en qué punto está tu empresa y por dónde conviene empezar. Para avanzar sigue el Radar, tres o cuatro horas con la dirección y un informe con el plan a dos años. Después se implementa por olas de tres meses. El Radar tiene precio fijo y cada ola se cotiza con alcance cerrado antes de empezar."
           }
         ]
       },
@@ -2998,7 +3005,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Tres o cuatro horas con la gerencia y un informe con un plan a dos años: con qué obra empezar, qué proceso conviene y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+            texto: "Tres o cuatro horas con la gerencia y un informe con un plan a dos años: con qué obra empezar, qué proceso conviene y qué deja cada ola."
           },
           {
             titulo: "Ola 0",
@@ -3046,8 +3053,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "Se define al empezar. Los permisos son por persona y por área: un margen o el precio de un proveedor quedan solo para quien los necesita. Lo que hace cada skill queda registrado."
           },
           {
-            pregunta: "¿Cuánto cuesta empezar?",
-            respuesta: "El diagnóstico en línea es gratis. Para avanzar, el primer paso es el Radar: tres o cuatro horas con la gerencia y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+            pregunta: "¿Cómo se empieza?",
+            respuesta: "Con el diagnóstico en línea, que es gratis: respondes unas preguntas y ves en qué punto está tu empresa y por dónde conviene empezar. Para avanzar sigue el Radar, tres o cuatro horas con la gerencia y un informe con el plan a dos años. Después se implementa por olas de tres meses. El Radar tiene precio fijo y cada ola se cotiza con alcance cerrado antes de empezar."
           }
         ]
       },
@@ -3430,7 +3437,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Tres o cuatro horas con los socios y un informe con un plan a dos años: con qué área empezar, qué tarea conviene y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+            texto: "Tres o cuatro horas con los socios y un informe con un plan a dos años: con qué área empezar, qué tarea conviene y qué deja cada ola."
           },
           {
             titulo: "Ola 0",
@@ -3478,8 +3485,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "Siguen aprendiendo con casos reales. Tienen a mano el criterio de los socios y el porqué de cada corrección, y el socio dedica su tiempo a enseñar lo que no está escrito."
           },
           {
-            pregunta: "¿Cuánto cuesta empezar?",
-            respuesta: "El diagnóstico en línea es gratis. Para avanzar, el primer paso es el Radar: tres o cuatro horas con los socios y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+            pregunta: "¿Cómo se empieza?",
+            respuesta: "Con el diagnóstico en línea, que es gratis: respondes unas preguntas y ves en qué punto está tu empresa y por dónde conviene empezar. Para avanzar sigue el Radar, tres o cuatro horas con los socios y un informe con el plan a dos años. Después se implementa por olas de tres meses. El Radar tiene precio fijo y cada ola se cotiza con alcance cerrado antes de empezar."
           }
         ]
       },
@@ -3893,7 +3900,7 @@ export const industrias: ContenidoIndustrias = {
         fases: [
           {
             titulo: "Radar",
-            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: qué tarea conviene primero, qué datos hacen falta y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: qué tarea conviene primero, qué datos hacen falta y qué deja cada ola."
           },
           {
             titulo: "Ola 0",
@@ -3941,8 +3948,8 @@ export const industrias: ContenidoIndustrias = {
             respuesta: "Sí. Se empieza por una línea o por un grupo de clientes, se ordenan esos nombres y códigos, y se suma el resto cuando eso ya funciona."
           },
           {
-            pregunta: "¿Cuánto cuesta empezar?",
-            respuesta: "El diagnóstico en línea es gratis. El primer paso pago es el Radar: tres o cuatro horas con la dirección y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+            pregunta: "¿Cómo se empieza?",
+            respuesta: "Con el diagnóstico en línea, que es gratis: respondes unas preguntas y ves en qué punto está tu empresa y por dónde conviene empezar. Para avanzar sigue el Radar, tres o cuatro horas con la dirección y un informe con el plan a dos años. Después se implementa por olas de tres meses. El Radar tiene precio fijo y cada ola se cotiza con alcance cerrado antes de empezar."
           }
         ]
       },
