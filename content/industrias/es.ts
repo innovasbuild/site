@@ -3415,6 +3415,466 @@ export const industrias: ContenidoIndustrias = {
         titulo: "Empieza por el diagnóstico de tu estudio",
         texto: "Responde unas preguntas sobre cómo trabaja tu equipo con los documentos, los clientes y las propuestas, y mira por dónde empezar con IA. Después, si quieres, armamos gratis tu plan. Si prefieres conversarlo, agenda una reunión."
       }
+    },
+    {
+      clave: "distribucion-mayorista",
+      blog: "distribucion-mayorista",
+      nombre: "Distribución mayorista",
+      resumen: "Distribuidoras y mayoristas: el criterio para tomar pedidos, cuidar clientes, cobrar y armar el reparto, escrito y al alcance de todo el equipo.",
+      meta: {
+        titulo: "IA para distribuidoras y mayoristas | INNOV.AS",
+        descripcion: "IA para distribuidoras y mayoristas: pedidos, clientes que compran menos, cobranzas, stock y reparto, preparados con el criterio de tu equipo para revisar."
+      },
+      h1: "IA para distribuidoras y mayoristas",
+      respuesta: "Una distribuidora atiende a muchos clientes que compran poco y seguido. El resultado depende de detalles que conoce la gente con más años: cómo pide cada uno, a quién esperar con un pago, qué entrega va primero. INNOV.AS conversa con ventas, depósito, compras y cobranzas, escribe ese criterio y lo carga en Central IA. Desde ahí, las skills arman pedidos, avisan qué cliente compra menos y preparan el reparto. El precio, el crédito y la salida de cada camión los decide una persona.",
+      datos: [
+        {
+          texto: "En Brasil, el 16,6% de las empresas de comercio mayorista con diez o más personas ocupadas usaba IA en 2025. En el total de las empresas de ese tamaño fue el 17,5%. La pregunta se hizo solo a las que tienen especialistas o área de tecnología, y el porcentaje se calcula sobre todas.",
+          fuente: "OCDE, Acceso y uso de TIC en las empresas, con datos de Cetic.br",
+          url: "https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&df%5Bid%5D=DSD_ICT_B%40DF_BUSINESSES&df%5Bag%5D=OECD.STI.DEP&dq=BRA.A.G14_B.PT_ENT.G46%2B_T.S_GE10&pd=2025%2C2025&to%5BTIME_PERIOD%5D=false",
+          anio: 2025,
+          region: "Brasil",
+          grafico: {
+            tipo: "barras",
+            titulo: "Empresas de Brasil con diez o más personas ocupadas que usan IA",
+            items: [
+              {
+                etiqueta: "Comercio mayorista",
+                valor: 16.6
+              },
+              {
+                etiqueta: "Total de las empresas",
+                valor: 17.5
+              }
+            ]
+          }
+        },
+        {
+          texto: "En una encuesta a empresas distribuidoras, hecha por una publicación de la asociación de mayoristas de Estados Unidos, el 25% informa pilotos o usos de IA en atención al cliente, el 24% en precios y márgenes, el 22% en stock y demanda, el 19% en ventas y el 13% en logística y entregas. Hubo 426 respuestas, y entre 349 y 412 según el área. La patrocinaron empresas de tecnología, y el informe no detalla de qué países son las respuestas.",
+          fuente: "MDM y NAW, En qué áreas invierten en IA más de 400 distribuidoras (en inglés)",
+          url: "https://www.descartes.com/sites/default/files/media/documents/2026-05/MDM-NAW-Research-Paper-In-Pursuit-of-Value-Where-400-Distributors-are-Investing-in-AI-Today-April-2026.pdf",
+          anio: 2026,
+          region: "Estados Unidos",
+          grafico: {
+            tipo: "barras",
+            titulo: "Distribuidoras encuestadas que informan pilotos o usos de IA, por área",
+            items: [
+              {
+                etiqueta: "Atención al cliente",
+                valor: 25
+              },
+              {
+                etiqueta: "Precios y márgenes",
+                valor: 24
+              },
+              {
+                etiqueta: "Stock y demanda",
+                valor: 22
+              },
+              {
+                etiqueta: "Ventas",
+                valor: 19
+              },
+              {
+                etiqueta: "Logística y entregas",
+                valor: 13
+              }
+            ]
+          }
+        },
+        {
+          texto: "En España, el 37,8% de las empresas de comercio mayorista con diez o más empleados y conexión a internet usaba IA en el primer trimestre de 2026. En el total de las empresas de ese tamaño con conexión a internet fue el 33,6%.",
+          fuente: "INE, Encuesta sobre el uso de TIC y del comercio electrónico en las empresas",
+          url: "https://www.ine.es/jaxi/Tabla.htm?L=0&tpx=83040",
+          anio: 2026,
+          region: "España",
+          grafico: {
+            tipo: "barras",
+            titulo: "Empresas de España con diez o más empleados y conexión a internet que usan IA",
+            items: [
+              {
+                etiqueta: "Comercio mayorista",
+                valor: 37.8
+              },
+              {
+                etiqueta: "Total de las empresas",
+                valor: 33.6
+              }
+            ]
+          }
+        }
+      ],
+      dolores: {
+        titulo: "Dónde se va el tiempo en una distribuidora",
+        items: [
+          {
+            titulo: "El pedido se escribe dos veces",
+            texto: "El cliente lo manda en un audio y alguien lo vuelve a cargar en el sistema. Si dice lo de siempre, hay que encontrar a quien sepa qué es lo de siempre."
+          },
+          {
+            titulo: "El cliente deja de comprar y nadie lo nota",
+            texto: "El total del mes cierra bien. Adentro hay un comercio que pidió la mitad y otro que ya le compra a la competencia."
+          },
+          {
+            titulo: "El informe para la marca sale a último momento",
+            texto: "Cada una lo quiere con su formato. Se llega a la reunión con la planilla recién terminada y sin tiempo de leerla."
+          },
+          {
+            titulo: "El reparto está en la cabeza de una persona",
+            texto: "Sabe quién recibe temprano, dónde no entra el camión y qué se carga último. El día que falta, las entregas vuelven."
+          },
+          {
+            titulo: "Se le cobra a quien uno se acuerda",
+            texto: "Hay cientos de cuentas chicas con saldo. A quién esperar y a quién no depende de con quién se hable."
+          },
+          {
+            titulo: "El producto quieto aparece cuando está por vencer",
+            texto: "Todos miran lo que falta. Lo que sobra espera en un estante hasta el próximo recuento."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Qué procesos de una distribuidora se pueden automatizar con IA",
+        bajada: "El sistema de gestión guarda los datos. Alrededor queda el trabajo de leer mensajes, comparar listas, avisar y preguntar. Las skills preparan esa parte con las reglas de tu empresa.",
+        areas: [
+          {
+            nombre: "Toma de pedidos",
+            tareas: [
+              "Mensajes, audios y fotos convertidos en un pedido",
+              "Productos con el nombre que usa cada cliente",
+              "Faltantes y reemplazos posibles",
+              "Cantidades fuera de lo habitual"
+            ],
+            skill: "El pedido llega armado, con las dudas marcadas y la pregunta al cliente ya redactada. Quien toma pedidos lo confirma antes de cargarlo."
+          },
+          {
+            nombre: "Ventas y clientes",
+            tareas: [
+              "Clientes que bajan su ritmo de compra",
+              "Líneas que un cliente dejó de llevar",
+              "Resumen antes de cada visita",
+              "Motivos de las bajas, anotados por el vendedor"
+            ],
+            skill: "Cada vendedor empieza la semana con una lista corta y un motivo por cliente. A quién visitar y qué ofrecer lo decide él, dentro de lo que fijó la gerencia."
+          },
+          {
+            nombre: "Compras y marcas",
+            tareas: [
+              "Informe de ventas con el formato de cada marca",
+              "Productos que se frenan",
+              "Vencimientos próximos y condiciones de devolución",
+              "Temas para la próxima negociación"
+            ],
+            skill: "La skill ordena los números y señala lo que no cierra. Compras controla, elige qué compartir y decide qué se vuelve a pedir."
+          },
+          {
+            nombre: "Depósito y reparto",
+            tareas: [
+              "Pedidos agrupados por zona y por vehículo",
+              "Horarios y condiciones de cada cliente",
+              "Entregas que ya fallaron antes",
+              "Cambios cuando un camión no sale"
+            ],
+            skill: "La propuesta de reparto aplica las reglas que escribió quien lo arma hoy. Esa persona la ajusta y da la salida."
+          },
+          {
+            nombre: "Cobranzas y administración",
+            tareas: [
+              "Cuentas ordenadas por prioridad",
+              "Promesas de pago sin cumplir",
+              "Reclamos que frenan un cobro",
+              "Mensajes con el tono que pide cada cliente"
+            ],
+            skill: "Cobranzas abre el día con la lista y los mensajes preparados. Dar más plazo o frenar una entrega es una decisión de la persona autorizada."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills en marcha",
+        titulo: "Lo que sabe tu gente con más años, en cada pedido y en cada reparto",
+        rotulo: "Ejemplo ilustrativo · datos inventados",
+        nota: "Y quien tiene permiso puede preguntarle a Central IA qué se acordó con un cliente o con una marca.",
+        rotulos: {
+          enMarcha: "En marcha",
+          listo: "Listo",
+          antes: "Antes",
+          ahora: "Ahora"
+        },
+        skills: [
+          {
+            pestana: "Pedidos",
+            nombre: "Pedido desde un audio",
+            disparador: "Cuando un cliente manda un mensaje",
+            pasos: [
+              "Escucha el audio",
+              "Reconoce los productos",
+              "Revisa el stock",
+              "Arma el pedido"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Cliente",
+                    "Almacén de la esquina"
+                  ],
+                  [
+                    "Pedido",
+                    "6 productos, 14 cajas"
+                  ],
+                  [
+                    "A confirmar",
+                    "Agua de 2 litros sin stock"
+                  ]
+                ]
+              },
+              {
+                texto: "Hola, ya tenemos tu pedido para mañana. No queda agua de 2 litros. Te podemos mandar la de 1,5 litros, como la última vez. Avísanos si te sirve."
+              },
+              {
+                acciones: {
+                  si: "Enviar pregunta",
+                  no: "Editar",
+                  hecho: "Pregunta enviada",
+                  descartado: "En edición"
+                }
+              },
+              {
+                fuente: "Lista de reemplazos aprobada por ventas"
+              }
+            ],
+            antes: "12 minutos por pedido",
+            ahora: "2 minutos de revisión"
+          },
+          {
+            pestana: "Clientes",
+            nombre: "Clientes que compran menos",
+            disparador: "Cada lunes a las 7:30",
+            pasos: [
+              "Compara con el ritmo de cada cliente",
+              "Descarta lo estacional",
+              "Busca el motivo",
+              "Arma la lista por vendedor"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Autoservicio Norte",
+                    "Sin pedidos hace 3 semanas"
+                  ],
+                  [
+                    "Kiosco Plaza",
+                    "Dejó de llevar galletas"
+                  ],
+                  [
+                    "Bar del Puerto",
+                    "Reclamo sin respuesta"
+                  ]
+                ]
+              },
+              {
+                texto: "Conviene empezar por Bar del Puerto: la compra bajó después de un reclamo por dos cajas rotas que sigue abierto."
+              },
+              {
+                acciones: {
+                  si: "Pasar al vendedor",
+                  no: "Revisar",
+                  hecho: "Con el vendedor",
+                  descartado: "En revisión"
+                }
+              }
+            ],
+            antes: "A fin de mes, si alguien miraba",
+            ahora: "Todos los lunes"
+          },
+          {
+            pestana: "Reparto",
+            nombre: "Reparto de mañana",
+            disparador: "Cada día a las 17:00, con los pedidos cerrados",
+            pasos: [
+              "Toma los pedidos confirmados",
+              "Aplica horarios y condiciones",
+              "Reparte la carga",
+              "Señala lo que no entra"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "Camión 1, carga ocupada",
+                    valor: 92
+                  },
+                  {
+                    etiqueta: "Camión 2, carga ocupada",
+                    valor: 78
+                  }
+                ]
+              },
+              {
+                filas: [
+                  [
+                    "Recibe antes de las 9:00",
+                    "Panadería Sol, va primera"
+                  ],
+                  [
+                    "No entra",
+                    "1 pedido sin urgencia"
+                  ]
+                ]
+              },
+              {
+                acciones: {
+                  si: "Pasar a depósito",
+                  no: "Ajustar",
+                  hecho: "En depósito",
+                  descartado: "En ajuste"
+                }
+              }
+            ],
+            antes: "2 horas por tarde",
+            ahora: "25 minutos de revisión"
+          },
+          {
+            pestana: "Cobranzas",
+            nombre: "Cobranzas del día",
+            disparador: "Cada día a las 8:00",
+            pasos: [
+              "Reúne saldos y promesas",
+              "Revisa los reclamos",
+              "Ordena por prioridad",
+              "Prepara los mensajes"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Para escribir",
+                    "18 cuentas"
+                  ],
+                  [
+                    "Para llamar",
+                    "4 cuentas"
+                  ],
+                  [
+                    "En espera",
+                    "2, con un reclamo abierto"
+                  ]
+                ]
+              },
+              {
+                texto: "Hola, te escribimos por la factura que venció el martes. Si ya hiciste el pago, mándanos el comprobante y lo registramos hoy."
+              },
+              {
+                acciones: {
+                  si: "Enviar mensajes",
+                  no: "Editar",
+                  hecho: "Mensajes enviados",
+                  descartado: "En edición"
+                }
+              }
+            ],
+            antes: "Media mañana para armar la lista",
+            ahora: "15 minutos de revisión"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisiones que hoy dependen de quién esté",
+        bajada: "El sistema muestra el saldo, el stock y el pedido. Qué hacer con eso lo sabe la gente, y cada uno lo resuelve a su manera hasta que se escribe.",
+        rotuloHoy: "Hoy",
+        rotuloCon: "Con Central IA",
+        items: [
+          {
+            titulo: "Con qué reemplazar un faltante",
+            hoy: "Se manda algo parecido y a veces vuelve.",
+            con: "Está escrito qué acepta cada cliente y cuándo hay que preguntarle antes."
+          },
+          {
+            titulo: "A qué cliente visitar primero",
+            hoy: "Se sigue el recorrido de siempre.",
+            con: "El vendedor ve quién cambió su forma de comprar y por qué podría ser, y arma su recorrido."
+          },
+          {
+            titulo: "Cuándo se le entrega a quien debe",
+            hoy: "Ventas dice que sí y cobranzas dice que no.",
+            con: "Las dos áreas ven la misma regla y la misma cuenta. La excepción la aprueba quien corresponde y queda anotada."
+          },
+          {
+            titulo: "Qué pedido puede esperar a mañana",
+            hoy: "Lo resuelve quien carga el camión.",
+            con: "La propuesta ya distingue lo urgente de lo que puede esperar, con el motivo a la vista."
+          },
+          {
+            titulo: "Cuándo dejar de comprar un producto",
+            hoy: "Se vuelve a pedir porque siempre se pidió.",
+            con: "Compras ve el movimiento, los clientes que lo llevan y lo que acepta la marca antes de decidir."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "Cómo se implementa en una distribuidora",
+        texto: "Empezamos por una zona, una línea de productos o un grupo de clientes, con las personas que los atienden todos los días. Las conversaciones son cortas y sobre casos reales: un pedido confuso, una entrega que volvió, una cuenta difícil. Cada área aprueba sus reglas antes de usarlas. Tus clientes siguen pidiendo como hoy, y el sistema de gestión sigue siendo el mismo.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Tres o cuatro horas con la dirección y un informe con un plan a dos años: qué tarea conviene primero, qué datos hacen falta y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+          },
+          {
+            titulo: "Ola 0",
+            texto: "Tres meses. El brain con el criterio de un área, los permisos de cada puesto y una primera skill en uso, por ejemplo el armado de pedidos."
+          },
+          {
+            titulo: "Ola 1",
+            texto: "Tres meses más para sumar ventas y cobranzas: clientes que compran menos, prioridades y mensajes."
+          },
+          {
+            titulo: "Ola 2",
+            texto: "Tres meses más para el reparto, el stock y los informes para las marcas."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Preguntas frecuentes",
+        items: [
+          {
+            pregunta: "¿Mis clientes tienen que cambiar la forma de pedir?",
+            respuesta: "No. Pueden seguir con mensajes, llamadas o con su vendedor. Lo que cambia es lo que pasa después: el pedido llega armado para que tu equipo lo revise. En el Radar se define por qué canal empezar."
+          },
+          {
+            pregunta: "¿Qué pasa si interpreta mal un pedido?",
+            respuesta: "Puede pasar, y por eso una persona confirma antes de cargarlo. Lo dudoso aparece marcado, y cada corrección sirve para mejorar la lista de nombres y reemplazos."
+          },
+          {
+            pregunta: "¿Hay que cambiar el sistema de gestión?",
+            respuesta: "Se sigue usando el mismo. Central IA trabaja con esa información y con los mensajes, las planillas y los documentos del equipo. En el Radar se revisa qué conectar primero."
+          },
+          {
+            pregunta: "¿Reemplaza a los vendedores?",
+            respuesta: "El vendedor conoce al cliente, lo visita y negocia. Central IA le prepara la información y le saca trabajo de carga, para que llegue a cada visita sabiendo qué cambió."
+          },
+          {
+            pregunta: "¿Quién decide los precios y el crédito?",
+            respuesta: "Las personas que los deciden hoy. La skill muestra la regla y los datos, y una excepción necesita la aprobación de quien esté autorizado."
+          },
+          {
+            pregunta: "¿Las marcas pueden ver los datos de mis clientes?",
+            respuesta: "Solo lo que decidas compartir. Se escribe qué recibe cada marca y qué queda en la empresa, y una persona aprueba cada envío."
+          },
+          {
+            pregunta: "¿Sirve si vendemos miles de productos?",
+            respuesta: "Sí. Se empieza por una línea o por un grupo de clientes, se ordenan esos nombres y códigos, y se suma el resto cuando eso ya funciona."
+          },
+          {
+            pregunta: "¿Cuánto cuesta empezar?",
+            respuesta: "El diagnóstico en línea es gratis. El primer paso pago es el Radar: tres o cuatro horas con la dirección y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Empieza por el diagnóstico de tu distribuidora",
+        texto: "Responde unas preguntas sobre cómo trabaja tu equipo con los pedidos, los clientes y el reparto, y mira por dónde empezar con IA. Después, si quieres, armamos gratis tu plan. Si prefieres conversarlo, agenda una reunión."
+      }
     }
   ],
 }

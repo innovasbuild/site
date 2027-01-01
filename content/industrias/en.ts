@@ -3415,6 +3415,466 @@ export const industrias: ContenidoIndustrias = {
         titulo: "Start with an AI assessment of your firm",
         texto: "Answer a few questions about how your team handles documents, clients and proposals, and see where to start with AI. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
       }
+    },
+    {
+      clave: "distribucion-mayorista",
+      blog: "distribucion-mayorista",
+      nombre: "Wholesale distribution",
+      resumen: "Distributors and wholesalers: the judgment behind taking orders, keeping customers, collecting and planning deliveries, written down for the whole team.",
+      meta: {
+        titulo: "AI for wholesale distributors | INNOV.AS",
+        descripcion: "AI for wholesale distributors: orders, customers who are buying less, collections, inventory and deliveries, prepared with your team's judgment for review."
+      },
+      h1: "AI for wholesale distributors",
+      respuesta: "A distributor serves many customers who buy a little at a time, and often. Results hinge on details your most experienced people know: how each customer orders, who deserves patience on a payment, which delivery goes first. INNOV.AS talks with sales, the warehouse, purchasing and collections, writes that judgment down and loads it into AI Central. From there, skills build orders, point out which customers are buying less and prepare the delivery plan. A person decides on price, on credit and on when each truck leaves.",
+      datos: [
+        {
+          texto: "In Brazil, 16.6% of wholesale companies with ten or more people employed used AI in 2025. Across all companies of that size, it was 17.5%. Only companies with IT specialists or an IT department were asked, and the percentage is calculated over all companies.",
+          fuente: "OECD, ICT access and usage by businesses, with data from Cetic.br",
+          url: "https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&df%5Bid%5D=DSD_ICT_B%40DF_BUSINESSES&df%5Bag%5D=OECD.STI.DEP&dq=BRA.A.G14_B.PT_ENT.G46%2B_T.S_GE10&pd=2025%2C2025&to%5BTIME_PERIOD%5D=false",
+          anio: 2025,
+          region: "Brazil",
+          grafico: {
+            tipo: "barras",
+            titulo: "Companies in Brazil with ten or more people employed that use AI",
+            items: [
+              {
+                etiqueta: "Wholesale trade",
+                valor: 16.6
+              },
+              {
+                etiqueta: "All companies",
+                valor: 17.5
+              }
+            ]
+          }
+        },
+        {
+          texto: "In a survey of distributors, run by a publication of the U.S. wholesalers' association, 25% report AI pilots or use in customer service, 24% in pricing and margins, 22% in inventory and demand, 19% in sales and 13% in logistics and delivery. There were 426 responses, and between 349 and 412 depending on the area. Technology companies sponsored it, and the report doesn't say which countries the responses came from.",
+          fuente: "MDM and NAW, In Pursuit of Value: Where 400+ Distributors Are Investing in AI Today",
+          url: "https://www.descartes.com/sites/default/files/media/documents/2026-05/MDM-NAW-Research-Paper-In-Pursuit-of-Value-Where-400-Distributors-are-Investing-in-AI-Today-April-2026.pdf",
+          anio: 2026,
+          region: "United States",
+          grafico: {
+            tipo: "barras",
+            titulo: "Distributors surveyed that report AI pilots or use, by area",
+            items: [
+              {
+                etiqueta: "Customer service",
+                valor: 25
+              },
+              {
+                etiqueta: "Pricing and margins",
+                valor: 24
+              },
+              {
+                etiqueta: "Inventory and demand",
+                valor: 22
+              },
+              {
+                etiqueta: "Sales",
+                valor: 19
+              },
+              {
+                etiqueta: "Logistics and delivery",
+                valor: 13
+              }
+            ]
+          }
+        },
+        {
+          texto: "In Spain, 37.8% of wholesale companies with ten or more employees and an internet connection used AI in the first quarter of 2026. Across all companies of that size with an internet connection, it was 33.6%.",
+          fuente: "INE (Spain's statistics office), Survey on ICT use and e-commerce in companies",
+          url: "https://www.ine.es/jaxi/Tabla.htm?L=0&tpx=83040",
+          anio: 2026,
+          region: "Spain",
+          grafico: {
+            tipo: "barras",
+            titulo: "Companies in Spain with ten or more employees and an internet connection that use AI",
+            items: [
+              {
+                etiqueta: "Wholesale trade",
+                valor: 37.8
+              },
+              {
+                etiqueta: "All companies",
+                valor: 33.6
+              }
+            ]
+          }
+        }
+      ],
+      dolores: {
+        titulo: "Where the time goes at a distributor",
+        items: [
+          {
+            titulo: "Every order gets written twice",
+            texto: "The customer sends a voice note and someone types it into the system. If it says the usual, you have to find the person who knows what the usual is."
+          },
+          {
+            titulo: "A customer stops buying and nobody notices",
+            texto: "The month's total looks fine. Inside it, one store ordered half as much and another already buys from a competitor."
+          },
+          {
+            titulo: "The supplier report goes out at the last minute",
+            texto: "Each supplier wants its own format. You walk into the meeting with a spreadsheet that was just finished and no time to read it."
+          },
+          {
+            titulo: "The delivery plan lives in one person's head",
+            texto: "They know who receives early, where the truck can't get in and what gets loaded last. The day they're out, orders come back."
+          },
+          {
+            titulo: "You collect from whoever comes to mind",
+            texto: "Hundreds of small accounts carry a balance. Who gets more time and who doesn't depends on whom you ask."
+          },
+          {
+            titulo: "Slow stock turns up when it's about to expire",
+            texto: "Everyone watches what's missing. What you have too much of waits on a shelf until the next count."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Which processes at a distributor can be automated with AI",
+        bajada: "Your ERP holds the data. Around it there's the work of reading messages, comparing lists, letting people know and asking questions. Skills prepare that part, following your company's rules.",
+        areas: [
+          {
+            nombre: "Order taking",
+            tareas: [
+              "Messages, voice notes and photos turned into an order",
+              "Products under the name each customer uses",
+              "Stockouts and possible substitutes",
+              "Quantities that look unusual"
+            ],
+            skill: "The order arrives built, with doubts flagged and the question to the customer already drafted. Your order desk confirms it before it goes in."
+          },
+          {
+            nombre: "Sales and customers",
+            tareas: [
+              "Customers whose orders are slowing down",
+              "Product lines a customer has dropped",
+              "A brief before every visit",
+              "Reasons for each drop, recorded by the rep"
+            ],
+            skill: "Each rep starts the week with a short list and a reason for every customer on it. They decide whom to visit and what to offer, within the limits leadership has set."
+          },
+          {
+            nombre: "Purchasing and suppliers",
+            tareas: [
+              "Sales reports in each supplier's format",
+              "Products that are slowing down",
+              "Upcoming expiration dates and return terms",
+              "Topics for the next negotiation"
+            ],
+            skill: "The skill organizes the numbers and flags what doesn't add up. Purchasing checks them, chooses what to share and decides what to reorder."
+          },
+          {
+            nombre: "Warehouse and delivery",
+            tareas: [
+              "Orders grouped by zone and by vehicle",
+              "Each customer's delivery windows and conditions",
+              "Drops that have failed before",
+              "Changes when a truck can't go out"
+            ],
+            skill: "The suggested plan applies the rules written down by the person who plans deliveries today. That person adjusts it and releases it."
+          },
+          {
+            nombre: "Collections and back office",
+            tareas: [
+              "Accounts ranked by priority",
+              "Payment promises that weren't kept",
+              "Disputes that are holding up a payment",
+              "Messages in the tone each customer calls for"
+            ],
+            skill: "Collections opens the day with the list and the messages ready. Giving more time or holding a delivery is up to the person authorized to decide."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills at work",
+        titulo: "What your most experienced people know, in every order and every delivery",
+        rotulo: "Illustrative example · made-up data",
+        nota: "And anyone with permission can ask AI Central what was agreed with a customer or a supplier.",
+        rotulos: {
+          enMarcha: "Running",
+          listo: "Done",
+          antes: "Before",
+          ahora: "Now"
+        },
+        skills: [
+          {
+            pestana: "Orders",
+            nombre: "Order from a voice note",
+            disparador: "When a customer sends a message",
+            pasos: [
+              "Listens to the voice note",
+              "Recognizes the products",
+              "Checks stock",
+              "Builds the order"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Customer",
+                    "Corner Grocery"
+                  ],
+                  [
+                    "Order",
+                    "6 products, 14 cases"
+                  ],
+                  [
+                    "To confirm",
+                    "2-liter water out of stock"
+                  ]
+                ]
+              },
+              {
+                texto: "Hi, we have your order for tomorrow. We're out of 2-liter water. We can send the 1.5-liter bottles, like last time. Let us know if that works."
+              },
+              {
+                acciones: {
+                  si: "Send question",
+                  no: "Edit",
+                  hecho: "Question sent",
+                  descartado: "Being edited"
+                }
+              },
+              {
+                fuente: "Substitution list approved by sales"
+              }
+            ],
+            antes: "12 minutes per order",
+            ahora: "2 minutes of review"
+          },
+          {
+            pestana: "Customers",
+            nombre: "Customers who are buying less",
+            disparador: "Every Monday at 7:30 am",
+            pasos: [
+              "Compares with each customer's pattern",
+              "Rules out seasonal dips",
+              "Looks for the reason",
+              "Builds a list for each rep"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Northside Market",
+                    "No orders for 3 weeks"
+                  ],
+                  [
+                    "Plaza Newsstand",
+                    "Stopped buying cookies"
+                  ],
+                  [
+                    "Harbor Bar",
+                    "Unanswered complaint"
+                  ]
+                ]
+              },
+              {
+                texto: "Start with Harbor Bar: orders dropped after a complaint about two broken cases, and it's still open."
+              },
+              {
+                acciones: {
+                  si: "Send to rep",
+                  no: "Review",
+                  hecho: "With the rep",
+                  descartado: "Held for review"
+                }
+              }
+            ],
+            antes: "At month end, if anyone looked",
+            ahora: "Every Monday"
+          },
+          {
+            pestana: "Deliveries",
+            nombre: "Tomorrow's deliveries",
+            disparador: "Every day at 5:00 pm, once orders close",
+            pasos: [
+              "Takes the confirmed orders",
+              "Applies windows and conditions",
+              "Splits the load",
+              "Flags what doesn't fit"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "Truck 1, capacity used",
+                    valor: 92
+                  },
+                  {
+                    etiqueta: "Truck 2, capacity used",
+                    valor: 78
+                  }
+                ]
+              },
+              {
+                filas: [
+                  [
+                    "Receives before 9:00 am",
+                    "Sun Bakery, goes first"
+                  ],
+                  [
+                    "Doesn't fit",
+                    "1 order, not urgent"
+                  ]
+                ]
+              },
+              {
+                acciones: {
+                  si: "Send to warehouse",
+                  no: "Adjust",
+                  hecho: "With the warehouse",
+                  descartado: "Being adjusted"
+                }
+              }
+            ],
+            antes: "2 hours every afternoon",
+            ahora: "25 minutes of review"
+          },
+          {
+            pestana: "Collections",
+            nombre: "Today's collections",
+            disparador: "Every day at 8:00 am",
+            pasos: [
+              "Gathers balances and promises",
+              "Checks for disputes",
+              "Ranks by priority",
+              "Drafts the messages"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "To message",
+                    "18 accounts"
+                  ],
+                  [
+                    "To call",
+                    "4 accounts"
+                  ],
+                  [
+                    "On hold",
+                    "2, with an open dispute"
+                  ]
+                ]
+              },
+              {
+                texto: "Hi, we're writing about the invoice that was due Tuesday. If you've already paid, send us the receipt and we'll record it today."
+              },
+              {
+                acciones: {
+                  si: "Send messages",
+                  no: "Edit",
+                  hecho: "Messages sent",
+                  descartado: "Being edited"
+                }
+              }
+            ],
+            antes: "Half a morning to build the list",
+            ahora: "15 minutes of review"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisions that depend on who's in today",
+        bajada: "The system shows the balance, the stock and the order. People know what to do about them, and everyone handles it their own way until it's written down.",
+        rotuloHoy: "Today",
+        rotuloCon: "With AI Central",
+        items: [
+          {
+            titulo: "What to substitute for a missing product",
+            hoy: "Something similar goes out, and sometimes it comes back.",
+            con: "It's written down what each customer accepts and when to ask them first."
+          },
+          {
+            titulo: "Which customer to visit first",
+            hoy: "Reps follow the usual route.",
+            con: "The rep sees who has changed how they buy and what might be behind it, then plans the route."
+          },
+          {
+            titulo: "When to deliver to a customer who owes you",
+            hoy: "Sales says yes and collections says no.",
+            con: "Both teams see the same rule and the same account. The right person approves any exception, and it's recorded."
+          },
+          {
+            titulo: "Which order can wait until tomorrow",
+            hoy: "Whoever loads the truck settles it.",
+            con: "The plan already separates what's urgent from what can wait, with the reason in view."
+          },
+          {
+            titulo: "When to stop buying a product",
+            hoy: "It gets reordered because it always has been.",
+            con: "Purchasing sees how it's moving, who buys it and what the supplier accepts before deciding."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "How it is implemented at a distributor",
+        texto: "We start with one territory, one product line or one group of customers, and the people who handle them every day. Conversations are short and based on real cases: a confusing order, a delivery that came back, a difficult account. Each team approves its rules before they're used. Your customers keep ordering the way they do today, and your ERP stays the same.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Three to four hours with leadership and a report with a two-year plan: which task to start with, what data it needs and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+          },
+          {
+            titulo: "Wave 0",
+            texto: "Three months. The brain with one team's judgment, permissions for each role and a first skill in use, such as building orders."
+          },
+          {
+            titulo: "Wave 1",
+            texto: "Three more months to add sales and collections: customers who are buying less, priorities and messages."
+          },
+          {
+            titulo: "Wave 2",
+            texto: "Three more months for deliveries, inventory and supplier reports."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Frequently asked questions",
+        items: [
+          {
+            pregunta: "Do my customers have to change how they order?",
+            respuesta: "No. They can keep using messages, phone calls or their sales rep. What changes is what happens next: the order arrives built for your team to review. The Radar defines which channel to start with."
+          },
+          {
+            pregunta: "What if it misreads an order?",
+            respuesta: "It can happen, which is why a person confirms before the order goes in. Anything unclear is flagged, and every correction helps improve the list of names and substitutes."
+          },
+          {
+            pregunta: "Do we have to replace our ERP?",
+            respuesta: "You keep using the same one. AI Central works with that information and with the team's messages, spreadsheets and documents. The Radar looks at what to connect first."
+          },
+          {
+            pregunta: "Does it replace our sales reps?",
+            respuesta: "Your reps know the customers, visit them and negotiate. AI Central prepares the information and takes data entry off their plate, so they walk into each visit knowing what has changed."
+          },
+          {
+            pregunta: "Who decides on pricing and credit?",
+            respuesta: "The same people who decide today. The skill shows the rule and the data, and any exception needs approval from someone authorized to give it."
+          },
+          {
+            pregunta: "Can suppliers see my customers' data?",
+            respuesta: "Only what you decide to share. It's written down what each supplier receives and what stays in the company, and a person approves everything that goes out."
+          },
+          {
+            pregunta: "Does it work if we carry thousands of products?",
+            respuesta: "Yes. You start with one product line or one group of customers, clean up those names and codes, and add the rest once that's working."
+          },
+          {
+            pregunta: "How much does it cost to get started?",
+            respuesta: "The online assessment is free. The first paid step is the Radar: three to four hours with leadership and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Start with an AI assessment of your distribution company",
+        texto: "Answer a few questions about how your team handles orders, customers and deliveries, and see where to start with AI. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
+      }
     }
   ],
 }
