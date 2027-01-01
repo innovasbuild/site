@@ -22,6 +22,12 @@ export function DibujoDeRubro({ dibujo, ...p }: Props & { dibujo: (typeof DIBUJO
       return <Columnas {...p} Objeto={Caja} className="grid-cols-2 gap-5 text-center" />
     case "torres":
       return <Columnas {...p} Objeto={Torre} className="grid-cols-2 gap-5 text-center" />
+    case "silos":
+      return <Columnas {...p} Objeto={Silo} className="grid-cols-2 gap-5 text-center" />
+    case "espigas":
+      return <Columnas {...p} Objeto={Espigas} className="grid-cols-2 gap-6" />
+    case "bolsas":
+      return <Columnas {...p} Objeto={Bolsa} className="grid-cols-2 gap-5 text-center" />
     case "camiones":
       return <Filas {...p} Objeto={Camion} />
     case "contenedores":
@@ -155,6 +161,64 @@ function Torre({ valor }: { valor: number }) {
         className="stroke-ink"
       />
       <path d="M0 182h200" strokeWidth={4} className="stroke-ink" />
+    </Svg>
+  )
+}
+
+function Silo({ valor }: { valor: number }) {
+  return (
+    <Svg ancho={200} alto={190} tope>
+      <Lleno x={46} y={54} ancho={108} alto={124} valor={valor} vertical />
+      <path d={serie(7).map((i) => `M46 ${69.5 + 15.5 * i}h108`).join("")} strokeWidth={2} className="stroke-paper" />
+      <rect x={46} y={54} width={108} height={124} strokeWidth={3} className="stroke-ink" />
+      <path d="M38 54 92 18h16l54 36Z" strokeLinejoin="round" strokeWidth={3} className="fill-ink stroke-ink" />
+      <path d="M92 18V8h16v10M100 8h78v170M166 54v124" strokeWidth={3} className="stroke-ink" />
+      <path d={serie(9).map((i) => `M166 ${66 + 13 * i}h12`).join("")} strokeWidth={2} className="stroke-ink" />
+      <path d="M0 181h200" strokeWidth={5} className="stroke-ink" />
+    </Svg>
+  )
+}
+
+function Bolsa({ valor }: { valor: number }) {
+  return (
+    <Svg ancho={200} alto={190} tope>
+      <Lleno x={40} y={30} ancho={120} alto={146} valor={valor} vertical />
+      <path d="M40 30 30 12h140l-10 18M40 176l-10 8h140l-10-8" strokeLinejoin="round" strokeWidth={3} className="stroke-ink" />
+      <path d="M36 21h128" strokeWidth={3} strokeDasharray="7 5" className="stroke-ink" />
+      <rect x={40} y={30} width={120} height={146} strokeWidth={3} className="stroke-ink" />
+      <g transform="translate(64 50) scale(3)">
+        <path d={ESPIGA} strokeWidth={0.8} strokeLinejoin="round" className="fill-paper stroke-ink" />
+        <path d="M12 21v9" strokeWidth={0.9} className="stroke-ink" />
+      </g>
+    </Svg>
+  )
+}
+
+// Una espiga en una caja de 24 por 30: el grano de la punta y tres pares a los lados.
+const ESPIGA =
+  "M12 0q3 3 0 7q-3-4 0-7Z" + serie(3).map((i) => `M12 ${11 + 5 * i}q0-5 5-6.5q1 5-5 6.5ZM12 ${11 + 5 * i}q0-5-5-6.5q-1 5 5 6.5Z`).join("")
+
+// Cien espigas por ítem, de abajo hacia arriba.
+function Espigas({ valor }: { valor: number }) {
+  const llenas = Math.round(valor)
+  return (
+    <Svg ancho={204} alto={262}>
+      {serie(100).map((i) => {
+        const llena = i < llenas
+        return (
+          <g
+            key={i}
+            data-pieza={llena ? "llena" : "vacia"}
+            transform={`translate(${(i % 10) * 20 - 0.5} ${228 - Math.floor(i / 10) * 25}) scale(0.9)`}
+            strokeWidth={1}
+            className={llena ? "fill-teal stroke-teal" : "stroke-ink-40"}
+          >
+            <path d={ESPIGA} />
+            <path d="M12 21v6" />
+          </g>
+        )
+      })}
+      <path d="M0 257h204" strokeWidth={4} className="stroke-ink" />
     </Svg>
   )
 }

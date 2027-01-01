@@ -18,7 +18,7 @@ const punto = z.strictObject({ anio: z.number().int().safe(), valor })
 export const FIGURAS = ["persona", "edificio", "escudo", "fabrica", "hospital", "camion", "casco"] as const
 
 /** Cómo se dibuja un gráfico de barras. Sin `dibujo`, son barras. */
-export const DIBUJOS = ["pallets", "camiones", "cajas", "contenedores", "torres", "carga", "muro"] as const
+export const DIBUJOS = ["pallets", "camiones", "cajas", "contenedores", "torres", "silos", "espigas", "bolsas", "carga", "muro"] as const
 const DE_CIEN: readonly string[] = ["carga", "muro"]
 
 /** Cien piezas repartidas en orden: el índice del ítem de cada una. Redondea cada valor al entero más cercano. */
