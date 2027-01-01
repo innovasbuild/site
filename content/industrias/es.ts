@@ -2157,22 +2157,24 @@ export const industrias: ContenidoIndustrias = {
           }
         },
         {
-          texto: "En España, el 14,7% de las empresas de transporte y almacenamiento con diez o más empleados usaba IA en 2025. Un año antes era el 8,6%. En el total de actividades que mide la encuesta, sin el sector financiero, fue el 20,3%.",
+          texto: "En España, el 14,7% de las empresas de transporte y almacenamiento con diez o más empleados usaba IA en 2025. En el total de actividades que mide la encuesta, sin el sector financiero, fue el 20,3%.",
           fuente: "Eurostat, Inteligencia artificial por actividad económica (isoc_eb_ain2)",
           url: "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table?lang=en",
           anio: 2025,
           region: "España",
           grafico: {
-            tipo: "cambio",
-            titulo: "Empresas de transporte y almacenamiento de España que usan IA",
-            antes: {
-              anio: 2024,
-              valor: 8.6
-            },
-            ahora: {
-              anio: 2025,
-              valor: 14.7
-            }
+            tipo: "barras",
+            titulo: "Empresas de España con diez o más empleados que usan IA",
+            items: [
+              {
+                etiqueta: "Transporte y almacenamiento",
+                valor: 14.7
+              },
+              {
+                etiqueta: "Total de actividades",
+                valor: 20.3
+              }
+            ]
           }
         }
       ],
@@ -2537,6 +2539,449 @@ export const industrias: ContenidoIndustrias = {
       cierre: {
         titulo: "Empieza por el diagnóstico de tu empresa",
         texto: "Responde unas preguntas sobre cómo trabajan las cotizaciones, los documentos y los avisos a clientes, y mira por dónde empezar con IA. Después, si quieres, armamos gratis tu plan. Si prefieres conversarlo, agenda una reunión."
+      }
+    },
+    {
+      clave: "construccion",
+      nombre: "Construcción",
+      resumen: "Constructoras, contratistas y desarrolladoras: el criterio para cotizar, comprar y resolver en obra, escrito y disponible en todos los proyectos.",
+      meta: {
+        titulo: "IA para empresas constructoras | INNOV.AS",
+        descripcion: "IA para empresas constructoras: presupuestos, compras, certificados e informes de obra preparados con el criterio de tu equipo, listos para revisar y enviar."
+      },
+      h1: "IA para empresas constructoras",
+      respuesta: "En una constructora, el resultado se juega en decisiones que se toman mucho antes del cierre: qué obra cotizar, qué riesgo cobrar, a quién comprarle y cómo resolver lo que el plano no previó. INNOV.AS conversa con tu gente de presupuestos, compras, obra y administración, escribe ese criterio y lo carga en Central IA. Desde ahí, las skills preparan ofertas, comparan cotizaciones, arman certificados y ordenan los informes. El precio, las definiciones técnicas y la seguridad siguen en manos de las personas responsables.",
+      datos: [
+        {
+          texto: "En Colombia, la encuesta de IA de la cámara de la construcción encontró que el 23% de las constructoras no empezó a usarla, el 36% la explora o la planifica, el 37% hace pruebas piloto y el 4% la tiene incorporada a sus procesos. Hubo 184 respuestas, 103 de ellas de constructoras. El informe no aclara sobre cuál de los dos grupos se calcularon los porcentajes.",
+          fuente: "CAMACOL y Universidad de los Andes, Hoja de ruta de IA para el sector constructor",
+          url: "https://camacol.co/sites/default/files/2026-07/FINAL_IACAMACOL_21JUL_LOQ2.pdf",
+          anio: 2026,
+          region: "Colombia",
+          grafico: {
+            tipo: "barras",
+            titulo: "En qué etapa están con la IA las constructoras, según una encuesta en Colombia",
+            items: [
+              {
+                etiqueta: "Sin uso",
+                valor: 23
+              },
+              {
+                etiqueta: "Explora o planifica",
+                valor: 36
+              },
+              {
+                etiqueta: "Prueba piloto",
+                valor: 37
+              },
+              {
+                etiqueta: "Incorporada",
+                valor: 4
+              }
+            ]
+          }
+        },
+        {
+          texto: "En una encuesta internacional de la asociación profesional RICS, el 19% de quienes respondieron por el sector de la construcción informa un uso regular de IA, el 39% tiene pruebas piloto iniciales y el 29% no la usa. La nota que publicó la asociación no detalla cuántas respuestas son de construcción ni de qué países.",
+          fuente: "RICS, revista Modus, sobre su informe de IA",
+          url: "https://ww3.rics.org/uk/en/modus/technology-and-data/harnessing-data/ai-in-the-built-environment.html",
+          anio: 2026,
+          region: "Internacional",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "Dos de cada diez respuestas del sector de la construcción informan un uso regular de IA",
+            figura: "persona",
+            cuenta: 2,
+            de: 10
+          }
+        },
+        {
+          texto: "En España, el 11,3% de las empresas de construcción con diez o más empleados usaba IA en 2025. En el total de actividades que mide la encuesta, sin el sector financiero, fue el 20,3%.",
+          fuente: "Eurostat, Inteligencia artificial por actividad económica (isoc_eb_ain2)",
+          url: "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table?lang=en",
+          anio: 2025,
+          region: "España",
+          grafico: {
+            tipo: "barras",
+            titulo: "Empresas de España con diez o más empleados que usan IA",
+            items: [
+              {
+                etiqueta: "Construcción",
+                valor: 11.3
+              },
+              {
+                etiqueta: "Total de actividades",
+                valor: 20.3
+              }
+            ]
+          }
+        }
+      ],
+      dolores: {
+        titulo: "Dónde se frena el trabajo en una constructora",
+        items: [
+          {
+            titulo: "Cada oferta empieza casi de cero",
+            texto: "La obra parecida está en una carpeta vieja, y lo que costó de verdad lo recuerda una persona. El pliego, mientras tanto, tiene fecha límite."
+          },
+          {
+            titulo: "Tres cotizaciones que no se pueden comparar",
+            texto: "Una incluye el transporte, otra deja afuera el montaje y otra cambia la marca. Compras las pasa a mano a una planilla para entender qué está eligiendo."
+          },
+          {
+            titulo: "El adicional se hizo, y nadie lo presentó",
+            texto: "El cliente pidió el cambio por mensaje o de palabra. La obra lo resolvió. Cuando llega el momento de cobrarlo, falta la aprobación."
+          },
+          {
+            titulo: "Todas las obras llaman a la misma persona",
+            texto: "Hay alguien que ya vio ese problema y sabe cómo se resuelve. Atiende varios frentes, y su respuesta queda en una llamada."
+          },
+          {
+            titulo: "El informe de avance se escribe de noche",
+            texto: "Las fotos, los audios y los partes están. Falta el tiempo para ordenarlos, y el cliente vuelve a preguntar."
+          },
+          {
+            titulo: "El desvío se descubre al cerrar la obra",
+            texto: "Facturas, horas y compras pendientes viven en lugares distintos. Cuando alguien junta todo, ya queda poco por decidir."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Qué procesos de una constructora se pueden automatizar con IA",
+        bajada: "El trabajo físico está en la obra. Alrededor hay mucho para leer, comparar, medir y escribir. Una skill hace esa parte con las reglas de tu empresa, y tu equipo revisa y decide.",
+        areas: [
+          {
+            nombre: "Presupuestos y licitaciones",
+            tareas: [
+              "Resumen del pliego y sus condiciones",
+              "Obras parecidas y lo que costaron",
+              "Antecedentes y certificados de la empresa",
+              "Supuestos y exclusiones de la oferta"
+            ],
+            skill: "La skill deja el borrador de la oferta y muestra de dónde sale cada costo. Quien presupuesta controla las cantidades, y la gerencia define el precio."
+          },
+          {
+            nombre: "Compras y subcontratos",
+            tareas: [
+              "Pedidos de cotización completos",
+              "Comparación por partida",
+              "Preguntas a cada proveedor",
+              "Vencimiento de seguros y documentos de contratistas"
+            ],
+            skill: "Las ofertas llegan ordenadas, con lo que falta y lo que cambia. Compras elige, y un cambio de material lo aprueba el profesional responsable."
+          },
+          {
+            nombre: "Obra y oficina técnica",
+            tareas: [
+              "Partes diarios desde audios y fotos",
+              "Consultas sobre planos y especificaciones",
+              "Registros de calidad con el mismo formato",
+              "Lecciones de obras anteriores"
+            ],
+            skill: "La skill busca en los documentos vigentes y muestra qué dice cada uno. Las definiciones técnicas las toma el profesional habilitado, y las de seguridad, las personas responsables."
+          },
+          {
+            nombre: "Certificados y relación con el cliente",
+            tareas: [
+              "Respaldo de cada medición",
+              "Cambios pedidos y su aprobación",
+              "Informe de avance para cada destinatario",
+              "Decisiones que esperan respuesta"
+            ],
+            skill: "El certificado y el informe se preparan con lo que la obra ya registró. El responsable los controla antes de que salgan."
+          },
+          {
+            nombre: "Administración y resultados",
+            tareas: [
+              "Gasto y compromiso por obra",
+              "Desvíos por partida",
+              "Estimación de lo que falta",
+              "Certificados pendientes de cobro"
+            ],
+            skill: "El resumen llega cada semana con las diferencias señaladas. Administración las revisa, y la gerencia decide con la obra en marcha."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills en marcha",
+        titulo: "La experiencia de tu mejor gente, en todas las obras",
+        rotulo: "Ejemplo ilustrativo · datos inventados",
+        nota: "Y quien tiene permiso puede preguntarle a Central IA cómo se resolvió algo parecido en otra obra.",
+        rotulos: {
+          enMarcha: "En marcha",
+          listo: "Listo",
+          antes: "Antes",
+          ahora: "Ahora"
+        },
+        skills: [
+          {
+            pestana: "Ofertas",
+            nombre: "Lectura de un pliego",
+            disparador: "Cuando llega una invitación a cotizar",
+            pasos: [
+              "Lee el pliego",
+              "Señala las condiciones",
+              "Busca obras parecidas",
+              "Prepara el borrador"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Obra",
+                    "Nave industrial, 3.200 m²"
+                  ],
+                  [
+                    "Presentación",
+                    "14 de abril, 12:00"
+                  ],
+                  [
+                    "A revisar",
+                    "Multa por atraso y anticipo del 10%"
+                  ]
+                ]
+              },
+              {
+                archivo: "Oferta nave industrial · borrador.xlsx"
+              },
+              {
+                acciones: {
+                  si: "Pasar a presupuestos",
+                  no: "Editar",
+                  hecho: "En presupuestos",
+                  descartado: "En edición"
+                }
+              },
+              {
+                fuente: "Costos de 3 obras terminadas y criterios aprobados por presupuestos"
+              }
+            ],
+            antes: "2 días para leer y ordenar",
+            ahora: "2 horas de revisión"
+          },
+          {
+            pestana: "Compras",
+            nombre: "Comparación de cotizaciones",
+            disparador: "Cuando llega la última oferta",
+            pasos: [
+              "Lee las cotizaciones",
+              "Las ordena por partida",
+              "Señala lo que falta",
+              "Prepara las preguntas"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Proveedor A",
+                    "Completa, entrega en 20 días"
+                  ],
+                  [
+                    "Proveedor B",
+                    "Faltan el montaje y el plazo"
+                  ],
+                  [
+                    "Proveedor C",
+                    "Cambia la marca de la membrana"
+                  ]
+                ]
+              },
+              {
+                texto: "Hola, para comparar tu oferta necesitamos el precio del montaje y el plazo de entrega. Con eso la incluimos en la revisión del jueves."
+              },
+              {
+                acciones: {
+                  si: "Enviar pregunta",
+                  no: "Editar",
+                  hecho: "Pregunta enviada",
+                  descartado: "En edición"
+                }
+              }
+            ],
+            antes: "4 horas por comparativa",
+            ahora: "25 minutos de revisión"
+          },
+          {
+            pestana: "Certificados",
+            nombre: "Certificado del mes",
+            disparador: "El día 25 de cada mes",
+            pasos: [
+              "Reúne partes y mediciones",
+              "Los compara con el contrato",
+              "Busca cambios sin presentar",
+              "Arma el certificado"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Avance del mes",
+                    "8%"
+                  ],
+                  [
+                    "Avance total",
+                    "46%"
+                  ],
+                  [
+                    "Cambios sin presentar",
+                    "2"
+                  ]
+                ]
+              },
+              {
+                archivo: "Certificado 6 · borrador.pdf"
+              },
+              {
+                acciones: {
+                  si: "Pasar a control",
+                  no: "Revisar",
+                  hecho: "En control",
+                  descartado: "En revisión"
+                }
+              }
+            ],
+            antes: "2 días por certificado",
+            ahora: "1 hora de revisión"
+          },
+          {
+            pestana: "Costos",
+            nombre: "Control semanal de obra",
+            disparador: "Cada lunes a las 7:00",
+            pasos: [
+              "Reúne gastos y compras",
+              "Los compara con el presupuesto",
+              "Busca el origen del desvío",
+              "Prepara el resumen"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "Gastado",
+                    valor: 48
+                  },
+                  {
+                    etiqueta: "Comprometido",
+                    valor: 21
+                  },
+                  {
+                    etiqueta: "Disponible",
+                    valor: 31
+                  }
+                ]
+              },
+              {
+                texto: "Hormigón está 6% arriba de lo previsto por dos entregas fuera de contrato. El resto de las partidas sigue dentro del presupuesto."
+              },
+              {
+                acciones: {
+                  si: "Enviar a gerencia",
+                  no: "Revisar",
+                  hecho: "Enviado",
+                  descartado: "En revisión"
+                }
+              }
+            ],
+            antes: "1 día por obra",
+            ahora: "30 minutos de revisión"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisiones que hoy dependen de quién lleva la obra",
+        bajada: "Dos responsables con el mismo plano pueden decidir distinto. Escribimos cómo decide tu gente con más obras encima, y ese criterio acompaña a todos los equipos.",
+        rotuloHoy: "Hoy",
+        rotuloCon: "Con Central IA",
+        items: [
+          {
+            titulo: "Qué obra conviene cotizar",
+            hoy: "Se cotiza casi todo, según el tiempo que haya.",
+            con: "Cada invitación llega comparada con las reglas de la empresa: tipo de obra, cliente, plazo y condiciones. La gerencia elige."
+          },
+          {
+            titulo: "Qué riesgo se suma al precio",
+            hoy: "Lo calcula quien presupuesta, con lo que recuerda.",
+            con: "Los riesgos del pliego y lo que pasó en obras parecidas están a la vista. El margen lo define la gerencia."
+          },
+          {
+            titulo: "Cuándo un cambio es un adicional",
+            hoy: "Depende de la relación con el cliente y del apuro.",
+            con: "Está escrito qué se avisa antes de ejecutar, con qué respaldo y quién lo aprueba."
+          },
+          {
+            titulo: "Qué se resuelve en obra y qué se consulta",
+            hoy: "Cada responsable tiene su límite.",
+            con: "El equipo sabe qué puede definir. Lo técnico le llega al profesional habilitado, con el plano y el antecedente."
+          },
+          {
+            titulo: "Qué desvío llega a la gerencia",
+            hoy: "Se avisa cuando ya es grande.",
+            con: "Cada partida tiene su límite y su responsable. El aviso llega con la causa y con opciones para decidir."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "Cómo se implementa en una constructora",
+        texto: "Elegimos una obra o un tipo de obra y trabajamos con quienes la llevan todos los días: presupuestos, compras, obra, oficina técnica y administración. Las conversaciones son cortas y pueden ser en la obra. Repasamos casos reales para escribir qué miran y por qué, y cada responsable aprueba los criterios de su área. El programa de planos, el de presupuestos y el sistema de gestión siguen siendo los mismos.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Tres o cuatro horas con la gerencia y un informe con un plan a dos años: con qué obra empezar, qué proceso conviene y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+          },
+          {
+            titulo: "Ola 0",
+            texto: "Tres meses. El brain con el criterio de un área, los permisos de cada equipo y una primera skill en uso, por ejemplo la lectura de pliegos."
+          },
+          {
+            titulo: "Ola 1",
+            texto: "Tres meses más para el día a día: comparación de cotizaciones, certificados y adicionales, e informes de avance."
+          },
+          {
+            titulo: "Ola 2",
+            texto: "Tres meses más para llevarlo al resto de las obras y sumar el control de costos y las lecciones de cada cierre."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Preguntas frecuentes",
+        items: [
+          {
+            pregunta: "¿Hay que cambiar el programa de presupuestos o el sistema de gestión?",
+            respuesta: "Se siguen usando los mismos. Central IA trabaja con esa información y con los planos, planillas, mails y mensajes de cada área. En el Radar se define qué conectar primero."
+          },
+          {
+            pregunta: "¿Sirve si cada obra es distinta?",
+            respuesta: "Sí. Cambian el terreno, el cliente y el diseño. La forma de leer un pliego, comparar una oferta o respaldar un adicional se repite, y ese es el criterio que se escribe."
+          },
+          {
+            pregunta: "¿El equipo de obra tiene que cargar más datos?",
+            respuesta: "Se empieza con lo que ya se registra: partes, fotos, audios y mensajes. La skill ordena ese material, y el responsable confirma. Si falta un dato importante, se acuerda la forma más simple de registrarlo."
+          },
+          {
+            pregunta: "¿La IA puede hacer cálculos estructurales o aprobar un cambio técnico?",
+            respuesta: "El cálculo, el proyecto y cualquier cambio técnico son del profesional habilitado. Central IA busca antecedentes, compara documentos y prepara la consulta para que decida con todo a la vista."
+          },
+          {
+            pregunta: "¿Ayuda con la seguridad en obra?",
+            respuesta: "Puede ordenar registros, avisar vencimientos y tener a mano los procedimientos aprobados. La evaluación de riesgos y la decisión de frenar una tarea son de las personas responsables."
+          },
+          {
+            pregunta: "¿Sirve para una desarrolladora o un contratista especializado?",
+            respuesta: "Sí. Una desarrolladora suele empezar por el control de costos y los informes a socios y compradores. Un contratista, por las ofertas, los certificados y los adicionales."
+          },
+          {
+            pregunta: "¿Quién puede ver los costos y los márgenes?",
+            respuesta: "Se define al empezar. Los permisos son por persona y por área: un margen o el precio de un proveedor quedan solo para quien los necesita. Lo que hace cada skill queda registrado."
+          },
+          {
+            pregunta: "¿Cuánto cuesta empezar?",
+            respuesta: "El diagnóstico en línea es gratis. Para avanzar, el primer paso es el Radar: tres o cuatro horas con la gerencia y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Empieza por el diagnóstico de tu empresa",
+        texto: "Responde unas preguntas sobre cómo se manejan los presupuestos, las compras y los certificados, y mira por dónde empezar con IA. Después, si quieres, armamos gratis tu plan. Si prefieres conversarlo, agenda una reunión."
       }
     }
   ],

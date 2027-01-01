@@ -38,6 +38,7 @@ export const preguntas: ContenidoQuiz["preguntas"] = {
       "agroindustria-granos": "Agribusiness and grains",
       "credito-fintech": "Lending and fintech",
       logistica: "Logistics and freight",
+      construccion: "Construction",
       otro: "Other",
     },
     otra: {
@@ -445,6 +446,48 @@ export const fichas: ContenidoQuiz["fichas"] = {
         tarea: "Reviewing which trips and customers make money",
         resumen:
           "Leadership sees which lanes and customers to protect, and which ones call for a new conversation about price.",
+      },
+    ],
+  },
+  construccion: {
+    linea:
+      "At a construction company, the drawings and the budget say what to build. What often goes unwritten is the judgment behind pricing a job, choosing a supplier and solving what the drawings didn't anticipate.",
+    oportunidades: [
+      {
+        id: "armar-presupuestos-obra",
+        tarea: "Building estimates and bids",
+        resumen:
+          "Every bid starts from what your past jobs really cost, and your estimator spends their time on price and risk.",
+      },
+      {
+        id: "comparar-cotizaciones-obra",
+        tarea: "Comparing supplier and subcontractor quotes",
+        resumen:
+          "Purchasing sees what each quote includes and what's missing, and chooses with everything in view.",
+      },
+      {
+        id: "preparar-certificados-obra",
+        tarea: "Preparing progress billings and change orders",
+        resumen:
+          "Every billing goes out with its backup, and change orders are in view so you can discuss them.",
+      },
+      {
+        id: "informar-avance-obra",
+        tarea: "Reporting progress on each job",
+        resumen:
+          "Clients, partners and leadership get the job's status without chasing the person running it.",
+      },
+      {
+        id: "resolver-dudas-obra",
+        tarea: "Answering jobsite questions with your team's experience",
+        resumen:
+          "Every job draws on what the previous ones taught you, and questions reach the decision maker better prepared.",
+      },
+      {
+        id: "seguir-costos-obra",
+        tarea: "Tracking costs on each job",
+        resumen:
+          "Overruns show up while the job is still running and there are decisions left to make.",
       },
     ],
   },
