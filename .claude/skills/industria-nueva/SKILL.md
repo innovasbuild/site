@@ -81,8 +81,9 @@ grafico:
 | --- | --- |
 | `barras` | Comparar de 2 a 5 porcentajes de una misma encuesta, de mayor a menor o en su orden natural. Nunca cifras de encuestas distintas |
 | `cambio` | Un porcentaje antes y ahora |
-| `proporcion` | "Seis de cada diez": de 3 a 10 figuras (`persona`, `edificio`, `escudo`, `fabrica` u `hospital`); `cuenta` es mayor que cero y no supera a `de`. Se redondea a la décima más cercana (58% es 6 de 10) y el `texto` da la cifra exacta cuando la fuente la tiene |
+| `proporcion` | "Seis de cada diez": de 3 a 10 figuras (`persona`, `edificio`, `escudo`, `fabrica`, `hospital`, `camion` o `casco`); `cuenta` es mayor que cero y no supera a `de`. Se redondea a la décima más cercana (58% es 6 de 10) y el `texto` da la cifra exacta cuando la fuente la tiene |
 
+- **Cada industria lleva dibujos propios:** ninguna página queda solo con barras lisas. Un gráfico de `barras` suma `dibujo`: `pallets`, `camiones`, `cajas`, `contenedores` o `torres` llenan un objeto por ítem; `carga` (un camión) y `muro` reparten cien piezas entre hasta cuatro ítems que, redondeados, suman 100. Si el rubro no tiene un dibujo que le quede bien, se agrega uno en `components/datos/dibujos.tsx`, en `DIBUJOS` (`lib/grafico.ts`) y en `lib/account-pages/plan-chart.ts` de la plataforma, y se le muestra a Mati antes.
 - `valor` va de 0 a 100, con un decimal como máximo. Los de `barras` y `cambio` tienen que estar también en el `texto`, en los dos idiomas.
 - El título dice qué muestra el dato, sin afirmar causas. El dibujo no puede sugerir algo que la encuesta no dice.
 - Si el porcentaje es sobre una parte de los encuestados, el título lo dice. Si es una muestra, el título dice "encuestados".

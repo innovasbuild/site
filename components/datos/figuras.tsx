@@ -25,6 +25,15 @@ const TRAZOS: Record<Nombre, { silueta: string; detalle?: string; marca?: string
     silueta: "M4 44V22h8V5h24v17h8v22Z",
     detalle: "M24 11v12 M18 17h12 M20 44v-9h8v9",
   },
+  camion: {
+    silueta:
+      "M5 39H2V14h27v25H17a6 6 0 0 0-12 0Z M31 39h-2V22h8l8 8v9h-2a6 6 0 0 0-12 0Z M8 40a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z M34 40a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z",
+    detalle: "M33 26h3l4 4h-7Z",
+  },
+  casco: {
+    silueta: "M7 38v-3c0-11 7-18 17-18s17 7 17 18v3Z M19 18v-5h10v5 M3 38h42v6H3Z",
+    detalle: "M19 18v11 M29 18v11",
+  },
 }
 
 /** Una figura de un gráfico de proporción, llena o en contorno. Es decorativa: el dato está escrito aparte. */

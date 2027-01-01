@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { numerosEnTexto, porcentaje, puntosDeCambio, separarDatos } from "../lib/grafico.ts"
+import { DIBUJOS, graficoSchema, numerosEnTexto, piezas, porcentaje, puntosDeCambio, separarDatos } from "../lib/grafico.ts"
 
 const fixture = JSON.parse(readFileSync(new URL("./fixtures/plan-con-graficos.json", import.meta.url), "utf8"))
 const barra = (valor) => ({ tipo: "barras", titulo: "T", items: [{ etiqueta: "A", valor }, { etiqueta: "B", valor: 50 }] })
@@ -60,4 +60,27 @@ test("separarDatos conserva todos y su orden", () => {
   const otro = { ...d, texto: "otro" }
   assert.deepEqual(separarDatos([d, a, otro, b]), { conGrafico: [a, b], sinGrafico: [d, otro] })
   assert.deepEqual(separarDatos([]), { conGrafico: [], sinGrafico: [] })
+})
+
+const conDibujo = (dibujo, ...valores) => ({ tipo: "barras", titulo: "T", dibujo, items: valores.map((valor) => ({ etiqueta: "A", valor })) })
+const vale = (g) => graficoSchema.safeParse(g).success
+
+test("piezas: una por punto, en el orden de los ítems", () => {
+  const r = piezas([56.6, 29.4, 9.8, 4.2])
+  assert.deepEqual([0, 1, 2, 3].map((k) => r.filter((x) => x === k).length), [57, 29, 10, 4])
+  assert.deepEqual(r, r.toSorted((a, b) => a - b))
+})
+
+test("dibujo: los de un objeto por ítem no piden que sumen 100", () => {
+  for (const d of DIBUJOS.filter((d) => d !== "carga" && d !== "muro")) assert.equal(vale(conDibujo(d, 16.6, 17.5)), true, d)
+  assert.equal(vale(conDibujo("barco", 16.6, 17.5)), false)
+})
+
+test("dibujo: carga y muro piden hasta cuatro partes que sumen 100", () => {
+  for (const d of ["carga", "muro"]) {
+    assert.equal(vale(conDibujo(d, 56.6, 29.4, 9.8, 4.2)), true)
+    assert.equal(vale(conDibujo(d, 25, 24, 22, 19)), false)
+    assert.equal(vale(conDibujo(d, 33.5, 33.5, 33)), false) // redondeadas dan 101 piezas
+    assert.equal(vale(conDibujo(d, 20, 20, 20, 20, 20)), false)
+  }
 })

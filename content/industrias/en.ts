@@ -2121,6 +2121,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Argentina",
           grafico: {
             tipo: "barras",
+            dibujo: "carga",
             titulo: "AI use among the companies surveyed, all involved in road freight",
             items: [
               {
@@ -2151,7 +2152,7 @@ export const industrias: ContenidoIndustrias = {
           grafico: {
             tipo: "proporcion",
             titulo: "Five in ten executives surveyed say their company already uses or is piloting AI",
-            figura: "persona",
+            figura: "camion",
             cuenta: 5,
             de: 10
           }
@@ -2164,6 +2165,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Spain",
           grafico: {
             tipo: "barras",
+            dibujo: "contenedores",
             titulo: "Companies in Spain with ten or more employees that use AI",
             items: [
               {
@@ -2560,6 +2562,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Colombia",
           grafico: {
             tipo: "barras",
+            dibujo: "muro",
             titulo: "Where construction companies stand with AI, according to a survey in Colombia",
             items: [
               {
@@ -2590,7 +2593,7 @@ export const industrias: ContenidoIndustrias = {
           grafico: {
             tipo: "proporcion",
             titulo: "Two in ten construction respondents report regular use of AI",
-            figura: "persona",
+            figura: "casco",
             cuenta: 2,
             de: 10
           }
@@ -2603,6 +2606,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Spain",
           grafico: {
             tipo: "barras",
+            dibujo: "torres",
             titulo: "Companies in Spain with ten or more employees that use AI",
             items: [
               {
@@ -3429,27 +3433,6 @@ export const industrias: ContenidoIndustrias = {
       respuesta: "A distributor serves many customers who buy a little at a time, and often. Results hinge on details your most experienced people know: how each customer orders, who deserves patience on a payment, which delivery goes first. INNOV.AS talks with sales, the warehouse, purchasing and collections, writes that judgment down and loads it into AI Central. From there, skills build orders, point out which customers are buying less and prepare the delivery plan. A person decides on price, on credit and on when each truck leaves.",
       datos: [
         {
-          texto: "In Brazil, 16.6% of wholesale companies with ten or more people employed used AI in 2025. Across all companies of that size, it was 17.5%. Only companies with IT specialists or an IT department were asked, and the percentage is calculated over all companies.",
-          fuente: "OECD, ICT access and usage by businesses, with data from Cetic.br",
-          url: "https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&df%5Bid%5D=DSD_ICT_B%40DF_BUSINESSES&df%5Bag%5D=OECD.STI.DEP&dq=BRA.A.G14_B.PT_ENT.G46%2B_T.S_GE10&pd=2025%2C2025&to%5BTIME_PERIOD%5D=false",
-          anio: 2025,
-          region: "Brazil",
-          grafico: {
-            tipo: "barras",
-            titulo: "Companies in Brazil with ten or more people employed that use AI",
-            items: [
-              {
-                etiqueta: "Wholesale trade",
-                valor: 16.6
-              },
-              {
-                etiqueta: "All companies",
-                valor: 17.5
-              }
-            ]
-          }
-        },
-        {
           texto: "In a survey of distributors, run by a publication of the U.S. wholesalers' association, 25% report AI pilots or use in customer service, 24% in pricing and margins, 22% in inventory and demand, 19% in sales and 13% in logistics and delivery. There were 426 responses, and between 349 and 412 depending on the area. Technology companies sponsored it, and the report doesn't say which countries the responses came from.",
           fuente: "MDM and NAW, In Pursuit of Value: Where 400+ Distributors Are Investing in AI Today",
           url: "https://www.descartes.com/sites/default/files/media/documents/2026-05/MDM-NAW-Research-Paper-In-Pursuit-of-Value-Where-400-Distributors-are-Investing-in-AI-Today-April-2026.pdf",
@@ -3457,6 +3440,7 @@ export const industrias: ContenidoIndustrias = {
           region: "United States",
           grafico: {
             tipo: "barras",
+            dibujo: "pallets",
             titulo: "Distributors surveyed that report AI pilots or use, by area",
             items: [
               {
@@ -3483,6 +3467,28 @@ export const industrias: ContenidoIndustrias = {
           }
         },
         {
+          texto: "In Brazil, 16.6% of wholesale companies with ten or more people employed used AI in 2025. Across all companies of that size, it was 17.5%. Only companies with IT specialists or an IT department were asked, and the percentage is calculated over all companies.",
+          fuente: "OECD, ICT access and usage by businesses, with data from Cetic.br",
+          url: "https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&df%5Bid%5D=DSD_ICT_B%40DF_BUSINESSES&df%5Bag%5D=OECD.STI.DEP&dq=BRA.A.G14_B.PT_ENT.G46%2B_T.S_GE10&pd=2025%2C2025&to%5BTIME_PERIOD%5D=false",
+          anio: 2025,
+          region: "Brazil",
+          grafico: {
+            tipo: "barras",
+            dibujo: "camiones",
+            titulo: "Companies in Brazil with ten or more people employed that use AI",
+            items: [
+              {
+                etiqueta: "Wholesale trade",
+                valor: 16.6
+              },
+              {
+                etiqueta: "All companies",
+                valor: 17.5
+              }
+            ]
+          }
+        },
+        {
           texto: "In Spain, 37.8% of wholesale companies with ten or more employees and an internet connection used AI in the first quarter of 2026. Across all companies of that size with an internet connection, it was 33.6%.",
           fuente: "INE (Spain's statistics office), Survey on ICT use and e-commerce in companies",
           url: "https://www.ine.es/jaxi/Tabla.htm?L=0&tpx=83040",
@@ -3490,6 +3496,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Spain",
           grafico: {
             tipo: "barras",
+            dibujo: "cajas",
             titulo: "Companies in Spain with ten or more employees and an internet connection that use AI",
             items: [
               {

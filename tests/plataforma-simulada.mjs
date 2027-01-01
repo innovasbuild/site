@@ -23,6 +23,17 @@ cambio.antes.valor = 44
 cambio.ahora.valor = 13
 planes.set(bordes.slug, bordes)
 
+// Los dibujos de rubro: un objeto partido en cien piezas, uno por ítem en columnas y otro en filas.
+const dibujos = structuredClone(planes.get("seguros-ejemplo-4h9p"))
+dibujos.slug = "dibujos-ejemplo"
+const conDibujo = (dibujo, ...valores) => ({ tipo: "barras", titulo: `Dibujo ${dibujo}`, dibujo, items: valores.map((valor, i) => ({ etiqueta: `Ítem ${i + 1}`, valor })) })
+const adopcion = dibujos.industria.adopcion
+adopcion[0].grafico = conDibujo("carga", 56.6, 29.4, 9.8, 4.2)
+adopcion[1].grafico = conDibujo("pallets", 25, 13)
+adopcion[2].grafico = conDibujo("camiones", 16.6, 17.5)
+adopcion[3].grafico = { tipo: "proporcion", titulo: "Dibujo casco", figura: "casco", cuenta: 2, de: 10 }
+planes.set(dibujos.slug, dibujos)
+
 createServer((req, res) => {
   const slug = req.url.match(/^\/api\/public\/account-pages\/[^/]+\/([^/?]+)$/)?.[1]
   const plan = planes.get(slug)

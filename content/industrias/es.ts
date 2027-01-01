@@ -2121,6 +2121,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Argentina",
           grafico: {
             tipo: "barras",
+            dibujo: "carga",
             titulo: "Uso de IA en las empresas encuestadas, vinculadas al transporte de cargas",
             items: [
               {
@@ -2151,7 +2152,7 @@ export const industrias: ContenidoIndustrias = {
           grafico: {
             tipo: "proporcion",
             titulo: "Cinco de cada diez ejecutivos encuestados dicen que su empresa ya usa o prueba IA",
-            figura: "persona",
+            figura: "camion",
             cuenta: 5,
             de: 10
           }
@@ -2164,6 +2165,7 @@ export const industrias: ContenidoIndustrias = {
           region: "España",
           grafico: {
             tipo: "barras",
+            dibujo: "contenedores",
             titulo: "Empresas de España con diez o más empleados que usan IA",
             items: [
               {
@@ -2560,6 +2562,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Colombia",
           grafico: {
             tipo: "barras",
+            dibujo: "muro",
             titulo: "En qué etapa están con la IA las constructoras, según una encuesta en Colombia",
             items: [
               {
@@ -2590,7 +2593,7 @@ export const industrias: ContenidoIndustrias = {
           grafico: {
             tipo: "proporcion",
             titulo: "Dos de cada diez respuestas del sector de la construcción informan un uso regular de IA",
-            figura: "persona",
+            figura: "casco",
             cuenta: 2,
             de: 10
           }
@@ -2603,6 +2606,7 @@ export const industrias: ContenidoIndustrias = {
           region: "España",
           grafico: {
             tipo: "barras",
+            dibujo: "torres",
             titulo: "Empresas de España con diez o más empleados que usan IA",
             items: [
               {
@@ -3429,27 +3433,6 @@ export const industrias: ContenidoIndustrias = {
       respuesta: "Una distribuidora atiende a muchos clientes que compran poco y seguido. El resultado depende de detalles que conoce la gente con más años: cómo pide cada uno, a quién esperar con un pago, qué entrega va primero. INNOV.AS conversa con ventas, depósito, compras y cobranzas, escribe ese criterio y lo carga en Central IA. Desde ahí, las skills arman pedidos, avisan qué cliente compra menos y preparan el reparto. El precio, el crédito y la salida de cada camión los decide una persona.",
       datos: [
         {
-          texto: "En Brasil, el 16,6% de las empresas de comercio mayorista con diez o más personas ocupadas usaba IA en 2025. En el total de las empresas de ese tamaño fue el 17,5%. La pregunta se hizo solo a las que tienen especialistas o área de tecnología, y el porcentaje se calcula sobre todas.",
-          fuente: "OCDE, Acceso y uso de TIC en las empresas, con datos de Cetic.br",
-          url: "https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&df%5Bid%5D=DSD_ICT_B%40DF_BUSINESSES&df%5Bag%5D=OECD.STI.DEP&dq=BRA.A.G14_B.PT_ENT.G46%2B_T.S_GE10&pd=2025%2C2025&to%5BTIME_PERIOD%5D=false",
-          anio: 2025,
-          region: "Brasil",
-          grafico: {
-            tipo: "barras",
-            titulo: "Empresas de Brasil con diez o más personas ocupadas que usan IA",
-            items: [
-              {
-                etiqueta: "Comercio mayorista",
-                valor: 16.6
-              },
-              {
-                etiqueta: "Total de las empresas",
-                valor: 17.5
-              }
-            ]
-          }
-        },
-        {
           texto: "En una encuesta a empresas distribuidoras, hecha por una publicación de la asociación de mayoristas de Estados Unidos, el 25% informa pilotos o usos de IA en atención al cliente, el 24% en precios y márgenes, el 22% en stock y demanda, el 19% en ventas y el 13% en logística y entregas. Hubo 426 respuestas, y entre 349 y 412 según el área. La patrocinaron empresas de tecnología, y el informe no detalla de qué países son las respuestas.",
           fuente: "MDM y NAW, En qué áreas invierten en IA más de 400 distribuidoras (en inglés)",
           url: "https://www.descartes.com/sites/default/files/media/documents/2026-05/MDM-NAW-Research-Paper-In-Pursuit-of-Value-Where-400-Distributors-are-Investing-in-AI-Today-April-2026.pdf",
@@ -3457,6 +3440,7 @@ export const industrias: ContenidoIndustrias = {
           region: "Estados Unidos",
           grafico: {
             tipo: "barras",
+            dibujo: "pallets",
             titulo: "Distribuidoras encuestadas que informan pilotos o usos de IA, por área",
             items: [
               {
@@ -3483,6 +3467,28 @@ export const industrias: ContenidoIndustrias = {
           }
         },
         {
+          texto: "En Brasil, el 16,6% de las empresas de comercio mayorista con diez o más personas ocupadas usaba IA en 2025. En el total de las empresas de ese tamaño fue el 17,5%. La pregunta se hizo solo a las que tienen especialistas o área de tecnología, y el porcentaje se calcula sobre todas.",
+          fuente: "OCDE, Acceso y uso de TIC en las empresas, con datos de Cetic.br",
+          url: "https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&df%5Bid%5D=DSD_ICT_B%40DF_BUSINESSES&df%5Bag%5D=OECD.STI.DEP&dq=BRA.A.G14_B.PT_ENT.G46%2B_T.S_GE10&pd=2025%2C2025&to%5BTIME_PERIOD%5D=false",
+          anio: 2025,
+          region: "Brasil",
+          grafico: {
+            tipo: "barras",
+            dibujo: "camiones",
+            titulo: "Empresas de Brasil con diez o más personas ocupadas que usan IA",
+            items: [
+              {
+                etiqueta: "Comercio mayorista",
+                valor: 16.6
+              },
+              {
+                etiqueta: "Total de las empresas",
+                valor: 17.5
+              }
+            ]
+          }
+        },
+        {
           texto: "En España, el 37,8% de las empresas de comercio mayorista con diez o más empleados y conexión a internet usaba IA en el primer trimestre de 2026. En el total de las empresas de ese tamaño con conexión a internet fue el 33,6%.",
           fuente: "INE, Encuesta sobre el uso de TIC y del comercio electrónico en las empresas",
           url: "https://www.ine.es/jaxi/Tabla.htm?L=0&tpx=83040",
@@ -3490,6 +3496,7 @@ export const industrias: ContenidoIndustrias = {
           region: "España",
           grafico: {
             tipo: "barras",
+            dibujo: "cajas",
             titulo: "Empresas de España con diez o más empleados y conexión a internet que usan IA",
             items: [
               {
