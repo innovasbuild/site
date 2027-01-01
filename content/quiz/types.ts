@@ -35,6 +35,7 @@ export type ContenidoQuiz = {
       empresa: string
       web: string
       webEjemplo: string
+      webAyuda: string
       enviar: string
       enviando: string
     }

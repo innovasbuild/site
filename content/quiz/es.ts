@@ -143,7 +143,7 @@ export const resultado: ContenidoQuiz["resultado"] = {
 }
 
 export const contacto: ContenidoQuiz["contacto"] = {
-  titulo: "Deja tus datos y te enviamos el plan completo, a medida de tu empresa",
+  titulo: "Deja tus datos para recibir el plan completo, a medida de tu empresa",
   acento: "el plan completo",
   bajada:
     "Trae tus tres oportunidades, los primeros 90 días de la primera y qué puedes hacer esta semana. Te mandamos un mail con un link: cuando lo abres, armamos el plan.",
@@ -155,6 +155,7 @@ export const contacto: ContenidoQuiz["contacto"] = {
     empresa: "Empresa",
     web: "Web de la empresa",
     webEjemplo: "tuempresa.com",
+    webAyuda: "Vamos a recorrer tu sitio para entender mejor tu empresa y que el plan salga aún más a medida.",
     enviar: "Quiero mi plan",
     enviando: "Enviando...",
   },
