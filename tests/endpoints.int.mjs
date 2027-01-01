@@ -305,6 +305,7 @@ test("las entradas al quiz llevan su origen y, si se conoce, el rubro, en los do
     ["/industrias/logistica", "/en/industries/logistics", "rubro=logistica&amp;origen=industria", 2],
     ["/industrias/construccion", "/en/industries/construction", "rubro=construccion&amp;origen=industria", 2],
     ["/industrias/servicios-profesionales", "/en/industries/professional-services", "rubro=servicios-profesionales&amp;origen=industria", 2],
+    ["/industrias/distribucion-mayorista", "/en/industries/wholesale-distribution", "rubro=distribucion-mayorista&amp;origen=industria", 2],
     ["/blog/agroindustria-granos", "/en/blog/agroindustria-granos", `${AGRO}origen=blog`, 1],
     ["/blog/transversal", "/en/blog/transversal", "origen=blog", 1],
   ]) {
@@ -323,6 +324,7 @@ test("las páginas de industria muestran la sección de datos, y sin datos la nu
     ["/industrias/logistica", "/en/industries/logistics", 3, "06"],
     ["/industrias/construccion", "/en/industries/construction", 3, "06"],
     ["/industrias/servicios-profesionales", "/en/industries/professional-services", 3, "06"],
+    ["/industrias/distribucion-mayorista", "/en/industries/wholesale-distribution", 3, "06"],
     ["/industrias/manufactura", "/en/industries/manufacturing", 3, "06"],
     ["/industrias/salud", "/en/industries/healthcare", 2, "06"],
     ["/industrias/agroindustria", "/en/industries/agribusiness", 0, "05"],

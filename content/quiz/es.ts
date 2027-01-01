@@ -491,6 +491,48 @@ export const fichas: ContenidoQuiz["fichas"] = {
       },
     ],
   },
+  "distribucion-mayorista": {
+    linea:
+      "En una distribuidora, el sistema registra pedidos, stock y cuentas corrientes. Lo que suele quedar sin escribir es el criterio para saber a qué cliente llamar, a quién darle crédito y cómo armar el reparto.",
+    oportunidades: [
+      {
+        id: "cargar-pedidos-clientes",
+        tarea: "Cargar los pedidos que llegan por mensaje o teléfono",
+        resumen:
+          "El cliente pide como siempre, y tu equipo revisa un pedido ya armado en lugar de escribirlo de nuevo.",
+      },
+      {
+        id: "seguir-compras-clientes",
+        tarea: "Detectar los clientes que dejan de comprar",
+        resumen:
+          "Cada vendedor sabe a quién visitar primero, con el motivo a la vista y a tiempo para hacer algo.",
+      },
+      {
+        id: "informar-ventas-marcas",
+        tarea: "Preparar los informes de ventas para las marcas",
+        resumen:
+          "Cada marca recibe sus números a tiempo, y tu equipo llega a la negociación sabiendo qué mostrar.",
+      },
+      {
+        id: "armar-repartos",
+        tarea: "Armar los repartos de cada día",
+        resumen:
+          "El reparto sale con las mismas reglas aunque falte quien siempre lo armó.",
+      },
+      {
+        id: "priorizar-cobranzas",
+        tarea: "Ordenar la cobranza de las cuentas corrientes",
+        resumen:
+          "Cobranzas sabe a quién llamar hoy y cómo hablarle, y ventas conoce la situación antes de tomar otro pedido.",
+      },
+      {
+        id: "revisar-stock-parado",
+        tarea: "Detectar los productos que dejan de moverse",
+        resumen:
+          "El producto lento se ve a tiempo para moverlo, devolverlo o dejar de comprarlo.",
+      },
+    ],
+  },
   generico: {
     linea:
       "En muchas empresas ya hay personas que usan IA por su cuenta. Lo que suele faltar es que todas trabajen con el mismo criterio, el de la empresa.",

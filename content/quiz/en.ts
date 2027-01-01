@@ -491,6 +491,48 @@ export const fichas: ContenidoQuiz["fichas"] = {
       },
     ],
   },
+  "distribucion-mayorista": {
+    linea:
+      "At a distributor, the system records orders, stock and customer accounts. What often goes unwritten is the judgment behind which customer to call, who gets credit and how to plan the day's deliveries.",
+    oportunidades: [
+      {
+        id: "cargar-pedidos-clientes",
+        tarea: "Entering orders that come in by message or phone",
+        resumen:
+          "Customers order the way they always have, and your team reviews a finished order instead of retyping it.",
+      },
+      {
+        id: "seguir-compras-clientes",
+        tarea: "Spotting customers who are buying less",
+        resumen:
+          "Each rep knows whom to visit first, with the reason in view and time to do something about it.",
+      },
+      {
+        id: "informar-ventas-marcas",
+        tarea: "Preparing sales reports for your suppliers",
+        resumen:
+          "Each supplier gets its numbers on time, and your team walks into the negotiation knowing what to show.",
+      },
+      {
+        id: "armar-repartos",
+        tarea: "Planning each day's deliveries",
+        resumen:
+          "Deliveries go out by the same rules even when the person who always plans them is away.",
+      },
+      {
+        id: "priorizar-cobranzas",
+        tarea: "Prioritizing collections on customer accounts",
+        resumen:
+          "Collections knows whom to call today and how to approach them, and sales knows where things stand before taking another order.",
+      },
+      {
+        id: "revisar-stock-parado",
+        tarea: "Spotting products that stop selling",
+        resumen:
+          "Slow products show up in time to move them, return them or stop buying them.",
+      },
+    ],
+  },
   generico: {
     linea:
       "In many companies, people already use AI on their own. What's often missing is a shared way of working, based on the company's own judgment.",
