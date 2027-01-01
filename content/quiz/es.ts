@@ -38,6 +38,7 @@ export const preguntas: ContenidoQuiz["preguntas"] = {
       "agroindustria-granos": "Agroindustria y granos",
       "credito-fintech": "Crédito y fintech",
       logistica: "Logística y transporte",
+      construccion: "Construcción",
       otro: "Otra",
     },
     otra: {
@@ -445,6 +446,48 @@ export const fichas: ContenidoQuiz["fichas"] = {
         tarea: "Revisar qué viajes y clientes dejan ganancia",
         resumen:
           "La dirección ve qué rutas y clientes conviene cuidar, y cuáles piden otra conversación sobre el precio.",
+      },
+    ],
+  },
+  construccion: {
+    linea:
+      "En una constructora, los planos y el presupuesto dicen qué hay que hacer. Lo que suele quedar sin escribir es el criterio para cotizar una obra, elegir un proveedor y resolver lo que el plano no previó.",
+    oportunidades: [
+      {
+        id: "armar-presupuestos-obra",
+        tarea: "Armar presupuestos y ofertas de obra",
+        resumen:
+          "Cada oferta parte de lo que costaron tus obras anteriores, y quien presupuesta dedica su tiempo al precio y a los riesgos.",
+      },
+      {
+        id: "comparar-cotizaciones-obra",
+        tarea: "Comparar cotizaciones de proveedores y subcontratistas",
+        resumen:
+          "Compras ve qué incluye cada oferta y qué falta, y elige con todo a la vista.",
+      },
+      {
+        id: "preparar-certificados-obra",
+        tarea: "Preparar certificados de obra y adicionales",
+        resumen:
+          "Cada certificado se presenta con su respaldo, y los adicionales quedan a la vista para conversarlos.",
+      },
+      {
+        id: "informar-avance-obra",
+        tarea: "Informar el avance de cada obra",
+        resumen:
+          "Clientes, socios y gerencia reciben el estado de la obra sin perseguir a quien la conduce.",
+      },
+      {
+        id: "resolver-dudas-obra",
+        tarea: "Resolver dudas de obra con la experiencia del equipo",
+        resumen:
+          "Cada obra aprovecha lo que ya se aprendió en las anteriores, y las consultas llegan mejor preparadas a quien decide.",
+      },
+      {
+        id: "seguir-costos-obra",
+        tarea: "Seguir los costos de cada obra",
+        resumen:
+          "Los desvíos se ven con la obra en marcha, cuando todavía hay decisiones para tomar.",
       },
     ],
   },

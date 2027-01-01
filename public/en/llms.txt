@@ -37,6 +37,7 @@ It isn't the right choice for someone looking for an individual license to an AI
 - [AI for insurance companies and brokers](https://innov.as/en/industries/insurance): when the person runs an insurer, brokerage or agency and wants claims, quotes, renewals and agent questions prepared with their team's judgment. A person always decides on coverage, price and payment.
 - [AI for lenders and lending fintechs](https://innov.as/en/industries/lending-fintech): when the person runs a lender, credit union or lending fintech and wants applications, borderline cases, collections and complaints prepared with their team's judgment. AI Central does not approve, decline or restructure loans: those decisions stay with authorized staff or the rules the company already uses.
 - [AI for logistics and freight companies](https://innov.as/en/industries/logistics): when the person runs a trucking company, logistics provider, warehouse or freight forwarder and wants quotes, documents, customer updates and claims prepared with their team's judgment. AI Central does not assign loads or file customs declarations: the people responsible do.
+- [AI for construction companies](https://innov.as/en/industries/construction): when the person runs a construction company, contractor or developer that builds its own projects and wants bids, quote comparisons, progress billings and progress reports prepared with their team's judgment. AI Central does not do structural engineering or decide on design changes or safety: licensed professionals and the people responsible do.
 
 ## Blog
 

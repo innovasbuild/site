@@ -2540,6 +2540,449 @@ export const industrias: ContenidoIndustrias = {
         titulo: "Start with an AI assessment of your company",
         texto: "Answer a few questions about how you handle quotes, documents and customer updates, and see where to start with AI. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
       }
+    },
+    {
+      clave: "construccion",
+      nombre: "Construction",
+      resumen: "General contractors, subcontractors and developers: the judgment behind bidding, buying and solving problems on site, written down and available on every job.",
+      meta: {
+        titulo: "AI for construction companies | INNOV.AS",
+        descripcion: "AI for construction companies: bids, purchasing, progress billings, change orders and job reports prepared with your team's judgment and ready for review."
+      },
+      h1: "AI for construction companies",
+      respuesta: "In construction, a job's result depends on decisions made long before closeout: which jobs to bid, which risks to price in, whom to buy from and how to solve what the drawings didn't anticipate. INNOV.AS interviews your estimating, purchasing, field and accounting teams, puts that judgment in writing and loads it into AI Central. From there, skills draft bids, compare quotes, prepare progress billings and organize reports. Pricing, technical decisions and safety stay with the people responsible.",
+      datos: [
+        {
+          texto: "In Colombia, the construction chamber's AI survey found that 23% of construction companies haven't started using it, 36% are exploring or planning, 37% are running pilots and 4% have made it part of their processes. There were 184 responses, 103 of them from construction companies. The report doesn't say which of the two groups the percentages are based on.",
+          fuente: "CAMACOL and Universidad de los Andes, AI roadmap for the construction sector (in Spanish)",
+          url: "https://camacol.co/sites/default/files/2026-07/FINAL_IACAMACOL_21JUL_LOQ2.pdf",
+          anio: 2026,
+          region: "Colombia",
+          grafico: {
+            tipo: "barras",
+            titulo: "Where construction companies stand with AI, according to a survey in Colombia",
+            items: [
+              {
+                etiqueta: "No use",
+                valor: 23
+              },
+              {
+                etiqueta: "Exploring or planning",
+                valor: 36
+              },
+              {
+                etiqueta: "Running pilots",
+                valor: 37
+              },
+              {
+                etiqueta: "Built in",
+                valor: 4
+              }
+            ]
+          }
+        },
+        {
+          texto: "In an international survey by the professional body RICS, 19% of construction respondents report regular use of AI, 39% have early-stage pilots and 29% don't use it. The article the association published doesn't say how many responses came from construction or from which countries.",
+          fuente: "RICS, Modus magazine, on its AI report",
+          url: "https://ww3.rics.org/uk/en/modus/technology-and-data/harnessing-data/ai-in-the-built-environment.html",
+          anio: 2026,
+          region: "International",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "Two in ten construction respondents report regular use of AI",
+            figura: "persona",
+            cuenta: 2,
+            de: 10
+          }
+        },
+        {
+          texto: "In Spain, 11.3% of construction companies with ten or more employees used AI in 2025. Across all the activities the survey covers, excluding the financial sector, it was 20.3%.",
+          fuente: "Eurostat, Artificial intelligence by NACE Rev. 2 activity (isoc_eb_ain2)",
+          url: "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table?lang=en",
+          anio: 2025,
+          region: "Spain",
+          grafico: {
+            tipo: "barras",
+            titulo: "Companies in Spain with ten or more employees that use AI",
+            items: [
+              {
+                etiqueta: "Construction",
+                valor: 11.3
+              },
+              {
+                etiqueta: "All activities",
+                valor: 20.3
+              }
+            ]
+          }
+        }
+      ],
+      dolores: {
+        titulo: "Where work gets stuck at a construction company",
+        items: [
+          {
+            titulo: "Every bid starts almost from scratch",
+            texto: "The similar job is in an old folder, and one person remembers what it really cost. Meanwhile, the bid has a due date."
+          },
+          {
+            titulo: "Three quotes you can't compare",
+            texto: "One includes delivery, another leaves out installation and another swaps the brand. Purchasing retypes them into a spreadsheet to see what it's choosing."
+          },
+          {
+            titulo: "The extra work got done, and nobody submitted it",
+            texto: "The client asked for the change in a message or out loud. The crew took care of it. When it's time to bill, the approval is missing."
+          },
+          {
+            titulo: "Every job calls the same person",
+            texto: "Someone has seen that problem before and knows how to solve it. They're covering several sites, and their answer stays in a phone call."
+          },
+          {
+            titulo: "The progress report gets written at night",
+            texto: "The photos, voice notes and daily reports are there. The time to organize them isn't, and the client asks again."
+          },
+          {
+            titulo: "The overrun turns up at closeout",
+            texto: "Invoices, hours and pending purchases live in different places. By the time someone pulls it all together, there's little left to decide."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Which construction processes can be automated with AI",
+        bajada: "The physical work happens on site. Around it there's a lot to read, compare, measure and write. A skill does that part with your company's rules, and your team reviews and decides.",
+        areas: [
+          {
+            nombre: "Estimating and bidding",
+            tareas: [
+              "A summary of the bid package and its terms",
+              "Similar jobs and what they cost",
+              "Company references and certificates",
+              "Assumptions and exclusions for the bid"
+            ],
+            skill: "The skill drafts the bid and shows where each cost comes from. Your estimator checks the quantities, and leadership sets the price."
+          },
+          {
+            nombre: "Purchasing and subcontracts",
+            tareas: [
+              "Complete requests for quotes",
+              "Comparison by line item",
+              "Questions for each supplier",
+              "Expiring insurance certificates and subcontractor paperwork"
+            ],
+            skill: "Quotes arrive organized, with what's missing and what's different. Purchasing chooses, and the architect or engineer of record approves any material substitution."
+          },
+          {
+            nombre: "Field and engineering",
+            tareas: [
+              "Daily reports from voice notes and photos",
+              "Questions about drawings and specifications",
+              "Quality records in one format",
+              "Lessons from past jobs"
+            ],
+            skill: "The skill searches the current documents and shows what each one says. Technical decisions are made by the licensed professional, and safety decisions by the people responsible for them."
+          },
+          {
+            nombre: "Billing and client communication",
+            tareas: [
+              "Backup for every measurement",
+              "Requested changes and their approval",
+              "Progress reports for each audience",
+              "Decisions waiting for an answer"
+            ],
+            skill: "Billings and reports are built from what the site already recorded. The project manager checks them before they go out."
+          },
+          {
+            nombre: "Accounting and results",
+            tareas: [
+              "Spent and committed costs by job",
+              "Overruns by line item",
+              "Estimated cost to complete",
+              "Billings awaiting payment"
+            ],
+            skill: "The summary arrives every week with the differences flagged. Accounting reviews them, and leadership decides while the job is still running."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills at work",
+        titulo: "Your best people's experience, on every job",
+        rotulo: "Illustrative example · made-up data",
+        nota: "And anyone with permission can ask AI Central how something similar was solved on another job.",
+        rotulos: {
+          enMarcha: "Running",
+          listo: "Done",
+          antes: "Before",
+          ahora: "Now"
+        },
+        skills: [
+          {
+            pestana: "Bids",
+            nombre: "Bid package review",
+            disparador: "When an invitation to bid arrives",
+            pasos: [
+              "Reads the bid package",
+              "Flags the terms",
+              "Finds similar jobs",
+              "Prepares the draft"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Job",
+                    "Industrial building, 34,000 sq ft"
+                  ],
+                  [
+                    "Due",
+                    "April 14, 12:00 pm"
+                  ],
+                  [
+                    "To review",
+                    "Liquidated damages and 10% advance payment"
+                  ]
+                ]
+              },
+              {
+                archivo: "Industrial building bid · draft.xlsx"
+              },
+              {
+                acciones: {
+                  si: "Send to estimating",
+                  no: "Edit",
+                  hecho: "With estimating",
+                  descartado: "Being edited"
+                }
+              },
+              {
+                fuente: "Costs from 3 completed jobs and criteria approved by estimating"
+              }
+            ],
+            antes: "2 days to read and organize",
+            ahora: "2 hours of review"
+          },
+          {
+            pestana: "Purchasing",
+            nombre: "Quote comparison",
+            disparador: "When the last quote comes in",
+            pasos: [
+              "Reads the quotes",
+              "Organizes them by line item",
+              "Flags what's missing",
+              "Drafts the questions"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Supplier A",
+                    "Complete, delivery in 20 days"
+                  ],
+                  [
+                    "Supplier B",
+                    "Installation and delivery time missing"
+                  ],
+                  [
+                    "Supplier C",
+                    "Different membrane brand"
+                  ]
+                ]
+              },
+              {
+                texto: "Hi, to compare your quote we need the installation price and the delivery time. With that, we can include it in Thursday's review."
+              },
+              {
+                acciones: {
+                  si: "Send question",
+                  no: "Edit",
+                  hecho: "Question sent",
+                  descartado: "Being edited"
+                }
+              }
+            ],
+            antes: "4 hours per comparison",
+            ahora: "25 minutes of review"
+          },
+          {
+            pestana: "Billing",
+            nombre: "Monthly progress billing",
+            disparador: "On the 25th of every month",
+            pasos: [
+              "Gathers reports and measurements",
+              "Compares them with the contract",
+              "Looks for unsubmitted changes",
+              "Builds the billing"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Progress this month",
+                    "8%"
+                  ],
+                  [
+                    "Total progress",
+                    "46%"
+                  ],
+                  [
+                    "Change orders not submitted",
+                    "2"
+                  ]
+                ]
+              },
+              {
+                archivo: "Progress billing 6 · draft.pdf"
+              },
+              {
+                acciones: {
+                  si: "Send for checking",
+                  no: "Review",
+                  hecho: "Being checked",
+                  descartado: "Held for review"
+                }
+              }
+            ],
+            antes: "2 days per billing",
+            ahora: "1 hour of review"
+          },
+          {
+            pestana: "Costs",
+            nombre: "Weekly job cost report",
+            disparador: "Every Monday at 7:00 am",
+            pasos: [
+              "Gathers costs and purchases",
+              "Compares them with the budget",
+              "Traces the overrun",
+              "Prepares the summary"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "Spent",
+                    valor: 48
+                  },
+                  {
+                    etiqueta: "Committed",
+                    valor: 21
+                  },
+                  {
+                    etiqueta: "Available",
+                    valor: 31
+                  }
+                ]
+              },
+              {
+                texto: "Concrete is running 6% over plan because of two deliveries outside the contract. Every other line item is within budget."
+              },
+              {
+                acciones: {
+                  si: "Send to leadership",
+                  no: "Review",
+                  hecho: "Sent",
+                  descartado: "Held for review"
+                }
+              }
+            ],
+            antes: "1 day per job",
+            ahora: "30 minutes of review"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisions that depend on who is running the job",
+        bajada: "Two project managers with the same drawings can decide differently. We write down how your most experienced people decide, and that judgment is there for every team.",
+        rotuloHoy: "Today",
+        rotuloCon: "With AI Central",
+        items: [
+          {
+            titulo: "Which jobs are worth bidding",
+            hoy: "You bid almost everything, depending on the time available.",
+            con: "Every invitation arrives compared with your company's rules: type of job, client, schedule and terms. Leadership chooses."
+          },
+          {
+            titulo: "Which risks go into the price",
+            hoy: "The estimator works it out from memory.",
+            con: "The risks in the bid package and what happened on similar jobs are in view. Leadership sets the margin."
+          },
+          {
+            titulo: "When a change counts as extra work",
+            hoy: "It depends on the client relationship and the rush.",
+            con: "It's written down what to report before doing the work, with what backup and who approves it."
+          },
+          {
+            titulo: "What gets solved on site and what gets escalated",
+            hoy: "Every project manager draws their own line.",
+            con: "The team knows what it can settle. Technical matters reach the licensed professional with the drawing and the history."
+          },
+          {
+            titulo: "Which overruns reach leadership",
+            hoy: "They hear about it once it's already large.",
+            con: "Every line item has a limit and an owner. The alert arrives with the cause and options to choose from."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "How it is implemented at a construction company",
+        texto: "We pick one job or one type of job and work with the people who run it every day: estimating, purchasing, field, engineering and accounting. Conversations are short and can happen on site. We go over real cases to write down what they look at and why, and each manager approves the criteria for their area. Your design software, your estimating software and your management system stay the same.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Three to four hours with the leadership team and a report with a two-year plan: which job to start with, which process makes sense and what each wave delivers. It costs USD 1,500, credited when you go ahead with Wave 0."
+          },
+          {
+            titulo: "Wave 0",
+            texto: "Three months. The brain with the judgment behind one area, permissions for each team and a first skill in use, such as bid package review."
+          },
+          {
+            titulo: "Wave 1",
+            texto: "Three more months for day-to-day work: quote comparisons, progress billings and change orders, and progress reports."
+          },
+          {
+            titulo: "Wave 2",
+            texto: "Three more months to bring it to the rest of your jobs and add cost tracking and the lessons from each closeout."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Frequently asked questions",
+        items: [
+          {
+            pregunta: "Do we have to change our estimating software or management system?",
+            respuesta: "You keep using the same ones. AI Central works with that information and with each department's drawings, spreadsheets, email and messages. The Radar defines what to connect first."
+          },
+          {
+            pregunta: "Does it work if every job is different?",
+            respuesta: "Yes. The site, the client and the design change. The way you read a bid package, compare a quote or back up a change order repeats, and that's the judgment we write down."
+          },
+          {
+            pregunta: "Does the field team have to enter more data?",
+            respuesta: "It starts with what's already recorded: daily reports, photos, voice notes and messages. The skill organizes that material, and the person in charge confirms it. If something important is missing, we agree on the simplest way to capture it."
+          },
+          {
+            pregunta: "Can AI do structural calculations or approve a technical change?",
+            respuesta: "Engineering, design and any technical change belong to the licensed professional. AI Central finds past cases, compares documents and drafts the question so they can decide with everything in view."
+          },
+          {
+            pregunta: "Does it help with jobsite safety?",
+            respuesta: "It can organize records, flag expiring documents and keep approved procedures at hand. Assessing risks and deciding to stop work belong to the people responsible."
+          },
+          {
+            pregunta: "Does it work for a developer or a specialty contractor?",
+            respuesta: "Yes. A developer often starts with cost tracking and reports for partners and buyers. A specialty contractor often starts with bids, billings and change orders."
+          },
+          {
+            pregunta: "Who can see our costs and margins?",
+            respuesta: "You define that at the start. Permissions are set by person and by department: a margin or a supplier's price is visible only to those who need it. Everything a skill does is logged."
+          },
+          {
+            pregunta: "How much does it cost to get started?",
+            respuesta: "The online assessment is free. To go further, the first step is the Radar: three to four hours with your leadership team and a report with a two-year plan. It costs USD 1,500, credited if you go on to Wave 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Start with an AI assessment of your company",
+        texto: "Answer a few questions about how you handle bids, purchasing and progress billings, and see where to start with AI. Then, if you want it, we build your AI plan for free. If you would rather talk it through, book a meeting."
+      }
     }
   ],
 }

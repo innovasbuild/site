@@ -13,6 +13,7 @@ export const RUBRO_DE_INDUSTRIA: Record<ClaveIndustria, Rubro> = {
   seguros: "seguros",
   "credito-fintech": "credito-fintech",
   logistica: "logistica",
+  construccion: "construccion",
 }
 
 /** El rubro del quiz de cada vertical del blog. transversal no es de ninguno. */
