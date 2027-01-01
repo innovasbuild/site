@@ -2157,22 +2157,24 @@ export const industrias: ContenidoIndustrias = {
           }
         },
         {
-          texto: "En España, el 14,7% de las empresas de transporte y almacenamiento con diez o más empleados usaba IA en 2025. Un año antes era el 8,6%. En el total de actividades que mide la encuesta, sin el sector financiero, fue el 20,3%.",
+          texto: "En España, el 14,7% de las empresas de transporte y almacenamiento con diez o más empleados usaba IA en 2025. En el total de actividades que mide la encuesta, sin el sector financiero, fue el 20,3%.",
           fuente: "Eurostat, Inteligencia artificial por actividad económica (isoc_eb_ain2)",
           url: "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table?lang=en",
           anio: 2025,
           region: "España",
           grafico: {
-            tipo: "cambio",
-            titulo: "Empresas de transporte y almacenamiento de España que usan IA",
-            antes: {
-              anio: 2024,
-              valor: 8.6
-            },
-            ahora: {
-              anio: 2025,
-              valor: 14.7
-            }
+            tipo: "barras",
+            titulo: "Empresas de España con diez o más empleados que usan IA",
+            items: [
+              {
+                etiqueta: "Transporte y almacenamiento",
+                valor: 14.7
+              },
+              {
+                etiqueta: "Total de actividades",
+                valor: 20.3
+              }
+            ]
           }
         }
       ],

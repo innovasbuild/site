@@ -2157,22 +2157,24 @@ export const industrias: ContenidoIndustrias = {
           }
         },
         {
-          texto: "In Spain, 14.7% of transportation and storage companies with ten or more employees used AI in 2025, up from 8.6% a year earlier. Across all the activities the survey covers, excluding the financial sector, it was 20.3%.",
+          texto: "In Spain, 14.7% of transportation and storage companies with ten or more employees used AI in 2025. Across all the activities the survey covers, excluding the financial sector, it was 20.3%.",
           fuente: "Eurostat, Artificial intelligence by NACE Rev. 2 activity (isoc_eb_ain2)",
           url: "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table?lang=en",
           anio: 2025,
           region: "Spain",
           grafico: {
-            tipo: "cambio",
-            titulo: "Transportation and storage companies in Spain that use AI",
-            antes: {
-              anio: 2024,
-              valor: 8.6
-            },
-            ahora: {
-              anio: 2025,
-              valor: 14.7
-            }
+            tipo: "barras",
+            titulo: "Companies in Spain with ten or more employees that use AI",
+            items: [
+              {
+                etiqueta: "Transportation and storage",
+                valor: 14.7
+              },
+              {
+                etiqueta: "All activities",
+                valor: 20.3
+              }
+            ]
           }
         }
       ],
