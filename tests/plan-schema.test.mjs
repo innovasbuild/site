@@ -93,7 +93,7 @@ aceptaGrafico("título de 120 emojis", (g) => { g.barras.titulo = "😀".repeat(
 aceptaGrafico("etiqueta de 60 emojis", (g) => { g.barras.items[0].etiqueta = "😀".repeat(60) })
 aceptaGrafico("1 de 3", (g) => { g.proporcion.cuenta = 1; g.proporcion.de = 3 })
 aceptaGrafico("10 de 10", (g) => { g.proporcion.cuenta = 10 })
-for (const figura of ["persona", "edificio", "escudo", "fabrica", "hospital"]) aceptaGrafico(`figura ${figura}`, (g) => { g.proporcion.figura = figura })
+for (const figura of ["persona", "edificio", "escudo", "fabrica", "hospital", "camion", "casco"]) aceptaGrafico(`figura ${figura}`, (g) => { g.proporcion.figura = figura })
 
 for (const valor of [101, -1, 55.95]) {
   rechazaGrafico(`valor ${valor}`, (g) => { g.barras.items[0].valor = valor })

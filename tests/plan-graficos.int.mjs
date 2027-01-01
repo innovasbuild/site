@@ -52,3 +52,15 @@ test("un plan sin gráficos se ve como antes, sin tarjetas", async () => {
   const html = await abrir(fixture("plan-valido.json"))
   assert.ok(!html.includes("<figure"))
 })
+
+test("los dibujos de rubro: piezas y relleno según el valor, con el número escrito", async () => {
+  const [carga, pallets, camiones, casco] = tarjetas(await abrir({ slug: "dibujos-ejemplo" }))
+  for (const t of [carga, pallets, camiones, casco]) assert.match(t, /<div[^>]*aria-hidden="true"[^>]*data-dibujo=/)
+  // Cada trama sale en los dos tamaños del dibujo y una vez más en la leyenda.
+  assert.deepEqual([0, 1, 2, 3].map((k) => veces(carga, `data-pieza="${k}"`)), [57, 29, 10, 4].map((n) => n * 2 + 1))
+  assert.equal(veces(pallets, 'data-pieza="llena"'), 25 + 13)
+  assert.equal(veces(pallets, 'data-pieza="vacia"'), 75 + 87)
+  for (const v of ["16.6", "17.5"]) assert.ok(camiones.includes(`data-lleno="${v}"`), v)
+  for (const n of ["56,6%", "29,4%", "9,8%", "4,2%"]) assert.ok(carga.includes(n), n)
+  assert.equal(veces(casco, 'data-llena="true"'), 2)
+})

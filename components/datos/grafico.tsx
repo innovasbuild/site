@@ -1,3 +1,4 @@
+import { DibujoDeRubro } from "@/components/datos/dibujos"
 import { Figura } from "@/components/datos/figuras"
 import { porcentaje, puntosDeCambio, type Grafico } from "@/lib/grafico"
 import type { Locale } from "@/lib/i18n"
@@ -12,7 +13,12 @@ type De<T extends Grafico["tipo"]> = Extract<Grafico, { tipo: T }>
 export function Dibujo({ grafico, idioma }: { grafico: Grafico; idioma: Locale }) {
   return (
     <div aria-hidden data-dibujo={grafico.tipo} className="@container pt-6 text-ink">
-      {grafico.tipo === "barras" && <Barras g={grafico} idioma={idioma} />}
+      {grafico.tipo === "barras" &&
+        (grafico.dibujo ? (
+          <DibujoDeRubro dibujo={grafico.dibujo} items={grafico.items} idioma={idioma} />
+        ) : (
+          <Barras g={grafico} idioma={idioma} />
+        ))}
       {grafico.tipo === "cambio" && <Cambio g={grafico} idioma={idioma} />}
       {grafico.tipo === "proporcion" && <Proporcion g={grafico} />}
     </div>

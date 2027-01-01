@@ -15,7 +15,14 @@ const valor = z
 const titulo = linea(120)
 const punto = z.strictObject({ anio: z.number().int().safe(), valor })
 
-export const FIGURAS = ["persona", "edificio", "escudo", "fabrica", "hospital"] as const
+export const FIGURAS = ["persona", "edificio", "escudo", "fabrica", "hospital", "camion", "casco"] as const
+
+/** Cómo se dibuja un gráfico de barras. Sin `dibujo`, son barras. */
+export const DIBUJOS = ["pallets", "camiones", "cajas", "contenedores", "torres", "carga", "muro"] as const
+const DE_CIEN: readonly string[] = ["carga", "muro"]
+
+/** Cien piezas repartidas en orden: el índice del ítem de cada una. Redondea cada valor al entero más cercano. */
+export const piezas = (valores: number[]): number[] => valores.flatMap((v, k) => Array<number>(Math.round(v)).fill(k))
 
 export const graficoSchema = z
   .discriminatedUnion("tipo", [
@@ -26,6 +33,7 @@ export const graficoSchema = z
         .array(z.strictObject({ etiqueta: linea(60), valor }))
         .min(2)
         .max(5),
+      dibujo: z.enum(DIBUJOS).optional(),
     }),
     z.strictObject({ tipo: z.literal("cambio"), titulo, antes: punto, ahora: punto }),
     z.strictObject({
@@ -39,6 +47,14 @@ export const graficoSchema = z
   // Reglas entre campos: van sobre la unión porque discriminatedUnion no admite ramas con refine.
   .refine((g) => g.tipo !== "cambio" || g.antes.anio < g.ahora.anio, "antes tiene que ser anterior a ahora")
   .refine((g) => g.tipo !== "proporcion" || g.cuenta <= g.de, "cuenta no puede superar a de")
+  // Un solo objeto partido en grupos: tienen que ser partes de un total y no más que las tramas que hay.
+  .refine(
+    (g) =>
+      g.tipo !== "barras" ||
+      !DE_CIEN.includes(g.dibujo ?? "") ||
+      (g.items.length <= 4 && piezas(g.items.map((i) => i.valor)).length === 100),
+    "este dibujo pide hasta cuatro partes que sumen 100",
+  )
 
 export type Grafico = z.infer<typeof graficoSchema>
 export type DatoIndustria = { texto: string; fuente: string; url: string; anio: number; region: string; grafico?: Grafico }
