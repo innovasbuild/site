@@ -111,9 +111,10 @@ export function Contacto({ respuestas, locale, form, enviadoA, onEnviado }: Cont
         {CAMPOS.map(({ id, ...atributos }) => {
           const error = errors[id]?.message
           const ayuda = id === "email" ? c.campos.emailAyuda : null
+          const ayudaDebajo = id === "web" ? c.campos.webAyuda : null
           const avisado = aviso?.campo === id
           // La alerta ya anuncia su error. Los de los demás campos se leen al llegar a cada uno.
-          const descripcion = [ayuda && `${id}-ayuda`, error && !avisado && `${id}-error`].filter(Boolean).join(" ")
+          const descripcion = [(ayuda || ayudaDebajo) && `${id}-ayuda`, error && !avisado && `${id}-error`].filter(Boolean).join(" ")
           return (
             <div key={id}>
               <label htmlFor={id} className="block text-base font-bold text-ink">
@@ -134,6 +135,11 @@ export function Contacto({ respuestas, locale, form, enviadoA, onEnviado }: Cont
                 aria-describedby={descripcion || undefined}
                 className="mt-2 h-12 border-ink-40 md:text-base"
               />
+              {ayudaDebajo && (
+                <p id={`${id}-ayuda`} className="mt-2 text-sm text-ink-70">
+                  {ayudaDebajo}
+                </p>
+              )}
               {error && (
                 <p key={avisado ? aviso.envio : undefined} id={`${id}-error`} role={avisado ? "alert" : undefined} className="mt-2 text-sm font-medium text-danger">
                   {error}
