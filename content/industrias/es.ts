@@ -2983,6 +2983,438 @@ export const industrias: ContenidoIndustrias = {
         titulo: "Empieza por el diagnóstico de tu empresa",
         texto: "Responde unas preguntas sobre cómo se manejan los presupuestos, las compras y los certificados, y mira por dónde empezar con IA. Después, si quieres, armamos gratis tu plan. Si prefieres conversarlo, agenda una reunión."
       }
+    },
+    {
+      clave: "servicios-profesionales",
+      blog: "servicios-profesionales",
+      nombre: "Servicios profesionales",
+      resumen: "Estudios contables y jurídicos, consultoras y agencias: el criterio de los socios, escrito y al alcance de todo el equipo.",
+      meta: {
+        titulo: "IA para estudios y consultoras | INNOV.AS",
+        descripcion: "IA para estudios contables y jurídicos, consultoras y agencias: informes, consultas y propuestas preparados con el criterio de tus socios, listos para revisar."
+      },
+      h1: "IA para estudios, consultoras y agencias",
+      respuesta: "Un estudio vende criterio: saber qué mirar en un balance, qué cláusula discutir o qué recomendarle a un cliente. Ese criterio se forma con años de casos y suele quedar en los socios. INNOV.AS los entrevista, escribe cómo deciden y lo carga en Central IA. Desde ahí, las skills preparan informes, respuestas y propuestas para que un profesional los revise. El consejo, la firma y la relación con el cliente siguen siendo de tu gente.",
+      datos: [
+        {
+          texto: "De 561 contadores que respondieron una encuesta, el 36% usa IA en alguna tarea del estudio. En los estudios con más de 10 empleados la usa el 54%, y en los más pequeños o independientes, el 34%.",
+          fuente: "Thomson Reuters, Inteligencia Artificial en los estudios contables en Argentina 2025",
+          url: "https://www.thomsonreuters.com.ar/content/dam/ewp-m/documents/argentina/es/pdf/white-papers/informe-inteligencia-artificial-en-la-contabilidad-en-argentina-2025.pdf",
+          anio: 2025,
+          region: "Argentina",
+          grafico: {
+            tipo: "barras",
+            titulo: "Contadores encuestados que usan IA, según el tamaño del estudio",
+            items: [
+              {
+                etiqueta: "Más de 10 empleados",
+                valor: 54
+              },
+              {
+                etiqueta: "Más pequeños o independientes",
+                valor: 34
+              }
+            ]
+          }
+        },
+        {
+          texto: "Entre 72 estudios de abogados que respondieron, el 68,1% usa IA de manera habitual, sobre todo para revisar contratos, buscar jurisprudencia y redactar borradores. La mitad tiene políticas formales para regular ese uso.",
+          fuente: "Universidad del Desarrollo, Inteligencia Artificial en los Estudios de Abogados de Chile 2026",
+          url: "https://www.udd.cl/noticias/2026/12/22/estudio-del-cdre-udd-revelo-que-casi-siete-de-cada-diez-estudios-de-abogados-utilizan-ia/",
+          anio: 2026,
+          region: "Chile",
+          grafico: {
+            tipo: "proporcion",
+            titulo: "Siete de cada diez estudios de abogados encuestados usan IA de manera habitual",
+            figura: "edificio",
+            cuenta: 7,
+            de: 10
+          }
+        },
+        {
+          texto: "En España, el 58,7% de las empresas de actividades profesionales, científicas y técnicas con 10 o más empleados y conexión a internet usaba IA en el primer trimestre de 2026. En el total de las empresas de ese tamaño con conexión a internet fue el 33,6%.",
+          fuente: "Instituto Nacional de Estadística (INE), encuesta sobre el uso de TIC en las empresas",
+          url: "https://www.ine.es/jaxi/Tabla.htm?L=0&tpx=83040",
+          anio: 2026,
+          region: "España",
+          grafico: {
+            tipo: "barras",
+            titulo: "Empresas de España con 10 o más empleados que usan IA",
+            items: [
+              {
+                etiqueta: "Servicios profesionales",
+                valor: 58.7
+              },
+              {
+                etiqueta: "Todas las empresas",
+                valor: 33.6
+              }
+            ]
+          }
+        }
+      ],
+      dolores: {
+        titulo: "Dónde se va el tiempo en un estudio o una consultora",
+        items: [
+          {
+            titulo: "Todo termina en el escritorio de un socio",
+            texto: "El equipo avanza hasta que aparece una duda. La respuesta lleva dos minutos, pero hay que esperar a que esa persona salga de la reunión."
+          },
+          {
+            titulo: "El informe se copia del último parecido",
+            texto: "Alguien recuerda un trabajo similar, lo abre y cambia los datos. Lo que se corrigió aquella vez no siempre está en la versión que encontró."
+          },
+          {
+            titulo: "El cliente le escribió a una sola persona",
+            texto: "El pedido llegó por mensaje a un teléfono. Si esa persona está de viaje, nadie más sabe que hay algo por contestar."
+          },
+          {
+            titulo: "La historia del cliente se va con quien lo atendía",
+            texto: "Los acuerdos, las excepciones y los temas delicados están en su memoria y en su correo. Quien toma la cuenta empieza preguntando."
+          },
+          {
+            titulo: "Las horas se cargan el viernes, de memoria",
+            texto: "Con ese registro se decide qué cobrar y a quién sumar. Un cliente que pide cada vez más se nota recién al renovar el abono."
+          },
+          {
+            titulo: "La propuesta espera a que el socio tenga una tarde libre",
+            texto: "La reunión salió bien y el cliente está interesado. Definir el alcance y las horas lleva días, y el entusiasmo baja."
+          }
+        ]
+      },
+      procesos: {
+        titulo: "Qué tareas de un estudio o una consultora se pueden automatizar con IA",
+        bajada: "El trabajo profesional tiene una parte de criterio y otra de preparación: juntar datos, buscar antecedentes, ordenar y redactar. Las skills hacen la segunda con las reglas de tu equipo.",
+        areas: [
+          {
+            nombre: "Informes y entregables",
+            tareas: [
+              "Borradores con la estructura de la casa",
+              "Datos del cliente reunidos en un solo lugar",
+              "Lista de control antes de la entrega",
+              "Resumen en palabras simples para el cliente"
+            ],
+            skill: "El borrador llega con lo que falta señalado y con la fuente de cada dato. El profesional lo corrige, decide y firma."
+          },
+          {
+            nombre: "Atención a clientes",
+            tareas: [
+              "Pedidos de todos los canales en una lista",
+              "Responsable y fecha para cada uno",
+              "Respuestas basadas en lo que el equipo ya contestó",
+              "Recordatorios de documentación pendiente"
+            ],
+            skill: "La skill prepara la respuesta y muestra en qué se apoyó. La envía quien atiende a ese cliente, y los temas delicados pasan por un socio."
+          },
+          {
+            nombre: "Conocimiento del equipo",
+            tareas: [
+              "Dudas frecuentes con la respuesta de la casa",
+              "Casos parecidos y cómo se resolvieron",
+              "Ficha de cada cliente antes de una reunión",
+              "Traspaso de una cuenta a otra persona"
+            ],
+            skill: "El equipo pregunta y recibe el criterio escrito, con su origen. Cuando no hay uno que alcance, la consulta le llega al socio con el caso ya ordenado."
+          },
+          {
+            nombre: "Propuestas y contratación",
+            tareas: [
+              "Alcance a partir de las notas de la reunión",
+              "Trabajos parecidos y las horas que llevaron",
+              "Lo que queda afuera, por escrito",
+              "Seguimiento de las propuestas enviadas"
+            ],
+            skill: "La propuesta sale con el formato y las condiciones de la casa. El precio lo pone un socio."
+          },
+          {
+            nombre: "Gestión del estudio",
+            tareas: [
+              "Carga de horas sugerida desde la agenda",
+              "Resultado de cada cliente",
+              "Vencimientos y entregas de la semana",
+              "Reparto del trabajo entre el equipo"
+            ],
+            skill: "Cada persona confirma sus horas. Los socios ven qué cliente se aparta de lo previsto mientras todavía pueden hablarlo."
+          }
+        ]
+      },
+      consola: {
+        eyebrow: "Skills en marcha",
+        titulo: "El criterio de los socios, en el trabajo de todos",
+        rotulo: "Ejemplo ilustrativo · datos inventados",
+        nota: "Y quien tiene permiso puede preguntarle a Central IA cómo resolvió el equipo un caso parecido.",
+        rotulos: {
+          enMarcha: "En marcha",
+          listo: "Listo",
+          antes: "Antes",
+          ahora: "Ahora"
+        },
+        skills: [
+          {
+            pestana: "Informes",
+            nombre: "Informe mensual para un cliente",
+            disparador: "El tercer día hábil de cada mes",
+            pasos: [
+              "Reúne los números del mes",
+              "Los compara con el anterior",
+              "Escribe el borrador",
+              "Pasa la lista de control"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Ventas",
+                    "Suben 6% contra el mes anterior"
+                  ],
+                  [
+                    "Gastos",
+                    "Suben 11%, por honorarios"
+                  ],
+                  [
+                    "A confirmar",
+                    "Dos facturas sin clasificar"
+                  ]
+                ]
+              },
+              {
+                archivo: "Informe de marzo · borrador.docx"
+              },
+              {
+                acciones: {
+                  si: "Pasar a revisión",
+                  no: "Editar",
+                  hecho: "En revisión",
+                  descartado: "En edición"
+                }
+              },
+              {
+                fuente: "Modelo de informe y lista de control aprobados por los socios"
+              }
+            ],
+            antes: "5 horas por cliente",
+            ahora: "40 minutos de revisión"
+          },
+          {
+            pestana: "Consultas",
+            nombre: "Respuesta a un cliente",
+            disparador: "Cuando entra un pedido",
+            pasos: [
+              "Reconoce al cliente y el tema",
+              "Busca el criterio de la casa",
+              "Propone un responsable",
+              "Prepara la respuesta"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Tema",
+                    "Contratar a una persona en otra provincia"
+                  ],
+                  [
+                    "Responsable",
+                    "Equipo laboral"
+                  ],
+                  [
+                    "Para contestar",
+                    "Hoy, antes de las 17:00"
+                  ]
+                ]
+              },
+              {
+                texto: "Hola, sí se puede. Antes de firmar necesitamos confirmar el domicilio de trabajo y la fecha de ingreso. Con eso te pasamos los pasos y los plazos."
+              },
+              {
+                acciones: {
+                  si: "Enviar respuesta",
+                  no: "Editar",
+                  hecho: "Respuesta enviada",
+                  descartado: "En edición"
+                }
+              }
+            ],
+            antes: "1 día de espera",
+            ahora: "10 minutos de revisión"
+          },
+          {
+            pestana: "Propuestas",
+            nombre: "Propuesta después de una reunión",
+            disparador: "Cuando se cargan las notas",
+            pasos: [
+              "Resume lo que pidió el cliente",
+              "Busca trabajos parecidos",
+              "Define el alcance",
+              "Arma la propuesta"
+            ],
+            resultado: [
+              {
+                filas: [
+                  [
+                    "Trabajo",
+                    "Diagnóstico de procesos, 2 sedes"
+                  ],
+                  [
+                    "Trabajos parecidos",
+                    "3, entre 90 y 130 horas"
+                  ],
+                  [
+                    "Queda afuera",
+                    "Capacitación e implementación"
+                  ]
+                ]
+              },
+              {
+                archivo: "Propuesta diagnóstico · borrador.pdf"
+              },
+              {
+                acciones: {
+                  si: "Pasar al socio",
+                  no: "Editar",
+                  hecho: "Con el socio",
+                  descartado: "En edición"
+                }
+              }
+            ],
+            antes: "4 días hasta el envío",
+            ahora: "1 día, con el precio del socio"
+          },
+          {
+            pestana: "Clientes",
+            nombre: "Resultado por cliente",
+            disparador: "Cada lunes a las 8:00",
+            pasos: [
+              "Reúne las horas confirmadas",
+              "Las compara con el abono",
+              "Busca el motivo del desvío",
+              "Prepara el resumen"
+            ],
+            resultado: [
+              {
+                barras: [
+                  {
+                    etiqueta: "Mes transcurrido",
+                    valor: 60
+                  },
+                  {
+                    etiqueta: "Horas del abono usadas",
+                    valor: 84
+                  }
+                ]
+              },
+              {
+                texto: "Este cliente pidió tres informes que no estaban en el alcance. Conviene hablarlo antes de la renovación de mayo."
+              },
+              {
+                acciones: {
+                  si: "Enviar al socio",
+                  no: "Revisar",
+                  hecho: "Enviado",
+                  descartado: "En revisión"
+                }
+              }
+            ],
+            antes: "Una vez por año",
+            ahora: "Todas las semanas"
+          }
+        ]
+      },
+      decisiones: {
+        titulo: "Decisiones que hoy pasan por un socio",
+        bajada: "Algunas tienen que seguir pasando por ahí. Otras se repiten cada semana y se pueden escribir, para que el equipo las resuelva igual que ellos.",
+        rotuloHoy: "Hoy",
+        rotuloCon: "Con Central IA",
+        items: [
+          {
+            titulo: "Qué caso necesita a un socio",
+            hoy: "Ante la duda, se consulta casi todo.",
+            con: "Está escrito qué resuelve el equipo y qué sube. El socio recibe menos consultas, y con el contexto armado."
+          },
+          {
+            titulo: "Cuándo un informe está listo",
+            hoy: "Cada revisor mira cosas distintas.",
+            con: "La misma lista de control para todos, con los errores que el equipo ya corrigió alguna vez."
+          },
+          {
+            titulo: "Qué trabajo conviene tomar",
+            hoy: "Depende de la agenda y de quién lo trajo.",
+            con: "El pedido se compara con las reglas de la casa: tipo de cliente, alcance, plazo y posibles conflictos de interés. Los socios eligen."
+          },
+          {
+            titulo: "Cuándo un pedido está fuera del alcance",
+            hoy: "Se hace igual, para no incomodar al cliente.",
+            con: "El pedido se compara con lo acordado, y quien atiende la cuenta sabe cómo plantearlo."
+          },
+          {
+            titulo: "Qué se le puede contar a cada cliente",
+            hoy: "Lo sabe quien lo atiende desde siempre.",
+            con: "La ficha del cliente dice qué es reservado, qué se consulta antes y cómo prefiere que le hablen."
+          }
+        ]
+      },
+      implementacion: {
+        titulo: "Cómo se implementa en un estudio o una consultora",
+        texto: "Empezamos por una especialidad o un tipo de trabajo, con uno o dos socios y quienes lo hacen todos los días. Las conversaciones son cortas, sobre casos reales, y dejan escrito qué miran y por qué. Cada socio aprueba el criterio de su área. Antes de cargar un documento se define qué información de clientes se usa y quién puede verla. El sistema contable, el de gestión de casos y el correo siguen siendo los mismos.",
+        fases: [
+          {
+            titulo: "Radar",
+            texto: "Tres o cuatro horas con los socios y un informe con un plan a dos años: con qué área empezar, qué tarea conviene y qué deja cada ola. Cuesta USD 1.500 y se bonifica al implementar la Ola 0."
+          },
+          {
+            titulo: "Ola 0",
+            texto: "Tres meses. El brain con el criterio de una especialidad, los permisos por cliente y una primera skill en uso, por ejemplo el borrador de un informe."
+          },
+          {
+            titulo: "Ola 1",
+            texto: "Tres meses más para el día a día: respuestas a clientes, fichas de cada cuenta y propuestas."
+          },
+          {
+            titulo: "Ola 2",
+            texto: "Tres meses más para sumar otras especialidades y el seguimiento de horas y resultados por cliente."
+          }
+        ]
+      },
+      faq: {
+        titulo: "Preguntas frecuentes",
+        items: [
+          {
+            pregunta: "¿Qué pasa con la información confidencial de los clientes?",
+            respuesta: "Antes de cargar nada se define qué información se usa, con qué autorización y quién puede verla. Los permisos son por persona y por cliente, y queda registro de lo que hace cada skill. El secreto profesional y lo que firmaste con cada cliente marcan el límite."
+          },
+          {
+            pregunta: "¿La IA puede firmar o dar una opinión profesional?",
+            respuesta: "La opinión y la firma son del profesional. Central IA prepara el borrador, muestra de dónde sale cada dato y señala lo que no pudo confirmar."
+          },
+          {
+            pregunta: "¿Cómo se evita que invente una norma o un fallo?",
+            respuesta: "Cada borrador muestra sus fuentes, y una cita sin fuente queda marcada para revisar. Aun así puede haber errores: por eso un profesional controla cada cita antes de que el documento salga."
+          },
+          {
+            pregunta: "¿Hay que cambiar el sistema contable o el de gestión?",
+            respuesta: "Se siguen usando los mismos. Central IA trabaja con esa información y con los documentos, mails y planillas del equipo. En el Radar se define qué conectar primero."
+          },
+          {
+            pregunta: "¿Sirve para un estudio pequeño?",
+            respuesta: "Sí. Cuando los socios atienden clientes, escribir su criterio les saca de encima las consultas que se repiten. Se empieza con una sola tarea, la que más se repite."
+          },
+          {
+            pregunta: "¿Y si cada cliente es distinto?",
+            respuesta: "Cambian el caso y los datos. La forma de analizarlo, lo que se controla y cómo se presenta se repiten, y eso es lo que se escribe."
+          },
+          {
+            pregunta: "¿Qué pasa con quienes recién empiezan?",
+            respuesta: "Siguen aprendiendo con casos reales. Tienen a mano el criterio de los socios y el porqué de cada corrección, y el socio dedica su tiempo a enseñar lo que no está escrito."
+          },
+          {
+            pregunta: "¿Cuánto cuesta empezar?",
+            respuesta: "El diagnóstico en línea es gratis. Para avanzar, el primer paso es el Radar: tres o cuatro horas con los socios y un informe con el plan a dos años. Cuesta USD 1.500 y se bonifica si después implementas la Ola 0."
+          }
+        ]
+      },
+      cierre: {
+        titulo: "Empieza por el diagnóstico de tu estudio",
+        texto: "Responde unas preguntas sobre cómo trabaja tu equipo con los documentos, los clientes y las propuestas, y mira por dónde empezar con IA. Después, si quieres, armamos gratis tu plan. Si prefieres conversarlo, agenda una reunión."
+      }
     }
   ],
 }
